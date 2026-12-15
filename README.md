@@ -2,6 +2,8 @@
 
 🌐 **Live 7-Mode 3D Decalogy Observatory, 5-Act 1080p 3D Film, `NeuraleseBench-v1` Leaderboard & Real-LLM PWA Arena:** **[https://song-nguyet.github.io/](https://song-nguyet.github.io/)**
 
+🗺️ **Neuralese 2027 Roadmap — From Decalogy to Protocol:** **[ROADMAP.md](ROADMAP.md)** · Baseline `v5.0.0` frozen · phases, exit criteria & anti-goals
+
 📱 **Signed Offline Android APK (`v3.0.0`):** **[`Neuralese_Pocket_Lab_v3.0.0.apk`](https://github.com/song-nguyet/neuralese-pocket-lab/releases/download/v3.0.0/Neuralese_Pocket_Lab_v3.0.0.apk)**
 
 🧠 **Cross-Family 30-Layer Continuous Relay (`Qwen2.5-0.5B → SSPJ → L0..L29 SmolLM2-135M`, `5.44 MB`):** **[`qwen_to_smollm2_30L_relay.safetensors`](https://github.com/song-nguyet/jko-neuralese/releases/download/v5.0.0/qwen_to_smollm2_30L_relay.safetensors)**

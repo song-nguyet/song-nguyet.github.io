@@ -1,0 +1,181 @@
+# Neuralese 2027 — From Decalogy to Protocol
+
+**Roadmap v0.1 · 15 Dec 2026 · owner: [@song-nguyet](https://github.com/song-nguyet)**
+
+> **Tóm tắt tiếng Việt.** Neuralese hiện là 12 repo, 3 bộ trọng số `.safetensors`, SDK Rust + MCP, APK Android và một hub 3D — nhưng chưa có ai bên ngoài kiểm chứng, chưa có giao thức ổn định và chưa có gói cài đặt một dòng. Lộ trình 2027 đổi trọng tâm từ **bề rộng 10 tầng** sang **độ sâu của một giao thức**: (0) đóng băng v5.0 làm mốc, công khai sổ bằng chứng, dọn giấy tờ; (1) để người ngoài tự kiểm chứng — NeuraleseBench v2, `pip install neuralese`, RFC giao thức NTP v0.1, arXiv #1; (2) trả lời ba câu hỏi lớn — có scale không, có an toàn không, có hữu ích không — bằng báo cáo scaling, red-team SSPJ, demo "hai điện thoại, không cloud" và 2 bài báo; (3) biến nó thành giao thức của người khác dùng — NTP v1.0 với 2 bản cài đặt tương thích, vòng challenge công khai, báo cáo "State of Neuralese" v6. Nguyên tắc: tái lập trước khi mở rộng; một giao thức, ba trụ cột; demo như phòng thí nghiệm, ship như công cụ.
+
+---
+
+## North Star
+
+> By the end of 2027, two open models on two ordinary devices can pass a thought through a specified latent channel with measured fidelity, cost, and privacy — verified by anyone with one command — and independent researchers cite the benchmark and build on the protocol.
+
+**Điều đó nghĩa là gì trên thực tế:** một người lạ cài `pip install neuralese`, chạy một lệnh, tải lại đúng những con số trong bài báo, và có thể tự nộp một mô hình/relay mới lên leaderboard. Một đối tác có thể viết implementation NTP thứ hai mà không cần đọc mã nguồn của ta.
+
+---
+
+## 1. Baseline `v5.0.0` — what exists, what is missing
+
+**Exists (15 Dec 2026):**
+
+- 12 public repositories: 10-layer Decalogy + `neuralese-sdk` + `neuralese-pocket-lab`, plus the hub site `song-nguyet.github.io` — 13 compiled LaTeX PDFs, 5-act film, 3D observatory, `NeuraleseBench-v1` table, in-browser PWA arena.
+- Three trained `.safetensors` checkpoints from `jko-neuralese` v5.0.0:
+  - cross-family 30-layer relay `qwen_to_smollm2_30L_relay.safetensors` (`5.44 MB`): unseen Top-1 `8.33% → 33.33%`, Top-5 `8.33% → 75.00%`, stego wipe `98.54% → 49.71%`;
+  - 30-layer `SmolLM2-135M` Latent-CoT adapter (`2.0 MB`, `516,099` params): `75%` Top-1 / `91.67%` Top-5;
+  - 3-LLM bridge `cross_family_3llm_bridge_v3.safetensors` (`16.6 MB`, `4.35M` params): `99.75%` Top-1 / `100.00%` Top-10.
+- Cross-family `neuralese-stego-sspj` v2.0.0: `4,149` shared BPE words, `384` unseen, bridge cosine `0.7254`, Top-10 `73.18%`, `100%` covert bits at `100%` Qwen Top-1 stealth; SSPJ collapses decoding to `50.65%`.
+- Rust CLI (`neuralese-cli`), local HTTP firewall proxy, MCP server, Python bridge, signed offline Android APK v3.0.0, all CI green.
+
+**Missing (the honest gaps, as of this date):**
+
+- **Zero external reproductions, citations or users.** The repos are 1–4 days old; six `jko-neuralese` releases landed on a single day. Credibility, not code, is the bottleneck.
+- **No stable protocol.** "NTP"/`ntp1-zk://` are ideas inside repos, not an RFC with test vectors and two implementations.
+- **No one-line install.** No `pip install neuralese`, no crates.io / PyPI distribution, no Docker image.
+- **Benchmark v1 is self-curated.** ~12 internal rows, tiny model set (SmolLM2-135M, GPT-2, Qwen2.5-0.5B), one opaque composite score, no external submissions, no confidence intervals or pre-registration.
+- **Headline scope is narrow.** Small models and small word-set tasks; scaling, multi-hop compounding and failure modes are unknown. Claims live across READMEs and monographs without a single ledger separating *measured*, *demo* and *conjecture* — especially for the physics-inspired layers (VI–X).
+- **Hygiene debt:** hub repo has no `LICENSE`; 8 of 12 repos lack `.zenodo.json` / `codemeta.json`; no community files; profile bio/pins still pending; 34 zero-ahead forks clutter the account.
+- **Security claims are not independently red-teamed** and the technology is dual-use.
+
+---
+
+## 2. Three bets
+
+1. **Reproduce before expand.** One external replication is worth more than ten new layers. Every headline number gets a script, a seed, an artifact hash and a stated scope.
+2. **One protocol, three pillars.** Keep the Decalogy as the research corpus, but expose one stable surface: **Relay** (JKO + Holo + Sheaf), **Firewall & Verification** (Stego-SSPJ + Axiom), **Interface & Benchmark** (SDK + Pocket Lab + Hub + NeuraleseBench). The hub and the protocol are the product; the ten layers are the lab notebook.
+3. **Demo like a lab, ship like a tool.** Each month: one on-device proof-of-life demo (runs on the Android phone) and one usable tool improvement (SSPJ firewall proxy, `neuralese` CLI/Python/MCP, Pocket Lab APK).
+
+**Pillar map**
+
+| Pillar | Primary repos | Job in 2027 |
+| :--- | :--- | :--- |
+| Relay & transport | `jko-neuralese`, `holoneuralese`, `sheaf-neuralese` | Move a thought between layers, models and agents with measured fidelity, cost and consistency |
+| Firewall & verification | `neuralese-stego-sspj`, `axiom-latentshark` | Measure covert channels, jam them, and check the guarantees with an adversary in the loop |
+| Interface & benchmark | `neuralese-sdk`, `neuralese-pocket-lab`, `song-nguyet.github.io` | One installable surface, one open leaderboard, demos that run on a phone |
+| Formal-model appendices | `koopman-neuralese`, `quantum-fisher-neuralese`, `yang-mills-rg-neuralese`, `ads-cft-neuralese`, `category-topos-neuralese` | Keep as clearly-labelled mathematical studios and conjectures; promote to core only when they yield a falsifiable prediction |
+
+---
+
+## 3. Phases
+
+### Phase 0 — Freeze the burst *(now → 31 Dec 2026)*
+
+**Goal:** turn the v5.0 launch into a trustworthy baseline everyone can point to.
+
+- **Freeze `v5.0.0` as Baseline 2026.** Announce a 90-day moratorium on new Decalogy "layers" and on grand-monograph renames. Fixes land as patch releases. From 2027: patch as needed, minor quarterly, major only at an evidence gate.
+- **`CLAIMS.md` — the claims ledger.** A single table: claim → script → seed → artifact/hash → status (`measured` / `demo` / `conjecture`) → limitation. Covers all headline numbers plus explicit scope notes for layers VI–X. Publish it in the hub and link every README to it.
+- **One-command reproduction.** `make repro` (or `neuralese repro`) reruns the three headline JKO results on CPU with pinned data and prints a pass/fail table; container image + CI job that proves it from a clean checkout.
+- **Plain-language release note (EN + VI):** *"What is actually measured in v5.0"* — one chart, one table, one paragraph on what is *not* yet known.
+- **Hygiene:** add a hub `LICENSE` (MIT for code, CC BY 4.0 for text/figures/film); `CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates (repro report, benchmark submission, security report); add `.zenodo.json` + `codemeta.json` to the remaining 8 repos and archive a DOI-bearing baseline release; publish Zenodo DOIs everywhere; finish profile bio + pins; delete the 34 zero-ahead forks after owner approval.
+
+**Exit criteria:** three headline results reproduce from one command on a clean machine; all 12 repos archived with DOIs; `CLAIMS.md` public; hygiene files merged.
+
+---
+
+### Phase 1 — Make it checkable *(Jan – Feb 2027)*
+
+**Goal:** let strangers verify us and beat us.
+
+- **NeuraleseBench v2** replaces the curated v1 table:
+  - open harness + task cards + JSON result schema, hosted datasets and weights on Hugging Face;
+  - model matrix: ≥8 open models across ≥4 families (e.g. Qwen2.5 0.5B/1.5B/3B, SmolLM2 135M/360M/1.7B, Llama-3.2 1B/3B, GPT-2, Gemma-2-2B, Phi-3-mini);
+  - real baselines: raw transfer, linear Procrustes, text chain-of-thought relay, embedding relay, activation steering;
+  - **multi-seed + 95% confidence intervals**, pre-registered held-out splits, and separate task families (concept relay, multi-hop, reasoning, stealth/defense);
+  - **retire the single opaque score** as the headline: publish *fidelity at matched compute* (tokens/FLOPs/latency), *covert-channel survival*, *bandwidth* and *firewall retention* separately; keep a composite only as a secondary sort;
+  - leaderboard accepts reproducible PR submissions from anyone (self-reported rows marked as such).
+- **Reproduction bounties:** three independent reruns of headline results by people/agents outside the loop; publish what fails and why.
+- **`pip install neuralese`** + PyPI wheel + crates.io release wrapping the Rust CLI and Python bridge; stable API; MCP quickstart; Docker image.
+- **NTP v0.1 RFC (Neuralese Transport Protocol):** one document defining the latent packet — version, model id + revision, dtype/shape, subspace basis hash, nonce, auth tag, TTL, capability flags — with test vectors and two independent implementations (Rust + Python) passing a conformance suite.
+- **arXiv #1 (flagship empirical):** *Cross-family continuous latent relay: gains, limits, and a benchmark* — v5.0 results + Bench v2 + failure analysis.
+
+**Exit criteria:** ≥3 independent reproductions; Bench v2 live with ≥8 models and ≥5 baselines; PyPI package installable; NTP v0.1 RFC + conformance suite; arXiv #1 posted; ≥1 external leaderboard submission.
+
+---
+
+### Phase 2 — Make it matter *(Mar – Jun 2027)*
+
+**Goal:** answer the three questions every reviewer will ask — *Does it scale? Is it safe? Is it useful?*
+
+- **Scaling & failure modes.** Latent relay across sizes, families and depths; quantify semantic drift, hubness, topology mismatch and multi-hop compounding; extend the 30-layer cross-family line; publish negative results. **Stretch targets on Bench v2's pre-registered held-out split:** unseen Top-1 ≥50% (from 33.3%), Top-5 ≥85% (from 75%) at lower cost than text CoT. Compare against text CoT at matched FLOPs and latency, not only against zero-shot transfer.
+- **Security.** Formal threat model + attack/defense game for STMS vs SSPJ across families; open red-team challenge; characterize the full trade-off curve (stealth vs firewall retention vs false positives), including adaptive white-box attacks; target: cross-family decoding at chance (≈50%) while retaining ≥99% Top-1 across ≥4 model pairs and ≥2 attack classes, then red-team that claim. Keep ProofForge scoped honestly ("dependent-type kernel", not a full proof assistant). **Paper #2 (security).**
+- **Usefulness — two flagship demos.**
+  1. **"Two phones, no cloud":** two Android devices (or phone ↔ laptop) exchange a latent packet via Pocket Lab + local Ollama + SDK; live dashboard shows latency, payload bytes, semantic fidelity and interception, side-by-side with a text relay.
+  2. **SSPJ Firewall proxy v1:** drop-in local proxy for agent stacks (Ollama-compatible HTTP + MCP) with live telemetry and audit logs — *"Little Snitch for latent traffic"*. Integrate with `nemro`, `ai-lab-cockpit` and HERMES as real internal users.
+- **Submissions:** flagship to the 2027 NeurIPS/ICML cycle; security paper to the 2027–28 USENIX Security / CCS / S&P cycle; release artifacts + reproducibility appendix; plan arXiv versions #2 and #3.
+- **Systems demo paper / workshop track:** SDK + Pocket Lab + on-device benchmark numbers.
+
+**Exit criteria:** scaling report + new relay weights; independent red-team report + hardened SSPJ proxy; both demos public and reproducible; ≥2 papers submitted; ≥1 external integration; arXiv #2.
+
+---
+
+### Phase 3 — Make it a protocol *(Jul – Dec 2027)*
+
+**Goal:** other people build on neuralese, not just read about it.
+
+- **NTP v1.0:** stable specification with versioning/deprecation policy, security considerations, test vectors, reference relays in Rust and Python, and **at least one independent interoperable implementation** written by someone outside the project. Publish as an RFC-style document + arXiv.
+- **NeuraleseBench open rounds:** quarterly public challenge with hidden test splits and categories (*fidelity at budget*, *firewall*, *on-device*); ≥3 external teams submit; track citations and downloads as outcomes, never as targets to game.
+- **Community:** CONTRIBUTING + "good first issue" set; bilingual docs and explainers; 4–6 short *Neuralese Notes* essays (one chart + one honest negative result each); monthly demo posts; consider a workshop proposal or online hackathon; stable release cadence (patch as needed, minor quarterly).
+- **"State of Neuralese" v6:** consolidate the 12-repo Decalogy into the three pillars + formal-model appendices; move unpredicted lenses to "Open questions"; publish a single report with all DOIs, all claims, and a public ledger of what changed since v5.0.0.
+- **Collaboration:** one academic or industry collaborator, one grant/partnership, or a co-authored paper with an external group.
+
+**Exit criteria:** NTP v1.0 + conformance tests + ≥1 external independent implementation; ≥5 external leaderboard submissions; ≥10 external contributors/PRs; ≥1 peer-reviewed acceptance or invited talk; ≥1 external collaboration or grant; State of Neuralese v6 published.
+
+---
+
+## 4. Milestones at a glance
+
+| Quarter | Headline | Measurable proof |
+| :--- | :--- | :--- |
+| **Q4 2026** | Freeze & clean Baseline 2026 | 3 results from one command; 12 DOIs; `CLAIMS.md`; hygiene merged |
+| **Q1 2027** | Checkable: Bench v2, PyPI, NTP v0.1 | ≥3 external repros; ≥8 models / ≥5 baselines; arXiv #1; ≥1 external submission |
+| **Q2 2027** | Matter: scaling, security, demos | Stretch Top-1 ≥50% / Top-5 ≥85%; red-team report; 2-phone demo; 2 papers submitted |
+| **Q3 2027** | Protocol: NTP v1.0 + open round | 2+ interoperable implementations; ≥3 external submissions; ≥1 acceptance/workshop |
+| **Q4 2027** | Community & consolidation | ≥10 external contributors; ≥5 external submissions; 1 collaboration/grant; Report v6 |
+
+---
+
+## 5. Anti-goals — what we will *not* do
+
+- **No new "layer" repo** and no Decalogy v6 until Baseline 2026 has ≥3 external reproductions and DOIs.
+- **No daily major version bumps** or monograph renames as release notes; protocol gets its own `0.x → 1.0` semver.
+- **No headline number** without a claims-ledger row, seed, CI artifact and scope caveat.
+- **No self-scored #1:** baselines and third-party submissions come before any ranking claim; retire the single composite score as the headline metric.
+- **No absolutism about "zero text"** — state the measured regimes and report where text wins.
+- **No secrecy claim** without an adversary model and an independent red team.
+- **No physics/math analogy presented as empirical evidence** for neuralese; formal studios stay labelled *exploratory formal models*.
+
+---
+
+## 6. Risks and mitigations
+
+| Risk | Mitigation |
+| :--- | :--- |
+| Credibility hit from rapid v1→v5 releases and grand naming | 90-day freeze; plain-language measured-claims note; external repro; smaller, verifiable claims |
+| Solo + agent bandwidth spreads too thin | Only 3 pillars, 1 main benchmark, 2 demos, 3 papers; drop anything not on the exit-criteria list |
+| Benchmark too small (tiny models, word lists, single seed) | 8+ models, 5+ baselines, multi-seed CIs, pre-registration, held-out splits, external submissions |
+| Dual-use of latent steganography | Publish defenses + threat model; coordinated disclosure; audit tooling and SSPJ firewall first; refusal to ship turnkey covert-channel tooling |
+| Compute limits (phone, no GPU cluster) | Small open models, CPU/phone-first benchmarks, lean trained adapters, collaborators for larger scaling runs |
+| Dependence on one account/person | License, docs, contribution paths, archived DOIs, independent NTP implementation, co-author/collaborator |
+| Novelty/wow fatigue on social feeds | Monthly on-device demos and honest notes; one flagship visual per release, not ten |
+
+**Gate rule:** at the end of each phase, if more than half the exit criteria are missed, the next phase shrinks to the single most important item — no new scope is added. The first thing to cut is always more breadth; the last thing to cut is reproducibility.
+
+---
+
+## 7. First 30 days checklist *(15 Dec 2026 → 15 Jan 2027)*
+
+1. Tag Baseline 2026 (`v5.0.0`) and publish *"What is actually measured in v5.0"* (EN + VI).
+2. Write `CLAIMS.md`: 10–15 headline claims mapped to scripts, seeds, artifact paths/hashes, status and limitations.
+3. Add hub `LICENSE` (MIT + CC BY 4.0), `CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates.
+4. Add `.zenodo.json` + `codemeta.json` to the 8 missing repos; archive baseline release with DOI; link DOIs from READMEs.
+5. Profile: update bio, pin `song-nguyet.github.io`, `jko-neuralese`, `neuralese-sdk`, `neuralese-pocket-lab`, `holoneuralese`, `neuralese-stego-sspj`; remove 34 zero-ahead forks after owner approval.
+6. Ship `make repro` and test it on a clean machine (and on Termux/phone if practical).
+7. Draft NeuraleseBench v2 task cards + result JSON schema; add the first 3 baselines (raw transfer, linear Procrustes, text CoT).
+8. Write the one-page NTP v0.1 header spec and open a public comment issue.
+9. Set up PyPI packaging for `neuralese` in `neuralese-sdk`; test `pip install neuralese` in a clean venv.
+10. Draft flagship paper outline + arXiv abstract; freeze the held-out split and record its hash before any further tuning.
+11. Start the "Two phones, no cloud" demo spike (Pocket Lab ↔ Ollama over LAN, measure bytes/latency/fidelity).
+12. Publish *Neuralese Note #1*: the roadmap in plain language + one chart from Bench v2 design.
+
+---
+
+*Review cadence: progress note at the start of each month; this document is revised only at phase boundaries or when a gate is passed. Feedback: open an issue or discussion on [song-nguyet.github.io](https://github.com/song-nguyet/song-nguyet.github.io).*
