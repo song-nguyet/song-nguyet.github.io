@@ -1,0 +1,18 @@
+{
+  "name": "@song-nguyet — Post-Language AI Hexalogy & Real-LLM Neuralese Arena",
+  "short_name": "Neuralese Ψ₆",
+  "description": "Unified WebGPU WGSL & In-Browser Real-LLM Laboratory for the 6-Repository Post-Language AI Hexalogy (Stego-SSPJ, HoloNeuralese, AXIOM-SHARK, Sheaf-Neuralese, JKO-Neuralese, Koopman-Neuralese).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#0d1426",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
