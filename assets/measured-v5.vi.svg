@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img">
+<title>Điều thực sự được đo trong v5.0</title>
+<desc>Độ chính xác Top-1 trên tập held-out · Baseline 2026 (v5.0.0) · do tác giả đo</desc>
+<rect width="1200" height="840" fill="#050811"/>
+<text x="40" y="58" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="800">Điều thực sự được đo trong v5.0</text>
+<text x="40" y="90" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="15">Độ chính xác Top-1 trên tập held-out · Baseline 2026 (v5.0.0) · do tác giả đo</text>
+<rect x="820" y="42" width="340" height="30" rx="15" fill="#3a2a08" stroke="#fbbf24" stroke-width="1"/>
+<text x="990.0" y="62" text-anchor="middle" fill="#fbbf24" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="800" letter-spacing="0.6">NỘI BỘ · TÁI LẬP ĐỘC LẬP: 0</text>
+<line x1="300.0" y1="146" x2="300.0" y2="700" stroke="#25365e" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="300.0" y="128" text-anchor="middle" fill="#8fa5d4" font-family="Inter,system-ui,sans-serif" font-size="12">0%</text>
+<line x1="497.5" y1="146" x2="497.5" y2="700" stroke="#25365e" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="497.5" y="128" text-anchor="middle" fill="#8fa5d4" font-family="Inter,system-ui,sans-serif" font-size="12">25%</text>
+<line x1="695.0" y1="146" x2="695.0" y2="700" stroke="#25365e" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="695.0" y="128" text-anchor="middle" fill="#8fa5d4" font-family="Inter,system-ui,sans-serif" font-size="12">50%</text>
+<line x1="892.5" y1="146" x2="892.5" y2="700" stroke="#25365e" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="892.5" y="128" text-anchor="middle" fill="#8fa5d4" font-family="Inter,system-ui,sans-serif" font-size="12">75%</text>
+<line x1="1090.0" y1="146" x2="1090.0" y2="700" stroke="#25365e" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="1090.0" y="128" text-anchor="middle" fill="#8fa5d4" font-family="Inter,system-ui,sans-serif" font-size="12">100%</text>
+<rect x="40" y="160" width="1120" height="120" rx="14" fill="#0d1426" stroke="#25365e" stroke-width="1"/>
+<text x="64" y="190" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700">C01 · Relay liên họ mô hình</text>
+<text x="64" y="211" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5">12 tác vụ one-token held-out</text>
+<text x="286" y="239" text-anchor="end" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">Qwen gốc</text>
+<rect x="300" y="224" width="65.81" height="20" rx="5" fill="#5b6f9e"/>
+<text x="374.81" y="239" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700">8.33%</text>
+<text x="286" y="269" text-anchor="end" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">relay đã huấn luyện</text>
+<rect x="300" y="254" width="263.31" height="20" rx="5" fill="#34d399"/>
+<text x="572.31" y="269" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700">33.33%</text>
+<rect x="40" y="296" width="1120" height="120" rx="14" fill="#0d1426" stroke="#25365e" stroke-width="1"/>
+<text x="64" y="326" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700">C03 · Adapter latent 30 tầng</text>
+<text x="64" y="347" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5">12 tác vụ held-out · <tspan fill="#fbbf24" font-weight="700">hoà, không phải thắng</tspan></text>
+<text x="286" y="375" text-anchor="end" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">đọc thẳng 0-hop</text>
+<rect x="300" y="360" width="592.50" height="20" rx="5" fill="#5b6f9e"/>
+<text x="901.50" y="375" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700">75.00%</text>
+<text x="286" y="405" text-anchor="end" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">adapter đã huấn luyện</text>
+<rect x="300" y="390" width="592.50" height="20" rx="5" fill="#34d399"/>
+<text x="901.50" y="405" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700">75.00%</text>
+<rect x="40" y="432" width="1120" height="120" rx="14" fill="#0d1426" stroke="#25365e" stroke-width="1"/>
+<text x="64" y="462" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700">C04 · Bridge 3 mô hình (1-hop)</text>
+<text x="64" y="483" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5">400 từ held-out</text>
+<text x="286" y="511" text-anchor="end" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">hồi quy tuyến tính</text>
+<rect x="300" y="496" width="379.20" height="20" rx="5" fill="#5b6f9e"/>
+<text x="688.20" y="511" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700">48.00%</text>
+<text x="286" y="541" text-anchor="end" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">bridge đã học</text>
+<rect x="300" y="526" width="790.00" height="20" rx="5" fill="#34d399"/>
+<text x="1099.00" y="541" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700">100.00%</text>
+<rect x="40" y="568" width="1120" height="120" rx="14" fill="#0d1426" stroke="#25365e" stroke-width="1"/>
+<text x="64" y="598" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700">C15 · Bus nhận thức K=3</text>
+<text x="64" y="619" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5">16 tác vụ chưa thấy</text>
+<text x="286" y="647" text-anchor="end" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">baseline mù</text>
+<text x="309.00" y="647" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700">0.00%</text>
+<text x="286" y="677" text-anchor="end" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">bus đã huấn luyện</text>
+<rect x="300" y="662" width="246.88" height="20" rx="5" fill="#34d399"/>
+<text x="555.88" y="677" fill="#eef4ff" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700">31.25%</text>
+<line x1="40" y1="716" x2="1160" y2="716" stroke="#25365e" stroke-width="1"/>
+<text x="40" y="746" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">Nguồn, seed, hash artifact và giới hạn: CLAIMS.md · Chạy lại C01–C04: make repro (41 check gating, PASS trên ARM64 và x86_64).</text>
+<text x="40" y="772" fill="#8fa5d4" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="13">Mô hình nhỏ, tác vụ nhỏ, một lần huấn luyện mỗi tuyên bố. Chưa được tái lập độc lập. Checkpoint khác nhau giữa nền tảng; metric so sánh theo tolerance đã ghi.</text>
+<text x="40" y="806" fill="#fbbf24" font-family="Inter,system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" font-weight="700">Neuralese Baseline 2026 · CC BY 4.0 · github.com/song-nguyet</text>
+</svg>

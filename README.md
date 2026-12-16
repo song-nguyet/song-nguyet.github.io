@@ -2,7 +2,7 @@
 
 > **Baseline 2026 (`v5.0.0`) is under a 90-day freeze** (announced 2026-12-15; Phase 0 ends 31 December 2026). No new Decalogy layer or v6 rename until Baseline 2026 has ≥3 external reproductions and DOIs. The empirical baseline is the v5.0.0 Decalogy; the v6.0 PDFs and site are communication artifacts, not new evidence. Start with the **[claims ledger](CLAIMS.md)** for what is actually measured, then run the **[one-command CPU reproduction](REPRO.md)** (`make repro`). External independent reproductions: **0** as of 2026-12-16.
 >
-> **Evidence & community:** [CLAIMS.md](CLAIMS.md) · [REPRO.md](REPRO.md) · [ROADMAP.md](ROADMAP.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [LICENSE](LICENSE) (MIT) · [LICENSE-CONTENT](LICENSE-CONTENT) (CC BY 4.0)
+> **Evidence & community:** [MEASURED.md](MEASURED.md) (EN) · [MEASURED.vi.md](MEASURED.vi.md) (VI) · [CLAIMS.md](CLAIMS.md) · [REPRO.md](REPRO.md) · [ROADMAP.md](ROADMAP.md) · [Note #1](notes/001-what-ci-caught.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [LICENSE](LICENSE) (MIT) · [LICENSE-CONTENT](LICENSE-CONTENT) (CC BY 4.0)
 
 🌐 **Live 8-Mode 3D Observatory, 5-Act 1080p 3D Film, `NeuraleseBench-v2` Leaderboard & Real-LLM PWA Arena:** **[https://song-nguyet.github.io/](https://song-nguyet.github.io/)**
 
@@ -43,8 +43,9 @@
 
 ## Verify, license, and contribute
 
-- **What is actually measured:** [CLAIMS.md](CLAIMS.md) maps every headline number to a script, seed, artifact path, SHA-256, status (`measured (internal)`, `demo`, `formal model`), and stated limitation. External independent reproductions: **0**.
+- **What is actually measured:** [MEASURED.md](MEASURED.md) (EN) and [MEASURED.vi.md](MEASURED.vi.md) (VI) are the plain-language release note — one chart, one table, one paragraph on what is not yet known. [CLAIMS.md](CLAIMS.md) maps every headline number to a script, seed, artifact path, SHA-256, status (`measured (internal)`, `demo`, `formal model`), and stated limitation. External independent reproductions: **0**.
 - **Rerun the headline results:** [REPRO.md](REPRO.md) · `make repro` runs the three CPU JKO v5.0.0 scripts (C01–C04) from pinned sources and Hugging Face revisions. `make repro-clean` removes the workspace.
+- **Field note #1:** [What CI caught that my phone could not](notes/001-what-ci-caught.md) — the cross-platform failure that turned two gradient diagnostics into INFO and widened one tolerance, with the numbers and the rule kept afterward.
 - **Roadmap and freeze:** [ROADMAP.md](ROADMAP.md) · Baseline 2026 is under a 90-day freeze (Phase 0 ends 31 December 2026); fixes, reproductions, benchmark reports, translations, and docs corrections are welcome, new Decalogy layers and v6 renames are not, until the roadmap's evidence gate (≥3 external reproductions and DOIs).
 - **Community:** [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md). Security issues go through [private vulnerability reporting](https://github.com/song-nguyet/song-nguyet.github.io/security/advisories/new), never a public issue.
 - **Licenses:** code and scripts are **MIT** ([LICENSE](LICENSE)); text, figures, tables, video, and documentation are **CC BY 4.0** ([LICENSE-CONTENT](LICENSE-CONTENT)). Model weights and third-party assets keep their own licenses.
