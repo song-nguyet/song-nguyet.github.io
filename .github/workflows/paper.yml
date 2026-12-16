@@ -1,0 +1,35 @@
+name: Flagship Empirical Paper & Bench v2 Schema Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'paper/**'
+      - 'bench/**'
+      - '.github/workflows/paper.yml'
+  workflow_dispatch:
+
+jobs:
+  compile-paper-and-validate-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate NeuraleseBench v2 JSON Results & Frozen Split Hashes
+        run: |
+          python -m pip install --quiet jsonschema
+          python bench/validate_result.py bench/results/*.json
+      - uses: wtfjoke/setup-tectonic@v3
+      - name: Compile Flagship Empirical Preprint PDF
+        run: |
+          tectonic paper/flagship_empirical_v1.tex
+          mv paper/flagship_empirical_v1.pdf Flagship_Cross_Family_Latent_Relay_v1.pdf
+          tar -czf Flagship_Empirical_arXiv_v1.tar.gz -C paper flagship_empirical_v1.tex ../assets/phase2_scaling_and_redteam.png ../assets/t05_superposition_and_logit_lens.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flagship-empirical-paper-v1
+          path: |
+            Flagship_Cross_Family_Latent_Relay_v1.pdf
+            Flagship_Empirical_arXiv_v1.tar.gz

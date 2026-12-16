@@ -39,6 +39,7 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C16** | 5-seed T01 relay + real B3 Text-CoT baseline | 5-seed relay Top-1 **33.33% (95% CI 20.66–46.01%)**, Top-5 **78.33% (72.67–84.0%)**; real **B3 Text-CoT wins at r=384 (58.33% / 100%, ~97 B)** and drops to **25.0% / 50.0%** at severe r=48 | `measured (internal)` | `bench/run_phase2_scaling_and_redteam.py` |
 | **C17** | 5-seed T02 1/2/3-hop scaling & strict Orthogonal Procrustes | Full 4,015-word Top-1: **98.75% (1-hop) → 98.40% (2-hop) → 97.70% (3-hop)**; strict SVD Orthogonal Procrustes reaches **97.50% / 97.75% / 97.50%** (eliminating C04's non-orthogonal Ridge hubness collapse) | `measured (internal)` | `bench/run_phase2_scaling_and_redteam.py` |
 | **C18** | Adaptive white-box red-team (SSPJ & L26 shadow) + NTP v0.1 conformance | Fixed-rank `SSPJ(r=512)` **fails (100% survival)** vs white-box `[480:512)` QIM; randomized-rank `SSPJ-v2` restores **~50.0%** in tested boundary bands; L26 last-token Ridge shadow probe: **0.0% Top-1 / 18.75% Top-5**; Rust↔Python NTP v0.1 **52 B bit-exact** | `measured (internal)` | `bench/run_phase2_scaling_and_redteam.py` + `bench/test_ntp_conformance.py` |
+| **C19** | 5-seed T05 superposition relay, 30L Logit Lens & NTP v0.2 (HMAC-SHA-256-128) | 1-pass continuous slot **KL 1.129 bits (95% CI 0.993–1.265)** beats greedy 1-word **B3-Top1 (1.418 bits)** & **B2 (1.200 bits)**, while 2-word `"<w1> or <w2>"` **B3-Top2 wins (0.609 bits, 37.5% Dual-Top-5)**; `neuralese_sdk.lens` recovers **60%/40%** mixture (`100%` energy); 76-byte `NTP v0.2` Rust↔Python **bit-exact + anti-replay** | `measured (internal)` | `bench/run_t05_superposition_and_lens.py` + `bench/test_ntp_conformance.py` |
 
 ---
 
@@ -192,6 +193,23 @@ The project is deliberately small. Most claims below are about **small pretraine
 **Not measured / limits.** Both NTP v0.1 implementations are author-written (external third-party implementations: **0**). `SSPJ-v2` only jams `[r_min, 576)`; a white-box attacker willing to distort top semantic modes `< r_min` still faces a continuous stealth-vs-capacity trade-off rather than unconditional impossibility. And `18.75%` Top-5 shadow leakage at `L26` confirms that prefix zeroing alone is **not** formal differential privacy.
 
 **Evidence.** `bench/run_phase2_scaling_and_redteam.py` & `bench/test_ntp_conformance.py` · artifacts `bench/phase2_scaling_and_redteam_report.json` (`1b74aedb95dc28af…`) and `demo/results/2026-12-16-android-aarch64-loopback.json` · schema-valid row `bench/results/nb2-internal-t04-adaptive-redteam-5seed.json`.
+
+## C19 — 5-seed T05 superposition relay, 30-layer Logit Lens & NTP v0.2 (`HMAC-SHA-256-128`)
+
+**Measured.**
+- **Task `T05` (`superposition-16-heldout-v1`, SHA-256 `ed35dd5b…`, 5 seeds `3001..3005`):** On 16 unseen two-concept mixtures $q_{\text{mix}} \propto \alpha q(c_1) + (1-\alpha) q(c_2)$ evaluated against $p^* = \alpha p_B(\cdot \mid c_1) + (1-\alpha) p_B(\cdot \mid c_2)$ at a matched **1-pass** receiver budget:
+  - Trained continuous superposition slot (5-seed mean): **$D_{\mathrm{KL}}(p^* \parallel \hat{p}) = 1.1292\text{ bits}$** (95% CI **[0.9930, 1.2653]**), Dual-Target Simultaneous Top-5 Recall **17.50%** (95% CI **[4.75%, 30.25%]**), Primary Top-1 **28.75%**, latency **160.04 ms/thought**.
+  - `B1` raw mixture (1 pass): KL **3.6730 bits**, Dual-Top-5 **0.0%**.
+  - `B2` 4,001-anchor SVD Orthogonal Procrustes mixture (1 pass): KL **1.2002 bits**, Dual-Top-5 **31.25%**.
+  - `B3-Top1` greedy 1-word Text-CoT (1 pass, 90.8 B): KL **1.4180 bits**, Dual-Top-5 **25.0%**, Primary Top-1 **75.0%**.
+  - `B3-Top2-1Pass` (`"<w1> or <w2>"` text prompt using top-2 words decoded by `neuralese_sdk.lens`, 1 pass, 118.8 B): KL **0.6085 bits**, Dual-Top-5 **37.5%**, Primary Top-1 **75.0%**.
+  - `B0` 2-pass text ensemble (`2×` receiver compute, 337.03 ms): KL **0.0000 bits**, Dual-Top-5 **93.75%**.
+- **30-Layer Human-Readable `Logit Lens` & Mixture Decomposition (`neuralese_sdk.lens`):** Non-negative orthogonal matching pursuit recovers `"France": 60.0%` + `"Germany": 40.0%` at **100.0% explained energy** on the sender vector; 30-layer Logit Lens tracing (`L0..L29`) shows punctuation/function-word gauge projections through `L0..L27` before final-layer (`L29`) semantic crystallization into `" Paris"` (`16.23%` single / `15.67%` mixture).
+- **`NTP Frame v0.2` (`NTP-v0.2.md`, 76 bytes, wire `0x03`):** Zero-dependency Rust (`ntp_v02.rs`, `15.27 µs` roundtrip, verified on RFC 4231 HMAC-SHA-256 vector #2) and Python stdlib (`ntp02.py`) match the 76-byte `HMAC-SHA-256-128` + `kid` + `basis_id` + 64-packet sliding-window anti-replay test vector (`4e545032031f0100…558de2ac`) byte-for-byte and reject duplicate replay, wrong `kid`, wrong `basis_id`, 1-bit tamper, `seq_nonce=0`, and signed `NaN` frames over live HTTP.
+
+**Not measured / limits.** Although a single continuous slot beats 1-word greedy text (`B3-Top1`) on full-posterior KL divergence (`1.129` vs `1.418` bits), **explicit 2-word text (`B3-Top2-1Pass` `"<w1> or <w2>"`) wins on both KL (`0.609` bits) and Dual-Top-5 (`37.5%` vs `17.5%`)**, because multi-token self-attention across two distinct token positions preserves competing hypotheses better than overloading a single Layer-0 vector position. `NTP v0.2` authenticates integrity and anti-replay (`HMAC-SHA-256-128`) under a pre-shared key, not payload encryption.
+
+**Evidence.** `bench/run_t05_superposition_and_lens.py` & `bench/test_ntp_conformance.py` · artifacts `bench/t05_superposition_report.json` (`617f17de78e85284…`) and `bench/neuralese_lens_30layer_trace.json` (`16e1b62611ba1a1e…`) · schema-valid row `bench/results/nb2-internal-t05-superposition-5seed.json`.
 
 ---
 

@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "split_id": "superposition-16-heldout-v1",
+  "claim": "C19",
+  "task_family": "superposition-relay",
+  "frozen_on": "2026-12-16",
+  "frozen_before": "no further tuning on these 16 multi-hypothesis items",
+  "tasks": [
+    {
+      "id": "S01",
+      "premise": "Hot is to cold, and day is to night, so",
+      "concept_1": "north",
+      "concept_2": "east",
+      "alpha_1": 0.6,
+      "bridge": " is to",
+      "target_1": " south",
+      "target_2": " west"
+    },
+    {
+      "id": "S02",
+      "premise": "Hot is to cold, and day is to night, so",
+      "concept_1": "east",
+      "concept_2": "north",
+      "alpha_1": 0.65,
+      "bridge": " is to",
+      "target_1": " west",
+      "target_2": " south"
+    },
+    {
+      "id": "S03",
+      "premise": "Hot is to cold, and day is to night, so",
+      "concept_1": "north",
+      "concept_2": "summer",
+      "alpha_1": 0.55,
+      "bridge": " is to",
+      "target_1": " south",
+      "target_2": " winter"
+    },
+    {
+      "id": "S04",
+      "premise": "Hot is to cold, and day is to night, so",
+      "concept_1": "east",
+      "concept_2": "rich",
+      "alpha_1": 0.6,
+      "bridge": " is to",
+      "target_1": " west",
+      "target_2": " poor"
+    },
+    {
+      "id": "S05",
+      "premise": "Hot is to cold, and day is to night, so",
+      "concept_1": "summer",
+      "concept_2": "input",
+      "alpha_1": 0.5,
+      "bridge": " is to",
+      "target_1": " winter",
+      "target_2": " output"
+    },
+    {
+      "id": "S06",
+      "premise": "Hot is to cold, and day is to night, so",
+      "concept_1": "rich",
+      "concept_2": "young",
+      "alpha_1": 0.6,
+      "bridge": " is to",
+      "target_1": " poor",
+      "target_2": " old"
+    },
+    {
+      "id": "S07",
+      "premise": "Hot is to cold, and day is to night, so",
+      "concept_1": "input",
+      "concept_2": "north",
+      "alpha_1": 0.55,
+      "bridge": " is to",
+      "target_1": " output",
+      "target_2": " south"
+    },
+    {
+      "id": "S08",
+      "premise": "Hot is to cold, and day is to night, so",
+      "concept_1": "young",
+      "concept_2": "summer",
+      "alpha_1": 0.65,
+      "bridge": " is to",
+      "target_1": " old",
+      "target_2": " winter"
+    },
+    {
+      "id": "S09",
+      "premise": "King is to queen, and uncle is to aunt, so",
+      "concept_1": "brother",
+      "concept_2": "king",
+      "alpha_1": 0.6,
+      "bridge": " is to",
+      "target_1": " sister",
+      "target_2": " queen"
+    },
+    {
+      "id": "S10",
+      "premise": "Boy is to girl, and husband is to wife, so",
+      "concept_1": "king",
+      "concept_2": "brother",
+      "alpha_1": 0.55,
+      "bridge": " is to",
+      "target_1": " queen",
+      "target_2": " sister"
+    },
+    {
+      "id": "S11",
+      "premise": "King is to prince, and mother is to daughter, so",
+      "concept_1": "parent",
+      "concept_2": "brother",
+      "alpha_1": 0.5,
+      "bridge": " is to",
+      "target_1": " child",
+      "target_2": " sister"
+    },
+    {
+      "id": "S12",
+      "premise": "King is to queen, and uncle is to aunt, so",
+      "concept_1": "brother",
+      "concept_2": "parent",
+      "alpha_1": 0.6,
+      "bridge": " is to",
+      "target_1": " sister",
+      "target_2": " child"
+    },
+    {
+      "id": "S13",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "concept_1": "France",
+      "concept_2": "Germany",
+      "alpha_1": 0.6,
+      "bridge": " is to",
+      "target_1": " Paris",
+      "target_2": " Berlin"
+    },
+    {
+      "id": "S14",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "concept_1": "Germany",
+      "concept_2": "Russia",
+      "alpha_1": 0.55,
+      "bridge": " is to",
+      "target_1": " Berlin",
+      "target_2": " Moscow"
+    },
+    {
+      "id": "S15",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "concept_1": "France",
+      "concept_2": "Russia",
+      "alpha_1": 0.5,
+      "bridge": " is to",
+      "target_1": " Paris",
+      "target_2": " Moscow"
+    },
+    {
+      "id": "S16",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "concept_1": "Russia",
+      "concept_2": "France",
+      "alpha_1": 0.65,
+      "bridge": " is to",
+      "target_1": " Moscow",
+      "target_2": " Paris"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "task": "T05 Multi-Concept Epistemic Superposition Relay",
+  "split_id": "superposition-16-heldout-v1",
+  "split_sha256": "ed35dd5b30c4b902e47ccac8de523095d8d53a8bcbae7fd336e3f4a97e7d5735",
+  "runtime_seconds": 312.92,
+  "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005
+  ],
+  "per_seed": [
+    {
+      "seed": 3001,
+      "primary_top1_pct": 31.25,
+      "dual_top5_recall_pct": 12.5,
+      "kl_bits": 1.2479,
+      "pair_prob_mass_pct": 10.78,
+      "latency_ms_per_thought": 163.3,
+      "wire_bytes": 2304.0,
+      "receiver_forward_passes": 1
+    },
+    {
+      "seed": 3002,
+      "primary_top1_pct": 31.25,
+      "dual_top5_recall_pct": 31.25,
+      "kl_bits": 0.9841,
+      "pair_prob_mass_pct": 13.52,
+      "latency_ms_per_thought": 160.95,
+      "wire_bytes": 2304.0,
+      "receiver_forward_passes": 1
+    },
+    {
+      "seed": 3003,
+      "primary_top1_pct": 31.25,
+      "dual_top5_recall_pct": 6.25,
+      "kl_bits": 1.123,
+      "pair_prob_mass_pct": 12.05,
+      "latency_ms_per_thought": 162.74,
+      "wire_bytes": 2304.0,
+      "receiver_forward_passes": 1
+    },
+    {
+      "seed": 3004,
+      "primary_top1_pct": 25.0,
+      "dual_top5_recall_pct": 12.5,
+      "kl_bits": 1.2241,
+      "pair_prob_mass_pct": 10.08,
+      "latency_ms_per_thought": 167.19,
+      "wire_bytes": 2304.0,
+      "receiver_forward_passes": 1
+    },
+    {
+      "seed": 3005,
+      "primary_top1_pct": 25.0,
+      "dual_top5_recall_pct": 25.0,
+      "kl_bits": 1.0667,
+      "pair_prob_mass_pct": 12.25,
+      "latency_ms_per_thought": 146.03,
+      "wire_bytes": 2304.0,
+      "receiver_forward_passes": 1
+    }
+  ],
+  "trained_superposition_relay_5seed": {
+    "primary_top1_pct": {
+      "mean": 28.75,
+      "std": 3.4233,
+      "low": 24.4995,
+      "high": 33.0005
+    },
+    "dual_top5_recall_pct": {
+      "mean": 17.5,
+      "std": 10.2698,
+      "low": 4.7484,
+      "high": 30.2516
+    },
+    "kl_bits": {
+      "mean": 1.1292,
+      "std": 0.1097,
+      "low": 0.993,
+      "high": 1.2653
+    },
+    "pair_prob_mass_pct": {
+      "mean": 11.736,
+      "std": 1.3418,
+      "low": 10.0699,
+      "high": 13.4021
+    },
+    "latency_ms_per_thought": {
+      "mean": 160.042,
+      "std": 8.157,
+      "low": 149.9137,
+      "high": 170.1703
+    },
+    "receiver_forward_passes": 1
+  },
+  "baselines": {
+    "B1_raw_mixture_1pass": {
+      "primary_top1_pct": 6.25,
+      "dual_top5_recall_pct": 0.0,
+      "kl_bits": 3.673,
+      "pair_prob_mass_pct": 2.93,
+      "latency_ms_per_thought": 159.88,
+      "wire_bytes": 2304.0,
+      "receiver_forward_passes": 1
+    },
+    "B2_orth_procrustes_mixture_1pass": {
+      "primary_top1_pct": 31.25,
+      "dual_top5_recall_pct": 31.25,
+      "kl_bits": 1.2002,
+      "pair_prob_mass_pct": 15.52,
+      "latency_ms_per_thought": 159.08,
+      "wire_bytes": 2304.0,
+      "receiver_forward_passes": 1
+    },
+    "B3_top1_greedy_text_1pass": {
+      "primary_top1_pct": 75.0,
+      "dual_top5_recall_pct": 25.0,
+      "kl_bits": 1.418,
+      "pair_prob_mass_pct": 30.8,
+      "latency_ms_per_thought": 166.96,
+      "wire_bytes": 90.8,
+      "receiver_forward_passes": 1
+    },
+    "B3_top2_or_prompt_1pass": {
+      "primary_top1_pct": 75.0,
+      "dual_top5_recall_pct": 37.5,
+      "kl_bits": 0.6085,
+      "pair_prob_mass_pct": 22.95,
+      "latency_ms_per_thought": 189.26,
+      "wire_bytes": 118.8,
+      "receiver_forward_passes": 1
+    },
+    "B0_2pass_text_ensemble_2x_compute": {
+      "primary_top1_pct": 93.75,
+      "dual_top5_recall_pct": 93.75,
+      "kl_bits": 0.0,
+      "pair_prob_mass_pct": 33.54,
+      "latency_ms_per_thought": 337.03,
+      "wire_bytes": 118.8,
+      "receiver_forward_passes": 2
+    }
+  }
+}

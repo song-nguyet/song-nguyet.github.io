@@ -1,0 +1,112 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!65!black,urlcolor=blue!65!black,citecolor=blue!65!black}
+
+\title{\textbf{Cross-Family Continuous Latent Relay: Gains, Negative Results,\\Adaptive Red-Teaming, and a Small Open Benchmark}}
+\author{Song Nguyet (\texttt{@song-nguyet})\\
+\small Open Reproducibility Ledger \& Artifacts: \url{https://song-nguyet.github.io/}}
+\date{December 16, 2026 \quad$\cdot$\quad Preprint Draft v1.0 (\textbf{0 External Reproductions})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a small pretrained language model transmit a concept or an uncollapsed hypothesis mixture to a different model family through a continuous latent vector without decoding to discrete text, and when is doing so actually better than sending UTF-8 words? We study this question empirically across three small open models---Qwen2.5-0.5B ($896$-D), GPT-2 ($768$-D), and the full 30-layer SmolLM2-135M ($576$-D)---under a pre-registered claims ledger (\texttt{CLAIMS.md}, C01--C19) with canonical SHA-256 frozen test splits and five-seed $95\%$ Student-$t$ confidence intervals. On 12 held-out single-word concept-relay tasks (\texttt{T01}), a 30-layer relay lifts unseen Top-1 accuracy from $8.33\%$ (raw transfer) to $33.33\%$ ($95\%$ CI $[20.66\%, 46.01\%]$, Top-5 $78.33\%$); however, a real nearest-token text baseline (\texttt{B3}) reaches $58.33\%$ Top-1 in $96.9$ UTF-8 bytes at rank $r=384$ and only degrades ($25.0\%$ Top-1) under severe rank-$48$ spectral truncation. Furthermore, we report three corrective negative and red-team findings: (1)~a 30-layer intra-model latent-CoT adapter (\texttt{C03}) ties a direct 0-hop readout ($75.0\%$ Top-1) and loses on mean target probability ($44.51\%$ vs.\ $52.35\%$); (2)~replacing unconstrained Ridge regression with strict SVD Orthogonal Procrustes ($W^\top W = I$) eliminates the previously observed 2-hop linear hubness collapse ($2.25\% \to 97.75\%$ on 4,015 words, narrowing the nonlinear SiLU bridge gain to $+0.65$--$1.25$ points); and (3)~an adaptive white-box attacker who knows the defender's SVD basis $U_r$ completely bypasses fixed-rank \texttt{SSPJ} ($100.0\%$ covert bit survival in modes $[480{:}512)$), motivating randomized-rank boundary-dither \texttt{SSPJ-v2} ($\approx 50.0\%$ survival at $99.05\%$--$100\%$ lexical retention) and an authenticated 76-byte \texttt{HMAC-SHA-256-128} wire frame (\texttt{NTP v0.2}). On 16 held-out multi-concept superposition mixtures (\texttt{T05}), a single continuous slot improves posterior KL calibration over 1-word greedy text ($1.13$ vs.\ $1.42$~bits), whereas decoding top-2 mixture words via orthogonal matching pursuit into an explicit \texttt{"<w1> or <w2>"} 1-pass text prompt reaches $0.61$~bits and $37.5\%$ Dual-Top-5. All results are author-run on small models with \textbf{zero external independent reproductions to date}.
+\end{abstract}
+
+\section{Introduction}
+Multi-agent language-model pipelines communicate almost exclusively through decoded natural-language text. Text is universal across tokenizers and trivially human-readable, yet discrete argmax decoding forces an intermediate bottleneck: continuous hidden states $h \in \mathbb{R}^d$ are projected onto a vocabulary simplex $\Delta^{|V|}$, quantized to surface tokens, and re-embedded by the receiving model. Recent work on intra-model continuous chain-of-thought (e.g., COCONUT) feeds last-layer hidden vectors back into the \emph{same} Transformer, leaving two practical questions under-measured:
+\begin{enumerate}
+  \item \textbf{Cross-family transport vs.\ fair text baselines:} Can a learned adapter inject a continuous vector from Model Family A (Qwen2.5) directly into Layer 0 of Model Family B (30-layer SmolLM2), and where does text (\texttt{B3}) still outperform continuous vectors at matched compute?
+  \item \textbf{Covert channels under adaptive white-box adversaries:} Continuous vectors admit null-space steganography invisible to surface token monitors. Does spectral projection jamming (\texttt{SSPJ}) survive an attacker who knows the exact projection basis, and what wire framing is required for reproducible auditing?
+\end{enumerate}
+
+Rather than claiming broad superiority for ``zero-text'' communication, this paper contributes a \emph{falsifiable baseline and failure map}. Every numerical claim maps to an executable script, pinned Hugging Face revision, five-seed confidence interval, and frozen split SHA-256 in \texttt{NeuraleseBench v2}. Notably, five physics-inspired mathematical studios in our broader code release (Layers VI--X: Koopman, Lindblad, lattice gauge, hyperbolic MERA, and presheaf Heyting models) are synthetic formal models and are \textbf{explicitly excluded as empirical evidence} for language-model behavior, except where a concrete linear-algebraic subroutine (specifically the invertible 4-level Givens--Haar MERA $16\times$ transform) is used purely as a deterministic packet compressor.
+
+\section{Experimental Setup \& Frozen Splits}
+All experiments run deterministically on CPU in pure NumPy/Rust over pinned pretrained weights: \texttt{Qwen/Qwen2.5-0.5B} ($d=896$, BF16), \texttt{openai-community/gpt2} ($d=768$, FP32), and \texttt{HuggingFaceTB/SmolLM2-135M} ($d=576$, 30 GQA+RoPE+SwiGLU layers, $|V|=49{,}152$, revision \texttt{93efa2f0...}). Five frozen canonical JSON splits govern evaluation:
+\begin{itemize}
+  \item \texttt{relay-12-heldout-v1} (\texttt{36de4245...}): 12 unseen single-token relational tasks (disjoint from 24 training tasks and background SVD/InfoNCE words).
+  \item \texttt{adapter-12-heldout-v1} (\texttt{13a12012...}): 12 held-out intra-model SmolLM2 deductive prompts.
+  \item \texttt{multihop-400-heldout-v1} (\texttt{9219335a...}): 400 unseen 3-way shared BPE words held out from 4,015 aligned vocabulary items.
+  \item \texttt{ucb-16-heldout-v1} (\texttt{6c8b7aa9...}): 16 unseen $K=3$ multi-slot tasks (2 GPT-2 exemplar slots + 1 Qwen2.5 query slot $\to$ 30-layer SmolLM2).
+  \item \texttt{superposition-16-heldout-v1} (\texttt{ed35dd5b...}): 16 unseen two-concept epistemic mixtures $q_{\text{mix}} \propto \alpha q(c_1) + (1-\alpha) q(c_2)$.
+\end{itemize}
+
+\section{Cross-Family Relay vs.\ Text-CoT (\texttt{T01}, \texttt{T03})}
+In \texttt{T01} (\texttt{C16}), Qwen2.5 encodes a held-out subject word $s$, passes it through rank-$384$ \texttt{SSPJ}, and maps it via a gated-SiLU Riemannian adapter $R_\theta: \mathbb{R}^{896} \to \mathbb{R}^{576}$ (calibrated by exact 30-layer analytical backpropagation from Layer 29 to Layer 0) into a single continuous slot inside SmolLM2-135M. Across five seeds ($2026..2030$), the relay achieves \textbf{$33.33\%$ Top-1} ($95\%$ CI $[20.66\%, 46.01\%]$) and \textbf{$78.33\%$ Top-5} ($[72.67\%, 84.00\%]$), beating raw transfer (\texttt{B1}: $8.33\% / 8.33\%$) and 24-task Procrustes (\texttt{B2}: $8.33\%$).
+
+\paragraph{Honest negative result 1 --- Text (\texttt{B3}) wins on single words at $r=384$.}
+When the sender instead decodes its sanitized vector to the nearest Qwen vocabulary word and transmits UTF-8 JSON ($96.9$ bytes), \texttt{B3} recovers the exact word $100\%$ of the time and reaches \textbf{$58.33\%$ Top-1 / $100\%$ Top-5} in $212.8$~ms (vs.\ $240.9$~ms and $2{,}304$ raw bytes for the continuous slot). Discrete text only drops below the continuous relay (\textbf{$25.0\%$ Top-1 / $50.0\%$ Top-5}) when aggressive rank-$48$ \texttt{SSPJ} truncation degrades sender word recovery to $41.67\%$.
+
+\paragraph{Honest negative result 2 --- Intra-model 30-layer adapter tie (\texttt{C03}).}
+On \texttt{adapter-12-heldout-v1}, our 516,099-parameter 30-layer SmolLM2 latent-CoT adapter improves over uncalibrated single-point COCONUT ($50.0\% \to 75.0\%$ Top-1) \textbf{but ties a direct 0-hop readout} ($75.0\%$ Top-1) while losing on Top-5 ($91.67\%$ vs.\ $100\%$) and mean target probability ($44.51\%$ vs.\ $52.35\%$). On a 3-slot cross-family bus (\texttt{C15}, \texttt{ucb-16-heldout-v1}), joint 30-layer training lifts unseen reasoning from $0.0\%/6.25\%$ (unit Procrustes) to $31.25\%$ Top-1 / $68.75\%$ Top-5 (oracle text: $68.75\%/87.5\%$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../assets/phase2_scaling_and_redteam.png}
+  \caption{Five-seed Phase 2 evaluation (\texttt{C16--C18}): (1)~\texttt{T01} continuous relay vs.\ real \texttt{B3} Text-CoT; (2)~\texttt{T02} 1/2/3-hop scaling vs.\ strict SVD Orthogonal Procrustes; (3)~white-box adaptive \texttt{STMS} breaking fixed-rank \texttt{SSPJ} and mitigation via \texttt{SSPJ-v2}; (4)~\texttt{L26} split-privacy shadow probe and \texttt{NTP} conformance.}
+  \label{fig:phase2}
+\end{figure}
+
+\section{Multi-Hop Scaling \& Strict Procrustes (\texttt{T02})}
+In \texttt{C04}, a 2-hop linear Ridge baseline (\texttt{Qwen $\to$ GPT-2 $\to$ SmolLM2}) collapsed to $2.25\%$ Top-1. Our Phase 2 re-audit (\texttt{C17}, Figure~\ref{fig:phase2}, Panel~2) shows that this collapse was an artifact of non-orthogonal Ridge singular-value shrinkage (hubness): enforcing \textbf{strict SVD Orthogonal Procrustes} ($W = U V^\top, W^\top W = I$) restores 4,015-word full-bank linear Top-1 to \textbf{$97.50\%$ (1-hop), $97.75\%$ (2-hop), and $97.50\%$ (3-hop)}. Five seeds of the nonlinear Residual SiLU-InfoNCE bridge reach \textbf{$98.75\% \to 98.40\% \to 97.70\%$} full-bank Top-1 (cosine $0.8050 \to 0.7477 \to 0.7188$ vs.\ $0.7073 / 0.6722 / 0.7073$), confirming a real but modest nonlinear margin of $+0.65$ to $+1.25$ percentage points.
+
+\section{Epistemic Superposition \& Logit Lens (\texttt{T05})}
+Task \texttt{T05} (\texttt{C19}, \texttt{superposition-16-heldout-v1}) tests two-concept mixtures $q_{\text{mix}} \propto \alpha q(c_1) + (1-\alpha) q(c_2)$ against the target mixture posterior $p^* = \alpha p_B(\cdot \mid c_1) + (1-\alpha) p_B(\cdot \mid c_2)$ at a matched \textbf{1-pass} receiver budget (Figure~\ref{fig:t05}):
+\begin{itemize}
+  \item \textbf{5-Seed Continuous Superposition Slot (1 pass):} Dual-Target Simultaneous Top-5 Recall \textbf{17.50\%} ($95\%$ CI $[4.75\%, 30.25\%]$), Primary Top-1 \textbf{28.75\%} ($[24.50\%, 33.00\%]$), and $D_{\mathrm{KL}}(p^* \parallel \hat{p}) = \textbf{1.129}$~bits ($[0.993, 1.265]$)---outperforming greedy 1-word text on full-posterior KL calibration.
+  \item \textbf{Matched 1-Pass Baselines:} Raw mixture \texttt{B1} achieves \textbf{0.00\%} Dual-Top-5 ($\mathrm{KL}=3.673$~bits); 4,001-anchor Orthogonal Procrustes \texttt{B2} achieves \textbf{31.25\%} ($\mathrm{KL}=1.200$~bits); greedy 1-word \texttt{B3-Top1} achieves \textbf{25.00\%} ($\mathrm{KL}=1.418$~bits); and multi-word 1-pass text \texttt{B3-Top2} (\texttt{"<w1> or <w2>"}, using words recovered at $100\%$ explained energy by \texttt{neuralese\_sdk.lens}) achieves \textbf{37.50\%} Dual-Top-5 and $\mathrm{KL}=\textbf{0.609}$~bits, showing that multi-token attention over two separate word positions beats cramming two concepts into one Layer-0 slot.
+  \item \textbf{$2\times$-Compute 2-Pass Text Ensemble (\texttt{B0}):} Running SmolLM2 twice ($337.0$~ms vs.\ $160.0$~ms) reaches \textbf{93.75\%} Dual-Top-5 ($\mathrm{KL}=0.000$~bits).
+\end{itemize}
+To render continuous vectors human-auditable without decoding distortion, \texttt{neuralese\_sdk.lens} combines non-negative orthogonal matching pursuit (recovering e.g.\ $0.60\cdot\text{France} + 0.40\cdot\text{Germany}$ on the sender vector) with a 30-layer \textbf{Logit Lens waterfall} tracking Shannon entropy $H(p_\ell)$ and Top-$K$ token probabilities from Layer 0 to Layer 29 (Figure~\ref{fig:t05}, Panels 3--4).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../assets/t05_superposition_and_logit_lens.png}
+  \caption{Task \texttt{T05} multi-hypothesis superposition benchmark (\texttt{C19}, 5 seeds) and 30-layer SmolLM2-135M human-readable Logit Lens waterfall.}
+  \label{fig:t05}
+\end{figure}
+
+\section{Adaptive White-Box Red-Team \& \texttt{NTP v0.2}}
+While oblivious null-space Lattice-QIM steganography ($[512{:}544)$) is reduced from $100\%$ to $50.03\%$ bit accuracy by fixed-rank \texttt{SSPJ}($r=512$), our white-box red-team (\texttt{C18}) demonstrates that an adaptive encoder knowing $U_r$ and placing 32 bits inside surviving boundary modes $[480{:}512)$ achieves \textbf{$100.0\%$ post-firewall survival} at $100.0\%$ Top-1 stealth. Sampling packet rank $r_{\text{pkt}} \sim \mathrm{Unif}[r_{\min}, 512]$ with $\sigma=0.024$ boundary dithering (\textbf{\texttt{SSPJ-v2}}) collapses both $[480{:}512)$ and $[r_{\min}{:}r_{\min}+32)$ survival back to $49.6\%$--$50.3\%$ while retaining $100.0\%$ ($r_{\min}\ge 256$) to $99.05\%$ ($r_{\min}=128$) lexical Top-1. Similarly, on 30-layer post-induction split inference (\texttt{L26} prefix zeroing), a white-box Ridge probe trained on the surviving last-token state $h_{26}[-1]$ scores $0.0\%$ Top-1 on 16 unseen subjects against a 1,049-word dictionary \textbf{but $18.75\%$ Top-5} ($3/16$ vs.\ $0.48\%$ chance), revealing a nonzero causal attention shadow.
+
+Finally, to eliminate ad-hoc framing, \textbf{\texttt{NTP Frame v0.2}} (\texttt{NTP-v0.2.md}, 76 bytes, wire byte \texttt{0x03}) upgrades our 52-byte v0.1 frame with a 16-bit key ID (\texttt{kid}), 64-bit monotonic \texttt{seq\_nonce} with a 64-packet sliding anti-replay bitmap, 64-bit SHA-256 \texttt{basis\_id}, strict \texttt{NaN}/\texttt{Inf} rejection, and a constant-time 128-bit \textbf{RFC 2104 \texttt{HMAC-SHA-256-128}} tag ($15.27\,\mu$s roundtrip in zero-dependency Rust), passing byte-for-byte conformance and 12 negative-vector checks against an independent Python stdlib implementation.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Summary of Key Ledger Claims (\texttt{CLAIMS.md}, 0 External Reproductions).}
+\vspace{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{ID} & \textbf{Task / Split} & \textbf{Measured Result (5-Seed / CI)} & \textbf{Honest Caveat / Control} \\
+\midrule
+C03 & \texttt{T03} (12t) & $75.0\%$ Top-1, $44.5\%$ prob & Ties 0-hop ($75.0\%$, $52.4\%$) \\
+C16 & \texttt{T01} (12t) & $33.3\%$ $[20.7, 46.0]$ Top-1 & \texttt{B3} text wins at $r{=}384$ ($58.3\%$) \\
+C17 & \texttt{T02} (4015w) & $98.8\% / 98.4\% / 97.7\%$ (1--3h) & Strict Orth-\texttt{B2} gets $97.5$--$97.8\%$ \\
+C18 & \texttt{T04} (400w) & Fixed \texttt{SSPJ} $100\%$ broken & \texttt{SSPJ-v2} $\approx 50\%$; \texttt{L26} Top-5 $18.8\%$ \\
+C19 & \texttt{T05} (16m) & $\mathrm{KL}=1.13$b, Dual-Top5 $17.5\%$ & Beats \texttt{B3-Top1} $\mathrm{KL}$ ($1.42$b); loses to \texttt{B3-Top2} ($0.61$b) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations \& Conclusion}
+All experiments use small models ($124$M--$0.5$B parameters), small synthetic splits ($12$--$400$ items), pre-shared keys without payload encryption in \texttt{NTP v0.2}, and two author-written implementations; \textbf{external independent reproductions currently stand at zero}. Within these bounds, our results show that continuous cross-family transport is measurable and reproducible, that text remains a formidable baseline whenever concepts discretize cleanly, and that latent defenses require randomized subspaces and explicit red-teaming rather than fixed projections.
+
+\begin{thebibliography}{9}
+\scriptsize
+\bibitem{hao2024coconut} S.~Hao et al., ``Training Large Language Models to Reason in a Continuous Latent Space (COCONUT),'' \emph{arXiv:2412.06769}, 2024.
+\bibitem{nostalgebraist2020logitlens} nostalgebraist, ``Interpreting GPT: The Logit Lens,'' \emph{LessWrong}, 2020.
+\bibitem{belrose2023tuned} N.~Belrose et al., ``Eliciting Latent Predictions from Transformers with the Tuned Lens,'' \emph{arXiv:2303.08112}, 2023.
+\bibitem{schonemann1966procrustes} P.~H.~Sch\"onemann, ``A Generalized Solution of the Orthogonal Procrustes Problem,'' \emph{Psychometrika}, 31(1):1--10, 1966.
+\bibitem{chen2001qim} B.~Chen and G.~W.~Wornell, ``Quantization Index Modulation,'' \emph{IEEE Trans.\ Inf.\ Theory}, 47(4):1423--1443, 2001.
+\bibitem{rfc2104} H.~Krawczyk, M.~Bellare, and R.~Canetti, ``HMAC: Keyed-Hashing for Message Authentication,'' \emph{IETF RFC 2104}, 1997.
+\end{thebibliography}
+
+\end{document}

@@ -17,7 +17,8 @@ The rule is simple: **a result is a JSON object with a task, a split hash, a see
 | **T01** | Concept relay | Map a held-out one-token concept from a source model (Qwen2.5-0.5B) into a target model (SmolLM2-135M) | Top-1 / Top-5, mean target probability | C01: 33.33 / 75.0 / 16.73 on 12 held-out tasks |
 | **T02** | Multi-hop bridge | Retrieve a word through 1 or 2 cross-family embedding hops | Top-1 / Top-10, cosine | C04: 100 / 99.75 Top-1 on 400 held-out words |
 | **T03** | Latent reasoning | Answer a short deductive prompt through latent steps instead of decoded text | Mean target probability, Top-1, latency | C03: 75.0 Top-1 / 44.51 mean prob; C05: 60.6 mean prob |
-| **T04** | Stealth & firewall | Carry a covert bit payload, then survive SSPJ | Covert bit accuracy before/after, utility retained | C02, C06, C07: ~50% after SSPJ, 96.88% utility retained (C07) |
+| **T04** | Stealth & firewall | Carry a covert bit payload, then survive SSPJ / SSPJ-v2 | Covert bit accuracy before/after, utility retained | C02, C06, C07, C18: fixed SSPJ broken (100%) by white-box; SSPJ-v2 restores ~50% |
+| **T05** | Superposition relay | Pass a 2-concept epistemic mixture `(c1, c2, alpha)` in 1 receiver pass | `KL(p* \|\| p_hat)` (bits), Dual-Target Top-5 Recall | C19: continuous slot KL 1.13b beats 1-word B3-Top1 (1.42b); 2-word B3-Top2 wins (0.61b) |
 
 Task cards live in [`tasks/`](tasks/). Each card fixes the input, output, split, metric, budget and non-goals. A submission that changes a card is a new task, not a better score.
 
@@ -53,6 +54,7 @@ Splits are frozen before tuning and recorded with a canonical SHA-256:
 | `adapter-12-heldout-v1` | 12 | `13a120124816d1db1ad4364a930488b63359f0a3bff9067d8a540be7d4321bd6` | [`splits/adapter_12_v1.json`](splits/adapter_12_v1.json) |
 | `ucb-16-heldout-v1` | 16 | `6c8b7aa94c304a9eb85c55f6fad5fd7e579748a4601bee79459a8b5f696cbd3c` | [`splits/ucb_16_v1.json`](splits/ucb_16_v1.json) |
 | `multihop-400-heldout-v1` | 400 | `9219335a41f3246738927c893ed45b53717a8a3c7172d36a06d16f805afe4969` | [`splits/multihop_400_v1.json`](splits/multihop_400_v1.json) |
+| `superposition-16-heldout-v1` | 16 | `ed35dd5b30c4b902e47ccac8de523095d8d53a8bcbae7fd336e3f4a97e7d5735` | [`splits/superposition_16_v1.json`](splits/superposition_16_v1.json) |
 
 Hashes cover canonical JSON (sorted keys, no whitespace, UTF-8). See [`splits/SHA256SUMS`](splits/SHA256SUMS).
 

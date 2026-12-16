@@ -1,0 +1,97 @@
+{
+  "schema_version": "neuralese-bench-result/2.0",
+  "submission": {
+    "id": "nb2-internal-t05-superposition-5seed",
+    "date": "2026-12-16",
+    "submitter": "song-nguyet",
+    "self_reported": true,
+    "notes": "5-seed T05 Epistemic Superposition Relay at matched 1-pass compute vs B1, B2, B3-Top1 greedy text, B3-Top2 '<w1> or <w2>' 1-pass text, and 2x-compute B0 2-pass text ceiling."
+  },
+  "task": {
+    "task_id": "T05",
+    "split_id": "superposition-16-heldout-v1",
+    "split_sha256": "ed35dd5b30c4b902e47ccac8de523095d8d53a8bcbae7fd336e3f4a97e7d5735",
+    "seed": 3001,
+    "budget": {
+      "device": "Android aarch64, Python 3.14.10, NumPy 2.5.5 (CPU)",
+      "latency_status": "measured",
+      "latency_ms_per_thought": 160.042,
+      "bytes_status": "measured",
+      "bytes_per_thought": 2304,
+      "tokens_or_flops": "1 single 30-layer SmolLM2-135M forward pass with 1 continuous superposition slot (5 seeds: 3001..3005)"
+    }
+  },
+  "model": {
+    "name": "Qwen2.5-0.5B -> SSPJ -> 30L SmolLM2-135M Superposition Relay (5-seed mean)",
+    "family": "Qwen2 -> LlamaForCausalLM (SmolLM2)",
+    "params": 136425986,
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "dtype": "float32 (NumPy)"
+  },
+  "environment": {
+    "os": "Android (13)",
+    "cpu": "aarch64",
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "metrics": {
+    "fidelity": {
+      "top1_pct": 28.75,
+      "top5_pct": 17.5,
+      "mean_target_prob_pct": 11.736,
+      "ci95": {
+        "top1_low": 24.4995,
+        "top1_high": 33.0005
+      }
+    },
+    "cost": {
+      "latency_ms_per_thought": 160.042
+    }
+  },
+  "baselines": [
+    {
+      "id": "B0",
+      "status": "measured",
+      "top1_pct": 93.75,
+      "top5_pct": 93.75,
+      "mean_target_prob_pct": 33.54,
+      "note": "2x-compute 2-pass text ensemble ceiling (KL=0.0 bits, 337.03 ms = 2 full 30L passes)."
+    },
+    {
+      "id": "B1",
+      "status": "measured",
+      "top1_pct": 6.25,
+      "top5_pct": 0.0,
+      "mean_target_prob_pct": 2.93,
+      "note": "Raw unaligned mixture (1 pass, KL=3.673 bits)."
+    },
+    {
+      "id": "B2",
+      "status": "measured",
+      "top1_pct": 31.25,
+      "top5_pct": 31.25,
+      "mean_target_prob_pct": 15.52,
+      "note": "SVD Orthogonal Procrustes mixture on 4,001 non-test anchors (1 pass, KL=1.2002 bits)."
+    },
+    {
+      "id": "B3",
+      "status": "measured",
+      "top1_pct": 75.0,
+      "top5_pct": 25.0,
+      "mean_target_prob_pct": 30.8,
+      "note": "1-pass greedy 1-word Text-CoT (KL=1.418 bits); 1-pass '<w1> or <w2>' text prompt achieves Dual-Top5=37.5% (KL=0.6085 bits)."
+    }
+  ],
+  "evidence": {
+    "command": "python3 bench/run_t05_superposition_and_lens.py",
+    "commit": "3020f099d14796bd40b8081e1aceda2fec49a6bc",
+    "artifact_path": "bench/t05_superposition_report.json",
+    "artifact_sha256": "617f17de78e852845dbb6c8a231cace3cf523e69d24ab6233219b306f348c823"
+  },
+  "caveats": [
+    "top5_pct records Dual-Target Simultaneous Top-5 Recall (both y1 and y2 in Top-5 from 1 pass); KL(p*||p_hat) = 1.1292 bits.",
+    "16 held-out 2-concept mixtures on small models; 2x-compute 2-pass text ensemble (B0) still provides an upper bound when paying 2x receiver FLOPs.",
+    "Self-reported internal run; external independent reproductions: 0."
+  ],
+  "status": "measured"
+}
