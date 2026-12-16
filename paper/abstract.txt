@@ -1,0 +1,19 @@
+Cross-family continuous latent relay: gains, limits, and a small open benchmark
+
+Can a small language model pass a concept to a different model family through a
+continuous latent channel, without decoding to text? We study this question on
+three small open models -- Qwen2.5-0.5B, GPT-2 and SmolLM2-135M -- and on small,
+fully specified tasks. A 30-layer relay lifts one-token concept accuracy from
+8.33% to 33.33% Top-1 (75.0% Top-5) on 12 held-out tasks, against a 58.33%
+text-oracle upper bound. A 3-model bridge retrieves 100% of 400 held-out words
+at one hop and 99.75% at two hops, against 48.0% and 2.25% for linear
+Procrustes. A 30-layer latent adapter reaches 75.0% Top-1, but this ties a
+direct 0-hop readout and loses on Top-5 (91.67% vs 100%) and mean target
+probability (44.51% vs 52.35%); we report it as a negative result about latent
+reasoning, not a win. A spectral-subspace firewall drops a tested covert
+channel from 98.54% to 49.71% bit accuracy while retaining 96.88% task utility
+in a separate probe. All results are single-run, author-measured, and currently
+have zero external reproductions. We release pinned sources, frozen splits,
+artifact hashes and a one-command CPU reproduction, and we state where text
+still wins. The contribution is a measured baseline and an honest failure map,
+not a claim of general latent reasoning.

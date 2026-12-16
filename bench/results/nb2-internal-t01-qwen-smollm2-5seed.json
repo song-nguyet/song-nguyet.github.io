@@ -1,0 +1,97 @@
+{
+  "schema_version": "neuralese-bench-result/2.0",
+  "submission": {
+    "id": "nb2-internal-t01-qwen-smollm2-5seed",
+    "date": "2026-12-16",
+    "submitter": "song-nguyet",
+    "self_reported": true,
+    "notes": "5-seed Phase 2 rerun on relay-12-heldout-v1 with measured latency, wire bytes, and real B3 Text-CoT baseline."
+  },
+  "task": {
+    "task_id": "T01",
+    "split_id": "relay-12-heldout-v1",
+    "split_sha256": "36de4245ff4d8484c3f2004ede7871d79fe5fe7c6ff93dc6874e649bd879751e",
+    "seed": 2026,
+    "budget": {
+      "device": "Android aarch64, Python 3.14.10, NumPy 2.5.5 (CPU)",
+      "latency_status": "measured",
+      "latency_ms_per_thought": 240.938,
+      "bytes_status": "measured",
+      "bytes_per_thought": 2304,
+      "tokens_or_flops": "Qwen2.5 896-D -> SSPJ(r=384) -> SiLU adapter -> 30L SmolLM2-135M (5 seeds: 2026..2030)"
+    }
+  },
+  "model": {
+    "name": "Qwen2.5-0.5B -> SSPJ -> 30L SmolLM2-135M Relay (5-seed mean)",
+    "family": "Qwen2 -> LlamaForCausalLM (SmolLM2)",
+    "params": 136425986,
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "dtype": "float32 (NumPy)"
+  },
+  "environment": {
+    "os": "Android (13)",
+    "cpu": "aarch64",
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "metrics": {
+    "fidelity": {
+      "top1_pct": 33.334,
+      "top5_pct": 78.332,
+      "mean_target_prob_pct": 13.952,
+      "ci95": {
+        "top1_low": 20.6613,
+        "top1_high": 46.0067
+      }
+    },
+    "cost": {
+      "latency_ms_per_thought": 240.938
+    }
+  },
+  "baselines": [
+    {
+      "id": "B0",
+      "status": "measured",
+      "top1_pct": 58.33,
+      "top5_pct": 100.0,
+      "mean_target_prob_pct": 26.31,
+      "note": "Direct full-text 0-hop SmolLM2-135M ceiling."
+    },
+    {
+      "id": "B1",
+      "status": "measured",
+      "top1_pct": 8.33,
+      "top5_pct": 8.33,
+      "mean_target_prob_pct": 1.7,
+      "note": "Raw unaligned Qwen2.5 truncated to 576-D with native SmolLM2 norm."
+    },
+    {
+      "id": "B2",
+      "status": "measured",
+      "top1_pct": 8.33,
+      "top5_pct": 8.33,
+      "mean_target_prob_pct": 1.56,
+      "note": "Closed-form SVD Orthogonal Procrustes on 24 train tasks (4,001-anchor variant: 33.33% Top-1)."
+    },
+    {
+      "id": "B3",
+      "status": "measured",
+      "top1_pct": 58.33,
+      "top5_pct": 100.0,
+      "mean_target_prob_pct": 26.31,
+      "note": "Real sender nearest-token text decode + UTF-8 JSON (~96.9B, 212.77 ms): B3 outperforms continuous relay at r=384; drops to 25.0% Top-1 at severe r=48 SSPJ."
+    }
+  ],
+  "evidence": {
+    "command": "python3 bench/run_phase2_scaling_and_redteam.py",
+    "commit": "b2aeb860bb1e245008eab5f826ae44498b47bf68",
+    "artifact_path": "bench/phase2_scaling_and_redteam_report.json",
+    "artifact_sha256": "1b74aedb95dc28af01f4a390f492d6f6d1a8757bba67880684e10de92709bcbf"
+  },
+  "caveats": [
+    "12 held-out single-token tasks; 5 seeds (2026..2030) with Student-t df=4 95% CI.",
+    "B3 Text-CoT wins on Top-1 at r=384 because single-word concepts discretize cleanly without loss.",
+    "Self-reported internal run; external independent reproductions: 0."
+  ],
+  "status": "measured"
+}

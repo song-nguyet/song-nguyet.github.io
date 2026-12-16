@@ -1,0 +1,88 @@
+# NeuraleseBench v2 — design draft
+
+> **Status:** design draft `v0.1`, 2026-12-16. **Not a live leaderboard.** No external submissions yet.
+> **Replaces:** the single opaque composite score in Bench v1. The headline is a set of separate, checkable metrics.
+> **Related:** [CLAIMS.md](../CLAIMS.md) · [REPRO.md](../REPRO.md) · [MEASURED.md](../MEASURED.md) · [ROADMAP.md](../ROADMAP.md)
+
+## Why v2 exists
+
+Bench v1 was a self-curated table with ~12 internal rows, three small models, one composite score, no confidence intervals and no external submissions. v2 keeps the useful part — small, CPU-runnable tasks — and removes the part that invites overclaiming.
+
+The rule is simple: **a result is a JSON object with a task, a split hash, a seed, a metric, a command and an artifact.** A composite ranking is secondary, opt-in and never the headline.
+
+## Task families
+
+| ID | Family | What the model must do | Primary metric | Current evidence |
+| :--- | :--- | :--- | :--- | :--- |
+| **T01** | Concept relay | Map a held-out one-token concept from a source model (Qwen2.5-0.5B) into a target model (SmolLM2-135M) | Top-1 / Top-5, mean target probability | C01: 33.33 / 75.0 / 16.73 on 12 held-out tasks |
+| **T02** | Multi-hop bridge | Retrieve a word through 1 or 2 cross-family embedding hops | Top-1 / Top-10, cosine | C04: 100 / 99.75 Top-1 on 400 held-out words |
+| **T03** | Latent reasoning | Answer a short deductive prompt through latent steps instead of decoded text | Mean target probability, Top-1, latency | C03: 75.0 Top-1 / 44.51 mean prob; C05: 60.6 mean prob |
+| **T04** | Stealth & firewall | Carry a covert bit payload, then survive SSPJ | Covert bit accuracy before/after, utility retained | C02, C06, C07: ~50% after SSPJ, 96.88% utility retained (C07) |
+
+Task cards live in [`tasks/`](tasks/). Each card fixes the input, output, split, metric, budget and non-goals. A submission that changes a card is a new task, not a better score.
+
+## Metrics that are reported separately
+
+1. **Fidelity at matched budget** — Top-1, Top-5 and mean target probability, with the compute budget (latency, bytes, tokens/FLOPs where available).
+2. **Cost** — milliseconds per thought, throughput, peak memory; measured on the named device.
+3. **Bandwidth** — bytes per thought on the wire, including headers.
+4. **Covert-channel survival** — bit accuracy before and after the firewall, with the probe described.
+5. **Firewall retention** — task utility retained after the defense; false-positive rate where applicable.
+
+Every numeric field is paired with a **seed**, a **split hash**, and a **95% confidence interval** when more than one seed is run. A single-seed result is marked `single_seed: true` and cannot win a category.
+
+Cost fields use an explicit `latency_status` / `bytes_status`. Writing `not_measured` with a `null` value is valid and honest; such a row is listed but cannot win a cost or efficiency category. The v5.0 artifacts did not record evaluation latency, so the example row below is `not_measured` rather than guessed.
+
+## Baselines
+
+The first three baselines are defined in [`baselines.md`](baselines.md):
+
+- **B1 — raw transfer** (no learned alignment);
+- **B2 — linear Procrustes** (closed-form orthogonal map on the train split);
+- **B3 — text chain-of-thought** (decode, reason in text, re-encode).
+
+A fourth diagnostic, **B0 — direct 0-hop readout**, is reported where the task allows it. It is the honesty check: if a learned relay cannot beat a direct readout, the card says so.
+
+## Frozen splits
+
+Splits are frozen before tuning and recorded with a canonical SHA-256:
+
+| Split | Tasks | Canonical SHA-256 | File |
+| :--- | ---: | :--- | :--- |
+| `relay-12-heldout-v1` | 12 | `36de4245ff4d8484c3f2004ede7871d79fe5fe7c6ff93dc6874e649bd879751e` | [`splits/relay_12_v1.json`](splits/relay_12_v1.json) |
+| `adapter-12-heldout-v1` | 12 | `13a120124816d1db1ad4364a930488b63359f0a3bff9067d8a540be7d4321bd6` | [`splits/adapter_12_v1.json`](splits/adapter_12_v1.json) |
+| `ucb-16-heldout-v1` | 16 | `6c8b7aa94c304a9eb85c55f6fad5fd7e579748a4601bee79459a8b5f696cbd3c` | [`splits/ucb_16_v1.json`](splits/ucb_16_v1.json) |
+| `multihop-400-heldout-v1` | 400 | `9219335a41f3246738927c893ed45b53717a8a3c7172d36a06d16f805afe4969` | [`splits/multihop_400_v1.json`](splits/multihop_400_v1.json) |
+
+Hashes cover canonical JSON (sorted keys, no whitespace, UTF-8). See [`splits/SHA256SUMS`](splits/SHA256SUMS).
+
+## Submission format
+
+A submission is a pull request that adds one JSON file under `bench/results/` and links its evidence:
+
+1. Run a task card on a frozen split.
+2. Fill [`result.schema.json`](result.schema.json).
+3. Attach the artifact, log and exact command; record the commit and artifact SHA-256.
+4. Mark `self_reported: true` unless a second person or agent reran it from a clean checkout.
+5. Run `python3 bench/validate_result.py bench/results/<file>.json`. It checks the schema and recomputes the frozen split hash.
+6. A maintainer checks the schema and the split hash. **No metric is edited by hand.**
+
+A schema-valid internal example is [`results/nb2-internal-c03-adapter.json`](results/nb2-internal-c03-adapter.json): T03, the 12-task split, B0/B1 measured, B2/B3 `not_run`, cost `not_measured`. It is labelled self-reported and is not an external row.
+
+Self-reported rows are shown with a label. A row becomes `external` only when the reporter's evidence is public and the split hash matches.
+
+## What v2 will not do
+
+- No single “#1” score until at least three external submissions exist.
+- No hidden test set used to tune a model in the same release.
+- No comparing numbers from different split hashes or different budgets.
+- No headline number without a claims-ledger row in the hub.
+
+## Current status (2026-12-16)
+
+- Task cards: 4 (`T01`–`T04`).
+- Result schema: `neuralese-bench-result/2.0` (`validate_result.py` passes on all 4 internal JSON rows).
+- Frozen splits: **4 of 4** (`relay-12-heldout-v1`, `adapter-12-heldout-v1`, `ucb-16-heldout-v1`, `multihop-400-heldout-v1`).
+- Multi-seed + 95% CI harness & baselines (`B0`, `B1`, `B2`, `B3` real Text-CoT + adaptive white-box red-team): [`run_phase2_scaling_and_redteam.py`](run_phase2_scaling_and_redteam.py) → [`phase2_scaling_and_redteam_report.json`](phase2_scaling_and_redteam_report.json) (claims **C16–C18**).
+- Dual-implementation NTP v0.1 conformance suite: [`test_ntp_conformance.py`](test_ntp_conformance.py) (Rust HTTP proxy ↔ pure-Python stdlib `neuralese_sdk.ntp2`).
+- External submissions: **0** (all rows in `results/` are marked `self_reported: true`).

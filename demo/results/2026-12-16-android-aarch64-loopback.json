@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:50021",
+  "health": {
+    "status": "ok",
+    "firewall": "neuralese-sdk-v4.0",
+    "protocol": "NTP/2",
+    "ntp_spec": "v0.1",
+    "layers": 10,
+    "all_certified": true,
+    "post_lindblad_chsh": 1.4142,
+    "mera_compression_x": 16.0,
+    "heyting_triples_verified": 729
+  },
+  "wire_bytes": 52,
+  "raw_bytes": 256,
+  "wire_reduction_x": 4.92,
+  "pack": {
+    "n": 30,
+    "p50_ms": 1.27,
+    "p95_ms": 2.228,
+    "min_ms": 0.881,
+    "max_ms": 2.393
+  },
+  "verify": {
+    "n": 30,
+    "p50_ms": 1.266,
+    "p95_ms": 1.351,
+    "min_ms": 0.951,
+    "max_ms": 1.397
+  },
+  "verified": {
+    "ntp2_verified": true,
+    "boundary_dim": 64,
+    "bulk_ir_dim": 4,
+    "certified_10layer_mask": "0x03ff",
+    "post_lindblad_chsh": 1.4142,
+    "heyting_triples": 729
+  },
+  "measured_at": "2026-12-16T07:05:16Z"
+}

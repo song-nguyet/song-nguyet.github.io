@@ -1,0 +1,87 @@
+{
+  "schema_version": "neuralese-bench-result/2.0",
+  "submission": {
+    "id": "nb2-internal-c03-adapter",
+    "date": "2026-12-16",
+    "submitter": "song-nguyet",
+    "self_reported": true,
+    "notes": "Reference row generated from the v5.0 artifact, kept as the schema example. Not an external submission."
+  },
+  "task": {
+    "task_id": "T03",
+    "split_id": "adapter-12-heldout-v1",
+    "split_sha256": "13a120124816d1db1ad4364a930488b63359f0a3bff9067d8a540be7d4321bd6",
+    "seed": 20261215,
+    "budget": {
+      "device": "Android aarch64, Python 3.14.10, NumPy 2.5.5 (CPU, no GPU)",
+      "latency_status": "not_measured",
+      "latency_ms_per_thought": null,
+      "bytes_status": "not_measured",
+      "bytes_per_thought": null,
+      "tokens_or_flops": "30-layer forward, one latent step, one decode step",
+      "peak_memory_mb": null
+    }
+  },
+  "model": {
+    "name": "SmolLM2-135M + 30-layer latent adapter",
+    "family": "LlamaForCausalLM (SmolLM2)",
+    "params": 135000000,
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "dtype": "float32 (NumPy)",
+    "checkpoint_sha256": "5cca9c96741ee56d41c77f7d708648e8ad22f6632d96da5e94e27b3b6f10ddbb"
+  },
+  "environment": {
+    "os": "Linux (Android/Termux)",
+    "cpu": "aarch64",
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "metrics": {
+    "fidelity": {
+      "top1_pct": 75.0,
+      "top5_pct": 91.67,
+      "mean_target_prob_pct": 44.51
+    }
+  },
+  "baselines": [
+    {
+      "id": "B0",
+      "status": "measured",
+      "top1_pct": 75.0,
+      "top5_pct": 100.0,
+      "mean_target_prob_pct": 52.35,
+      "note": "Direct 0-hop readout; the adapter ties top-1 and loses top-5 and mean probability."
+    },
+    {
+      "id": "B1",
+      "status": "measured",
+      "top1_pct": 50.0,
+      "top5_pct": 66.67,
+      "mean_target_prob_pct": 40.63,
+      "note": "Raw zero-shot COCONUT-style latent, no training."
+    },
+    {
+      "id": "B2",
+      "status": "not_run",
+      "note": "Linear Procrustes is not defined for this adapter protocol; no anchor map is used."
+    },
+    {
+      "id": "B3",
+      "status": "not_run",
+      "note": "Text chain-of-thought baseline has no common prompt/readout harness yet."
+    }
+  ],
+  "evidence": {
+    "command": "python3 python/train_smollm2_30layer_latent_cot.py",
+    "commit": "d1171019ae1c8ac3a4b4f2255980e315dbf12427",
+    "artifact_path": "artifacts/trained_30layer_adapter_metrics.json",
+    "artifact_sha256": "573483908f5fed6db81158fced67a8cef011f4e090a46efb51aa1d995aa02bee"
+  },
+  "caveats": [
+    "Single training run and single seed; no confidence interval.",
+    "Twelve held-out tasks, one target token each.",
+    "The adapter does not beat the direct 0-hop readout on two of three reported metrics.",
+    "External independent reproductions: 0 as of 2026-12-16."
+  ],
+  "status": "measured"
+}

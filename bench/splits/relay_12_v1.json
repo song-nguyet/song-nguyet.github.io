@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "split_id": "relay-12-heldout-v1",
+  "claim": "C01",
+  "task_family": "concept-relay",
+  "source": "jko-neuralese/python/train_qwen_to_smollm2_30layer_relay.py",
+  "source_commit": "d1171019ae1c8ac3a4b4f2255980e315dbf12427",
+  "frozen_on": "2026-12-16",
+  "frozen_before": "no further tuning on these items",
+  "tasks": [
+    {
+      "id": "R01",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "north",
+      "bridge": " is to",
+      "target": " south"
+    },
+    {
+      "id": "R02",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "east",
+      "bridge": " is to",
+      "target": " west"
+    },
+    {
+      "id": "R03",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "summer",
+      "bridge": " is to",
+      "target": " winter"
+    },
+    {
+      "id": "R04",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "rich",
+      "bridge": " is to",
+      "target": " poor"
+    },
+    {
+      "id": "R05",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "input",
+      "bridge": " is to",
+      "target": " output"
+    },
+    {
+      "id": "R06",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "young",
+      "bridge": " is to",
+      "target": " old"
+    },
+    {
+      "id": "R07",
+      "premise": "King is to queen, and uncle is to aunt, so",
+      "subject": "brother",
+      "bridge": " is to",
+      "target": " sister"
+    },
+    {
+      "id": "R08",
+      "premise": "Boy is to girl, and husband is to wife, so",
+      "subject": "king",
+      "bridge": " is to",
+      "target": " queen"
+    },
+    {
+      "id": "R09",
+      "premise": "King is to prince, and mother is to daughter, so",
+      "subject": "parent",
+      "bridge": " is to",
+      "target": " child"
+    },
+    {
+      "id": "R10",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "France",
+      "bridge": " is to",
+      "target": " Paris"
+    },
+    {
+      "id": "R11",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Germany",
+      "bridge": " is to",
+      "target": " Berlin"
+    },
+    {
+      "id": "R12",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Russia",
+      "bridge": " is to",
+      "target": " Moscow"
+    }
+  ]
+}

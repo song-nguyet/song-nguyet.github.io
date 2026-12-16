@@ -1,0 +1,3214 @@
+{
+  "schema": 1,
+  "split_id": "multihop-400-heldout-v1",
+  "claim": "C04",
+  "task_family": "multihop-bridge",
+  "source": "jko-neuralese/python/train_cross_family_safetensors_bridge.py",
+  "seed": 20261215,
+  "total_shared_vocab": 4015,
+  "train_count": 3615,
+  "heldout_count": 400,
+  "frozen_on": "2026-12-16",
+  "heldout_words": [
+    {
+      "rank_in_split": 0,
+      "matched_index": 2894,
+      "word": "drivers",
+      "qwen_token_id": 11788,
+      "gpt2_token_id": 6643,
+      "smollm2_token_id": 9346
+    },
+    {
+      "rank_in_split": 1,
+      "matched_index": 1116,
+      "word": "held",
+      "qwen_token_id": 5644,
+      "gpt2_token_id": 2714,
+      "smollm2_token_id": 3408
+    },
+    {
+      "rank_in_split": 2,
+      "matched_index": 1043,
+      "word": "allowed",
+      "qwen_token_id": 5420,
+      "gpt2_token_id": 3142,
+      "smollm2_token_id": 3917
+    },
+    {
+      "rank_in_split": 3,
+      "matched_index": 3810,
+      "word": "platforms",
+      "qwen_token_id": 15409,
+      "gpt2_token_id": 9554,
+      "smollm2_token_id": 6408
+    },
+    {
+      "rank_in_split": 4,
+      "matched_index": 2893,
+      "word": "worst",
+      "qwen_token_id": 11785,
+      "gpt2_token_id": 5290,
+      "smollm2_token_id": 9250
+    },
+    {
+      "rank_in_split": 5,
+      "matched_index": 355,
+      "word": "total",
+      "qwen_token_id": 2790,
+      "gpt2_token_id": 2472,
+      "smollm2_token_id": 2719
+    },
+    {
+      "rank_in_split": 6,
+      "matched_index": 2913,
+      "word": "Louis",
+      "qwen_token_id": 11876,
+      "gpt2_token_id": 5593,
+      "smollm2_token_id": 6912
+    },
+    {
+      "rank_in_split": 7,
+      "matched_index": 236,
+      "word": "content",
+      "qwen_token_id": 2213,
+      "gpt2_token_id": 2695,
+      "smollm2_token_id": 2627
+    },
+    {
+      "rank_in_split": 8,
+      "matched_index": 1713,
+      "word": "confirm",
+      "qwen_token_id": 7683,
+      "gpt2_token_id": 6216,
+      "smollm2_token_id": 5143
+    },
+    {
+      "rank_in_split": 9,
+      "matched_index": 529,
+      "word": "ident",
+      "qwen_token_id": 3524,
+      "gpt2_token_id": 1852,
+      "smollm2_token_id": 1284
+    },
+    {
+      "rank_in_split": 10,
+      "matched_index": 3947,
+      "word": "sought",
+      "qwen_token_id": 16105,
+      "gpt2_token_id": 7194,
+      "smollm2_token_id": 7045
+    },
+    {
+      "rank_in_split": 11,
+      "matched_index": 2418,
+      "word": "Educ",
+      "qwen_token_id": 10145,
+      "gpt2_token_id": 7005,
+      "smollm2_token_id": 3429
+    },
+    {
+      "rank_in_split": 12,
+      "matched_index": 2931,
+      "word": "wealth",
+      "qwen_token_id": 11939,
+      "gpt2_token_id": 5129,
+      "smollm2_token_id": 5092
+    },
+    {
+      "rank_in_split": 13,
+      "matched_index": 1825,
+      "word": "battle",
+      "qwen_token_id": 8049,
+      "gpt2_token_id": 3344,
+      "smollm2_token_id": 5182
+    },
+    {
+      "rank_in_split": 14,
+      "matched_index": 3581,
+      "word": "heading",
+      "qwen_token_id": 14496,
+      "gpt2_token_id": 9087,
+      "smollm2_token_id": 14927
+    },
+    {
+      "rank_in_split": 15,
+      "matched_index": 492,
+      "word": "today",
+      "qwen_token_id": 3351,
+      "gpt2_token_id": 1909,
+      "smollm2_token_id": 1834
+    },
+    {
+      "rank_in_split": 16,
+      "matched_index": 423,
+      "word": "With",
+      "qwen_token_id": 3085,
+      "gpt2_token_id": 2080,
+      "smollm2_token_id": 1929
+    },
+    {
+      "rank_in_split": 17,
+      "matched_index": 2986,
+      "word": "threshold",
+      "qwen_token_id": 12171,
+      "gpt2_token_id": 11387,
+      "smollm2_token_id": 9601
+    },
+    {
+      "rank_in_split": 18,
+      "matched_index": 3011,
+      "word": "centre",
+      "qwen_token_id": 12261,
+      "gpt2_token_id": 7372,
+      "smollm2_token_id": 8560
+    },
+    {
+      "rank_in_split": 19,
+      "matched_index": 3413,
+      "word": "revolution",
+      "qwen_token_id": 13791,
+      "gpt2_token_id": 5854,
+      "smollm2_token_id": 5245
+    },
+    {
+      "rank_in_split": 20,
+      "matched_index": 1525,
+      "word": "alleg",
+      "qwen_token_id": 7034,
+      "gpt2_token_id": 2868,
+      "smollm2_token_id": 13475
+    },
+    {
+      "rank_in_split": 21,
+      "matched_index": 3197,
+      "word": "revenue",
+      "qwen_token_id": 12957,
+      "gpt2_token_id": 6426,
+      "smollm2_token_id": 9949
+    },
+    {
+      "rank_in_split": 22,
+      "matched_index": 548,
+      "word": "save",
+      "qwen_token_id": 3581,
+      "gpt2_token_id": 3613,
+      "smollm2_token_id": 3898
+    },
+    {
+      "rank_in_split": 23,
+      "matched_index": 638,
+      "word": "hope",
+      "qwen_token_id": 3900,
+      "gpt2_token_id": 2911,
+      "smollm2_token_id": 3826
+    },
+    {
+      "rank_in_split": 24,
+      "matched_index": 2659,
+      "word": "Fort",
+      "qwen_token_id": 11002,
+      "gpt2_token_id": 6401,
+      "smollm2_token_id": 8272
+    },
+    {
+      "rank_in_split": 25,
+      "matched_index": 3180,
+      "word": "tank",
+      "qwen_token_id": 12896,
+      "gpt2_token_id": 6873,
+      "smollm2_token_id": 7837
+    },
+    {
+      "rank_in_split": 26,
+      "matched_index": 1341,
+      "word": "mount",
+      "qwen_token_id": 6470,
+      "gpt2_token_id": 3817,
+      "smollm2_token_id": 3570
+    },
+    {
+      "rank_in_split": 27,
+      "matched_index": 63,
+      "word": "back",
+      "qwen_token_id": 1182,
+      "gpt2_token_id": 736,
+      "smollm2_token_id": 1056
+    },
+    {
+      "rank_in_split": 28,
+      "matched_index": 2213,
+      "word": "thanks",
+      "qwen_token_id": 9339,
+      "gpt2_token_id": 5176,
+      "smollm2_token_id": 6954
+    },
+    {
+      "rank_in_split": 29,
+      "matched_index": 2541,
+      "word": "intended",
+      "qwen_token_id": 10602,
+      "gpt2_token_id": 5292,
+      "smollm2_token_id": 5492
+    },
+    {
+      "rank_in_split": 30,
+      "matched_index": 2514,
+      "word": "defend",
+      "qwen_token_id": 10505,
+      "gpt2_token_id": 4404,
+      "smollm2_token_id": 8330
+    },
+    {
+      "rank_in_split": 31,
+      "matched_index": 3475,
+      "word": "doors",
+      "qwen_token_id": 14038,
+      "gpt2_token_id": 8215,
+      "smollm2_token_id": 9160
+    },
+    {
+      "rank_in_split": 32,
+      "matched_index": 1026,
+      "word": "Base",
+      "qwen_token_id": 5351,
+      "gpt2_token_id": 7308,
+      "smollm2_token_id": 11638
+    },
+    {
+      "rank_in_split": 33,
+      "matched_index": 3673,
+      "word": "surprising",
+      "qwen_token_id": 14861,
+      "gpt2_token_id": 6452,
+      "smollm2_token_id": 8101
+    },
+    {
+      "rank_in_split": 34,
+      "matched_index": 1769,
+      "word": "numer",
+      "qwen_token_id": 7857,
+      "gpt2_token_id": 5470,
+      "smollm2_token_id": 8774
+    },
+    {
+      "rank_in_split": 35,
+      "matched_index": 1335,
+      "word": "dict",
+      "qwen_token_id": 6451,
+      "gpt2_token_id": 8633,
+      "smollm2_token_id": 5314
+    },
+    {
+      "rank_in_split": 36,
+      "matched_index": 1230,
+      "word": "Over",
+      "qwen_token_id": 6065,
+      "gpt2_token_id": 3827,
+      "smollm2_token_id": 3636
+    },
+    {
+      "rank_in_split": 37,
+      "matched_index": 3235,
+      "word": "accompl",
+      "qwen_token_id": 13089,
+      "gpt2_token_id": 6424,
+      "smollm2_token_id": 5736
+    },
+    {
+      "rank_in_split": 38,
+      "matched_index": 3577,
+      "word": "Centre",
+      "qwen_token_id": 14481,
+      "gpt2_token_id": 9072,
+      "smollm2_token_id": 8980
+    },
+    {
+      "rank_in_split": 39,
+      "matched_index": 3945,
+      "word": "writers",
+      "qwen_token_id": 16093,
+      "gpt2_token_id": 8786,
+      "smollm2_token_id": 6578
+    },
+    {
+      "rank_in_split": 40,
+      "matched_index": 2475,
+      "word": "Committee",
+      "qwen_token_id": 10341,
+      "gpt2_token_id": 4606,
+      "smollm2_token_id": 7632
+    },
+    {
+      "rank_in_split": 41,
+      "matched_index": 1925,
+      "word": "wild",
+      "qwen_token_id": 8380,
+      "gpt2_token_id": 4295,
+      "smollm2_token_id": 2872
+    },
+    {
+      "rank_in_split": 42,
+      "matched_index": 1704,
+      "word": "doll",
+      "qwen_token_id": 7649,
+      "gpt2_token_id": 3654,
+      "smollm2_token_id": 5661
+    },
+    {
+      "rank_in_split": 43,
+      "matched_index": 1778,
+      "word": "although",
+      "qwen_token_id": 7892,
+      "gpt2_token_id": 3584,
+      "smollm2_token_id": 3551
+    },
+    {
+      "rank_in_split": 44,
+      "matched_index": 1573,
+      "word": "appropri",
+      "qwen_token_id": 7185,
+      "gpt2_token_id": 4148,
+      "smollm2_token_id": 2963
+    },
+    {
+      "rank_in_split": 45,
+      "matched_index": 712,
+      "word": "random",
+      "qwen_token_id": 4194,
+      "gpt2_token_id": 4738,
+      "smollm2_token_id": 4369
+    },
+    {
+      "rank_in_split": 46,
+      "matched_index": 116,
+      "word": "before",
+      "qwen_token_id": 1573,
+      "gpt2_token_id": 878,
+      "smollm2_token_id": 1092
+    },
+    {
+      "rank_in_split": 47,
+      "matched_index": 3144,
+      "word": "bomb",
+      "qwen_token_id": 12764,
+      "gpt2_token_id": 5194,
+      "smollm2_token_id": 8958
+    },
+    {
+      "rank_in_split": 48,
+      "matched_index": 3515,
+      "word": "ongoing",
+      "qwen_token_id": 14195,
+      "gpt2_token_id": 7044,
+      "smollm2_token_id": 5185
+    },
+    {
+      "rank_in_split": 49,
+      "matched_index": 2432,
+      "word": "charges",
+      "qwen_token_id": 10195,
+      "gpt2_token_id": 4530,
+      "smollm2_token_id": 11233
+    },
+    {
+      "rank_in_split": 50,
+      "matched_index": 619,
+      "word": "subject",
+      "qwen_token_id": 3832,
+      "gpt2_token_id": 2426,
+      "smollm2_token_id": 2138
+    },
+    {
+      "rank_in_split": 51,
+      "matched_index": 636,
+      "word": "variable",
+      "qwen_token_id": 3890,
+      "gpt2_token_id": 7885,
+      "smollm2_token_id": 5811
+    },
+    {
+      "rank_in_split": 52,
+      "matched_index": 1397,
+      "word": "loaded",
+      "qwen_token_id": 6661,
+      "gpt2_token_id": 9639,
+      "smollm2_token_id": 13049
+    },
+    {
+      "rank_in_split": 53,
+      "matched_index": 1833,
+      "word": "Information",
+      "qwen_token_id": 8085,
+      "gpt2_token_id": 6188,
+      "smollm2_token_id": 6117
+    },
+    {
+      "rank_in_split": 54,
+      "matched_index": 3671,
+      "word": "soldiers",
+      "qwen_token_id": 14856,
+      "gpt2_token_id": 5795,
+      "smollm2_token_id": 6333
+    },
+    {
+      "rank_in_split": 55,
+      "matched_index": 973,
+      "word": "subs",
+      "qwen_token_id": 5147,
+      "gpt2_token_id": 6352,
+      "smollm2_token_id": 7267
+    },
+    {
+      "rank_in_split": 56,
+      "matched_index": 3668,
+      "word": "suddenly",
+      "qwen_token_id": 14843,
+      "gpt2_token_id": 6451,
+      "smollm2_token_id": 8922
+    },
+    {
+      "rank_in_split": 57,
+      "matched_index": 2628,
+      "word": "substant",
+      "qwen_token_id": 10913,
+      "gpt2_token_id": 5925,
+      "smollm2_token_id": 5405
+    },
+    {
+      "rank_in_split": 58,
+      "matched_index": 3881,
+      "word": "muscle",
+      "qwen_token_id": 15747,
+      "gpt2_token_id": 8280,
+      "smollm2_token_id": 4666
+    },
+    {
+      "rank_in_split": 59,
+      "matched_index": 3115,
+      "word": "interrupt",
+      "qwen_token_id": 12667,
+      "gpt2_token_id": 11313,
+      "smollm2_token_id": 12709
+    },
+    {
+      "rank_in_split": 60,
+      "matched_index": 2616,
+      "word": "Western",
+      "qwen_token_id": 10867,
+      "gpt2_token_id": 4885,
+      "smollm2_token_id": 4641
+    },
+    {
+      "rank_in_split": 61,
+      "matched_index": 977,
+      "word": "Value",
+      "qwen_token_id": 5162,
+      "gpt2_token_id": 11052,
+      "smollm2_token_id": 8128
+    },
+    {
+      "rank_in_split": 62,
+      "matched_index": 3823,
+      "word": "Scot",
+      "qwen_token_id": 15468,
+      "gpt2_token_id": 7130,
+      "smollm2_token_id": 7763
+    },
+    {
+      "rank_in_split": 63,
+      "matched_index": 2126,
+      "word": "becomes",
+      "qwen_token_id": 9044,
+      "gpt2_token_id": 4329,
+      "smollm2_token_id": 3207
+    },
+    {
+      "rank_in_split": 64,
+      "matched_index": 2278,
+      "word": "forced",
+      "qwen_token_id": 9575,
+      "gpt2_token_id": 4137,
+      "smollm2_token_id": 5657
+    },
+    {
+      "rank_in_split": 65,
+      "matched_index": 1488,
+      "word": "browser",
+      "qwen_token_id": 6929,
+      "gpt2_token_id": 6444,
+      "smollm2_token_id": 11177
+    },
+    {
+      "rank_in_split": 66,
+      "matched_index": 186,
+      "word": "real",
+      "qwen_token_id": 1931,
+      "gpt2_token_id": 1103,
+      "smollm2_token_id": 1345
+    },
+    {
+      "rank_in_split": 67,
+      "matched_index": 1702,
+      "word": "aren",
+      "qwen_token_id": 7629,
+      "gpt2_token_id": 3588,
+      "smollm2_token_id": 4775
+    },
+    {
+      "rank_in_split": 68,
+      "matched_index": 3118,
+      "word": "humans",
+      "qwen_token_id": 12677,
+      "gpt2_token_id": 5384,
+      "smollm2_token_id": 2973
+    },
+    {
+      "rank_in_split": 69,
+      "matched_index": 58,
+      "word": "first",
+      "qwen_token_id": 1156,
+      "gpt2_token_id": 717,
+      "smollm2_token_id": 808
+    },
+    {
+      "rank_in_split": 70,
+      "matched_index": 2458,
+      "word": "keeping",
+      "qwen_token_id": 10282,
+      "gpt2_token_id": 5291,
+      "smollm2_token_id": 4825
+    },
+    {
+      "rank_in_split": 71,
+      "matched_index": 206,
+      "word": "code",
+      "qwen_token_id": 2038,
+      "gpt2_token_id": 2438,
+      "smollm2_token_id": 2909
+    },
+    {
+      "rank_in_split": 72,
+      "matched_index": 463,
+      "word": "State",
+      "qwen_token_id": 3234,
+      "gpt2_token_id": 1812,
+      "smollm2_token_id": 2888
+    },
+    {
+      "rank_in_split": 73,
+      "matched_index": 3635,
+      "word": "boxes",
+      "qwen_token_id": 14697,
+      "gpt2_token_id": 10559,
+      "smollm2_token_id": 10155
+    },
+    {
+      "rank_in_split": 74,
+      "matched_index": 1408,
+      "word": "relig",
+      "qwen_token_id": 6694,
+      "gpt2_token_id": 2789,
+      "smollm2_token_id": 2175
+    },
+    {
+      "rank_in_split": 75,
+      "matched_index": 1332,
+      "word": "meeting",
+      "qwen_token_id": 6438,
+      "gpt2_token_id": 3249,
+      "smollm2_token_id": 4751
+    },
+    {
+      "rank_in_split": 76,
+      "matched_index": 1282,
+      "word": "effects",
+      "qwen_token_id": 6239,
+      "gpt2_token_id": 3048,
+      "smollm2_token_id": 2165
+    },
+    {
+      "rank_in_split": 77,
+      "matched_index": 3758,
+      "word": "Islamic",
+      "qwen_token_id": 15203,
+      "gpt2_token_id": 5533,
+      "smollm2_token_id": 8438
+    },
+    {
+      "rank_in_split": 78,
+      "matched_index": 3132,
+      "word": "readers",
+      "qwen_token_id": 12726,
+      "gpt2_token_id": 7183,
+      "smollm2_token_id": 4419
+    },
+    {
+      "rank_in_split": 79,
+      "matched_index": 3240,
+      "word": "instances",
+      "qwen_token_id": 13121,
+      "gpt2_token_id": 10245,
+      "smollm2_token_id": 7589
+    },
+    {
+      "rank_in_split": 80,
+      "matched_index": 817,
+      "word": "applic",
+      "qwen_token_id": 4563,
+      "gpt2_token_id": 2161,
+      "smollm2_token_id": 1779
+    },
+    {
+      "rank_in_split": 81,
+      "matched_index": 918,
+      "word": "memory",
+      "qwen_token_id": 4938,
+      "gpt2_token_id": 4088,
+      "smollm2_token_id": 3500
+    },
+    {
+      "rank_in_split": 82,
+      "matched_index": 454,
+      "word": "sever",
+      "qwen_token_id": 3205,
+      "gpt2_token_id": 1750,
+      "smollm2_token_id": 1474
+    },
+    {
+      "rank_in_split": 83,
+      "matched_index": 1664,
+      "word": "alone",
+      "qwen_token_id": 7484,
+      "gpt2_token_id": 3436,
+      "smollm2_token_id": 4016
+    },
+    {
+      "rank_in_split": 84,
+      "matched_index": 1564,
+      "word": "Associ",
+      "qwen_token_id": 7156,
+      "gpt2_token_id": 3928,
+      "smollm2_token_id": 4059
+    },
+    {
+      "rank_in_split": 85,
+      "matched_index": 868,
+      "word": "exact",
+      "qwen_token_id": 4734,
+      "gpt2_token_id": 2748,
+      "smollm2_token_id": 3018
+    },
+    {
+      "rank_in_split": 86,
+      "matched_index": 289,
+      "word": "throw",
+      "qwen_token_id": 2510,
+      "gpt2_token_id": 3714,
+      "smollm2_token_id": 10899
+    },
+    {
+      "rank_in_split": 87,
+      "matched_index": 2756,
+      "word": "adds",
+      "qwen_token_id": 11367,
+      "gpt2_token_id": 6673,
+      "smollm2_token_id": 7845
+    },
+    {
+      "rank_in_split": 88,
+      "matched_index": 2269,
+      "word": "Road",
+      "qwen_token_id": 9536,
+      "gpt2_token_id": 5567,
+      "smollm2_token_id": 8923
+    },
+    {
+      "rank_in_split": 89,
+      "matched_index": 2990,
+      "word": "quantity",
+      "qwen_token_id": 12194,
+      "gpt2_token_id": 12040,
+      "smollm2_token_id": 9044
+    },
+    {
+      "rank_in_split": 90,
+      "matched_index": 2797,
+      "word": "politics",
+      "qwen_token_id": 11500,
+      "gpt2_token_id": 4819,
+      "smollm2_token_id": 5993
+    },
+    {
+      "rank_in_split": 91,
+      "matched_index": 1012,
+      "word": "standard",
+      "qwen_token_id": 5297,
+      "gpt2_token_id": 3210,
+      "smollm2_token_id": 2920
+    },
+    {
+      "rank_in_split": 92,
+      "matched_index": 1271,
+      "word": "core",
+      "qwen_token_id": 6200,
+      "gpt2_token_id": 4755,
+      "smollm2_token_id": 4007
+    },
+    {
+      "rank_in_split": 93,
+      "matched_index": 1133,
+      "word": "provides",
+      "qwen_token_id": 5707,
+      "gpt2_token_id": 3769,
+      "smollm2_token_id": 2433
+    },
+    {
+      "rank_in_split": 94,
+      "matched_index": 1618,
+      "word": "surface",
+      "qwen_token_id": 7329,
+      "gpt2_token_id": 4417,
+      "smollm2_token_id": 2376
+    },
+    {
+      "rank_in_split": 95,
+      "matched_index": 1028,
+      "word": "Service",
+      "qwen_token_id": 5362,
+      "gpt2_token_id": 4809,
+      "smollm2_token_id": 5538
+    },
+    {
+      "rank_in_split": 96,
+      "matched_index": 1074,
+      "word": "First",
+      "qwen_token_id": 5512,
+      "gpt2_token_id": 3274,
+      "smollm2_token_id": 3508
+    },
+    {
+      "rank_in_split": 97,
+      "matched_index": 3777,
+      "word": "smile",
+      "qwen_token_id": 15289,
+      "gpt2_token_id": 8212,
+      "smollm2_token_id": 13536
+    },
+    {
+      "rank_in_split": 98,
+      "matched_index": 2665,
+      "word": "Peter",
+      "qwen_token_id": 11044,
+      "gpt2_token_id": 5613,
+      "smollm2_token_id": 7288
+    },
+    {
+      "rank_in_split": 99,
+      "matched_index": 3773,
+      "word": "Therefore",
+      "qwen_token_id": 15277,
+      "gpt2_token_id": 8447,
+      "smollm2_token_id": 4882
+    },
+    {
+      "rank_in_split": 100,
+      "matched_index": 883,
+      "word": "North",
+      "qwen_token_id": 4787,
+      "gpt2_token_id": 2258,
+      "smollm2_token_id": 2601
+    },
+    {
+      "rank_in_split": 101,
+      "matched_index": 2843,
+      "word": "African",
+      "qwen_token_id": 11643,
+      "gpt2_token_id": 5510,
+      "smollm2_token_id": 3486
+    },
+    {
+      "rank_in_split": 102,
+      "matched_index": 2924,
+      "word": "substantial",
+      "qwen_token_id": 11924,
+      "gpt2_token_id": 8904,
+      "smollm2_token_id": 7264
+    },
+    {
+      "rank_in_split": 103,
+      "matched_index": 2270,
+      "word": "continues",
+      "qwen_token_id": 9539,
+      "gpt2_token_id": 4477,
+      "smollm2_token_id": 4851
+    },
+    {
+      "rank_in_split": 104,
+      "matched_index": 2500,
+      "word": "spring",
+      "qwen_token_id": 10464,
+      "gpt2_token_id": 6076,
+      "smollm2_token_id": 4921
+    },
+    {
+      "rank_in_split": 105,
+      "matched_index": 2751,
+      "word": "beach",
+      "qwen_token_id": 11321,
+      "gpt2_token_id": 10481,
+      "smollm2_token_id": 10724
+    },
+    {
+      "rank_in_split": 106,
+      "matched_index": 1498,
+      "word": "trust",
+      "qwen_token_id": 6950,
+      "gpt2_token_id": 3774,
+      "smollm2_token_id": 3634
+    },
+    {
+      "rank_in_split": 107,
+      "matched_index": 3573,
+      "word": "expansion",
+      "qwen_token_id": 14461,
+      "gpt2_token_id": 7118,
+      "smollm2_token_id": 7222
+    },
+    {
+      "rank_in_split": 108,
+      "matched_index": 438,
+      "word": "author",
+      "qwen_token_id": 3150,
+      "gpt2_token_id": 1772,
+      "smollm2_token_id": 1919
+    },
+    {
+      "rank_in_split": 109,
+      "matched_index": 1483,
+      "word": "altern",
+      "qwen_token_id": 6919,
+      "gpt2_token_id": 3983,
+      "smollm2_token_id": 2936
+    },
+    {
+      "rank_in_split": 110,
+      "matched_index": 3082,
+      "word": "laugh",
+      "qwen_token_id": 12550,
+      "gpt2_token_id": 6487,
+      "smollm2_token_id": 13731
+    },
+    {
+      "rank_in_split": 111,
+      "matched_index": 3952,
+      "word": "Korean",
+      "qwen_token_id": 16134,
+      "gpt2_token_id": 6983,
+      "smollm2_token_id": 10916
+    },
+    {
+      "rank_in_split": 112,
+      "matched_index": 1981,
+      "word": "administration",
+      "qwen_token_id": 8567,
+      "gpt2_token_id": 3662,
+      "smollm2_token_id": 6642
+    },
+    {
+      "rank_in_split": 113,
+      "matched_index": 1804,
+      "word": "depth",
+      "qwen_token_id": 7990,
+      "gpt2_token_id": 6795,
+      "smollm2_token_id": 5856
+    },
+    {
+      "rank_in_split": 114,
+      "matched_index": 1361,
+      "word": "drive",
+      "qwen_token_id": 6541,
+      "gpt2_token_id": 3708,
+      "smollm2_token_id": 4926
+    },
+    {
+      "rank_in_split": 115,
+      "matched_index": 3175,
+      "word": "Francisco",
+      "qwen_token_id": 12879,
+      "gpt2_token_id": 6033,
+      "smollm2_token_id": 10463
+    },
+    {
+      "rank_in_split": 116,
+      "matched_index": 1266,
+      "word": "paint",
+      "qwen_token_id": 6177,
+      "gpt2_token_id": 7521,
+      "smollm2_token_id": 7670
+    },
+    {
+      "rank_in_split": 117,
+      "matched_index": 3636,
+      "word": "grown",
+      "qwen_token_id": 14700,
+      "gpt2_token_id": 7334,
+      "smollm2_token_id": 5951
+    },
+    {
+      "rank_in_split": 118,
+      "matched_index": 3051,
+      "word": "television",
+      "qwen_token_id": 12425,
+      "gpt2_token_id": 5581,
+      "smollm2_token_id": 8552
+    },
+    {
+      "rank_in_split": 119,
+      "matched_index": 1050,
+      "word": "related",
+      "qwen_token_id": 5435,
+      "gpt2_token_id": 3519,
+      "smollm2_token_id": 2484
+    },
+    {
+      "rank_in_split": 120,
+      "matched_index": 3537,
+      "word": "emails",
+      "qwen_token_id": 14298,
+      "gpt2_token_id": 7237,
+      "smollm2_token_id": 14902
+    },
+    {
+      "rank_in_split": 121,
+      "matched_index": 1431,
+      "word": "Israel",
+      "qwen_token_id": 6778,
+      "gpt2_token_id": 2692,
+      "smollm2_token_id": 4273
+    },
+    {
+      "rank_in_split": 122,
+      "matched_index": 991,
+      "word": "woman",
+      "qwen_token_id": 5220,
+      "gpt2_token_id": 2415,
+      "smollm2_token_id": 4166
+    },
+    {
+      "rank_in_split": 123,
+      "matched_index": 452,
+      "word": "dest",
+      "qwen_token_id": 3201,
+      "gpt2_token_id": 2244,
+      "smollm2_token_id": 2434
+    },
+    {
+      "rank_in_split": 124,
+      "matched_index": 750,
+      "word": "Some",
+      "qwen_token_id": 4329,
+      "gpt2_token_id": 2773,
+      "smollm2_token_id": 2015
+    },
+    {
+      "rank_in_split": 125,
+      "matched_index": 2224,
+      "word": "leaving",
+      "qwen_token_id": 9380,
+      "gpt2_token_id": 4305,
+      "smollm2_token_id": 5170
+    },
+    {
+      "rank_in_split": 126,
+      "matched_index": 1316,
+      "word": "English",
+      "qwen_token_id": 6364,
+      "gpt2_token_id": 3594,
+      "smollm2_token_id": 2321
+    },
+    {
+      "rank_in_split": 127,
+      "matched_index": 420,
+      "word": "market",
+      "qwen_token_id": 3081,
+      "gpt2_token_id": 1910,
+      "smollm2_token_id": 2342
+    },
+    {
+      "rank_in_split": 128,
+      "matched_index": 916,
+      "word": "simply",
+      "qwen_token_id": 4936,
+      "gpt2_token_id": 2391,
+      "smollm2_token_id": 2788
+    },
+    {
+      "rank_in_split": 129,
+      "matched_index": 325,
+      "word": "better",
+      "qwen_token_id": 2664,
+      "gpt2_token_id": 1365,
+      "smollm2_token_id": 1365
+    },
+    {
+      "rank_in_split": 130,
+      "matched_index": 1218,
+      "word": "chance",
+      "qwen_token_id": 6012,
+      "gpt2_token_id": 2863,
+      "smollm2_token_id": 4468
+    },
+    {
+      "rank_in_split": 131,
+      "matched_index": 2302,
+      "word": "Franc",
+      "qwen_token_id": 9694,
+      "gpt2_token_id": 4682,
+      "smollm2_token_id": 6042
+    },
+    {
+      "rank_in_split": 132,
+      "matched_index": 783,
+      "word": "bring",
+      "qwen_token_id": 4446,
+      "gpt2_token_id": 2222,
+      "smollm2_token_id": 2635
+    },
+    {
+      "rank_in_split": 133,
+      "matched_index": 771,
+      "word": "development",
+      "qwen_token_id": 4401,
+      "gpt2_token_id": 2478,
+      "smollm2_token_id": 1421
+    },
+    {
+      "rank_in_split": 134,
+      "matched_index": 3083,
+      "word": "Does",
+      "qwen_token_id": 12553,
+      "gpt2_token_id": 8314,
+      "smollm2_token_id": 7369
+    },
+    {
+      "rank_in_split": 135,
+      "matched_index": 545,
+      "word": "prob",
+      "qwen_token_id": 3566,
+      "gpt2_token_id": 1861,
+      "smollm2_token_id": 2245
+    },
+    {
+      "rank_in_split": 136,
+      "matched_index": 1640,
+      "word": "wife",
+      "qwen_token_id": 7403,
+      "gpt2_token_id": 3656,
+      "smollm2_token_id": 6221
+    },
+    {
+      "rank_in_split": 137,
+      "matched_index": 873,
+      "word": "building",
+      "qwen_token_id": 4752,
+      "gpt2_token_id": 2615,
+      "smollm2_token_id": 2194
+    },
+    {
+      "rank_in_split": 138,
+      "matched_index": 4005,
+      "word": "penalty",
+      "qwen_token_id": 16346,
+      "gpt2_token_id": 7389,
+      "smollm2_token_id": 15919
+    },
+    {
+      "rank_in_split": 139,
+      "matched_index": 1994,
+      "word": "Secret",
+      "qwen_token_id": 8599,
+      "gpt2_token_id": 3943,
+      "smollm2_token_id": 8524
+    },
+    {
+      "rank_in_split": 140,
+      "matched_index": 3756,
+      "word": "fasc",
+      "qwen_token_id": 15195,
+      "gpt2_token_id": 7751,
+      "smollm2_token_id": 3366
+    },
+    {
+      "rank_in_split": 141,
+      "matched_index": 3894,
+      "word": "Academy",
+      "qwen_token_id": 15815,
+      "gpt2_token_id": 8581,
+      "smollm2_token_id": 8011
+    },
+    {
+      "rank_in_split": 142,
+      "matched_index": 992,
+      "word": "gets",
+      "qwen_token_id": 5221,
+      "gpt2_token_id": 3011,
+      "smollm2_token_id": 4364
+    },
+    {
+      "rank_in_split": 143,
+      "matched_index": 3683,
+      "word": "institution",
+      "qwen_token_id": 14898,
+      "gpt2_token_id": 9901,
+      "smollm2_token_id": 5886
+    },
+    {
+      "rank_in_split": 144,
+      "matched_index": 706,
+      "word": "benef",
+      "qwen_token_id": 4177,
+      "gpt2_token_id": 2204,
+      "smollm2_token_id": 1600
+    },
+    {
+      "rank_in_split": 145,
+      "matched_index": 1295,
+      "word": "sale",
+      "qwen_token_id": 6278,
+      "gpt2_token_id": 5466,
+      "smollm2_token_id": 10177
+    },
+    {
+      "rank_in_split": 146,
+      "matched_index": 1939,
+      "word": "citiz",
+      "qwen_token_id": 8435,
+      "gpt2_token_id": 3523,
+      "smollm2_token_id": 3612
+    },
+    {
+      "rank_in_split": 147,
+      "matched_index": 3724,
+      "word": "references",
+      "qwen_token_id": 15057,
+      "gpt2_token_id": 10288,
+      "smollm2_token_id": 8666
+    },
+    {
+      "rank_in_split": 148,
+      "matched_index": 3292,
+      "word": "presidential",
+      "qwen_token_id": 13318,
+      "gpt2_token_id": 4787,
+      "smollm2_token_id": 14769
+    },
+    {
+      "rank_in_split": 149,
+      "matched_index": 645,
+      "word": "went",
+      "qwen_token_id": 3937,
+      "gpt2_token_id": 1816,
+      "smollm2_token_id": 3514
+    },
+    {
+      "rank_in_split": 150,
+      "matched_index": 540,
+      "word": "store",
+      "qwen_token_id": 3553,
+      "gpt2_token_id": 3650,
+      "smollm2_token_id": 4249
+    },
+    {
+      "rank_in_split": 151,
+      "matched_index": 33,
+      "word": "part",
+      "qwen_token_id": 949,
+      "gpt2_token_id": 636,
+      "smollm2_token_id": 599
+    },
+    {
+      "rank_in_split": 152,
+      "matched_index": 3288,
+      "word": "agencies",
+      "qwen_token_id": 13304,
+      "gpt2_token_id": 5942,
+      "smollm2_token_id": 6547
+    },
+    {
+      "rank_in_split": 153,
+      "matched_index": 3579,
+      "word": "Division",
+      "qwen_token_id": 14489,
+      "gpt2_token_id": 7458,
+      "smollm2_token_id": 9760
+    },
+    {
+      "rank_in_split": 154,
+      "matched_index": 1789,
+      "word": "guess",
+      "qwen_token_id": 7942,
+      "gpt2_token_id": 4724,
+      "smollm2_token_id": 6820
+    },
+    {
+      "rank_in_split": 155,
+      "matched_index": 1829,
+      "word": "Kore",
+      "qwen_token_id": 8062,
+      "gpt2_token_id": 3374,
+      "smollm2_token_id": 5953
+    },
+    {
+      "rank_in_split": 156,
+      "matched_index": 13,
+      "word": "const",
+      "qwen_token_id": 733,
+      "gpt2_token_id": 1500,
+      "smollm2_token_id": 1261
+    },
+    {
+      "rank_in_split": 157,
+      "matched_index": 367,
+      "word": "days",
+      "qwen_token_id": 2849,
+      "gpt2_token_id": 1528,
+      "smollm2_token_id": 2009
+    },
+    {
+      "rank_in_split": 158,
+      "matched_index": 3929,
+      "word": "hopes",
+      "qwen_token_id": 16005,
+      "gpt2_token_id": 7176,
+      "smollm2_token_id": 11073
+    },
+    {
+      "rank_in_split": 159,
+      "matched_index": 3220,
+      "word": "extend",
+      "qwen_token_id": 13036,
+      "gpt2_token_id": 9117,
+      "smollm2_token_id": 8290
+    },
+    {
+      "rank_in_split": 160,
+      "matched_index": 3188,
+      "word": "island",
+      "qwen_token_id": 12922,
+      "gpt2_token_id": 7022,
+      "smollm2_token_id": 5432
+    },
+    {
+      "rank_in_split": 161,
+      "matched_index": 2918,
+      "word": "unable",
+      "qwen_token_id": 11889,
+      "gpt2_token_id": 5906,
+      "smollm2_token_id": 7168
+    },
+    {
+      "rank_in_split": 162,
+      "matched_index": 3993,
+      "word": "elected",
+      "qwen_token_id": 16290,
+      "gpt2_token_id": 7018,
+      "smollm2_token_id": 9069
+    },
+    {
+      "rank_in_split": 163,
+      "matched_index": 3630,
+      "word": "competitive",
+      "qwen_token_id": 14680,
+      "gpt2_token_id": 7606,
+      "smollm2_token_id": 8781
+    },
+    {
+      "rank_in_split": 164,
+      "matched_index": 219,
+      "word": "home",
+      "qwen_token_id": 2114,
+      "gpt2_token_id": 1363,
+      "smollm2_token_id": 1478
+    },
+    {
+      "rank_in_split": 165,
+      "matched_index": 3866,
+      "word": "aside",
+      "qwen_token_id": 15663,
+      "gpt2_token_id": 7263,
+      "smollm2_token_id": 9792
+    },
+    {
+      "rank_in_split": 166,
+      "matched_index": 2099,
+      "word": "helped",
+      "qwen_token_id": 8910,
+      "gpt2_token_id": 4193,
+      "smollm2_token_id": 4573
+    },
+    {
+      "rank_in_split": 167,
+      "matched_index": 3614,
+      "word": "heads",
+      "qwen_token_id": 14629,
+      "gpt2_token_id": 6665,
+      "smollm2_token_id": 8648
+    },
+    {
+      "rank_in_split": 168,
+      "matched_index": 1322,
+      "word": "flow",
+      "qwen_token_id": 6396,
+      "gpt2_token_id": 5202,
+      "smollm2_token_id": 1874
+    },
+    {
+      "rank_in_split": 169,
+      "matched_index": 2131,
+      "word": "strings",
+      "qwen_token_id": 9069,
+      "gpt2_token_id": 13042,
+      "smollm2_token_id": 12345
+    },
+    {
+      "rank_in_split": 170,
+      "matched_index": 2246,
+      "word": "officer",
+      "qwen_token_id": 9452,
+      "gpt2_token_id": 3818,
+      "smollm2_token_id": 9791
+    },
+    {
+      "rank_in_split": 171,
+      "matched_index": 3978,
+      "word": "merely",
+      "qwen_token_id": 16234,
+      "gpt2_token_id": 6974,
+      "smollm2_token_id": 7475
+    },
+    {
+      "rank_in_split": 172,
+      "matched_index": 2795,
+      "word": "coal",
+      "qwen_token_id": 11497,
+      "gpt2_token_id": 5655,
+      "smollm2_token_id": 5511
+    },
+    {
+      "rank_in_split": 173,
+      "matched_index": 3677,
+      "word": "subjects",
+      "qwen_token_id": 14878,
+      "gpt2_token_id": 7481,
+      "smollm2_token_id": 5219
+    },
+    {
+      "rank_in_split": 174,
+      "matched_index": 3367,
+      "word": "layers",
+      "qwen_token_id": 13617,
+      "gpt2_token_id": 11685,
+      "smollm2_token_id": 5466
+    },
+    {
+      "rank_in_split": 175,
+      "matched_index": 383,
+      "word": "stop",
+      "qwen_token_id": 2936,
+      "gpt2_token_id": 2245,
+      "smollm2_token_id": 2853
+    },
+    {
+      "rank_in_split": 176,
+      "matched_index": 3173,
+      "word": "capable",
+      "qwen_token_id": 12875,
+      "gpt2_token_id": 6007,
+      "smollm2_token_id": 5181
+    },
+    {
+      "rank_in_split": 177,
+      "matched_index": 3328,
+      "word": "talks",
+      "qwen_token_id": 13433,
+      "gpt2_token_id": 6130,
+      "smollm2_token_id": 11748
+    },
+    {
+      "rank_in_split": 178,
+      "matched_index": 1465,
+      "word": "Canada",
+      "qwen_token_id": 6864,
+      "gpt2_token_id": 3340,
+      "smollm2_token_id": 4004
+    },
+    {
+      "rank_in_split": 179,
+      "matched_index": 2187,
+      "word": "cold",
+      "qwen_token_id": 9255,
+      "gpt2_token_id": 4692,
+      "smollm2_token_id": 4011
+    },
+    {
+      "rank_in_split": 180,
+      "matched_index": 932,
+      "word": "Then",
+      "qwen_token_id": 5005,
+      "gpt2_token_id": 3244,
+      "smollm2_token_id": 3875
+    },
+    {
+      "rank_in_split": 181,
+      "matched_index": 3067,
+      "word": "exceed",
+      "qwen_token_id": 12488,
+      "gpt2_token_id": 7074,
+      "smollm2_token_id": 8769
+    },
+    {
+      "rank_in_split": 182,
+      "matched_index": 1973,
+      "word": "polic",
+      "qwen_token_id": 8540,
+      "gpt2_token_id": 1825,
+      "smollm2_token_id": 1948
+    },
+    {
+      "rank_in_split": 183,
+      "matched_index": 807,
+      "word": "film",
+      "qwen_token_id": 4531,
+      "gpt2_token_id": 2646,
+      "smollm2_token_id": 4771
+    },
+    {
+      "rank_in_split": 184,
+      "matched_index": 1526,
+      "word": "attribute",
+      "qwen_token_id": 7035,
+      "gpt2_token_id": 11688,
+      "smollm2_token_id": 10844
+    },
+    {
+      "rank_in_split": 185,
+      "matched_index": 3298,
+      "word": "temporary",
+      "qwen_token_id": 13340,
+      "gpt2_token_id": 8584,
+      "smollm2_token_id": 8849
+    },
+    {
+      "rank_in_split": 186,
+      "matched_index": 1123,
+      "word": "production",
+      "qwen_token_id": 5670,
+      "gpt2_token_id": 3227,
+      "smollm2_token_id": 2262
+    },
+    {
+      "rank_in_split": 187,
+      "matched_index": 3628,
+      "word": "Little",
+      "qwen_token_id": 14671,
+      "gpt2_token_id": 7703,
+      "smollm2_token_id": 8728
+    },
+    {
+      "rank_in_split": 188,
+      "matched_index": 1680,
+      "word": "feet",
+      "qwen_token_id": 7541,
+      "gpt2_token_id": 3625,
+      "smollm2_token_id": 3282
+    },
+    {
+      "rank_in_split": 189,
+      "matched_index": 3000,
+      "word": "dedicated",
+      "qwen_token_id": 12235,
+      "gpt2_token_id": 7256,
+      "smollm2_token_id": 5636
+    },
+    {
+      "rank_in_split": 190,
+      "matched_index": 489,
+      "word": "Trump",
+      "qwen_token_id": 3339,
+      "gpt2_token_id": 1301,
+      "smollm2_token_id": 13961
+    },
+    {
+      "rank_in_split": 191,
+      "matched_index": 2020,
+      "word": "psych",
+      "qwen_token_id": 8671,
+      "gpt2_token_id": 3795,
+      "smollm2_token_id": 2749
+    },
+    {
+      "rank_in_split": 192,
+      "matched_index": 65,
+      "word": "start",
+      "qwen_token_id": 1191,
+      "gpt2_token_id": 923,
+      "smollm2_token_id": 1120
+    },
+    {
+      "rank_in_split": 193,
+      "matched_index": 1409,
+      "word": "gives",
+      "qwen_token_id": 6696,
+      "gpt2_token_id": 3607,
+      "smollm2_token_id": 3894
+    },
+    {
+      "rank_in_split": 194,
+      "matched_index": 2199,
+      "word": "susp",
+      "qwen_token_id": 9298,
+      "gpt2_token_id": 4012,
+      "smollm2_token_id": 6532
+    },
+    {
+      "rank_in_split": 195,
+      "matched_index": 2631,
+      "word": "univers",
+      "qwen_token_id": 10919,
+      "gpt2_token_id": 5820,
+      "smollm2_token_id": 4338
+    },
+    {
+      "rank_in_split": 196,
+      "matched_index": 2569,
+      "word": "rating",
+      "qwen_token_id": 10728,
+      "gpt2_token_id": 7955,
+      "smollm2_token_id": 14404
+    },
+    {
+      "rank_in_split": 197,
+      "matched_index": 3944,
+      "word": "opposed",
+      "qwen_token_id": 16087,
+      "gpt2_token_id": 6886,
+      "smollm2_token_id": 8688
+    },
+    {
+      "rank_in_split": 198,
+      "matched_index": 220,
+      "word": "left",
+      "qwen_token_id": 2115,
+      "gpt2_token_id": 1364,
+      "smollm2_token_id": 2049
+    },
+    {
+      "rank_in_split": 199,
+      "matched_index": 899,
+      "word": "Char",
+      "qwen_token_id": 4864,
+      "gpt2_token_id": 3178,
+      "smollm2_token_id": 4291
+    },
+    {
+      "rank_in_split": 200,
+      "matched_index": 2200,
+      "word": "HTML",
+      "qwen_token_id": 9308,
+      "gpt2_token_id": 11532,
+      "smollm2_token_id": 13640
+    },
+    {
+      "rank_in_split": 201,
+      "matched_index": 2384,
+      "word": "holds",
+      "qwen_token_id": 9982,
+      "gpt2_token_id": 6622,
+      "smollm2_token_id": 6650
+    },
+    {
+      "rank_in_split": 202,
+      "matched_index": 2490,
+      "word": "Mount",
+      "qwen_token_id": 10423,
+      "gpt2_token_id": 5628,
+      "smollm2_token_id": 5509
+    },
+    {
+      "rank_in_split": 203,
+      "matched_index": 1364,
+      "word": "photo",
+      "qwen_token_id": 6548,
+      "gpt2_token_id": 4590,
+      "smollm2_token_id": 8003
+    },
+    {
+      "rank_in_split": 204,
+      "matched_index": 1053,
+      "word": "Brit",
+      "qwen_token_id": 5450,
+      "gpt2_token_id": 2490,
+      "smollm2_token_id": 2187
+    },
+    {
+      "rank_in_split": 205,
+      "matched_index": 3487,
+      "word": "Bush",
+      "qwen_token_id": 14079,
+      "gpt2_token_id": 5511,
+      "smollm2_token_id": 13363
+    },
+    {
+      "rank_in_split": 206,
+      "matched_index": 319,
+      "word": "port",
+      "qwen_token_id": 2635,
+      "gpt2_token_id": 2493,
+      "smollm2_token_id": 2399
+    },
+    {
+      "rank_in_split": 207,
+      "matched_index": 1009,
+      "word": "reading",
+      "qwen_token_id": 5290,
+      "gpt2_token_id": 3555,
+      "smollm2_token_id": 2539
+    },
+    {
+      "rank_in_split": 208,
+      "matched_index": 1201,
+      "word": "stri",
+      "qwen_token_id": 5950,
+      "gpt2_token_id": 2338,
+      "smollm2_token_id": 3474
+    },
+    {
+      "rank_in_split": 209,
+      "matched_index": 3088,
+      "word": "veter",
+      "qwen_token_id": 12569,
+      "gpt2_token_id": 5785,
+      "smollm2_token_id": 7368
+    },
+    {
+      "rank_in_split": 210,
+      "matched_index": 1211,
+      "word": "Austral",
+      "qwen_token_id": 5998,
+      "gpt2_token_id": 3138,
+      "smollm2_token_id": 3203
+    },
+    {
+      "rank_in_split": 211,
+      "matched_index": 1586,
+      "word": "fully",
+      "qwen_token_id": 7225,
+      "gpt2_token_id": 3938,
+      "smollm2_token_id": 4090
+    },
+    {
+      "rank_in_split": 212,
+      "matched_index": 2530,
+      "word": "Director",
+      "qwen_token_id": 10560,
+      "gpt2_token_id": 5890,
+      "smollm2_token_id": 9685
+    },
+    {
+      "rank_in_split": 213,
+      "matched_index": 2957,
+      "word": "relatively",
+      "qwen_token_id": 12040,
+      "gpt2_token_id": 5365,
+      "smollm2_token_id": 4543
+    },
+    {
+      "rank_in_split": 214,
+      "matched_index": 1008,
+      "word": "align",
+      "qwen_token_id": 5285,
+      "gpt2_token_id": 10548,
+      "smollm2_token_id": 5368
+    },
+    {
+      "rank_in_split": 215,
+      "matched_index": 1633,
+      "word": "Find",
+      "qwen_token_id": 7379,
+      "gpt2_token_id": 9938,
+      "smollm2_token_id": 7985
+    },
+    {
+      "rank_in_split": 216,
+      "matched_index": 3839,
+      "word": "Further",
+      "qwen_token_id": 15533,
+      "gpt2_token_id": 7735,
+      "smollm2_token_id": 4020
+    },
+    {
+      "rank_in_split": 217,
+      "matched_index": 2072,
+      "word": "toward",
+      "qwen_token_id": 8841,
+      "gpt2_token_id": 3812,
+      "smollm2_token_id": 1731
+    },
+    {
+      "rank_in_split": 218,
+      "matched_index": 3613,
+      "word": "Basic",
+      "qwen_token_id": 14625,
+      "gpt2_token_id": 14392,
+      "smollm2_token_id": 12534
+    },
+    {
+      "rank_in_split": 219,
+      "matched_index": 56,
+      "word": "list",
+      "qwen_token_id": 1140,
+      "gpt2_token_id": 1351,
+      "smollm2_token_id": 1398
+    },
+    {
+      "rank_in_split": 220,
+      "matched_index": 670,
+      "word": "frame",
+      "qwen_token_id": 4034,
+      "gpt2_token_id": 5739,
+      "smollm2_token_id": 6198
+    },
+    {
+      "rank_in_split": 221,
+      "matched_index": 3974,
+      "word": "driven",
+      "qwen_token_id": 16227,
+      "gpt2_token_id": 7986,
+      "smollm2_token_id": 8406
+    },
+    {
+      "rank_in_split": 222,
+      "matched_index": 1192,
+      "word": "recently",
+      "qwen_token_id": 5926,
+      "gpt2_token_id": 2904,
+      "smollm2_token_id": 3928
+    },
+    {
+      "rank_in_split": 223,
+      "matched_index": 1472,
+      "word": "math",
+      "qwen_token_id": 6888,
+      "gpt2_token_id": 10688,
+      "smollm2_token_id": 4119
+    },
+    {
+      "rank_in_split": 224,
+      "matched_index": 2287,
+      "word": "Once",
+      "qwen_token_id": 9646,
+      "gpt2_token_id": 4874,
+      "smollm2_token_id": 4027
+    },
+    {
+      "rank_in_split": 225,
+      "matched_index": 1056,
+      "word": "student",
+      "qwen_token_id": 5458,
+      "gpt2_token_id": 3710,
+      "smollm2_token_id": 2222
+    },
+    {
+      "rank_in_split": 226,
+      "matched_index": 308,
+      "word": "intern",
+      "qwen_token_id": 2590,
+      "gpt2_token_id": 1788,
+      "smollm2_token_id": 1755
+    },
+    {
+      "rank_in_split": 227,
+      "matched_index": 724,
+      "word": "five",
+      "qwen_token_id": 4236,
+      "gpt2_token_id": 1936,
+      "smollm2_token_id": 2531
+    },
+    {
+      "rank_in_split": 228,
+      "matched_index": 1021,
+      "word": "written",
+      "qwen_token_id": 5326,
+      "gpt2_token_id": 3194,
+      "smollm2_token_id": 2855
+    },
+    {
+      "rank_in_split": 229,
+      "matched_index": 3346,
+      "word": "soul",
+      "qwen_token_id": 13527,
+      "gpt2_token_id": 5848,
+      "smollm2_token_id": 8664
+    },
+    {
+      "rank_in_split": 230,
+      "matched_index": 3315,
+      "word": "army",
+      "qwen_token_id": 13390,
+      "gpt2_token_id": 5428,
+      "smollm2_token_id": 6237
+    },
+    {
+      "rank_in_split": 231,
+      "matched_index": 3545,
+      "word": "finger",
+      "qwen_token_id": 14317,
+      "gpt2_token_id": 7660,
+      "smollm2_token_id": 8400
+    },
+    {
+      "rank_in_split": 232,
+      "matched_index": 216,
+      "word": "Cont",
+      "qwen_token_id": 2093,
+      "gpt2_token_id": 2345,
+      "smollm2_token_id": 2558
+    },
+    {
+      "rank_in_split": 233,
+      "matched_index": 1127,
+      "word": "conv",
+      "qwen_token_id": 5686,
+      "gpt2_token_id": 3063,
+      "smollm2_token_id": 4561
+    },
+    {
+      "rank_in_split": 234,
+      "matched_index": 3771,
+      "word": "outcome",
+      "qwen_token_id": 15274,
+      "gpt2_token_id": 8055,
+      "smollm2_token_id": 7616
+    },
+    {
+      "rank_in_split": 235,
+      "matched_index": 2826,
+      "word": "handling",
+      "qwen_token_id": 11589,
+      "gpt2_token_id": 9041,
+      "smollm2_token_id": 7729
+    },
+    {
+      "rank_in_split": 236,
+      "matched_index": 1601,
+      "word": "thinking",
+      "qwen_token_id": 7274,
+      "gpt2_token_id": 3612,
+      "smollm2_token_id": 3039
+    },
+    {
+      "rank_in_split": 237,
+      "matched_index": 3159,
+      "word": "encounter",
+      "qwen_token_id": 12828,
+      "gpt2_token_id": 8791,
+      "smollm2_token_id": 7085
+    },
+    {
+      "rank_in_split": 238,
+      "matched_index": 2225,
+      "word": "beat",
+      "qwen_token_id": 9382,
+      "gpt2_token_id": 4405,
+      "smollm2_token_id": 9713
+    },
+    {
+      "rank_in_split": 239,
+      "matched_index": 3845,
+      "word": "absor",
+      "qwen_token_id": 15567,
+      "gpt2_token_id": 8256,
+      "smollm2_token_id": 8794
+    },
+    {
+      "rank_in_split": 240,
+      "matched_index": 3133,
+      "word": "domestic",
+      "qwen_token_id": 12728,
+      "gpt2_token_id": 5928,
+      "smollm2_token_id": 5747
+    },
+    {
+      "rank_in_split": 241,
+      "matched_index": 1931,
+      "word": "trip",
+      "qwen_token_id": 8411,
+      "gpt2_token_id": 5296,
+      "smollm2_token_id": 7022
+    },
+    {
+      "rank_in_split": 242,
+      "matched_index": 3347,
+      "word": "pairs",
+      "qwen_token_id": 13530,
+      "gpt2_token_id": 14729,
+      "smollm2_token_id": 9180
+    },
+    {
+      "rank_in_split": 243,
+      "matched_index": 2438,
+      "word": "Lord",
+      "qwen_token_id": 10214,
+      "gpt2_token_id": 4453,
+      "smollm2_token_id": 5151
+    },
+    {
+      "rank_in_split": 244,
+      "matched_index": 428,
+      "word": "camp",
+      "qwen_token_id": 3113,
+      "gpt2_token_id": 1413,
+      "smollm2_token_id": 3058
+    },
+    {
+      "rank_in_split": 245,
+      "matched_index": 322,
+      "word": "link",
+      "qwen_token_id": 2656,
+      "gpt2_token_id": 2792,
+      "smollm2_token_id": 2795
+    },
+    {
+      "rank_in_split": 246,
+      "matched_index": 2598,
+      "word": "retail",
+      "qwen_token_id": 10806,
+      "gpt2_token_id": 6308,
+      "smollm2_token_id": 11124
+    },
+    {
+      "rank_in_split": 247,
+      "matched_index": 1177,
+      "word": "levels",
+      "qwen_token_id": 5866,
+      "gpt2_token_id": 2974,
+      "smollm2_token_id": 1825
+    },
+    {
+      "rank_in_split": 248,
+      "matched_index": 2177,
+      "word": "clin",
+      "qwen_token_id": 9218,
+      "gpt2_token_id": 5327,
+      "smollm2_token_id": 3475
+    },
+    {
+      "rank_in_split": 249,
+      "matched_index": 2629,
+      "word": "technical",
+      "qwen_token_id": 10916,
+      "gpt2_token_id": 6276,
+      "smollm2_token_id": 5289
+    },
+    {
+      "rank_in_split": 250,
+      "matched_index": 1181,
+      "word": "released",
+      "qwen_token_id": 5880,
+      "gpt2_token_id": 2716,
+      "smollm2_token_id": 5118
+    },
+    {
+      "rank_in_split": 251,
+      "matched_index": 2154,
+      "word": "protection",
+      "qwen_token_id": 9135,
+      "gpt2_token_id": 4800,
+      "smollm2_token_id": 3542
+    },
+    {
+      "rank_in_split": 252,
+      "matched_index": 456,
+      "word": "sent",
+      "qwen_token_id": 3208,
+      "gpt2_token_id": 1908,
+      "smollm2_token_id": 2362
+    },
+    {
+      "rank_in_split": 253,
+      "matched_index": 158,
+      "word": "open",
+      "qwen_token_id": 1787,
+      "gpt2_token_id": 1280,
+      "smollm2_token_id": 1440
+    },
+    {
+      "rank_in_split": 254,
+      "matched_index": 722,
+      "word": "treat",
+      "qwen_token_id": 4228,
+      "gpt2_token_id": 2190,
+      "smollm2_token_id": 1208
+    },
+    {
+      "rank_in_split": 255,
+      "matched_index": 1006,
+      "word": "leave",
+      "qwen_token_id": 5274,
+      "gpt2_token_id": 2666,
+      "smollm2_token_id": 3934
+    },
+    {
+      "rank_in_split": 256,
+      "matched_index": 429,
+      "word": "miss",
+      "qwen_token_id": 3116,
+      "gpt2_token_id": 2051,
+      "smollm2_token_id": 3956
+    },
+    {
+      "rank_in_split": 257,
+      "matched_index": 1276,
+      "word": "directory",
+      "qwen_token_id": 6220,
+      "gpt2_token_id": 8619,
+      "smollm2_token_id": 9547
+    },
+    {
+      "rank_in_split": 258,
+      "matched_index": 251,
+      "word": "incre",
+      "qwen_token_id": 2281,
+      "gpt2_token_id": 1253,
+      "smollm2_token_id": 999
+    },
+    {
+      "rank_in_split": 259,
+      "matched_index": 211,
+      "word": "cour",
+      "qwen_token_id": 2081,
+      "gpt2_token_id": 1093,
+      "smollm2_token_id": 1263
+    },
+    {
+      "rank_in_split": 260,
+      "matched_index": 2118,
+      "word": "weekend",
+      "qwen_token_id": 9001,
+      "gpt2_token_id": 5041,
+      "smollm2_token_id": 16138
+    },
+    {
+      "rank_in_split": 261,
+      "matched_index": 2435,
+      "word": "filled",
+      "qwen_token_id": 10199,
+      "gpt2_token_id": 5901,
+      "smollm2_token_id": 4412
+    },
+    {
+      "rank_in_split": 262,
+      "matched_index": 3960,
+      "word": "trained",
+      "qwen_token_id": 16176,
+      "gpt2_token_id": 8776,
+      "smollm2_token_id": 7018
+    },
+    {
+      "rank_in_split": 263,
+      "matched_index": 1507,
+      "word": "define",
+      "qwen_token_id": 6979,
+      "gpt2_token_id": 8160,
+      "smollm2_token_id": 5879
+    },
+    {
+      "rank_in_split": 264,
+      "matched_index": 2273,
+      "word": "Management",
+      "qwen_token_id": 9551,
+      "gpt2_token_id": 8549,
+      "smollm2_token_id": 5827
+    },
+    {
+      "rank_in_split": 265,
+      "matched_index": 3709,
+      "word": "qualified",
+      "qwen_token_id": 14988,
+      "gpt2_token_id": 10617,
+      "smollm2_token_id": 11645
+    },
+    {
+      "rank_in_split": 266,
+      "matched_index": 2349,
+      "word": "George",
+      "qwen_token_id": 9857,
+      "gpt2_token_id": 4502,
+      "smollm2_token_id": 5370
+    },
+    {
+      "rank_in_split": 267,
+      "matched_index": 1905,
+      "word": "agent",
+      "qwen_token_id": 8315,
+      "gpt2_token_id": 5797,
+      "smollm2_token_id": 7997
+    },
+    {
+      "rank_in_split": 268,
+      "matched_index": 47,
+      "word": "also",
+      "qwen_token_id": 1083,
+      "gpt2_token_id": 635,
+      "smollm2_token_id": 597
+    },
+    {
+      "rank_in_split": 269,
+      "matched_index": 1622,
+      "word": "master",
+      "qwen_token_id": 7341,
+      "gpt2_token_id": 4958,
+      "smollm2_token_id": 4163
+    },
+    {
+      "rank_in_split": 270,
+      "matched_index": 3087,
+      "word": "Medic",
+      "qwen_token_id": 12566,
+      "gpt2_token_id": 5786,
+      "smollm2_token_id": 4685
+    },
+    {
+      "rank_in_split": 271,
+      "matched_index": 1816,
+      "word": "Internet",
+      "qwen_token_id": 8031,
+      "gpt2_token_id": 4455,
+      "smollm2_token_id": 5093
+    },
+    {
+      "rank_in_split": 272,
+      "matched_index": 3425,
+      "word": "Memory",
+      "qwen_token_id": 13850,
+      "gpt2_token_id": 14059,
+      "smollm2_token_id": 16128
+    },
+    {
+      "rank_in_split": 273,
+      "matched_index": 2687,
+      "word": "Collection",
+      "qwen_token_id": 11101,
+      "gpt2_token_id": 12251,
+      "smollm2_token_id": 13976
+    },
+    {
+      "rank_in_split": 274,
+      "matched_index": 734,
+      "word": "land",
+      "qwen_token_id": 4268,
+      "gpt2_token_id": 1956,
+      "smollm2_token_id": 1666
+    },
+    {
+      "rank_in_split": 275,
+      "matched_index": 3738,
+      "word": "Joseph",
+      "qwen_token_id": 15115,
+      "gpt2_token_id": 7212,
+      "smollm2_token_id": 7509
+    },
+    {
+      "rank_in_split": 276,
+      "matched_index": 439,
+      "word": "specific",
+      "qwen_token_id": 3151,
+      "gpt2_token_id": 2176,
+      "smollm2_token_id": 1678
+    },
+    {
+      "rank_in_split": 277,
+      "matched_index": 3358,
+      "word": "equivalent",
+      "qwen_token_id": 13578,
+      "gpt2_token_id": 7548,
+      "smollm2_token_id": 7492
+    },
+    {
+      "rank_in_split": 278,
+      "matched_index": 134,
+      "word": "good",
+      "qwen_token_id": 1661,
+      "gpt2_token_id": 922,
+      "smollm2_token_id": 1123
+    },
+    {
+      "rank_in_split": 279,
+      "matched_index": 1600,
+      "word": "definition",
+      "qwen_token_id": 7271,
+      "gpt2_token_id": 6770,
+      "smollm2_token_id": 5278
+    },
+    {
+      "rank_in_split": 280,
+      "matched_index": 1598,
+      "word": "improve",
+      "qwen_token_id": 7269,
+      "gpt2_token_id": 2987,
+      "smollm2_token_id": 1947
+    },
+    {
+      "rank_in_split": 281,
+      "matched_index": 3718,
+      "word": "searching",
+      "qwen_token_id": 15039,
+      "gpt2_token_id": 10342,
+      "smollm2_token_id": 10622
+    },
+    {
+      "rank_in_split": 282,
+      "matched_index": 2247,
+      "word": "opinion",
+      "qwen_token_id": 9459,
+      "gpt2_token_id": 4459,
+      "smollm2_token_id": 6022
+    },
+    {
+      "rank_in_split": 283,
+      "matched_index": 879,
+      "word": "graph",
+      "qwen_token_id": 4771,
+      "gpt2_token_id": 4823,
+      "smollm2_token_id": 3670
+    },
+    {
+      "rank_in_split": 284,
+      "matched_index": 340,
+      "word": "says",
+      "qwen_token_id": 2727,
+      "gpt2_token_id": 1139,
+      "smollm2_token_id": 1921
+    },
+    {
+      "rank_in_split": 285,
+      "matched_index": 2799,
+      "word": "repeated",
+      "qwen_token_id": 11504,
+      "gpt2_token_id": 5100,
+      "smollm2_token_id": 6514
+    },
+    {
+      "rank_in_split": 286,
+      "matched_index": 3728,
+      "word": "Hospital",
+      "qwen_token_id": 15079,
+      "gpt2_token_id": 9256,
+      "smollm2_token_id": 9597
+    },
+    {
+      "rank_in_split": 287,
+      "matched_index": 1063,
+      "word": "approach",
+      "qwen_token_id": 5486,
+      "gpt2_token_id": 3164,
+      "smollm2_token_id": 2424
+    },
+    {
+      "rank_in_split": 288,
+      "matched_index": 2939,
+      "word": "relax",
+      "qwen_token_id": 11967,
+      "gpt2_token_id": 8960,
+      "smollm2_token_id": 6081
+    },
+    {
+      "rank_in_split": 289,
+      "matched_index": 1767,
+      "word": "Build",
+      "qwen_token_id": 7854,
+      "gpt2_token_id": 10934,
+      "smollm2_token_id": 12613
+    },
+    {
+      "rank_in_split": 290,
+      "matched_index": 3931,
+      "word": "rose",
+      "qwen_token_id": 16009,
+      "gpt2_token_id": 8278,
+      "smollm2_token_id": 8739
+    },
+    {
+      "rank_in_split": 291,
+      "matched_index": 8,
+      "word": "self",
+      "qwen_token_id": 656,
+      "gpt2_token_id": 2116,
+      "smollm2_token_id": 639
+    },
+    {
+      "rank_in_split": 292,
+      "matched_index": 3731,
+      "word": "immigration",
+      "qwen_token_id": 15093,
+      "gpt2_token_id": 6272,
+      "smollm2_token_id": 10991
+    },
+    {
+      "rank_in_split": 293,
+      "matched_index": 3484,
+      "word": "controlled",
+      "qwen_token_id": 14071,
+      "gpt2_token_id": 6856,
+      "smollm2_token_id": 5918
+    },
+    {
+      "rank_in_split": 294,
+      "matched_index": 3804,
+      "word": "watched",
+      "qwen_token_id": 15384,
+      "gpt2_token_id": 7342,
+      "smollm2_token_id": 12635
+    },
+    {
+      "rank_in_split": 295,
+      "matched_index": 467,
+      "word": "least",
+      "qwen_token_id": 3245,
+      "gpt2_token_id": 1551,
+      "smollm2_token_id": 2124
+    },
+    {
+      "rank_in_split": 296,
+      "matched_index": 2299,
+      "word": "creation",
+      "qwen_token_id": 9688,
+      "gpt2_token_id": 6282,
+      "smollm2_token_id": 4599
+    },
+    {
+      "rank_in_split": 297,
+      "matched_index": 3652,
+      "word": "interior",
+      "qwen_token_id": 14791,
+      "gpt2_token_id": 11087,
+      "smollm2_token_id": 9844
+    },
+    {
+      "rank_in_split": 298,
+      "matched_index": 2019,
+      "word": "protest",
+      "qwen_token_id": 8665,
+      "gpt2_token_id": 5402,
+      "smollm2_token_id": 13307
+    },
+    {
+      "rank_in_split": 299,
+      "matched_index": 2851,
+      "word": "claimed",
+      "qwen_token_id": 11660,
+      "gpt2_token_id": 4752,
+      "smollm2_token_id": 8571
+    },
+    {
+      "rank_in_split": 300,
+      "matched_index": 1624,
+      "word": "celebr",
+      "qwen_token_id": 7345,
+      "gpt2_token_id": 4681,
+      "smollm2_token_id": 4010
+    },
+    {
+      "rank_in_split": 301,
+      "matched_index": 2380,
+      "word": "About",
+      "qwen_token_id": 9975,
+      "gpt2_token_id": 7994,
+      "smollm2_token_id": 6810
+    },
+    {
+      "rank_in_split": 302,
+      "matched_index": 3512,
+      "word": "packages",
+      "qwen_token_id": 14185,
+      "gpt2_token_id": 10392,
+      "smollm2_token_id": 12902
+    },
+    {
+      "rank_in_split": 303,
+      "matched_index": 1964,
+      "word": "dress",
+      "qwen_token_id": 8511,
+      "gpt2_token_id": 6576,
+      "smollm2_token_id": 10272
+    },
+    {
+      "rank_in_split": 304,
+      "matched_index": 2076,
+      "word": "trail",
+      "qwen_token_id": 8849,
+      "gpt2_token_id": 8025,
+      "smollm2_token_id": 11231
+    },
+    {
+      "rank_in_split": 305,
+      "matched_index": 2863,
+      "word": "carried",
+      "qwen_token_id": 11691,
+      "gpt2_token_id": 5281,
+      "smollm2_token_id": 4891
+    },
+    {
+      "rank_in_split": 306,
+      "matched_index": 578,
+      "word": "fail",
+      "qwen_token_id": 3690,
+      "gpt2_token_id": 2038,
+      "smollm2_token_id": 2319
+    },
+    {
+      "rank_in_split": 307,
+      "matched_index": 1202,
+      "word": "directly",
+      "qwen_token_id": 5961,
+      "gpt2_token_id": 3264,
+      "smollm2_token_id": 3319
+    },
+    {
+      "rank_in_split": 308,
+      "matched_index": 2759,
+      "word": "profit",
+      "qwen_token_id": 11372,
+      "gpt2_token_id": 7630,
+      "smollm2_token_id": 8543
+    },
+    {
+      "rank_in_split": 309,
+      "matched_index": 3150,
+      "word": "imagine",
+      "qwen_token_id": 12793,
+      "gpt2_token_id": 5967,
+      "smollm2_token_id": 4219
+    },
+    {
+      "rank_in_split": 310,
+      "matched_index": 3646,
+      "word": "increasingly",
+      "qwen_token_id": 14756,
+      "gpt2_token_id": 6481,
+      "smollm2_token_id": 4634
+    },
+    {
+      "rank_in_split": 311,
+      "matched_index": 2673,
+      "word": "feedback",
+      "qwen_token_id": 11055,
+      "gpt2_token_id": 7538,
+      "smollm2_token_id": 5850
+    },
+    {
+      "rank_in_split": 312,
+      "matched_index": 856,
+      "word": "conditions",
+      "qwen_token_id": 4682,
+      "gpt2_token_id": 3403,
+      "smollm2_token_id": 1920
+    },
+    {
+      "rank_in_split": 313,
+      "matched_index": 3981,
+      "word": "Given",
+      "qwen_token_id": 16246,
+      "gpt2_token_id": 11259,
+      "smollm2_token_id": 10887
+    },
+    {
+      "rank_in_split": 314,
+      "matched_index": 1711,
+      "word": "straight",
+      "qwen_token_id": 7678,
+      "gpt2_token_id": 3892,
+      "smollm2_token_id": 5173
+    },
+    {
+      "rank_in_split": 315,
+      "matched_index": 1780,
+      "word": "failure",
+      "qwen_token_id": 7901,
+      "gpt2_token_id": 5287,
+      "smollm2_token_id": 4997
+    },
+    {
+      "rank_in_split": 316,
+      "matched_index": 2,
+      "word": "with",
+      "qwen_token_id": 448,
+      "gpt2_token_id": 351,
+      "smollm2_token_id": 351
+    },
+    {
+      "rank_in_split": 317,
+      "matched_index": 2546,
+      "word": "audience",
+      "qwen_token_id": 10650,
+      "gpt2_token_id": 5386,
+      "smollm2_token_id": 5936
+    },
+    {
+      "rank_in_split": 318,
+      "matched_index": 2267,
+      "word": "innov",
+      "qwen_token_id": 9529,
+      "gpt2_token_id": 6237,
+      "smollm2_token_id": 2992
+    },
+    {
+      "rank_in_split": 319,
+      "matched_index": 311,
+      "word": "height",
+      "qwen_token_id": 2608,
+      "gpt2_token_id": 6001,
+      "smollm2_token_id": 4614
+    },
+    {
+      "rank_in_split": 320,
+      "matched_index": 3152,
+      "word": "division",
+      "qwen_token_id": 12804,
+      "gpt2_token_id": 7297,
+      "smollm2_token_id": 7573
+    },
+    {
+      "rank_in_split": 321,
+      "matched_index": 1060,
+      "word": "container",
+      "qwen_token_id": 5476,
+      "gpt2_token_id": 9290,
+      "smollm2_token_id": 7934
+    },
+    {
+      "rank_in_split": 322,
+      "matched_index": 2869,
+      "word": "housing",
+      "qwen_token_id": 11721,
+      "gpt2_token_id": 5627,
+      "smollm2_token_id": 6861
+    },
+    {
+      "rank_in_split": 323,
+      "matched_index": 1152,
+      "word": "goes",
+      "qwen_token_id": 5780,
+      "gpt2_token_id": 2925,
+      "smollm2_token_id": 3935
+    },
+    {
+      "rank_in_split": 324,
+      "matched_index": 266,
+      "word": "They",
+      "qwen_token_id": 2379,
+      "gpt2_token_id": 1119,
+      "smollm2_token_id": 1069
+    },
+    {
+      "rank_in_split": 325,
+      "matched_index": 2332,
+      "word": "Mont",
+      "qwen_token_id": 9795,
+      "gpt2_token_id": 5575,
+      "smollm2_token_id": 6483
+    },
+    {
+      "rank_in_split": 326,
+      "matched_index": 976,
+      "word": "America",
+      "qwen_token_id": 5159,
+      "gpt2_token_id": 2253,
+      "smollm2_token_id": 2493
+    },
+    {
+      "rank_in_split": 327,
+      "matched_index": 3588,
+      "word": "fails",
+      "qwen_token_id": 14525,
+      "gpt2_token_id": 10143,
+      "smollm2_token_id": 12512
+    },
+    {
+      "rank_in_split": 328,
+      "matched_index": 652,
+      "word": "token",
+      "qwen_token_id": 3950,
+      "gpt2_token_id": 11241,
+      "smollm2_token_id": 9624
+    },
+    {
+      "rank_in_split": 329,
+      "matched_index": 3903,
+      "word": "opens",
+      "qwen_token_id": 15885,
+      "gpt2_token_id": 9808,
+      "smollm2_token_id": 10573
+    },
+    {
+      "rank_in_split": 330,
+      "matched_index": 3499,
+      "word": "aircraft",
+      "qwen_token_id": 14135,
+      "gpt2_token_id": 6215,
+      "smollm2_token_id": 6995
+    },
+    {
+      "rank_in_split": 331,
+      "matched_index": 900,
+      "word": "prior",
+      "qwen_token_id": 4867,
+      "gpt2_token_id": 3161,
+      "smollm2_token_id": 3276
+    },
+    {
+      "rank_in_split": 332,
+      "matched_index": 2498,
+      "word": "incident",
+      "qwen_token_id": 10455,
+      "gpt2_token_id": 4519,
+      "smollm2_token_id": 9208
+    },
+    {
+      "rank_in_split": 333,
+      "matched_index": 3412,
+      "word": "fruit",
+      "qwen_token_id": 13779,
+      "gpt2_token_id": 8234,
+      "smollm2_token_id": 4354
+    },
+    {
+      "rank_in_split": 334,
+      "matched_index": 1113,
+      "word": "couple",
+      "qwen_token_id": 5625,
+      "gpt2_token_id": 3155,
+      "smollm2_token_id": 6075
+    },
+    {
+      "rank_in_split": 335,
+      "matched_index": 3963,
+      "word": "swim",
+      "qwen_token_id": 16191,
+      "gpt2_token_id": 9422,
+      "smollm2_token_id": 7234
+    },
+    {
+      "rank_in_split": 336,
+      "matched_index": 1919,
+      "word": "Russia",
+      "qwen_token_id": 8359,
+      "gpt2_token_id": 3284,
+      "smollm2_token_id": 6054
+    },
+    {
+      "rank_in_split": 337,
+      "matched_index": 3675,
+      "word": "Egypt",
+      "qwen_token_id": 14867,
+      "gpt2_token_id": 6365,
+      "smollm2_token_id": 4754
+    },
+    {
+      "rank_in_split": 338,
+      "matched_index": 3319,
+      "word": "maintenance",
+      "qwen_token_id": 13404,
+      "gpt2_token_id": 9262,
+      "smollm2_token_id": 6170
+    },
+    {
+      "rank_in_split": 339,
+      "matched_index": 917,
+      "word": "fast",
+      "qwen_token_id": 4937,
+      "gpt2_token_id": 3049,
+      "smollm2_token_id": 3538
+    },
+    {
+      "rank_in_split": 340,
+      "matched_index": 3201,
+      "word": "consistent",
+      "qwen_token_id": 12966,
+      "gpt2_token_id": 6414,
+      "smollm2_token_id": 5707
+    },
+    {
+      "rank_in_split": 341,
+      "matched_index": 3378,
+      "word": "pipe",
+      "qwen_token_id": 13647,
+      "gpt2_token_id": 12656,
+      "smollm2_token_id": 11153
+    },
+    {
+      "rank_in_split": 342,
+      "matched_index": 3,
+      "word": "return",
+      "qwen_token_id": 470,
+      "gpt2_token_id": 1441,
+      "smollm2_token_id": 1003
+    },
+    {
+      "rank_in_split": 343,
+      "matched_index": 1222,
+      "word": "neighb",
+      "qwen_token_id": 6024,
+      "gpt2_token_id": 9882,
+      "smollm2_token_id": 5791
+    },
+    {
+      "rank_in_split": 344,
+      "matched_index": 848,
+      "word": "Image",
+      "qwen_token_id": 4654,
+      "gpt2_token_id": 7412,
+      "smollm2_token_id": 9979
+    },
+    {
+      "rank_in_split": 345,
+      "matched_index": 329,
+      "word": "always",
+      "qwen_token_id": 2677,
+      "gpt2_token_id": 1464,
+      "smollm2_token_id": 1811
+    },
+    {
+      "rank_in_split": 346,
+      "matched_index": 135,
+      "word": "using",
+      "qwen_token_id": 1667,
+      "gpt2_token_id": 1262,
+      "smollm2_token_id": 1015
+    },
+    {
+      "rank_in_split": 347,
+      "matched_index": 2227,
+      "word": "cancer",
+      "qwen_token_id": 9387,
+      "gpt2_token_id": 4890,
+      "smollm2_token_id": 2173
+    },
+    {
+      "rank_in_split": 348,
+      "matched_index": 919,
+      "word": "political",
+      "qwen_token_id": 4948,
+      "gpt2_token_id": 1964,
+      "smollm2_token_id": 2356
+    },
+    {
+      "rank_in_split": 349,
+      "matched_index": 767,
+      "word": "Mark",
+      "qwen_token_id": 4389,
+      "gpt2_token_id": 2940,
+      "smollm2_token_id": 5068
+    },
+    {
+      "rank_in_split": 350,
+      "matched_index": 388,
+      "word": "able",
+      "qwen_token_id": 2952,
+      "gpt2_token_id": 1498,
+      "smollm2_token_id": 1730
+    },
+    {
+      "rank_in_split": 351,
+      "matched_index": 2236,
+      "word": "truly",
+      "qwen_token_id": 9428,
+      "gpt2_token_id": 4988,
+      "smollm2_token_id": 5416
+    },
+    {
+      "rank_in_split": 352,
+      "matched_index": 3882,
+      "word": "certificate",
+      "qwen_token_id": 15748,
+      "gpt2_token_id": 10703,
+      "smollm2_token_id": 14418
+    },
+    {
+      "rank_in_split": 353,
+      "matched_index": 3527,
+      "word": "secondary",
+      "qwen_token_id": 14246,
+      "gpt2_token_id": 9233,
+      "smollm2_token_id": 6442
+    },
+    {
+      "rank_in_split": 354,
+      "matched_index": 2274,
+      "word": "established",
+      "qwen_token_id": 9555,
+      "gpt2_token_id": 4920,
+      "smollm2_token_id": 3251
+    },
+    {
+      "rank_in_split": 355,
+      "matched_index": 646,
+      "word": "fire",
+      "qwen_token_id": 3940,
+      "gpt2_token_id": 2046,
+      "smollm2_token_id": 2892
+    },
+    {
+      "rank_in_split": 356,
+      "matched_index": 769,
+      "word": "More",
+      "qwen_token_id": 4398,
+      "gpt2_token_id": 3125,
+      "smollm2_token_id": 2783
+    },
+    {
+      "rank_in_split": 357,
+      "matched_index": 3690,
+      "word": "inches",
+      "qwen_token_id": 14924,
+      "gpt2_token_id": 8331,
+      "smollm2_token_id": 6439
+    },
+    {
+      "rank_in_split": 358,
+      "matched_index": 2818,
+      "word": "manner",
+      "qwen_token_id": 11566,
+      "gpt2_token_id": 5642,
+      "smollm2_token_id": 5710
+    },
+    {
+      "rank_in_split": 359,
+      "matched_index": 339,
+      "word": "invest",
+      "qwen_token_id": 2725,
+      "gpt2_token_id": 1325,
+      "smollm2_token_id": 1748
+    },
+    {
+      "rank_in_split": 360,
+      "matched_index": 3187,
+      "word": "resc",
+      "qwen_token_id": 12912,
+      "gpt2_token_id": 6811,
+      "smollm2_token_id": 9777
+    },
+    {
+      "rank_in_split": 361,
+      "matched_index": 2479,
+      "word": "proceed",
+      "qwen_token_id": 10354,
+      "gpt2_token_id": 5120,
+      "smollm2_token_id": 7219
+    },
+    {
+      "rank_in_split": 362,
+      "matched_index": 1029,
+      "word": "iter",
+      "qwen_token_id": 5367,
+      "gpt2_token_id": 11629,
+      "smollm2_token_id": 11644
+    },
+    {
+      "rank_in_split": 363,
+      "matched_index": 3225,
+      "word": "Valley",
+      "qwen_token_id": 13046,
+      "gpt2_token_id": 6916,
+      "smollm2_token_id": 7933
+    },
+    {
+      "rank_in_split": 364,
+      "matched_index": 905,
+      "word": "outside",
+      "qwen_token_id": 4889,
+      "gpt2_token_id": 2354,
+      "smollm2_token_id": 2856
+    },
+    {
+      "rank_in_split": 365,
+      "matched_index": 967,
+      "word": "High",
+      "qwen_token_id": 5124,
+      "gpt2_token_id": 3334,
+      "smollm2_token_id": 4264
+    },
+    {
+      "rank_in_split": 366,
+      "matched_index": 2242,
+      "word": "furn",
+      "qwen_token_id": 9439,
+      "gpt2_token_id": 8926,
+      "smollm2_token_id": 7708
+    },
+    {
+      "rank_in_split": 367,
+      "matched_index": 3370,
+      "word": "excess",
+      "qwen_token_id": 13623,
+      "gpt2_token_id": 6992,
+      "smollm2_token_id": 4328
+    },
+    {
+      "rank_in_split": 368,
+      "matched_index": 3576,
+      "word": "operate",
+      "qwen_token_id": 14476,
+      "gpt2_token_id": 8076,
+      "smollm2_token_id": 7236
+    },
+    {
+      "rank_in_split": 369,
+      "matched_index": 3460,
+      "word": "ingredients",
+      "qwen_token_id": 13966,
+      "gpt2_token_id": 9391,
+      "smollm2_token_id": 5749
+    },
+    {
+      "rank_in_split": 370,
+      "matched_index": 81,
+      "word": "comp",
+      "qwen_token_id": 1367,
+      "gpt2_token_id": 552,
+      "smollm2_token_id": 503
+    },
+    {
+      "rank_in_split": 371,
+      "matched_index": 1461,
+      "word": "successful",
+      "qwen_token_id": 6849,
+      "gpt2_token_id": 4388,
+      "smollm2_token_id": 3424
+    },
+    {
+      "rank_in_split": 372,
+      "matched_index": 3099,
+      "word": "supporting",
+      "qwen_token_id": 12613,
+      "gpt2_token_id": 6493,
+      "smollm2_token_id": 5682
+    },
+    {
+      "rank_in_split": 373,
+      "matched_index": 358,
+      "word": "clear",
+      "qwen_token_id": 2797,
+      "gpt2_token_id": 1598,
+      "smollm2_token_id": 2437
+    },
+    {
+      "rank_in_split": 374,
+      "matched_index": 3969,
+      "word": "Resources",
+      "qwen_token_id": 16209,
+      "gpt2_token_id": 13864,
+      "smollm2_token_id": 8554
+    },
+    {
+      "rank_in_split": 375,
+      "matched_index": 546,
+      "word": "Free",
+      "qwen_token_id": 3574,
+      "gpt2_token_id": 3232,
+      "smollm2_token_id": 7664
+    },
+    {
+      "rank_in_split": 376,
+      "matched_index": 3691,
+      "word": "Charles",
+      "qwen_token_id": 14927,
+      "gpt2_token_id": 7516,
+      "smollm2_token_id": 6660
+    },
+    {
+      "rank_in_split": 377,
+      "matched_index": 1643,
+      "word": "cart",
+      "qwen_token_id": 7406,
+      "gpt2_token_id": 6383,
+      "smollm2_token_id": 6657
+    },
+    {
+      "rank_in_split": 378,
+      "matched_index": 1708,
+      "word": "Stud",
+      "qwen_token_id": 7659,
+      "gpt2_token_id": 3604,
+      "smollm2_token_id": 2368
+    },
+    {
+      "rank_in_split": 379,
+      "matched_index": 1845,
+      "word": "insurance",
+      "qwen_token_id": 8113,
+      "gpt2_token_id": 5096,
+      "smollm2_token_id": 6697
+    },
+    {
+      "rank_in_split": 380,
+      "matched_index": 254,
+      "word": "coun",
+      "qwen_token_id": 2294,
+      "gpt2_token_id": 2289,
+      "smollm2_token_id": 6885
+    },
+    {
+      "rank_in_split": 381,
+      "matched_index": 606,
+      "word": "pack",
+      "qwen_token_id": 3769,
+      "gpt2_token_id": 2353,
+      "smollm2_token_id": 3123
+    },
+    {
+      "rank_in_split": 382,
+      "matched_index": 741,
+      "word": "empty",
+      "qwen_token_id": 4287,
+      "gpt2_token_id": 6565,
+      "smollm2_token_id": 7964
+    },
+    {
+      "rank_in_split": 383,
+      "matched_index": 527,
+      "word": "services",
+      "qwen_token_id": 3516,
+      "gpt2_token_id": 2594,
+      "smollm2_token_id": 2465
+    },
+    {
+      "rank_in_split": 384,
+      "matched_index": 312,
+      "word": "small",
+      "qwen_token_id": 2613,
+      "gpt2_token_id": 1402,
+      "smollm2_token_id": 1165
+    },
+    {
+      "rank_in_split": 385,
+      "matched_index": 1880,
+      "word": "society",
+      "qwen_token_id": 8232,
+      "gpt2_token_id": 3592,
+      "smollm2_token_id": 2374
+    },
+    {
+      "rank_in_split": 386,
+      "matched_index": 111,
+      "word": "event",
+      "qwen_token_id": 1538,
+      "gpt2_token_id": 1785,
+      "smollm2_token_id": 2121
+    },
+    {
+      "rank_in_split": 387,
+      "matched_index": 1117,
+      "word": "includes",
+      "qwen_token_id": 5646,
+      "gpt2_token_id": 3407,
+      "smollm2_token_id": 2978
+    },
+    {
+      "rank_in_split": 388,
+      "matched_index": 323,
+      "word": "User",
+      "qwen_token_id": 2657,
+      "gpt2_token_id": 11787,
+      "smollm2_token_id": 11122
+    },
+    {
+      "rank_in_split": 389,
+      "matched_index": 3474,
+      "word": "sick",
+      "qwen_token_id": 14036,
+      "gpt2_token_id": 6639,
+      "smollm2_token_id": 6217
+    },
+    {
+      "rank_in_split": 390,
+      "matched_index": 3286,
+      "word": "checking",
+      "qwen_token_id": 13295,
+      "gpt2_token_id": 10627,
+      "smollm2_token_id": 11160
+    },
+    {
+      "rank_in_split": 391,
+      "matched_index": 2234,
+      "word": "species",
+      "qwen_token_id": 9419,
+      "gpt2_token_id": 4693,
+      "smollm2_token_id": 1772
+    },
+    {
+      "rank_in_split": 392,
+      "matched_index": 2146,
+      "word": "seeing",
+      "qwen_token_id": 9120,
+      "gpt2_token_id": 4379,
+      "smollm2_token_id": 6268
+    },
+    {
+      "rank_in_split": 393,
+      "matched_index": 1502,
+      "word": "physical",
+      "qwen_token_id": 6961,
+      "gpt2_token_id": 3518,
+      "smollm2_token_id": 2099
+    },
+    {
+      "rank_in_split": 394,
+      "matched_index": 2877,
+      "word": "victim",
+      "qwen_token_id": 11734,
+      "gpt2_token_id": 3117,
+      "smollm2_token_id": 5232
+    },
+    {
+      "rank_in_split": 395,
+      "matched_index": 1371,
+      "word": "parents",
+      "qwen_token_id": 6562,
+      "gpt2_token_id": 3397,
+      "smollm2_token_id": 2652
+    },
+    {
+      "rank_in_split": 396,
+      "matched_index": 2159,
+      "word": "smaller",
+      "qwen_token_id": 9155,
+      "gpt2_token_id": 4833,
+      "smollm2_token_id": 3764
+    },
+    {
+      "rank_in_split": 397,
+      "matched_index": 3927,
+      "word": "licensed",
+      "qwen_token_id": 16000,
+      "gpt2_token_id": 11971,
+      "smollm2_token_id": 13593
+    },
+    {
+      "rank_in_split": 398,
+      "matched_index": 3801,
+      "word": "Kenn",
+      "qwen_token_id": 15378,
+      "gpt2_token_id": 7158,
+      "smollm2_token_id": 10787
+    },
+    {
+      "rank_in_split": 399,
+      "matched_index": 2786,
+      "word": "vehicles",
+      "qwen_token_id": 11474,
+      "gpt2_token_id": 5672,
+      "smollm2_token_id": 6110
+    }
+  ]
+}

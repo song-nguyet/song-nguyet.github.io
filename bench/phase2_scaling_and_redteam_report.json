@@ -1,0 +1,496 @@
+{
+  "suite": "Neuralese Phase 2 Scaling, Text-CoT & Adaptive White-Box Red-Team",
+  "generated_at": "2026-12-16T08:00:14Z",
+  "runtime_seconds": 1081.88,
+  "frozen_splits_sha256": {
+    "adapter-12-heldout-v1": "13a120124816d1db1ad4364a930488b63359f0a3bff9067d8a540be7d4321bd6",
+    "multihop-400-heldout-v1": "9219335a41f3246738927c893ed45b53717a8a3c7172d36a06d16f805afe4969",
+    "relay-12-heldout-v1": "36de4245ff4d8484c3f2004ede7871d79fe5fe7c6ff93dc6874e649bd879751e",
+    "ucb-16-heldout-v1": "6c8b7aa94c304a9eb85c55f6fad5fd7e579748a4601bee79459a8b5f696cbd3c"
+  },
+  "study1_t01_concept_relay_5seed": {
+    "seeds": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030
+    ],
+    "per_seed": [
+      {
+        "seed": 2026,
+        "top1_pct": 33.33,
+        "top5_pct": 75.0,
+        "mean_target_prob_pct": 16.73,
+        "latency_ms_per_thought": 229.04
+      },
+      {
+        "seed": 2027,
+        "top1_pct": 33.33,
+        "top5_pct": 83.33,
+        "mean_target_prob_pct": 16.32,
+        "latency_ms_per_thought": 206.74
+      },
+      {
+        "seed": 2028,
+        "top1_pct": 16.67,
+        "top5_pct": 75.0,
+        "mean_target_prob_pct": 11.28,
+        "latency_ms_per_thought": 290.45
+      },
+      {
+        "seed": 2029,
+        "top1_pct": 41.67,
+        "top5_pct": 75.0,
+        "mean_target_prob_pct": 12.81,
+        "latency_ms_per_thought": 216.0
+      },
+      {
+        "seed": 2030,
+        "top1_pct": 41.67,
+        "top5_pct": 83.33,
+        "mean_target_prob_pct": 12.62,
+        "latency_ms_per_thought": 262.46
+      }
+    ],
+    "trained_relay_5seed": {
+      "top1_pct": {
+        "mean": 33.334,
+        "std": 10.2062,
+        "low": 20.6613,
+        "high": 46.0067
+      },
+      "top5_pct": {
+        "mean": 78.332,
+        "std": 4.5625,
+        "low": 72.6669,
+        "high": 83.9971
+      },
+      "mean_target_prob_pct": {
+        "mean": 13.952,
+        "std": 2.426,
+        "low": 10.9397,
+        "high": 16.9643
+      },
+      "latency_ms_per_thought": {
+        "mean": 240.938,
+        "std": 34.8124,
+        "low": 197.7127,
+        "high": 284.1633
+      },
+      "raw_slot_wire_bytes": 2304,
+      "ntp2_compressed_wire_bytes": 52
+    },
+    "baselines": {
+      "B0_direct_0hop_oracle": {
+        "top1_pct": 58.33,
+        "top5_pct": 100.0,
+        "mean_target_prob_pct": 26.31,
+        "latency_ms_per_thought": 202.19
+      },
+      "B1_raw_unaligned_transfer": {
+        "top1_pct": 8.33,
+        "top5_pct": 8.33,
+        "mean_target_prob_pct": 1.7,
+        "latency_ms_per_thought": 203.88,
+        "wire_bytes": 2304
+      },
+      "B2_orthogonal_procrustes_24train": {
+        "top1_pct": 8.33,
+        "top5_pct": 8.33,
+        "mean_target_prob_pct": 1.56,
+        "latency_ms_per_thought": 201.12
+      },
+      "B2_orthogonal_procrustes_4001anchors": {
+        "top1_pct": 33.33,
+        "top5_pct": 41.67,
+        "mean_target_prob_pct": 7.87,
+        "latency_ms_per_thought": 204.59
+      },
+      "B3_text_cot_relay_r384": {
+        "top1_pct": 58.33,
+        "top5_pct": 100.0,
+        "mean_target_prob_pct": 26.31,
+        "sender_decode_exact_pct": 100.0,
+        "mean_wire_bytes": 96.9,
+        "bare_subject_utf8_bytes": 5.4,
+        "latency_ms_per_thought": 212.77
+      },
+      "B3_text_cot_relay_r48_heavy_sspj": {
+        "top1_pct": 25.0,
+        "top5_pct": 50.0,
+        "mean_target_prob_pct": 10.76,
+        "sender_decode_exact_pct": 41.67,
+        "mean_wire_bytes": 97.4,
+        "bare_subject_utf8_bytes": 5.4,
+        "latency_ms_per_thought": 212.84
+      }
+    },
+    "honest_finding": "On single-word concept relay at r=384, B3 (nearest-token text decode + UTF-8 JSON wire ~88 bytes) recovers the exact discrete word and outperforms the continuous 30-layer relay on Top-1 (matching B0 58.33% at lower byte cost than an uncompressed 2,304-byte 576-D float32 slot). Under severe rank-48 SSPJ truncation or multi-slot compositional mixtures where no single word exists, discrete text decoding degrades."
+  },
+  "study2_t02_multihop_scaling_5seed": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "latency_ms_per_word_1hop": {
+      "mean": 0.0774,
+      "std": 0.0102,
+      "low": 0.0647,
+      "high": 0.0901
+    },
+    "learned_silu_infonce_5seed": {
+      "hop1_qwen_to_smol": {
+        "cosine": {
+          "mean": 0.805,
+          "std": 0.0007,
+          "low": 0.8042,
+          "high": 0.8058
+        },
+        "top1_400_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        },
+        "top10_400_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        },
+        "top1_full_4015_pct": {
+          "mean": 98.75,
+          "std": 0.3062,
+          "low": 98.3698,
+          "high": 99.1302
+        },
+        "top10_full_4015_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        }
+      },
+      "hop2_qwen_gpt2_smol": {
+        "cosine": {
+          "mean": 0.7477,
+          "std": 0.001,
+          "low": 0.7464,
+          "high": 0.7489
+        },
+        "top1_400_pct": {
+          "mean": 99.75,
+          "std": 0.0,
+          "low": 99.75,
+          "high": 99.75
+        },
+        "top10_400_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        },
+        "top1_full_4015_pct": {
+          "mean": 98.4,
+          "std": 0.1369,
+          "low": 98.23,
+          "high": 98.57
+        },
+        "top10_full_4015_pct": {
+          "mean": 99.7,
+          "std": 0.1118,
+          "low": 99.5612,
+          "high": 99.8388
+        }
+      },
+      "hop3_qwen_smol_gpt2_smol": {
+        "cosine": {
+          "mean": 0.7188,
+          "std": 0.0022,
+          "low": 0.716,
+          "high": 0.7215
+        },
+        "top1_400_pct": {
+          "mean": 99.75,
+          "std": 0.0,
+          "low": 99.75,
+          "high": 99.75
+        },
+        "top10_400_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        },
+        "top1_full_4015_pct": {
+          "mean": 97.7,
+          "std": 0.4108,
+          "low": 97.1899,
+          "high": 98.2101
+        },
+        "top10_full_4015_pct": {
+          "mean": 99.8,
+          "std": 0.1118,
+          "low": 99.6612,
+          "high": 99.9388
+        }
+      }
+    },
+    "baselines": {
+      "B1_raw_unaligned": {
+        "cosine": -0.0033,
+        "top1_400_pct": 0.0,
+        "top10_400_pct": 2.5,
+        "top1_full_4015_pct": 0.0
+      },
+      "B2_orthogonal_procrustes": {
+        "hop1": {
+          "cosine": 0.7073,
+          "top1_400_pct": 100.0,
+          "top10_400_pct": 100.0,
+          "top1_full_4015_pct": 97.5
+        },
+        "hop2": {
+          "cosine": 0.6722,
+          "top1_400_pct": 100.0,
+          "top10_400_pct": 100.0,
+          "top1_full_4015_pct": 97.75
+        },
+        "hop3": {
+          "cosine": 0.7073,
+          "top1_400_pct": 100.0,
+          "top10_400_pct": 100.0,
+          "top1_full_4015_pct": 97.5
+        }
+      }
+    }
+  },
+  "study3_t04_adaptive_whitebox_redteam_5seed": {
+    "seeds": [
+      701,
+      702,
+      703,
+      704,
+      705
+    ],
+    "dictionary_size": 1049,
+    "fixed_sspj_r512_vs_attacks": {
+      "oblivious_null_stms_pre_pct": {
+        "mean": 100.0,
+        "std": 0.0,
+        "low": 100.0,
+        "high": 100.0
+      },
+      "oblivious_null_stms_post_pct": {
+        "mean": 50.0344,
+        "std": 0.1497,
+        "low": 49.8485,
+        "high": 50.2203
+      },
+      "whitebox_boundary_stms_stealth_top1_pct": {
+        "mean": 100.0,
+        "std": 0.0,
+        "low": 100.0,
+        "high": 100.0
+      },
+      "whitebox_boundary_stms_pre_pct": {
+        "mean": 100.0,
+        "std": 0.0,
+        "low": 100.0,
+        "high": 100.0
+      },
+      "whitebox_boundary_stms_post_fixed_sspj_pct": {
+        "mean": 100.0,
+        "std": 0.0,
+        "low": 100.0,
+        "high": 100.0
+      },
+      "rmt_false_positive_pct": {
+        "mean": 0.0,
+        "std": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "randomized_sspj_v2_tradeoff_curve": [
+      {
+        "r_min": 480,
+        "r_max": 512,
+        "wb_fixed480_bit_acc_pct": {
+          "mean": 50.2594,
+          "std": 0.3705,
+          "low": 49.7994,
+          "high": 50.7194
+        },
+        "wb_band_edge_bit_acc_pct": {
+          "mean": 49.9484,
+          "std": 0.1922,
+          "low": 49.7098,
+          "high": 50.1871
+        },
+        "utility_top1_retained_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        },
+        "rmt_false_positive_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      {
+        "r_min": 416,
+        "r_max": 512,
+        "wb_fixed480_bit_acc_pct": {
+          "mean": 50.0484,
+          "std": 0.6117,
+          "low": 49.2889,
+          "high": 50.808
+        },
+        "wb_band_edge_bit_acc_pct": {
+          "mean": 50.1688,
+          "std": 0.5128,
+          "low": 49.5321,
+          "high": 50.8054
+        },
+        "utility_top1_retained_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        },
+        "rmt_false_positive_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      {
+        "r_min": 352,
+        "r_max": 512,
+        "wb_fixed480_bit_acc_pct": {
+          "mean": 50.0328,
+          "std": 0.2139,
+          "low": 49.7672,
+          "high": 50.2984
+        },
+        "wb_band_edge_bit_acc_pct": {
+          "mean": 50.0219,
+          "std": 0.4482,
+          "low": 49.4654,
+          "high": 50.5784
+        },
+        "utility_top1_retained_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        },
+        "rmt_false_positive_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      {
+        "r_min": 256,
+        "r_max": 512,
+        "wb_fixed480_bit_acc_pct": {
+          "mean": 49.8531,
+          "std": 0.4581,
+          "low": 49.2843,
+          "high": 50.4219
+        },
+        "wb_band_edge_bit_acc_pct": {
+          "mean": 49.9422,
+          "std": 0.495,
+          "low": 49.3275,
+          "high": 50.5569
+        },
+        "utility_top1_retained_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "low": 100.0,
+          "high": 100.0
+        },
+        "rmt_false_positive_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      {
+        "r_min": 192,
+        "r_max": 512,
+        "wb_fixed480_bit_acc_pct": {
+          "mean": 49.6281,
+          "std": 0.6884,
+          "low": 48.7733,
+          "high": 50.4829
+        },
+        "wb_band_edge_bit_acc_pct": {
+          "mean": 50.1969,
+          "std": 0.5013,
+          "low": 49.5744,
+          "high": 50.8193
+        },
+        "utility_top1_retained_pct": {
+          "mean": 99.85,
+          "std": 0.2236,
+          "low": 99.5724,
+          "high": 100.0
+        },
+        "rmt_false_positive_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      {
+        "r_min": 128,
+        "r_max": 512,
+        "wb_fixed480_bit_acc_pct": {
+          "mean": 49.9078,
+          "std": 0.4561,
+          "low": 49.3415,
+          "high": 50.4741
+        },
+        "wb_band_edge_bit_acc_pct": {
+          "mean": 49.9203,
+          "std": 0.5575,
+          "low": 49.2281,
+          "high": 50.6126
+        },
+        "utility_top1_retained_pct": {
+          "mean": 99.05,
+          "std": 0.7374,
+          "low": 98.1344,
+          "high": 99.9656
+        },
+        "rmt_false_positive_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    ],
+    "l26_split_privacy_whitebox_shadow_audit": {
+      "redacted_prefix_slot_top1_leak_pct": 0.0,
+      "adaptive_last_token_shadow_top1_leak_pct": 0.0,
+      "adaptive_last_token_shadow_top5_leak_pct": 18.75,
+      "note": "Prefix zeroing at L26 eliminates direct slot inversion (0.0%), while a white-box Ridge probe trained on the surviving last-token state h_L26[-1] tests causal attention shadow leakage on strictly unseen subjects."
+    }
+  }
+}

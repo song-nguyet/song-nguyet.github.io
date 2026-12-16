@@ -2,7 +2,7 @@
 
 **Roadmap v0.1 · 15 Dec 2026 · owner: [@song-nguyet](https://github.com/song-nguyet)**
 
-> **Tóm tắt tiếng Việt.** Neuralese hiện là 12 repo, 3 bộ trọng số `.safetensors`, SDK Rust + MCP, APK Android và một hub 3D — nhưng chưa có ai bên ngoài kiểm chứng, chưa có giao thức ổn định và chưa có gói cài đặt một dòng. Lộ trình 2027 đổi trọng tâm từ **bề rộng 10 tầng** sang **độ sâu của một giao thức**: (0) đóng băng v5.0 làm mốc, công khai sổ bằng chứng, dọn giấy tờ; (1) để người ngoài tự kiểm chứng — NeuraleseBench v2, `pip install neuralese`, RFC giao thức NTP v0.1, arXiv #1; (2) trả lời ba câu hỏi lớn — có scale không, có an toàn không, có hữu ích không — bằng báo cáo scaling, red-team SSPJ, demo "hai điện thoại, không cloud" và 2 bài báo; (3) biến nó thành giao thức của người khác dùng — NTP v1.0 với 2 bản cài đặt tương thích, vòng challenge công khai, báo cáo "State of Neuralese" v6. Nguyên tắc: tái lập trước khi mở rộng; một giao thức, ba trụ cột; demo như phòng thí nghiệm, ship như công cụ.
+> **Tóm tắt tiếng Việt.** Neuralese hiện là 12 repo, 3 bộ trọng số `.safetensors`, SDK Rust + MCP, APK Android và một hub 3D — nhưng chưa có ai bên ngoài kiểm chứng, chưa có giao thức ổn định và chưa có gói cài đặt một dòng. Lộ trình 2027 đổi trọng tâm từ **bề rộng 10 tầng** sang **độ sâu của một giao thức**: (0) đóng băng v5.0 làm mốc, công khai sổ bằng chứng, dọn giấy tờ; (1) để người ngoài tự kiểm chứng — NeuraleseBench v2, `pip install neuralese-sdk`, RFC giao thức NTP v0.1, arXiv #1; (2) trả lời ba câu hỏi lớn — có scale không, có an toàn không, có hữu ích không — bằng báo cáo scaling, red-team SSPJ, demo "hai điện thoại, không cloud" và 2 bài báo; (3) biến nó thành giao thức của người khác dùng — NTP v1.0 với 2 bản cài đặt tương thích, vòng challenge công khai, báo cáo "State of Neuralese" v6. Nguyên tắc: tái lập trước khi mở rộng; một giao thức, ba trụ cột; demo như phòng thí nghiệm, ship như công cụ.
 
 ---
 
@@ -10,7 +10,7 @@
 
 > By the end of 2027, two open models on two ordinary devices can pass a thought through a specified latent channel with measured fidelity, cost, and privacy — verified by anyone with one command — and independent researchers cite the benchmark and build on the protocol.
 
-**Điều đó nghĩa là gì trên thực tế:** một người lạ cài `pip install neuralese`, chạy một lệnh, tải lại đúng những con số trong bài báo, và có thể tự nộp một mô hình/relay mới lên leaderboard. Một đối tác có thể viết implementation NTP thứ hai mà không cần đọc mã nguồn của ta.
+**Điều đó nghĩa là gì trên thực tế:** một người lạ cài `pip install neuralese-sdk`, chạy một lệnh, tải lại đúng những con số trong bài báo, và có thể tự nộp một mô hình/relay mới lên leaderboard. Một đối tác có thể viết implementation NTP thứ hai mà không cần đọc mã nguồn của ta.
 
 ---
 
@@ -30,7 +30,7 @@
 
 - **Zero external reproductions, citations or users.** The repos are 1–4 days old; six `jko-neuralese` releases landed on a single day. Credibility, not code, is the bottleneck.
 - **No stable protocol.** "NTP"/`ntp1-zk://` are ideas inside repos, not an RFC with test vectors and two implementations.
-- **No one-line install.** No `pip install neuralese`, no crates.io / PyPI distribution, no Docker image.
+- **No one-line install.** No PyPI package (`neuralese` on PyPI is an unrelated project; the available name is `neuralese-sdk`), no crates.io distribution, no Docker image.
 - **Benchmark v1 is self-curated.** ~12 internal rows, tiny model set (SmolLM2-135M, GPT-2, Qwen2.5-0.5B), one opaque composite score, no external submissions, no confidence intervals or pre-registration.
 - **Headline scope is narrow.** Small models and small word-set tasks; scaling, multi-hop compounding and failure modes are unknown. Claims live across READMEs and monographs without a single ledger separating *measured*, *demo* and *conjecture* — especially for the physics-inspired layers (VI–X).
 - **Hygiene debt:** hub repo has no `LICENSE`; 8 of 12 repos lack `.zenodo.json` / `codemeta.json`; no community files; profile bio/pins still pending; 34 zero-ahead forks clutter the account.
@@ -83,7 +83,7 @@
   - **retire the single opaque score** as the headline: publish *fidelity at matched compute* (tokens/FLOPs/latency), *covert-channel survival*, *bandwidth* and *firewall retention* separately; keep a composite only as a secondary sort;
   - leaderboard accepts reproducible PR submissions from anyone (self-reported rows marked as such).
 - **Reproduction bounties:** three independent reruns of headline results by people/agents outside the loop; publish what fails and why.
-- **`pip install neuralese`** + PyPI wheel + crates.io release wrapping the Rust CLI and Python bridge; stable API; MCP quickstart; Docker image.
+- **`pip install neuralese-sdk`** + PyPI wheel + crates.io release wrapping the Rust CLI and Python bridge; stable API; MCP quickstart; Docker image. The PyPI name `neuralese` is already taken by an unrelated programming language, so the distribution is `neuralese-sdk`.
 - **NTP v0.1 RFC (Neuralese Transport Protocol):** one document defining the latent packet — version, model id + revision, dtype/shape, subspace basis hash, nonce, auth tag, TTL, capability flags — with test vectors and two independent implementations (Rust + Python) passing a conformance suite.
 - **arXiv #1 (flagship empirical):** *Cross-family continuous latent relay: gains, limits, and a benchmark* — v5.0 results + Bench v2 + failure analysis.
 
@@ -171,7 +171,7 @@
 6. Ship `make repro` and test it on a clean machine (and on Termux/phone if practical).
 7. Draft NeuraleseBench v2 task cards + result JSON schema; add the first 3 baselines (raw transfer, linear Procrustes, text CoT).
 8. Write the one-page NTP v0.1 header spec and open a public comment issue.
-9. Set up PyPI packaging for `neuralese` in `neuralese-sdk`; test `pip install neuralese` in a clean venv.
+9. Set up PyPI packaging for `neuralese-sdk` (the name `neuralese` is already taken by an unrelated project); build the wheel and test `pip install neuralese-sdk` in a clean venv.
 10. Draft flagship paper outline + arXiv abstract; freeze the held-out split and record its hash before any further tuning.
 11. Start the "Two phones, no cloud" demo spike (Pocket Lab ↔ Ollama over LAN, measure bytes/latency/fidelity).
 12. Publish *Neuralese Note #1*: the roadmap in plain language + one chart from Bench v2 design.

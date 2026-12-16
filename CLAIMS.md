@@ -35,7 +35,10 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C12** | Neuralese SDK 10-layer audit | All 10 layers certified in **3.5 ms**; MCP / HTTP / NTP/2 self-tests pass | `measured (internal)` | manual |
 | **C13** | Pocket Lab v4.0.0 APK | Signed offline Android demo; installs and runs | `demo` | manual |
 | **C14** | Hub site, film, PDFs | Communication artifacts | `demo` | n/a |
-| **C15** | 13-repo cognitive bus (K=3 multi-slot) | **31.25% Top-1 / 68.75% Top-5** on 16 unseen tasks (oracle text 68.75/87.5); split privacy **100% → 0%** inversion, **68.75%** Top-1 retained | `measured (internal)` | manual |
+| **C15** | 13-repo cognitive bus (K=3 multi-slot) | **31.25% Top-1 / 68.75% Top-5** on 16 unseen tasks (oracle text 68.75/87.5); split privacy **100% → 0%** direct slot inversion, **68.75%** Top-1 retained | `measured (internal)` | manual |
+| **C16** | 5-seed T01 relay + real B3 Text-CoT baseline | 5-seed relay Top-1 **33.33% (95% CI 20.66–46.01%)**, Top-5 **78.33% (72.67–84.0%)**; real **B3 Text-CoT wins at r=384 (58.33% / 100%, ~97 B)** and drops to **25.0% / 50.0%** at severe r=48 | `measured (internal)` | `bench/run_phase2_scaling_and_redteam.py` |
+| **C17** | 5-seed T02 1/2/3-hop scaling & strict Orthogonal Procrustes | Full 4,015-word Top-1: **98.75% (1-hop) → 98.40% (2-hop) → 97.70% (3-hop)**; strict SVD Orthogonal Procrustes reaches **97.50% / 97.75% / 97.50%** (eliminating C04's non-orthogonal Ridge hubness collapse) | `measured (internal)` | `bench/run_phase2_scaling_and_redteam.py` |
+| **C18** | Adaptive white-box red-team (SSPJ & L26 shadow) + NTP v0.1 conformance | Fixed-rank `SSPJ(r=512)` **fails (100% survival)** vs white-box `[480:512)` QIM; randomized-rank `SSPJ-v2` restores **~50.0%** in tested boundary bands; L26 last-token Ridge shadow probe: **0.0% Top-1 / 18.75% Top-5**; Rust↔Python NTP v0.1 **52 B bit-exact** | `measured (internal)` | `bench/run_phase2_scaling_and_redteam.py` + `bench/test_ntp_conformance.py` |
 
 ---
 
@@ -162,6 +165,34 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Evidence.** `universal-cognitive-bus` `artifacts/neuralesebench_v2_telemetry.json` (`8ca8349a75bc1348…`) · seeds `2026, 2027, 108` · checkpoint `multi_slot_3llm_cognitive_bus_v6.safetensors` · not part of `make repro`.
 
+## C16 — 5-seed T01 relay vs. real B3 Text-CoT baseline
+
+**Measured.** Five independent training seeds (`2026..2030`) of the 30-layer `Qwen2.5-0.5B → SSPJ(r=384) → SmolLM2-135M` relay on the frozen `relay-12-heldout-v1` split (`36de4245…`) yield **33.33% Top-1** (std 10.21%, two-sided Student-*t* df=4 95% CI **[20.66%, 46.01%]**), **78.33% Top-5** (95% CI **[72.67%, 84.00%]**), mean target probability **13.95%**, and **240.94 ms/thought** on Android ARM64 CPU. Baselines on the same split: **B1** raw transfer **8.33% / 8.33%**; **B2** SVD Orthogonal Procrustes **8.33% / 8.33%** when fitted on the 24 train tasks (**33.33% / 41.67%** when fitted on 4,001 background anchor words); **B3** real Text-CoT (sender nearest-token decode over 4,015 Qwen words → ~96.9-byte UTF-8 JSON → 30-layer SmolLM2) reaches **58.33% Top-1 / 100% Top-5** at **212.77 ms/thought** for `r=384` (100% exact word recovery), and drops to **25.0% Top-1 / 50.0% Top-5** (41.67% exact word recovery) under heavy `r=48` SSPJ truncation.
+
+**Not measured / limits.** Twelve single-token tasks on one model pair. **Negative/honest conclusion:** for single-word concepts at `r=384`, decoding to UTF-8 text (**B3**) beats the continuous 30-layer relay on accuracy, latency, and uncompressed byte size (96.9 B vs 2,304 B raw float32).
+
+**Evidence.** `bench/run_phase2_scaling_and_redteam.py` · seeds `2026..2030` · artifact `bench/phase2_scaling_and_redteam_report.json` (`1b74aedb95dc28af…`) · schema-valid row `bench/results/nb2-internal-t01-qwen-smollm2-5seed.json`.
+
+## C17 — 5-seed T02 1/2/3-hop scaling & strict Orthogonal Procrustes correction
+
+**Measured.** Five seeds (`101..105`) of Residual SiLU-InfoNCE bridges across `Qwen2.5-0.5B`, `GPT-2`, and `SmolLM2-135M` on the frozen `multihop-400-heldout-v1` split (`9219335a…`) reach **100.0% / 99.75% / 99.75%** Top-1 on the 400-word split at 1, 2, and 3 hops, and **98.75% (95% CI 98.37–99.13%) → 98.40% (98.23–98.57%) → 97.70% (97.19–98.21%)** Top-1 on the full 4,015-word bank (cosine **0.8050 → 0.7477 → 0.7188**). Crucially, replacing C04's unconstrained Ridge baseline with **strict SVD Orthogonal Procrustes ($W^\top W = I$)** lifts the linear baseline to **100.0%** on the 400-word split and **97.50% / 97.75% / 97.50%** on the full 4,015-word bank (cosine **0.7073 / 0.6722 / 0.7073**).
+
+**Not measured / limits.** Lexical single-word BPE embeddings only. **Important baseline correction to C04:** the dramatic 2-hop linear collapse in C04 (2.25%) was caused by non-orthogonal Ridge singular-value shrinkage (hubness), **not** an inherent failure of linear maps; against strict SVD Orthogonal Procrustes, the nonlinear SiLU bridge's true gain on the full 4,015-word bank is **+0.65 to +1.25 percentage points Top-1** and **+0.075 to +0.098 cosine**.
+
+**Evidence.** `bench/run_phase2_scaling_and_redteam.py` · seeds `101..105` · artifact `bench/phase2_scaling_and_redteam_report.json` (`1b74aedb95dc28af…`) · schema-valid row `bench/results/nb2-internal-t02-multihop-5seed.json`.
+
+## C18 — Adaptive white-box red-team (SSPJ & L26 shadow) and dual-implementation NTP v0.1 conformance
+
+**Measured.** Across 5 seeds (`701..705`) on 400 held-out `SmolLM2-135M` 576-D vectors:
+- **Fixed-rank `SSPJ(r=512)` fails against a white-box subspace-aware attacker:** placing 32 Lattice-QIM bits in surviving boundary principal modes `[480:512)` achieves **100.0%** pre-firewall stealth utility and **100.0%** post-firewall covert bit survival (vs **50.03%** for an oblivious `[512:544)` attacker).
+- **Randomized-rank + boundary-dither `SSPJ-v2`** ($r_{\text{pkt}} \sim \mathrm{Unif}[r_{\min}, 512]$ plus $\sigma = 0.024$ dither on $[r_{\min}, 512)$) reduces white-box survival in `[480:512)` and `[r_min : r_min+32)` to **~49.6%–50.3%** while retaining **100.0%** (`r_min ≥ 256`) to **99.05%** (`r_min = 128`) 4,015-word retrieval Top-1 (`0.0%` RMT BBP false positives at $1.18\lambda_+$).
+- **30-layer `L26` split-privacy shadow probe:** after zeroing prefix slots `0..subj_pos` at Layer 26, a white-box Ridge decoder trained on the surviving last-token state `h_L26[-1]` scores **0.0% Top-1** on 16 unseen subjects against a 1,049-word dictionary, **but 18.75% Top-5** (3/16 subjects vs 0.48% chance), showing a nonzero residual attention shadow at Top-5.
+- **NTP frame v0.1 dual-implementation conformance:** pure-Python `neuralese_sdk.ntp2` (stdlib only, no Rust call) and Rust `ntp2_protocol.rs` match the 52-byte spec test vector (`4e545032021f…25d9b2f622`) byte-for-byte over live loopback HTTP (`1.27 ms` p50 pack / `1.27 ms` p50 verify) and both reject all 6 negative vectors (`tamper_1bit`, signed `NaN`, signed `+Inf`, reserved flag, missing `FLAG_MERA_16X`, reserved witness).
+
+**Not measured / limits.** Both NTP v0.1 implementations are author-written (external third-party implementations: **0**). `SSPJ-v2` only jams `[r_min, 576)`; a white-box attacker willing to distort top semantic modes `< r_min` still faces a continuous stealth-vs-capacity trade-off rather than unconditional impossibility. And `18.75%` Top-5 shadow leakage at `L26` confirms that prefix zeroing alone is **not** formal differential privacy.
+
+**Evidence.** `bench/run_phase2_scaling_and_redteam.py` & `bench/test_ntp_conformance.py` · artifacts `bench/phase2_scaling_and_redteam_report.json` (`1b74aedb95dc28af…`) and `demo/results/2026-12-16-android-aarch64-loopback.json` · schema-valid row `bench/results/nb2-internal-t04-adaptive-redteam-5seed.json`.
+
 ---
 
 ## Formal studios — layers VI–X
@@ -213,6 +244,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | :--- | :--- |
 | 2026-12-16 | Initial ledger for Baseline 2026 `v5.0.0`. C01–C15 recorded; external reproductions 0; formal studios VI–X separated from empirical claims. |
 | 2026-12-16 | Cross-platform harness: gradient diagnostics marked **INFO**; adapter trained mean-target tolerance widened to **±1.0 point** after the x86_64 CI run (43.71 vs 44.51). No headline conclusion changed. |
+| 2026-12-16 | Added **C16–C18**: 5-seed 95% CIs, real **B3 Text-CoT** baseline (showing where text wins at `r=384`), strict **SVD Orthogonal Procrustes** correction to C04's Ridge baseline, adaptive white-box red-team breaking fixed-rank `SSPJ(r=512)` + `SSPJ-v2` curve + `L26` 18.75% Top-5 shadow leak disclosure, and Rust↔Python NTP v0.1 conformance. |
 
 ---
 

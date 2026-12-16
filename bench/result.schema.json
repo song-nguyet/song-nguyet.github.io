@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://song-nguyet.github.io/bench/result.schema.json",
+  "title": "NeuraleseBench v2 result",
+  "description": "One task result on one frozen split. Self-reported rows are marked; a result is not external until the evidence is public and the split hash matches.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "submission", "task", "model", "metrics", "evidence"],
+  "properties": {
+    "schema_version": {
+      "const": "neuralese-bench-result/2.0"
+    },
+    "submission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "date", "submitter", "self_reported"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^nb2-[a-z0-9-]{4,64}$"},
+        "date": {"type": "string", "format": "date"},
+        "submitter": {"type": "string", "minLength": 1},
+        "self_reported": {"type": "boolean"},
+        "contact": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "split_id", "split_sha256", "seed", "budget"],
+      "properties": {
+        "task_id": {"enum": ["T01", "T02", "T03", "T04"]},
+        "split_id": {"type": "string", "minLength": 1},
+        "split_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "seed": {"type": "integer"},
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["device", "latency_status", "latency_ms_per_thought", "bytes_status", "bytes_per_thought"],
+          "properties": {
+            "device": {"type": "string", "minLength": 1},
+            "latency_status": {"enum": ["measured", "not_measured"]},
+            "latency_ms_per_thought": {"type": ["number", "null"], "minimum": 0},
+            "bytes_status": {"enum": ["measured", "not_measured"]},
+            "bytes_per_thought": {"type": ["integer", "null"], "minimum": 0},
+            "tokens_or_flops": {"type": "string"},
+            "peak_memory_mb": {"type": ["number", "null"], "minimum": 0}
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "family", "params"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "family": {"type": "string", "minLength": 1},
+        "params": {"type": "integer", "minimum": 0},
+        "revision": {"type": "string"},
+        "dtype": {"type": "string"},
+        "checkpoint_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "os": {"type": "string"},
+        "cpu": {"type": "string"},
+        "python": {"type": "string"},
+        "numpy": {"type": "string"},
+        "gpu": {"type": "string"}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fidelity"],
+      "properties": {
+        "fidelity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["top1_pct", "top5_pct"],
+          "properties": {
+            "top1_pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "top5_pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "top10_pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "mean_target_prob_pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "cosine": {"type": "number", "minimum": -1, "maximum": 1},
+            "ci95": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "top1_low": {"type": "number", "minimum": 0, "maximum": 100},
+                "top1_high": {"type": "number", "minimum": 0, "maximum": 100}
+              }
+            }
+          }
+        },
+        "security": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "covert_bit_acc_before_pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "covert_bit_acc_after_pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "utility_top1_retained_pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "rmt_z_before": {"type": "number"},
+            "rmt_z_after": {"type": "number"},
+            "adaptive_attacker": {"type": "boolean"}
+          }
+        },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "latency_ms_per_thought": {"type": "number", "minimum": 0},
+            "throughput_per_s": {"type": "number", "minimum": 0},
+            "peak_memory_mb": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    },
+    "baselines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status"],
+        "properties": {
+          "id": {"enum": ["B0", "B1", "B2", "B3"]},
+          "status": {"enum": ["measured", "not_run", "not_applicable"]},
+          "top1_pct": {"type": "number", "minimum": 0, "maximum": 100},
+          "top5_pct": {"type": "number", "minimum": 0, "maximum": 100},
+          "top10_pct": {"type": "number", "minimum": 0, "maximum": 100},
+          "mean_target_prob_pct": {"type": "number", "minimum": 0, "maximum": 100},
+          "cosine": {"type": "number", "minimum": -1, "maximum": 1},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "commit", "artifact_sha256"],
+      "properties": {
+        "command": {"type": "string", "minLength": 1},
+        "commit": {"type": "string", "pattern": "^[a-f0-9]{7,40}$"},
+        "artifact_path": {"type": "string"},
+        "artifact_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "log_path": {"type": "string"},
+        "report_url": {"type": "string", "format": "uri"}
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "status": {
+      "enum": ["measured", "demo", "formal_model"]
+    }
+  }
+}

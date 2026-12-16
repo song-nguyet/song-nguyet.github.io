@@ -1,4 +1,4 @@
-# Neuralese Note #1 — What CI caught that my phone could not
+# Neuralese Note #2 — What CI caught that my phone could not
 
 *Published 2026-12-16 · [Tóm tắt tiếng Việt](#tóm-tắt-tiếng-việt) · Baseline 2026 (`v5.0.0`)*
 
@@ -48,4 +48,4 @@ Bài học: nếu một con số có thể đổi theo máy, hãy nói ra trư�
 
 ---
 
-*Note #1 of the Neuralese Notes series. Code MIT; text CC BY 4.0. External independent reproductions: 0 as of 2026-12-16.*
+*Note #2 of the Neuralese Notes series. Code MIT; text CC BY 4.0. External independent reproductions: 0 as of 2026-12-16.*

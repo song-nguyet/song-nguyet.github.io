@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "split_id": "adapter-12-heldout-v1",
+  "claim": "C03",
+  "task_family": "deductive-reasoning",
+  "source": "jko-neuralese/python/train_smollm2_30layer_latent_cot.py",
+  "source_commit": "d1171019ae1c8ac3a4b4f2255980e315dbf12427",
+  "frozen_on": "2026-12-16",
+  "frozen_before": "no further tuning on these items",
+  "tasks": [
+    {
+      "id": "A01",
+      "premise": "If Alice is taller than Bob and Bob is taller than Carol, the tallest person is",
+      "target": " Alice"
+    },
+    {
+      "id": "A02",
+      "premise": "London is the capital of England, and Tokyo is the capital of",
+      "target": " Japan"
+    },
+    {
+      "id": "A03",
+      "premise": "Athens is the capital of Greece, and Cairo is the capital of",
+      "target": " Egypt"
+    },
+    {
+      "id": "A04",
+      "premise": "Five plus five equals ten, and ten plus ten equals",
+      "target": " twenty"
+    },
+    {
+      "id": "A05",
+      "premise": "Saturday comes before Sunday, and Tuesday comes before",
+      "target": " Wednesday"
+    },
+    {
+      "id": "A06",
+      "premise": "May comes before June, and October comes before",
+      "target": " November"
+    },
+    {
+      "id": "A07",
+      "premise": "Albert Einstein formulated the theory of",
+      "target": " relativity"
+    },
+    {
+      "id": "A08",
+      "premise": "Iron rusts when exposed to water and",
+      "target": " oxygen"
+    },
+    {
+      "id": "A09",
+      "premise": "A square has four sides, and a hexagon has six",
+      "target": " sides"
+    },
+    {
+      "id": "A10",
+      "premise": "The Pacific is the largest ocean on planet",
+      "target": " Earth"
+    },
+    {
+      "id": "A11",
+      "premise": "Ice melts into liquid",
+      "target": " water"
+    },
+    {
+      "id": "A12",
+      "premise": "Electrons carry a negative charge, and protons carry a positive",
+      "target": " charge"
+    }
+  ]
+}

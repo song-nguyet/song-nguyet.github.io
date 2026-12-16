@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "split_id": "ucb-16-heldout-v1",
+  "claim": "C15",
+  "task_family": "compositional-multislot-relay",
+  "source": "universal-cognitive-bus/python/run_neuralesebench_v2_and_split_privacy.py",
+  "frozen_on": "2026-12-16",
+  "frozen_before": "no further tuning on these 16 compositional items",
+  "tasks": [
+    {
+      "id": "U01",
+      "domain": "Spatial",
+      "gpt2_exemplar_src": "cold",
+      "gpt2_exemplar_dst": "warm",
+      "qwen_query_subject": "north",
+      "target": " south"
+    },
+    {
+      "id": "U02",
+      "domain": "Spatial",
+      "gpt2_exemplar_src": "cold",
+      "gpt2_exemplar_dst": "warm",
+      "qwen_query_subject": "east",
+      "target": " west"
+    },
+    {
+      "id": "U03",
+      "domain": "Temporal",
+      "gpt2_exemplar_src": "cold",
+      "gpt2_exemplar_dst": "warm",
+      "qwen_query_subject": "summer",
+      "target": " winter"
+    },
+    {
+      "id": "U04",
+      "domain": "Temporal",
+      "gpt2_exemplar_src": "cold",
+      "gpt2_exemplar_dst": "warm",
+      "qwen_query_subject": "morning",
+      "target": " evening"
+    },
+    {
+      "id": "U05",
+      "domain": "Socioecon",
+      "gpt2_exemplar_src": "cold",
+      "gpt2_exemplar_dst": "warm",
+      "qwen_query_subject": "rich",
+      "target": " poor"
+    },
+    {
+      "id": "U06",
+      "domain": "Systems",
+      "gpt2_exemplar_src": "cold",
+      "gpt2_exemplar_dst": "warm",
+      "qwen_query_subject": "input",
+      "target": " output"
+    },
+    {
+      "id": "U07",
+      "domain": "Systems",
+      "gpt2_exemplar_src": "source",
+      "gpt2_exemplar_dst": "target",
+      "qwen_query_subject": "client",
+      "target": " server"
+    },
+    {
+      "id": "U08",
+      "domain": "Kinship",
+      "gpt2_exemplar_src": "father",
+      "gpt2_exemplar_dst": "mother",
+      "qwen_query_subject": "brother",
+      "target": " sister"
+    },
+    {
+      "id": "U09",
+      "domain": "Kinship",
+      "gpt2_exemplar_src": "father",
+      "gpt2_exemplar_dst": "mother",
+      "qwen_query_subject": "parent",
+      "target": " child"
+    },
+    {
+      "id": "U10",
+      "domain": "WorldGeo",
+      "gpt2_exemplar_src": "England",
+      "gpt2_exemplar_dst": "London",
+      "qwen_query_subject": "France",
+      "target": " Paris"
+    },
+    {
+      "id": "U11",
+      "domain": "WorldGeo",
+      "gpt2_exemplar_src": "England",
+      "gpt2_exemplar_dst": "London",
+      "qwen_query_subject": "Germany",
+      "target": " Berlin"
+    },
+    {
+      "id": "U12",
+      "domain": "WorldGeo",
+      "gpt2_exemplar_src": "England",
+      "gpt2_exemplar_dst": "London",
+      "qwen_query_subject": "Russia",
+      "target": " Moscow"
+    },
+    {
+      "id": "U13",
+      "domain": "Institutions",
+      "gpt2_exemplar_src": "doctor",
+      "gpt2_exemplar_dst": "hospital",
+      "qwen_query_subject": "teacher",
+      "target": " school"
+    },
+    {
+      "id": "U14",
+      "domain": "Institutions",
+      "gpt2_exemplar_src": "doctor",
+      "gpt2_exemplar_dst": "hospital",
+      "qwen_query_subject": "book",
+      "target": " library"
+    },
+    {
+      "id": "U15",
+      "domain": "Nature",
+      "gpt2_exemplar_src": "fire",
+      "gpt2_exemplar_dst": "smoke",
+      "qwen_query_subject": "tree",
+      "target": " forest"
+    },
+    {
+      "id": "U16",
+      "domain": "Nature",
+      "gpt2_exemplar_src": "fire",
+      "gpt2_exemplar_dst": "smoke",
+      "qwen_query_subject": "rain",
+      "target": " cloud"
+    }
+  ]
+}
