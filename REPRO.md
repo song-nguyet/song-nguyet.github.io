@@ -57,6 +57,8 @@ The harness refuses to run if a pinned source or input has changed:
 
 If a cache file is missing or fails its hash, the harness removes it and rebuilds it through [`repro/bootstrap_cache.py`](repro/bootstrap_cache.py), which reuses the **released** download/matching helpers and then re-verifies the pinned hash.
 
+The released scripts hard-code Android's `/system/fonts/DroidSans-Bold.ttf` when rendering a **cosmetic telemetry PNG**, after the metrics and checkpoint are written. On hosts without that font, the harness loads [`repro/font_shim/sitecustomize.py`](repro/font_shim/sitecustomize.py), which remaps only that missing display-font path to DejaVu/Liberation. It does not modify the pinned scripts or any metric.
+
 ## What “pass” means
 
 A pass means:
@@ -103,6 +105,7 @@ make repro REPRO_WORKDIR=/tmp/neuralese-repro
 | `git clone failed` | Check network access and that the tag is still present. The harness will not fall back to `main`. |
 | `failed pinned verification` | Delete the named file under `.repro/cache/` and rerun; upstream may have moved or the download may be corrupt. |
 | `NumPy/Pillow are still unavailable` | Install the requirements manually: `python3 -m pip install -r repro/requirements.txt`. |
+| `OSError: cannot open resource` when running a script by hand | The released scripts expect an Android font for the telemetry PNG. Use `make repro` (the harness applies the font shim) or install DejaVu fonts/droid fonts locally. |
 | Out of memory | Close other applications; the bridge is the largest run (~6.5 min, a few hundred MB resident memory on the test device). |
 | Slow first run | The first run downloads ~0.45 GB. Later runs are CPU-only and much faster. |
 

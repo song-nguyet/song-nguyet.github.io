@@ -354,7 +354,11 @@ def run_one(
     env["PYTHONHASHSEED"] = "0"
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["PYTHONPATH"] = os.pathsep.join(
-        [str((jko_dir / "python").resolve()), str((jko_dir.parent / "neuralese-stego-sspj" / "src").resolve())]
+        [
+            str((REPRO_DIR / "font_shim").resolve()),
+            str((jko_dir / "python").resolve()),
+            str((jko_dir.parent / "neuralese-stego-sspj" / "src").resolve()),
+        ]
     )
     log_path = logs_dir / f"{run['id']}.log"
     started = time.time()
@@ -462,6 +466,8 @@ def main() -> int:
     print(f"Platform       : {platform.system()} {platform.machine()}")
     print(f"Workspace      : {workdir}")
     print(f"Cache          : {cache_dir}")
+    if not Path("/system/fonts/DroidSans-Bold.ttf").exists():
+        print("[setup] Android display font absent; telemetry PNGs use a local fallback font")
     print("External repros: 0 (this run is an internal reproduction; see CLAIMS.md)")
 
     report: dict[str, Any] = {
