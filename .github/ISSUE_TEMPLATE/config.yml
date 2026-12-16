@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private)
+    url: https://github.com/song-nguyet/song-nguyet.github.io/security/advisories/new
+    about: Do not report security issues publicly. Use GitHub private vulnerability reporting.
+  - name: Read the claims ledger first
+    url: https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md
+    about: What is measured, what is demo, and what is still conjecture.
+  - name: One-command reproduction
+    url: https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md
+    about: How to rerun the three headline JKO results on CPU.

@@ -1,0 +1,13 @@
+# One-command reproduction workspace (sources, pinned HF cache, logs, venv)
+.repro/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

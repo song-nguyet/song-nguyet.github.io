@@ -1,0 +1,102 @@
+name: Benchmark submission
+description: Submit a model, relay, or firewall result for NeuraleseBench (self-reported until independently rerun).
+title: "[bench] "
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Current status:** `NeuraleseBench v1` is a small, self-curated table. `v2` (open harness, task cards, JSON result schema, ≥8 models, ≥5 baselines, multi-seed CIs) is a Phase 1 deliverable. Until it lands, submissions are reviewed manually and marked **self-reported**.
+
+        Report **fidelity at matched compute**, **covert-channel survival**, **bandwidth**, and **firewall retention** separately. A composite score may be included only as a secondary sort. Read [CLAIMS.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md) first.
+  - type: input
+    id: system
+    attributes:
+      label: System / model / relay name
+      placeholder: "Qwen2.5-1.5B → SmolLM2-360M relay v0.1"
+    validations:
+      required: true
+  - type: input
+    id: model-details
+    attributes:
+      label: Model family, size, and licence
+      description: Include exact Hugging Face model IDs and revisions, parameter counts, and licences.
+      placeholder: "Qwen/Qwen2.5-1.5B @ rev · SmolLM2-360M @ rev · Apache-2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: task-family
+    attributes:
+      label: Task family
+      options:
+        - Concept relay (single-hop)
+        - Multi-hop relay
+        - Reasoning / latent chain-of-thought
+        - Stealth / covert channel
+        - Firewall / defence
+        - On-device / latency
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset and split
+      description: Public link or a precise description. State whether the split was pre-registered and how leakage was prevented.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and baselines
+      description: Architecture, training objective, compute, and the exact baselines you compared against.
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Metrics (separate columns, with units)
+      description: Fidelity, compute (tokens/FLOPs/latency), covert survival, bandwidth, firewall retention, plus any composite as secondary.
+      placeholder: |
+        Fidelity: Top-1 42.0% / Top-5 78.0% (n=400)
+        Compute: 120 ms/step, 2.1 GFLOPs
+        Covert survival: 51.2% bit accuracy after SSPJ
+        Bandwidth: 16 bits/vector
+        Firewall retention: 96.0% Top-1 utility
+    validations:
+      required: true
+  - type: input
+    id: seeds
+    attributes:
+      label: Seeds and uncertainty
+      description: Number of seeds, 95% confidence intervals, and the split protocol.
+      placeholder: "5 seeds; 95% CI ±2.1 pp; fixed split hash …"
+    validations:
+      required: true
+  - type: input
+    id: artifacts
+    attributes:
+      label: Code, weights, and artifact links
+      description: Public branch/commit, JSON result, checkpoint hash, logs. Private artifacts cannot be independently verified.
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware and runtime
+      placeholder: "RTX 4090 24 GB · 3.2 h training · 8 min evaluation"
+    validations:
+      required: true
+  - type: checkboxes
+    id: attestations
+    attributes:
+      label: Attestations
+      options:
+        - label: I mark this row as self-reported until an independent rerun is available.
+          required: true
+        - label: I did not tune on the held-out test split.
+          required: true
+        - label: I have the right to submit the code, weights, and data, and their licences are stated.
+          required: true
+        - label: I have considered dual-use and security implications of this result.
+          required: true

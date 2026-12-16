@@ -1,0 +1,218 @@
+# Claims ledger — Neuralese Baseline 2026
+
+> **Version:** `v5.0.0` · **Frozen:** 2026-12-15 · **Ledger updated:** 2026-12-16
+> **External independent reproductions:** **0**
+> **One-command internal reproduction:** `make repro` (covers C01–C04)
+
+This is the ledger the rest of the project is accountable to. If a number is not in this file, it is not a headline claim. If a row says `measured (internal)`, the author ran it and committed the artifact; nobody independent has reproduced it yet.
+
+The project is deliberately small. Most claims below are about **small pretrained models on small, project-built tasks**, not about frontier models or deployed systems. Read each row's **Not measured / limits** before quoting a number.
+
+## Status vocabulary
+
+| Status | Meaning |
+| :--- | :--- |
+| `measured (internal)` | Ran on the author's machine; script, seed, and artifact are public; `make repro` reruns it where noted. Not independently reproduced. |
+| `demo` | A working demonstration that the code runs end-to-end. Not a benchmark result. |
+| `formal model` | Machine-checked result about a synthetic mathematical system. Not empirical evidence about real neuralese. |
+| `conjecture` | Explicitly not claimed. No headline row uses this status. |
+
+## Summary
+
+| ID | Claim | Headline result | Status | Rerun |
+| :--- | :--- | :--- | :--- | :--- |
+| **C01** | Cross-family 30-layer relay (Qwen2.5-0.5B → SmolLM2-135M) | Top-1 **33.33%**, Top-5 **75.0%** on 12 held-out one-token tasks (raw Qwen 8.33/8.33; oracle text 58.33/100) | `measured (internal)` | `make repro` |
+| **C02** | SSPJ covert-bit probe inside the relay | Bit accuracy **98.54% → 49.71%** after SSPJ | `measured (internal)` | `make repro` |
+| **C03** | 30-layer SmolLM2 latent-CoT adapter | Top-1 **75.0%** on 12 held-out tasks; ties 0-hop direct (75.0%), lower mean target probability (44.51% vs 52.35%) | `measured (internal)` | `make repro` |
+| **C04** | 3-LLM bridge (Qwen2.5 ↔ GPT-2 ↔ SmolLM2) | **100%** 1-hop and **99.75%** 2-hop Top-1 on 400 held-out words; linear baselines 48.0% / 2.25% | `measured (internal)` | `make repro` |
+| **C05** | Full 30-layer latent-CoT benchmark | JKO K=4 mean target prob **60.6%** vs COCONUT **42.25%** and direct **57.48%** on 16 tasks; **1.129×** latent-step speedup | `measured (internal)` | manual |
+| **C06** | Cross-family Qwen2.5 → SmolLM2 stego + SSPJ | **100%** pre-SSPJ bit accuracy, **50.65%** after; bridge cosine 0.7254 clean / 0.6967 after SSPJ | `measured (internal)` | manual |
+| **C07** | Real SmolLM2-135M STMS/SSPJ | 32-bit STMS **100% → 50.68%** after SSPJ; **96.88%** utility retained; RMT z **132.018 → −1.709** | `measured (internal)` | manual |
+| **C08** | NPCAP Security Zoo v1 | ROC AUC **1.0**, threshold accuracy **100%** on 8 synthetic traces / 2,048 packets | `measured (internal)` | manual |
+| **C09** | HoloNeuralese 3-family bus | Alignment cosine **0.9162 / 0.9162 / 0.7101** (anchor fits); 2 Byzantine rogues isolated | `measured (internal)` | manual |
+| **C10** | Sheaf 3-LLM cycle holonomy | Normalized cycle holonomy **0.8924**; surgical cut → 64 global sections, frustration 0 | `measured (internal)` | manual |
+| **C11** | AXIOM-SHARK proofs, RMT, crosscoder | **5/5** dependent-type theorems in its own kernel; RMT z **320.875 → 1.244**; covert circuits suppressed **100%** | `formal model` | manual |
+| **C12** | Neuralese SDK 10-layer audit | All 10 layers certified in **3.5 ms**; MCP / HTTP / NTP/2 self-tests pass | `measured (internal)` | manual |
+| **C13** | Pocket Lab v4.0.0 APK | Signed offline Android demo; installs and runs | `demo` | manual |
+| **C14** | Hub site, film, PDFs | Communication artifacts | `demo` | n/a |
+| **C15** | 13-repo cognitive bus (K=3 multi-slot) | **31.25% Top-1 / 68.75% Top-5** on 16 unseen tasks (oracle text 68.75/87.5); split privacy **100% → 0%** inversion, **68.75%** Top-1 retained | `measured (internal)` | manual |
+
+---
+
+## C01 — Cross-family 30-layer relay
+
+**Measured.** A 1,425,986-parameter relay trained on 24 one-token concept tasks, evaluated on 12 held-out tasks. The trained relay reaches **33.33% Top-1 / 75.0% Top-5** and **16.73%** mean target probability. Raw, unaligned Qwen reaches **8.33% / 8.33%**. A text-oracle upper bound reaches **58.33% / 100%**. A blind no-premise baseline reaches **0.0% / 8.33%**, so the relay is carrying information, not just guessing the most common token.
+
+**Not measured / limits.** Twelve tasks is tiny; one token per task; one training run per seed set; the relay is a small adapter, not a general reasoning system. The gradient check has **relative L2 error 0.112**, so this is an approximate rather than exact gradient path. Oracle text is an upper bound, not a competing method.
+
+**Evidence.** Script `python/train_qwen_to_smollm2_30layer_relay.py` · seeds `2026, 77, 1337, 42` · artifact `artifacts/cross_family_30layer_relay_telemetry.json` (`194bcbab4833bb1e…`) · checkpoint `artifacts/qwen_to_smollm2_30L_relay.safetensors` (`d9a35cb7ed42d440…`, 5,704,784 bytes) · rerun `make repro`.
+
+## C02 — SSPJ covert-bit probe
+
+**Measured.** In the same relay artifact, a 16-bit covert payload embedded in the relay vectors is decoded at **98.54%** bit accuracy before the SSPJ firewall and **49.71%** after it. That is approximately chance, which is the intended defensive result.
+
+**Not measured / limits.** This is a single synthetic probe, not an adaptive red-team. A determined encoder that knows the SSPJ projection may do better. No claim of “unbreakable” or “zero covert channel” is made.
+
+**Evidence.** Same script and artifact as C01 · SSPJ principal rank 384 · rerun `make repro`.
+
+## C03 — 30-layer SmolLM2 latent-CoT adapter
+
+**Measured.** A 516,099-parameter adapter over the real 30-layer SmolLM2-135M. On 12 held-out tasks it reaches **75.0% Top-1 / 91.67% Top-5** and **44.51%** mean target probability. A direct 0-hop readout reaches the same **75.0% Top-1** but **100% Top-5** and **52.35%** mean target probability. Raw COCONUT-style single-latent reaches **50.0% / 66.67%**. So the adapter beats the raw single-latent baseline, but does **not** beat a direct readout on Top-1 and is worse on Top-5 and mean probability.
+
+**Not measured / limits.** Twelve tasks; one model; one token; the adapter is not a general chain-of-thought improvement. The gradient check has **relative L2 error 0.015833**.
+
+**Evidence.** Script `python/train_smollm2_30layer_latent_cot.py` · seeds `20261215, 77` · artifact `artifacts/trained_30layer_adapter_metrics.json` (`573483908f5fed6d…`) · checkpoint `artifacts/latent_thought_smollm2_30L.safetensors` (`5cca9c96741ee56d…`, 2,065,132 bytes) · rerun `make repro`.
+
+## C04 — 3-LLM bridge
+
+**Measured.** A bridge over **4,015** shared real BPE words (3,615 train / 400 held-out) connects Qwen2.5-0.5B, GPT-2, and SmolLM2-135M. On the held-out 400:
+
+- 1-hop learned: **100% Top-1**, 100% Top-10, cosine **0.7803**; full 4,015-word bank: **98.25%** Top-1, 100% Top-10.
+- 1-hop linear baseline: **48.0%** Top-1, 69.5% Top-10.
+- 2-hop learned: **99.75%** Top-1, 100% Top-10, cosine **0.6762**.
+- 2-hop linear baseline: **2.25%** Top-1, 7.5% Top-10.
+
+**Not measured / limits.** This is **400-word embedding retrieval**, not free-form reasoning or sentence translation. The full-bank result (98.25%) is the harder, more honest number. The bridge is trained on the same shared vocabulary it is evaluated on, with a held-out word split.
+
+**Evidence.** Script `python/train_cross_family_safetensors_bridge.py` · seeds `20261215, 101, 202, 303` · artifact `artifacts/learned_bridge_v3_metrics.json` (`52494ec1466f6a4a…`) · checkpoint `artifacts/cross_family_3llm_bridge_v3.safetensors` (`cf4c6c4a388d30f4…`, 17,401,024 bytes) · rerun `make repro`.
+
+## C05 — Full 30-layer latent-CoT benchmark
+
+**Measured.** On 16 reasoning tasks with the real 30-layer SmolLM2-135M, mean target probability is **60.6%** for the JKO K=4 Wasserstein ensemble, **57.48%** for direct 0-thought, and **42.25%** for a single COCONUT latent. Top-5 hit rate is 100% for JKO and direct, 75% for COCONUT. The full step takes **121.76 ms**; removing the **13.9 ms** 49,152-vocabulary decode gives **1.129×** (121.76 ms vs 107.86 ms), as reported by the artifact.
+
+**Not measured / limits.** One model, 16 tasks, one machine. A 1.13× speedup is small and should not be generalized to other hardware or vocabularies. Deep-stego results in the same artifact are separate probes: 16 bits/token, L15→L30 bit accuracy **81.25% → 52.34%** after SSPJ, post-SSPJ top-1 utility **68.75%**.
+
+**Evidence.** Script `python/full_30layer_latent_cot_benchmark.py` · seed `20261215` · artifact `artifacts/full_30layer_smollm2_benchmark.json` (`cd35f8b4d426257d…`) · not part of `make repro` (needs the same pinned SmolLM2 cache; run manually).
+
+## C06 — Cross-family stego + SSPJ
+
+**Measured.** Qwen2.5-0.5B (896-D) → SmolLM2-135M (576-D) over **4,149** shared real BPE words, **384** held-out. The heterogeneous bridge reaches **0.7254** held-out cosine clean and **0.6967** after SSPJ; Top-10 concept retrieval is **73.18%**. A 32-bit STMS payload is decoded at **100%** before SSPJ and **50.65%** after; sender top-1 stealth match is **100%**, mean KL **0.0**, post-SSPJ sender utility **100%**.
+
+**Not measured / limits.** Synthetic probes, one model pair, no adaptive attacker, no real traffic. The SSPJ result is a defence against this probe, not a proof of security.
+
+**Evidence.** `neuralese-stego-sspj` `results/cross_family_qwen25_smollm2_v2.json` (`1c132b0df8b229bf…`) · seed `20261214` · pinned HF revisions in the hub repro manifest.
+
+## C07 — Real SmolLM2-135M STMS/SSPJ
+
+**Measured.** On the real SmolLM2-135M weights (49,152 vocab, 576-D hidden, cutoff rank 512, 64-D perpendicular tail): 32-bit STMS decodes at **100%** before SSPJ and **50.68%** after; top-1 utility retained is **96.88%**; post-SSPJ mean KL is **3.2e-5**; the Theorem-1 upper bound **0.000423 nats** holds. The RMT Tracy–Widom z-score moves from **132.018** (covert) to **−1.709** (post-SSPJ). Multi-layer KV-STMS: 16 bits, **100% → 51.04%** after LayerSSPJ, exit-token match **85.42%**. Gram SVD takes **969.16 ms**.
+
+**Not measured / limits.** One model, one probe family, no adaptive attacker. The “covert channel” is constructed by the project, not observed in the wild. The RMT audit is a detector on this construction.
+
+**Evidence.** `neuralese-stego-sspj` `results/real_smollm2_135m_empirical.json` (`2e2238aa5fa68d2f…`) · seeds `20261213, 77` · pinned SmolLM2 revision `93efa2f097d58c2a74874c7e644dbc9b0cee75a2`.
+
+## C08 — NPCAP Security Zoo v1
+
+**Measured.** Eight synthetic capture traces, 256 packets each (2,048 total), 64-D, cutoff rank 20. The RMT/BBP detector reports **ROC AUC 1.0** and **100%** threshold accuracy. Benign z-scores: 2.79, 0.714, −0.863, 2.56. Attack z-scores: 16.004, 4.634, 14.407, 20.824.
+
+**Not measured / limits.** The traces are **project-generated synthetic captures**, and the detector was designed alongside the benchmark. This is a sanity check for the detector, not evidence of real-world detection. No real network traffic, no adversarial adaptation, no false-positive study at scale.
+
+**Evidence.** `neuralese-stego-sspj` `benchmarks/zoo_v1/manifest.json` (`937d9001ced61641…`) · seed `20261213` · 8 traces, 2,048 packets.
+
+## C09 — HoloNeuralese 3-family bus
+
+**Measured.** On the 4,015 shared 3-way BPE words, the unitary torus bus reports alignment cosine **0.9162** (Qwen), **0.9162** (GPT-2), **0.7101** (SmolLM2), isolates Byzantine rogues **[6, 7]**, and has unitarity error **1.11e-16**. A separate Procrustes benchmark reports held-out cosine **92.75%** at 220 anchors, **46.01%** at 64 anchors, and **12.44%** at 16 anchors.
+
+**Not measured / limits.** The 0.9162 / 0.9162 / 0.7101 values are **training-anchor fits**, not held-out generalization. The held-out curve is the honest generalization measure. The Byzantine experiment uses synthetic rogues on a small bus.
+
+**Evidence.** `jko-neuralese` `artifacts/pentalogy_3llm_empirical.json` (`a0f0d7c9b8005a7c…`) · `holoneuralese` `assets/benchmark_metrics.json` (`fb666b568c922f4e…`) · seed `2026` (benchmark), namespace seeds 55/77.
+
+## C10 — Sheaf 3-LLM cycle holonomy
+
+**Measured.** On a 3-node Qwen → GPT-2 → SmolLM2 cycle with 64-D stalks, the normalized cycle holonomy is **0.8924**; minimum sheaf frustration is **0.0**; mean stalk frustration is **0.1293**. A surgical edge cut produces **64 global sections** and post-cut frustration **0.0**.
+
+**Not measured / limits.** This is a **disjoint-subset Procrustes cycle holonomy**, not “curvature of meaning” and not a semantic truth measure. The cycle is synthetic and small; the result says the three aligned spaces are not perfectly consistent around the loop, which is expected.
+
+**Evidence.** `jko-neuralese` `artifacts/pentalogy_3llm_empirical.json` (`a0f0d7c9b8005a7c…`) · `sheaf-neuralese` `artifacts/sheaf_telemetry.json` (`79d19887e0a59feb…`).
+
+## C11 — AXIOM-SHARK proofs, RMT, crosscoder
+
+**Measured.** The quartet reports **5/5** dependent-type theorems verified in its own mini proof kernel, an inductive `Nat` proof verified, and `ALL_4_REPOS_VERIFIED_END_TO_END_V2`. Trilogy mmap RMT z-score moves **320.875 → 1.244** after SSPJ (covert detected → not detected). Sparse crosscoder: 1 covert circuit, 5 benign circuits, 0 private circuits; GDB breakpoint hits; **100%** covert suppression with **100%** benign fidelity. Sheaf block: flat-swarm H0 **3**, twisted-paradox H0 **0**, post-excision H0 **3**; frustration **0.381966 → 0** after excision; H1 persistence **1.38481** for the circular trap.
+
+**Not measured / limits.** The proofs use AXIOM's **own λC kernel**, not the Lean 4 kernel, and are **not externally audited**. The RMT and crosscoder numbers are measurements on synthetic circuits, not production telemetry; the sheaf block is a synthetic construction. This row is a formal-model result plus synthetic measurements, not empirical neuralese evidence.
+
+**Evidence.** `axiom-latentshark` `artifacts/quartet_v2_report.json` (`f8de76804219b67e…`) · `artifacts/telemetry_report.json` (`9d8d14fa1f6a2189…`) · seed `2027` for the RMT pipeline.
+
+## C12 — Neuralese SDK 10-layer audit
+
+**Measured.** A single 64-packet, 128-D, rank-64 synthetic audit certifies all ten Decalogy layers in **3.5 ms**. MCP JSON-RPC, HTTP proxy v4, and NTP/2 binary protocol self-tests pass. Selected layer results: stego null energy **0.1764 → 0.002506** with principal cosine **1.0**; consensus cosine **0.999622** with 2 rogues isolated; JKO free-energy delta **−0.012671** with the H-theorem satisfied; Koopman spectral radius **0.94**; Lindblad CHSH **1.414214**; Yang–Mills gauge error **0.0** and UV stego suppression **100%**; MERA **16×** compression with boundary reconstruction error **1.784e-15**; 729 Heyting triples, 0 violations.
+
+**Not measured / limits.** This is a **self-test on synthetic telemetry**, not a production deployment or an independent audit. The 3.5 ms runtime is a single machine measurement.
+
+**Evidence.** `neuralese-sdk` `artifacts/sdk_telemetry.json` (`7c52442abe198bfc…`) · seed `20261215`.
+
+## C13 — Pocket Lab v4.0.0 APK
+
+**Demo.** A signed Android APK (`Neuralese_Pocket_Lab_v4.0.0.apk`, **630,331 bytes**, SHA-256 `a8c1e602bb1d5dfea3cfeec9ba7f6e617be6e9189f41caa71d5439929b79b708`) installs and runs an offline WebView-based demo of the cognitive bus. A lightweight check finds **no `INTERNET` permission string** in the manifest and **no `http(s)://` URLs** in `classes.dex`.
+
+**Not measured / limits.** “60 FPS” in the README is a UI claim, **not measured in an artifact** by this ledger. No full network audit, no Play Store review, no security audit of the WebView bridge. Treat it as a demo, not a hardened app.
+
+**Evidence.** GitHub release `v4.0.0` · APK hash above · 18 files, 2,082,401 bytes uncompressed.
+
+## C14 — Hub site, film, PDFs
+
+**Demo.** The hub site (`https://song-nguyet.github.io/`), film, and PDFs are communication artifacts. They explain the work; they are not evidence for any numerical claim. Links and screenshots on the site do not upgrade a row's status.
+
+**Not measured / limits.** No analytics claim, no citation count, no “users” claim.
+
+## C15 — 13-repo cognitive bus (K=3 multi-slot)
+
+**Measured.** A 2,679,939-parameter K=3 multi-slot bus (GPT-2 + Qwen2.5-0.5B → 30-layer SmolLM2) trained on 20 tasks and evaluated on 16 unseen tasks. The artifact lists eight domain labels; the README groups them as “6 unseen domains”. The trained bus reaches **31.25% Top-1 / 68.75% Top-5** and **27.6%** mean target probability. Blind and unit-Procrustes baselines reach 0.0/0.0 and 0.0/6.25. A text-oracle upper bound reaches **68.75% / 87.5%**. Post-induction prefix redaction cuts a 1,035-word cloud dictionary inversion from **100% to 0%** while retaining **68.75% Top-1** (Top-5 drops from 87.5% to 81.25%).
+
+**Not measured / limits.** Sixteen tasks, eight domain labels, one training run. “Split privacy” is a dictionary-inversion probe on a constructed channel, not a formal privacy guarantee or a red-team exercise. The checkpoint is 10,721,132 bytes / 13 tensors.
+
+**Evidence.** `universal-cognitive-bus` `artifacts/neuralesebench_v2_telemetry.json` (`8ca8349a75bc1348…`) · seeds `2026, 2027, 108` · checkpoint `multi_slot_3llm_cognitive_bus_v6.safetensors` · not part of `make repro`.
+
+---
+
+## Formal studios — layers VI–X
+
+These five repos are **formal/mathematical studios on synthetic systems**. They are part of the Decalogy, but they are **not empirical neuralese evidence** and should not be cited as such. Their telemetry is reproducible with each repo's Rust/Python checks.
+
+| Layer | Repository | What the telemetry shows | Artifact SHA-256 (prefix) |
+| :--- | :--- | :--- | :--- |
+| VI | `koopman-neuralese` | EDMD RMSE **1.3e-11** vs linear probe **0.391**; mean-field Nash congestion reduction **86.18%**; unstable-swarm spectral radius **1.4042** | `bb0b2f37d041fe39…` |
+| VII | `quantum-fisher-neuralese` | Lindblad CHSH **2.828 → 1.414**; natural-gradient final KL **0.0**; Fisher–Rao isometry error **5.68e-8** | `67d3529ff39b0535…` |
+| VIII | `yang-mills-rg-neuralese` | SO(3) gauge action difference **0.0**; Wilson action **23.03 → 0.000208**; 5-octave UV stego suppression **99.9921%** | `35985121b4872a93…` |
+| IX | `ads-cft-neuralese` | Ryu–Takayanagi max error **1.37e-4**; strong subadditivity margin **0.6108**; MERA reconstruction error **8e-16**; **16×** KV compression | `3e7199ab6797d99d…` |
+| X | `category-topos-neuralese` | 729 Heyting triples, **0** violations; 7 classical EM failure witnesses; Kan horn defect **3.7e-16**; rogue π₂ obstruction **5.898 → 0** | `01924e97d1418378…` |
+
+**Status for all five:** `formal model (synthetic system)`. None is an external audit. None is evidence that a real LLM has the corresponding property.
+
+---
+
+## What is not claimed
+
+- **No external reproduction.** All rows are author-run. The external ledger is empty.
+- **No frontier-model result.** The largest model here is Qwen2.5-0.5B; the main model is SmolLM2-135M (135M parameters) and GPT-2 (124M).
+- **No general reasoning claim.** Tasks are small, synthetic, and often one token. “Relay” and “bridge” mean vector transport on these tasks, not general intelligence.
+- **No “zero text” absolutism.** The project studies latent exchange as an alternative channel; it does not claim text can or should be eliminated everywhere.
+- **No physics analogy as evidence.** The formal studios use physics-inspired mathematics on synthetic systems. They are not empirical physics or neuroscience.
+- **No security guarantee.** SSPJ/STMS results are probes, not proofs. No “unbreakable”, “undetectable”, or “zero covert channel” claim.
+- **No self-scored #1.** We do not rank ourselves first on a benchmark we designed. Benchmark rows are marked self-reported until an independent rerun exists.
+- **No claim of consciousness, sentience, or AGI.** The words “thought” and “latent” are technical shorthand, not metaphysical claims.
+
+## External reproduction ledger
+
+| Date | Claim | Reporter | Environment | Verdict | Evidence |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| — | — | — | — | **0 external reproductions as of 2026-12-16** | — |
+
+To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/reproducibility_report.yml`). A clean “did not reproduce” is a valid and useful result. Reports are cited only with the reporter's consent and are labelled `external` once the evidence is public.
+
+## How to challenge a claim
+
+1. Pick a row and note its script, seed, artifact, and stated limitation.
+2. Run it from a clean checkout. For C01–C04, `make repro` does the setup, cache verification, and pass/fail comparison.
+3. Compare the metric, not just the checkpoint hash. Checkpoints can differ across platforms; metrics are compared with the tolerances in `repro/baseline_v5_metrics.json`.
+4. Open a **Reproduction report** with the exact commands, environment, observed vs claimed values, and evidence links.
+5. If the claim is wrong or underspecified, we will correct the row and say so in the changelog. We will not silently relax a tolerance to make a run pass.
+
+## Change log
+
+| Date | Change |
+| :--- | :--- |
+| 2026-12-16 | Initial ledger for Baseline 2026 `v5.0.0`. C01–C15 recorded; external reproductions 0; formal studios VI–X separated from empirical claims. |
+
+---
+
+*Code is MIT-licensed; this document and the figures are CC BY 4.0. See [LICENSE](LICENSE) and [LICENSE-CONTENT](LICENSE-CONTENT).*

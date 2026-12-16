@@ -1,0 +1,130 @@
+# Reproducing Baseline 2026
+
+This page explains the **one-command internal reproduction** for the three headline JKO v5.0.0 results. It is deliberately narrow: it proves that the released CPU scripts still produce the released metrics from pinned inputs on a clean machine. It does **not** turn a claim into an independent reproduction.
+
+> **External independent reproductions: 0** (as of 2026-12-16). See [CLAIMS.md](CLAIMS.md).
+
+## Quick start
+
+Requirements:
+
+- Python **3.12+** (the pinned NumPy wheel needs it)
+- `git`, `make`, and a POSIX shell
+- ~1 GB free disk for the workspace and first-run downloads
+- Network access on the first run (about **0.45 GB** from GitHub and Hugging Face)
+
+```bash
+git clone https://github.com/song-nguyet/song-nguyet.github.io.git
+cd song-nguyet.github.io
+make repro
+```
+
+On first run the harness creates `.repro/`, clones the pinned sources, downloads the pinned Hugging Face files, runs the three scripts, and prints a pass/fail table. Later runs reuse `.repro/` and skip the downloads.
+
+To start over:
+
+```bash
+make repro-clean
+make repro
+```
+
+## What it runs
+
+| Run | Claim | Script | Checks | Reference time |
+| :--- | :--- | :--- | :--- | :--- |
+| `adapter` | C03 | `train_smollm2_30layer_latent_cot.py` | 12 | ~145 s |
+| `relay` | C01, C02 | `train_qwen_to_smollm2_30layer_relay.py` | 13 | ~190 s |
+| `bridge` | C04 | `train_cross_family_safetensors_bridge.py` | 18 | ~6.5 min |
+
+Observed on a 7.3 GB Android ARM64 device with an existing cache: **~12 minutes total** for the three runs. A first run adds the downloads; a fast x86 laptop should be quicker.
+
+**43 checks total.** Structural values (parameter counts, byte sizes, tensor counts, dataset counts) must match exactly. Metric values use small absolute tolerances defined in [`repro/baseline_v5_metrics.json`](repro/baseline_v5_metrics.json). Checkpoint SHA-256 values are reported for comparison but are **not** required to match across platforms.
+
+A run passes only if every check passes. The report is written to `.repro/repro_report.json`; logs are in `.repro/logs/`.
+
+## What is pinned
+
+The harness refuses to run if a pinned source or input has changed:
+
+- `jko-neuralese` tag `v5.0.0` at commit `d1171019ae1c8ac3a4b4f2255980e315dbf12427`
+- `neuralese-stego-sspj` tag `v2.0.0` at commit `1d4a3fcce032af228286a143d8b71250c9c814fa`
+- SHA-256 for every script it executes
+- Hugging Face model revisions:
+  - `Qwen/Qwen2.5-0.5B` @ `060db6499f32faf8b98477b0a26969ef7d8b9987`
+  - `openai-community/gpt2` @ `607a30d783dfa663caf39e06633721c8d4cfcd7e`
+  - `HuggingFaceTB/SmolLM2-135M` @ `93efa2f097d58c2a74874c7e644dbc9b0cee75a2`
+- SHA-256 and size for every cache file (embeddings, matched BPE words, SmolLM2 weights/tokenizer)
+
+If a cache file is missing or fails its hash, the harness removes it and rebuilds it through [`repro/bootstrap_cache.py`](repro/bootstrap_cache.py), which reuses the **released** download/matching helpers and then re-verifies the pinned hash.
+
+## What “pass” means
+
+A pass means:
+
+- the pinned sources and inputs were verified;
+- the released scripts ran to completion on CPU;
+- the fresh metrics match the released metrics within the documented tolerance;
+- the report and logs were written.
+
+It does **not** mean:
+
+- an independent person reproduced the result (that is the external ledger);
+- the result generalizes beyond the small models/tasks in the ledger;
+- checkpoint bytes are identical across operating systems, CPUs, or BLAS builds;
+- every claim in [CLAIMS.md](CLAIMS.md) is covered (C05–C15 are outside this harness).
+
+The JSON artifacts include runtime fields, so their file hashes will differ even when every metric matches. That is expected. The checkpoint hash is the more useful cross-run signal, and even that can differ across platforms.
+
+## Options
+
+```bash
+# Run only one or two claims
+python3 repro/run.py --only adapter
+python3 repro/run.py --only relay,bridge
+
+# Use an existing pinned cache (useful offline)
+python3 repro/run.py --cache-dir /path/to/pinned-cache
+
+# Write the report somewhere else
+python3 repro/run.py --json-out /tmp/neuralese-repro.json
+```
+
+`make repro` uses the repository's `.repro/` workspace by default. Set `REPRO_WORKDIR` to change it:
+
+```bash
+make repro REPRO_WORKDIR=/tmp/neuralese-repro
+```
+
+## Troubleshooting
+
+| Symptom | Fix |
+| :--- | :--- |
+| `Python 3.12+ is required` | Install Python 3.12+ and rerun with `PYTHON=python3.12 make repro`. |
+| `git clone failed` | Check network access and that the tag is still present. The harness will not fall back to `main`. |
+| `failed pinned verification` | Delete the named file under `.repro/cache/` and rerun; upstream may have moved or the download may be corrupt. |
+| `NumPy/Pillow are still unavailable` | Install the requirements manually: `python3 -m pip install -r repro/requirements.txt`. |
+| Out of memory | Close other applications; the bridge is the largest run (~6.5 min, a few hundred MB resident memory on the test device). |
+| Slow first run | The first run downloads ~0.45 GB. Later runs are CPU-only and much faster. |
+
+No GPU, Docker, or cloud account is required. The harness has been exercised on Linux ARM64 (Android/Termux) and is designed for CI on `ubuntu-latest`.
+
+## Why only three runs?
+
+C01–C04 are the claims that can be rerun on CPU in minutes from a small pinned cache. C05 uses the same SmolLM2 cache but is a separate benchmark; C06–C12 and C15 live in their own repositories with their own tests and artifacts; C13 is an Android APK plus benchmark; C14 is communication material. Each claim's evidence line in [CLAIMS.md](CLAIMS.md) points to its script and artifact. Expanding the harness is a Phase 1 task, not a Phase 0 promise.
+
+## Report a result
+
+Open a **Reproduction report** issue with the template in `.github/ISSUE_TEMPLATE/reproducibility_report.yml`. Include:
+
+- claim ID and repository/tag;
+- your environment (OS, architecture, Python, NumPy/Pillow, CPU/RAM);
+- exact commands and whether you used `make repro` or a manual path;
+- claimed vs observed values, with units and sample size;
+- logs, artifact JSON, checkpoint hashes, or a public branch;
+- any deviation from this recipe (versions, seeds, hardware, tolerance).
+
+A clean failure is valuable. Do not edit a claim to match your run; open the issue and we will correct the ledger if needed.
+
+---
+
+*Code is MIT-licensed; this document is CC BY 4.0. See [LICENSE](LICENSE) and [LICENSE-CONTENT](LICENSE-CONTENT).*

@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a reproducible bug in code, tooling, the APK, or the hub site.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Please keep this report reproducible and free of secrets.
+
+        **Security issue?** Do not file it here. Use the private link in [SECURITY.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/SECURITY.md).
+        **Claim does not reproduce?** Use the “Reproduction report” template instead.
+  - type: input
+    id: component
+    attributes:
+      label: Component / repository
+      description: Which repo, tag/commit, and surface (CLI, Python, proxy, MCP, APK, hub)?
+      placeholder: "jko-neuralese v5.0.0 · Python relay script"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "v5.0.0 / 913e5d4 / APK sha256 …"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behaviour, including the full error text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction steps
+      description: Exact commands from a clean checkout. Include inputs and seeds.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, architecture, Python/Rust/Android versions, NumPy/Pillow versions, hardware.
+      placeholder: "Ubuntu 24.04 x86_64 · Python 3.12.7 · NumPy 2.5.5 · CPU only"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or traceback
+      description: Paste or link logs. Remove tokens, personal data, and secrets.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and the claims ledger.
+          required: true
+        - label: I removed secrets, tokens, and personal data from this report.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true

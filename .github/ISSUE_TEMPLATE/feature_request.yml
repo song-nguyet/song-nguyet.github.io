@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose a focused improvement that respects the Baseline 2026 freeze.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        During the Baseline 2026 freeze (90 days from 2026-12-15; Phase 0 ends 31 December 2026) we prioritise fixes, reproductions, and documentation over new layers or grand renames. See [ROADMAP.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/ROADMAP.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the user or research problem, not only the proposed implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: dropdown
+    id: pillar
+    attributes:
+      label: Which pillar does it serve?
+      options:
+        - Relay & transport
+        - Firewall & verification
+        - Interface & benchmark
+        - Formal-model appendix
+        - Documentation / community
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: freeze
+    attributes:
+      label: Freeze check
+      options:
+        - label: This is not a new Decalogy layer or a grand-monograph rename.
+          required: true
+        - label: This can be evaluated with a reproducible test or a clear acceptance criterion.
+          required: true

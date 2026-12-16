@@ -1,0 +1,4 @@
+# CPU-only dependencies for `make repro`.
+# Python >= 3.12 is required by the pinned NumPy wheel.
+numpy==2.5.5
+pillow==13.0.0

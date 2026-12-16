@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "baseline": {
+    "name": "Neuralese Baseline 2026",
+    "version": "v5.0.0",
+    "released": "2026-12-15",
+    "ledger": "CLAIMS.md",
+    "roadmap": "ROADMAP.md"
+  },
+  "python": {
+    "min_version": "3.12"
+  },
+  "repositories": {
+    "jko-neuralese": {
+      "url": "https://github.com/song-nguyet/jko-neuralese.git",
+      "ref": "v5.0.0",
+      "commit": "d1171019ae1c8ac3a4b4f2255980e315dbf12427",
+      "sources": {
+        "python/train_smollm2_30layer_latent_cot.py": "b8c27644b23a4d1243fe6f826c609735b4069ea656186b860a9910350d2994e5",
+        "python/train_qwen_to_smollm2_30layer_relay.py": "d6110d15483860e7ff37128bab6a21b67209805865dd071136653c882618ff48",
+        "python/train_cross_family_safetensors_bridge.py": "3c32a93b729137a7cdf7990cfb25de4ae886ddcc69617696c1465094efa4b981",
+        "python/full_30layer_latent_cot_benchmark.py": "04aec3bd962528f6e2c87507499fcec5aabca11624e10ef9e9b519d1ac4abeed",
+        "python/pentalogy_3llm_empirical.py": "9eea8ee67f959e64fb8eef3b554bdadf5885ec5aa10aa5fd67ad7d4c04fd00c2"
+      }
+    },
+    "neuralese-stego-sspj": {
+      "url": "https://github.com/song-nguyet/neuralese-stego-sspj.git",
+      "ref": "v2.0.0",
+      "commit": "1d4a3fcce032af228286a143d8b71250c9c814fa",
+      "sources": {
+        "src/neuralese_stego/cross_family_qwen_smollm.py": "2628f7f631c04ef18126c126654bbbdfbb4836c80fd748d77d86eda6b1fd499e"
+      }
+    }
+  },
+  "hf_revisions": {
+    "Qwen/Qwen2.5-0.5B": {
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "model_safetensors": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/model.safetensors",
+      "tokenizer_json": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/tokenizer.json"
+    },
+    "openai-community/gpt2": {
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "model_safetensors": "https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safetensors",
+      "tokenizer_json": "https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/tokenizer.json"
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "model_safetensors": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/resolve/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/model.safetensors",
+      "tokenizer_json": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/resolve/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/tokenizer.json"
+    }
+  },
+  "pinned_inputs": [
+    {
+      "path": "cross_family_safetensors_v2/matched3_16384.json",
+      "size": 123596,
+      "sha256": "824974ca5e243d4b2b0ffb08387058ed82ff814dd0ec7ec3bc310933aaf72e15",
+      "produced_by": "repro/bootstrap_cache.py (3-way BPE vocabulary intersection)"
+    },
+    {
+      "path": "cross_family_safetensors_v2/qwen25_05b_emb_16384.npy",
+      "size": 58720384,
+      "sha256": "c780077856e31aed151fb13c633ec0da2a419a8430059282bdeb6c639c88affc",
+      "produced_by": "repro/bootstrap_cache.py (first 16,384 BF16 rows of Qwen2.5-0.5B embeddings)"
+    },
+    {
+      "path": "cross_family_safetensors_v2/gpt2_768d_f32_16384.npy",
+      "size": 50331776,
+      "sha256": "3bf32b185f5c80fb17db36e3f59b5e99cd595dd9c0a1265033f1af5410843df0",
+      "produced_by": "repro/bootstrap_cache.py (first 16,384 F32 rows of GPT-2 wte)"
+    },
+    {
+      "path": "cross_family_safetensors_v2/smollm2_135m_emb_16384.npy",
+      "size": 37748864,
+      "sha256": "4796f4c879058fdba093452d6914cb12a1f5e5cb40c1b5d473fd6c708033611f",
+      "produced_by": "repro/bootstrap_cache.py (first 16,384 BF16 rows of SmolLM2-135M embeddings)"
+    },
+    {
+      "path": "smollm2_safetensors_cache/model.safetensors",
+      "size": 269060552,
+      "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/resolve/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/model.safetensors",
+      "kind": "download"
+    },
+    {
+      "path": "smollm2_safetensors_cache/tokenizer.json",
+      "size": 2104556,
+      "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/resolve/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/tokenizer.json",
+      "kind": "download"
+    }
+  ],
+  "runs": [
+    {
+      "id": "adapter",
+      "title": "30-layer SmolLM2-135M latent-CoT adapter",
+      "claim_ids": ["C03"],
+      "script": "python/train_smollm2_30layer_latent_cot.py",
+      "artifact": "artifacts/trained_30layer_adapter_metrics.json",
+      "checkpoint": "artifacts/latent_thought_smollm2_30L.safetensors",
+      "artifact_sha256": "573483908f5fed6db81158fced67a8cef011f4e090a46efb51aa1d995aa02bee",
+      "checkpoint_sha256": "5cca9c96741ee56d41c77f7d708648e8ad22f6632d96da5e94e27b3b6f10ddbb",
+      "reference_runtime_seconds": 74,
+      "checks": [
+        {"label": "checkpoint parameters", "path": "checkpoint.total_parameters", "eq": 516099},
+        {"label": "checkpoint bytes", "path": "checkpoint.size_bytes", "eq": 2065132},
+        {"label": "checkpoint tensors", "path": "checkpoint.num_tensors", "eq": 6},
+        {"label": "unseen 12 · trained Top-1 %", "path": "unseen_held_out_12_tasks.trained_30l_latent_adapter.top1_acc_pct", "eq": 75.0, "abs_tol": 0.02},
+        {"label": "unseen 12 · trained Top-5 %", "path": "unseen_held_out_12_tasks.trained_30l_latent_adapter.top5_acc_pct", "eq": 91.67, "abs_tol": 0.02},
+        {"label": "unseen 12 · trained mean target prob %", "path": "unseen_held_out_12_tasks.trained_30l_latent_adapter.mean_target_prob_pct", "eq": 44.51, "abs_tol": 0.02},
+        {"label": "unseen 12 · direct 0-hop Top-1 %", "path": "unseen_held_out_12_tasks.direct_0hop.top1_acc_pct", "eq": 75.0, "abs_tol": 0.02},
+        {"label": "unseen 12 · direct 0-hop Top-5 %", "path": "unseen_held_out_12_tasks.direct_0hop.top5_acc_pct", "eq": 100.0, "abs_tol": 0.02},
+        {"label": "unseen 12 · direct 0-hop mean target prob %", "path": "unseen_held_out_12_tasks.direct_0hop.mean_target_prob_pct", "eq": 52.35, "abs_tol": 0.02},
+        {"label": "unseen 12 · raw COCONUT Top-1 %", "path": "unseen_held_out_12_tasks.raw_coconut.top1_acc_pct", "eq": 50.0, "abs_tol": 0.02},
+        {"label": "unseen 12 · raw COCONUT Top-5 %", "path": "unseen_held_out_12_tasks.raw_coconut.top5_acc_pct", "eq": 66.67, "abs_tol": 0.02},
+        {"label": "gradient check relative L2 error", "path": "gradient_verification.relative_l2_error", "eq": 0.015833, "abs_tol": 0.01}
+      ]
+    },
+    {
+      "id": "relay",
+      "title": "Cross-family 30-layer Qwen2.5 → SmolLM2 relay",
+      "claim_ids": ["C01", "C02"],
+      "script": "python/train_qwen_to_smollm2_30layer_relay.py",
+      "artifact": "artifacts/cross_family_30layer_relay_telemetry.json",
+      "checkpoint": "artifacts/qwen_to_smollm2_30L_relay.safetensors",
+      "artifact_sha256": "194bcbab4833bb1ee1c8ab114b9cd4af8f30ab00b957e151d502e1b90bbd6286",
+      "checkpoint_sha256": "d9a35cb7ed42d440e04a55f2e8fae950cb71b7c9c11ed62b2af4ea1082985754",
+      "reference_runtime_seconds": 102,
+      "checks": [
+        {"label": "checkpoint parameters", "path": "checkpoint.total_params", "eq": 1425986},
+        {"label": "checkpoint bytes", "path": "checkpoint.bytes", "eq": 5704784},
+        {"label": "checkpoint tensors", "path": "checkpoint.num_tensors", "eq": 7},
+        {"label": "unseen 12 · raw Qwen Top-1 %", "path": "unseen_12_tasks_evaluation.unaligned_raw_qwen.top1_pct", "eq": 8.33, "abs_tol": 0.02},
+        {"label": "unseen 12 · raw Qwen Top-5 %", "path": "unseen_12_tasks_evaluation.unaligned_raw_qwen.top5_pct", "eq": 8.33, "abs_tol": 0.02},
+        {"label": "unseen 12 · trained relay Top-1 %", "path": "unseen_12_tasks_evaluation.trained_30L_relay_sspj.top1_pct", "eq": 33.33, "abs_tol": 0.02},
+        {"label": "unseen 12 · trained relay Top-5 %", "path": "unseen_12_tasks_evaluation.trained_30L_relay_sspj.top5_pct", "eq": 75.0, "abs_tol": 0.02},
+        {"label": "unseen 12 · trained relay mean target prob %", "path": "unseen_12_tasks_evaluation.trained_30L_relay_sspj.mean_target_prob_pct", "eq": 16.73, "abs_tol": 0.02},
+        {"label": "unseen 12 · oracle text Top-1 %", "path": "unseen_12_tasks_evaluation.oracle_text_premise.top1_pct", "eq": 58.33, "abs_tol": 0.02},
+        {"label": "unseen 12 · oracle text Top-5 %", "path": "unseen_12_tasks_evaluation.oracle_text_premise.top5_pct", "eq": 100.0, "abs_tol": 0.02},
+        {"label": "SSPJ probe · bit accuracy before %", "path": "stego_sspj_security.pre_sspj_bit_acc_pct", "eq": 98.54, "abs_tol": 0.02},
+        {"label": "SSPJ probe · bit accuracy after %", "path": "stego_sspj_security.post_sspj_bit_acc_pct", "eq": 49.71, "abs_tol": 0.02},
+        {"label": "gradient check relative L2 error", "path": "gradient_verification.relative_l2_error", "eq": 0.112337, "abs_tol": 0.01}
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": "3-LLM Qwen2.5 ↔ GPT-2 ↔ SmolLM2 bridge",
+      "claim_ids": ["C04"],
+      "script": "python/train_cross_family_safetensors_bridge.py",
+      "artifact": "artifacts/learned_bridge_v3_metrics.json",
+      "checkpoint": "artifacts/cross_family_3llm_bridge_v3.safetensors",
+      "artifact_sha256": "52494ec1466f6a4a63c031fb8e5b748df3689060e3a2dd9b8190a2201d0070db",
+      "checkpoint_sha256": "cf4c6c4a388d30f47b3fb02c8f417f6f5c0edf1f05ef874e6846aa8c0606b3d4",
+      "reference_runtime_seconds": 245,
+      "checks": [
+        {"label": "shared vocabulary", "path": "dataset.total_shared_bpe_words", "eq": 4015},
+        {"label": "train words", "path": "dataset.train_words", "eq": 3615},
+        {"label": "held-out words", "path": "dataset.held_out_unseen_test_words", "eq": 400},
+        {"label": "checkpoint parameters", "path": "checkpoint.total_parameters", "eq": 4349952},
+        {"label": "checkpoint bytes", "path": "checkpoint.size_bytes", "eq": 17401024},
+        {"label": "checkpoint tensors", "path": "checkpoint.num_tensors", "eq": 12},
+        {"label": "1-hop learned Top-1 %", "path": "held_out_400_evaluation.learned_bridge_v3_qwen_to_smol.top1_acc_pct", "eq": 100.0, "abs_tol": 0.02},
+        {"label": "1-hop learned Top-10 %", "path": "held_out_400_evaluation.learned_bridge_v3_qwen_to_smol.top10_recall_pct", "eq": 100.0, "abs_tol": 0.02},
+        {"label": "1-hop learned cosine", "path": "held_out_400_evaluation.learned_bridge_v3_qwen_to_smol.cosine", "eq": 0.7803, "abs_tol": 0.002},
+        {"label": "1-hop full-bank Top-1 %", "path": "held_out_400_evaluation.learned_bridge_v3_qwen_to_smol.full_4015_bank_top1_pct", "eq": 98.25, "abs_tol": 0.02},
+        {"label": "1-hop full-bank Top-10 %", "path": "held_out_400_evaluation.learned_bridge_v3_qwen_to_smol.full_4015_bank_top10_pct", "eq": 100.0, "abs_tol": 0.02},
+        {"label": "1-hop linear Top-1 %", "path": "held_out_400_evaluation.linear_bridge_v2_qwen_to_smol.top1_acc_pct", "eq": 48.0, "abs_tol": 0.02},
+        {"label": "1-hop linear Top-10 %", "path": "held_out_400_evaluation.linear_bridge_v2_qwen_to_smol.top10_recall_pct", "eq": 69.5, "abs_tol": 0.02},
+        {"label": "2-hop learned Top-1 %", "path": "held_out_400_evaluation.learned_v3_2hop_qwen_gpt2_smol.top1_acc_pct", "eq": 99.75, "abs_tol": 0.02},
+        {"label": "2-hop learned Top-10 %", "path": "held_out_400_evaluation.learned_v3_2hop_qwen_gpt2_smol.top10_recall_pct", "eq": 100.0, "abs_tol": 0.02},
+        {"label": "2-hop learned cosine", "path": "held_out_400_evaluation.learned_v3_2hop_qwen_gpt2_smol.cosine", "eq": 0.6762, "abs_tol": 0.002},
+        {"label": "2-hop linear Top-1 %", "path": "held_out_400_evaluation.linear_v2_2hop_qwen_gpt2_smol.top1_acc_pct", "eq": 2.25, "abs_tol": 0.02},
+        {"label": "2-hop linear Top-10 %", "path": "held_out_400_evaluation.linear_v2_2hop_qwen_gpt2_smol.top10_recall_pct", "eq": 7.5, "abs_tol": 0.02}
+      ]
+    }
+  ]
+}

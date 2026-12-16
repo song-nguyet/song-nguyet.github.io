@@ -1,0 +1,56 @@
+Neuralese hub — content license notice
+=====================================
+
+Copyright (c) 2026 Song Nguyệt
+
+Unless a file says otherwise, all non-code content in this repository —
+written text, documentation, READMEs, figures, diagrams, charts, tables,
+images, video, audio, presentation material, and the visual design of the
+hub site — is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+You are free to:
+
+  Share — copy and redistribute the material in any medium or format.
+  Adapt — remix, transform, and build upon the material for any purpose,
+          even commercially.
+
+Under the following terms:
+
+  Attribution — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. You may do so in any
+  reasonable manner, but not in any way that suggests the licensor endorses
+  you or your use.
+
+  No additional restrictions — You may not apply legal terms or
+  technological measures that legally restrict others from doing anything
+  the license permits.
+
+Canonical license deed: https://creativecommons.org/licenses/by/4.0/
+Legal code:             https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution:
+  "Neuralese Decalogy v5.0.0 by Song Nguyệt (@song-nguyet), CC BY 4.0.
+   Changes: <describe changes>."
+
+Scope and exclusions
+--------------------
+
+1. Code, scripts, configuration, and software in this repository are
+   licensed under the MIT License in LICENSE, not under CC BY 4.0.
+
+2. Model weights, datasets, third-party assets, quoted material, and
+   trademarks are not relicensed by this notice. They remain under their
+   own terms. Check the relevant repository, Hugging Face model card, or
+   upstream source before reuse.
+
+3. CC BY 4.0 does not grant trademark rights, patent rights, or rights to
+   imply endorsement. The names "Neuralese", "Neuralese Decalogy",
+   "HoloNeuralese", and the @song-nguyet identity are not licensed as
+   trademarks.
+
+4. If a file carries its own license header or a third-party notice, that
+   header or notice controls for that file.
+
+5. This notice is not legal advice. If you need certainty for a particular
+   reuse, consult the canonical license text linked above.
