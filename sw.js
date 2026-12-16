@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neuralese-hexalogy-pwa-v2.0.0';
+const CACHE_NAME = 'neuralese-observatory-pwa-v6.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
