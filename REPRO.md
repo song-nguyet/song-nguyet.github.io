@@ -32,13 +32,17 @@ make repro
 
 | Run | Claim | Script | Checks | Reference time |
 | :--- | :--- | :--- | :--- | :--- |
-| `adapter` | C03 | `train_smollm2_30layer_latent_cot.py` | 12 | ~145 s |
-| `relay` | C01, C02 | `train_qwen_to_smollm2_30layer_relay.py` | 13 | ~190 s |
+| `adapter` | C03 | `train_smollm2_30layer_latent_cot.py` | 12 (11 + 1 info) | ~145–160 s |
+| `relay` | C01, C02 | `train_qwen_to_smollm2_30layer_relay.py` | 13 (12 + 1 info) | ~190 s |
 | `bridge` | C04 | `train_cross_family_safetensors_bridge.py` | 18 | ~6.5 min |
 
 Observed on a 7.3 GB Android ARM64 device with an existing cache: **~12 minutes total** for the three runs. A first run adds the downloads; a fast x86 laptop should be quicker.
 
-**43 checks total.** Structural values (parameter counts, byte sizes, tensor counts, dataset counts) must match exactly. Metric values use small absolute tolerances defined in [`repro/baseline_v5_metrics.json`](repro/baseline_v5_metrics.json). Checkpoint SHA-256 values are reported for comparison but are **not** required to match across platforms.
+**43 checks total: 41 gate the pass/fail result and 2 are informational.** Structural values (parameter counts, byte sizes, tensor counts, dataset counts) must match exactly. Metric values use small absolute tolerances defined in [`repro/baseline_v5_metrics.json`](repro/baseline_v5_metrics.json). Checkpoint SHA-256 values are reported for comparison but are **not** required to match across platforms.
+
+The two **INFO** checks are finite-difference gradient diagnostics. They depend on BLAS and floating-point paths: the author's ARM64 device reports 0.015833 (adapter) and 0.112337 (relay), while GitHub Actions x86_64 reports 0.035333 and 0.084050. They are useful sanity signals, not headline claims, so they do not gate the result.
+
+One headline value, the adapter's trained mean target probability, is allowed **±1.0 percentage point**: 44.51% on the author's device, 43.71% on x86_64 CI. The adapter's Top-1/Top-5 still match, and both values remain below the direct 0-hop 52.35%, so C03's comparison holds. This is the only widened headline tolerance; it is recorded in the baseline manifest and [CLAIMS.md](CLAIMS.md).
 
 A run passes only if every check passes. The report is written to `.repro/repro_report.json`; logs are in `.repro/logs/`.
 

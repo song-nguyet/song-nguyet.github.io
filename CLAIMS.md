@@ -59,7 +59,7 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Measured.** A 516,099-parameter adapter over the real 30-layer SmolLM2-135M. On 12 held-out tasks it reaches **75.0% Top-1 / 91.67% Top-5** and **44.51%** mean target probability. A direct 0-hop readout reaches the same **75.0% Top-1** but **100% Top-5** and **52.35%** mean target probability. Raw COCONUT-style single-latent reaches **50.0% / 66.67%**. So the adapter beats the raw single-latent baseline, but does **not** beat a direct readout on Top-1 and is worse on Top-5 and mean probability.
 
-**Not measured / limits.** Twelve tasks; one model; one token; the adapter is not a general chain-of-thought improvement. The gradient check has **relative L2 error 0.015833**.
+**Not measured / limits.** Twelve tasks; one model; one token; the adapter is not a general chain-of-thought improvement. The gradient check has **relative L2 error 0.015833** on the author's ARM64 device (informational; x86_64 CI reports 0.035333). On x86_64 CI the trained mean target probability is **43.71%** instead of 44.51%; Top-1 and Top-5 match, and both values remain below the direct 0-hop 52.35%.
 
 **Evidence.** Script `python/train_smollm2_30layer_latent_cot.py` · seeds `20261215, 77` · artifact `artifacts/trained_30layer_adapter_metrics.json` (`573483908f5fed6d…`) · checkpoint `artifacts/latent_thought_smollm2_30L.safetensors` (`5cca9c96741ee56d…`, 2,065,132 bytes) · rerun `make repro`.
 
@@ -212,6 +212,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | Date | Change |
 | :--- | :--- |
 | 2026-12-16 | Initial ledger for Baseline 2026 `v5.0.0`. C01–C15 recorded; external reproductions 0; formal studios VI–X separated from empirical claims. |
+| 2026-12-16 | Cross-platform harness: gradient diagnostics marked **INFO**; adapter trained mean-target tolerance widened to **±1.0 point** after the x86_64 CI run (43.71 vs 44.51). No headline conclusion changed. |
 
 ---
 

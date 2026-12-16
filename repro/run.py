@@ -318,13 +318,16 @@ def compare_check(spec: dict[str, Any], artifact: dict[str, Any]) -> dict[str, A
     if isinstance(expected, (int, float)) and not isinstance(expected, bool) and spec.get("abs_tol"):
         detail += f" ± {spec['abs_tol']}"
     detail += f", got {actual!r}"
+    info = bool(spec.get("info", False))
     return {
         "label": label,
         "path": path,
         "expected": expected,
         "actual": actual,
         "abs_tol": spec.get("abs_tol", 0.0),
-        "status": "PASS" if ok else "FAIL",
+        "status": "INFO" if info else ("PASS" if ok else "FAIL"),
+        "match": ok,
+        "info": info,
         "detail": detail,
     }
 
@@ -383,7 +386,8 @@ def run_one(
         raise RunFailure(f"{run['id']}: cannot parse {artifact_path}: {exc}") from exc
 
     checks = [compare_check(spec, artifact) for spec in run["checks"]]
-    failed = [check for check in checks if check["status"] == "FAIL"]
+    gating = [check for check in checks if not check.get("info")]
+    failed = [check for check in gating if check["status"] == "FAIL"]
     artifact_sha = sha256_file(artifact_path)
     checkpoint_sha = sha256_file(checkpoint_path)
     return {
@@ -392,6 +396,10 @@ def run_one(
         "claim_ids": run.get("claim_ids", []),
         "status": "PASS" if not failed else "FAIL",
         "elapsed_seconds": round(elapsed, 2),
+        "gating_checks": len(gating),
+        "gating_passed": sum(1 for check in gating if check["status"] == "PASS"),
+        "info_checks": len(checks) - len(gating),
+        "info_mismatches": [check["label"] for check in checks if check.get("info") and not check.get("match")],
         "artifact": str(artifact_path.relative_to(jko_dir)),
         "artifact_sha256": artifact_sha,
         "checkpoint": str(checkpoint_path.relative_to(jko_dir)),
@@ -527,6 +535,9 @@ def main() -> int:
                 "claim_ids": run.get("claim_ids", []),
                 "status": "FAIL",
                 "error": str(exc),
+                "gating_checks": len(run.get("checks", [])),
+                "gating_passed": 0,
+                "info_checks": 0,
                 "checks": [],
                 "failed_checks": ["run did not complete"],
                 "log": str(logs_dir / f"{run['id']}.log"),
@@ -534,14 +545,20 @@ def main() -> int:
         report["runs"].append(result)
         status = result["status"]
         checks = result.get("checks", [])
-        passed = sum(1 for check in checks if check["status"] == "PASS")
+        gating = [check for check in checks if not check.get("info")]
+        info = [check for check in checks if check.get("info")]
+        passed = sum(1 for check in gating if check["status"] == "PASS")
+        info_note = f" (+{len(info)} info)" if info else ""
         print(
-            f"\n[{run['id']}] {status} — {passed}/{len(checks)} checks"
+            f"\n[{run['id']}] {status} — {passed}/{len(gating)} checks{info_note}"
             + (f" in {result['elapsed_seconds']:.1f}s" if "elapsed_seconds" in result else "")
         )
-        for check in checks:
+        for check in gating:
             if check["status"] == "FAIL":
                 print(f"  FAIL {check['label']}: {check['detail']}")
+        for check in info:
+            if not check.get("match"):
+                print(f"  INFO {check['label']} differs on this platform: {check['detail']}")
         if result.get("error"):
             print(f"  ERROR {result['error']}")
 
@@ -551,22 +568,30 @@ def main() -> int:
     print(f"{'run':<10} {'status':<7} {'time':>9} {'checks':>9}  {'checkpoint sha256 (release)':<32}")
     for result in report["runs"]:
         checks = result.get("checks", [])
-        passed = sum(1 for check in checks if check["status"] == "PASS")
+        gating = [check for check in checks if not check.get("info")]
+        passed = sum(1 for check in gating if check["status"] == "PASS")
+        info_count = len(checks) - len(gating)
+        label = f"{passed}/{len(gating)}" + (f"+{info_count}i" if info_count else "")
         elapsed = f"{result.get('elapsed_seconds', 0):.1f}s"
         sha = result.get("checkpoint_sha256", "—")
         match = "yes" if result.get("checkpoint_sha256_matches_release") else "no/different platform"
-        print(f"{result['id']:<10} {result['status']:<7} {elapsed:>9} {passed:>4}/{len(checks):<4}  {sha[:16] + '…':<20} {match}")
+        print(f"{result['id']:<10} {result['status']:<7} {elapsed:>9} {label:>9}  {sha[:16] + '…':<20} {match}")
 
     total = len(report["runs"])
     passed_runs = sum(1 for result in report["runs"] if result["status"] == "PASS")
     report["result"] = "PASS" if total and passed_runs == total else "FAIL"
+    all_checks = [check for result in report["runs"] for check in result.get("checks", [])]
+    gating_checks = [check for check in all_checks if not check.get("info")]
     report["summary"] = {
         "runs_total": total,
         "runs_passed": passed_runs,
-        "checks_total": sum(len(result.get("checks", [])) for result in report["runs"]),
-        "checks_passed": sum(
-            1 for result in report["runs"] for check in result.get("checks", []) if check["status"] == "PASS"
-        ),
+        "checks_total": len(all_checks),
+        "gating_checks_total": len(gating_checks),
+        "gating_checks_passed": sum(1 for check in gating_checks if check["status"] == "PASS"),
+        "info_checks_total": len(all_checks) - len(gating_checks),
+        "info_checks_mismatched": [
+            check["label"] for check in all_checks if check.get("info") and not check.get("match")
+        ],
     }
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

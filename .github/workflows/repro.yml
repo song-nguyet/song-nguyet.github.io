@@ -71,11 +71,17 @@ jobs:
           print(f"External reproductions: {report.get('external_reproductions', 0)}")
           for run in report.get("runs", []):
               checks = run.get("checks", [])
-              passed = sum(1 for c in checks if c.get("status") == "PASS")
-              print(f"- {run['id']}: {run['status']} ({passed}/{len(checks)} checks)")
-              for check in checks:
+              gating = [c for c in checks if not c.get("info")]
+              info = [c for c in checks if c.get("info")]
+              passed = sum(1 for c in gating if c.get("status") == "PASS")
+              suffix = f", {len(info)} info" if info else ""
+              print(f"- {run['id']}: {run['status']} ({passed}/{len(gating)} gating{suffix})")
+              for check in gating:
                   if check.get("status") == "FAIL":
                       print(f"    FAIL {check.get('label')}: {check.get('detail')}")
+              for check in info:
+                  if not check.get("match"):
+                      print(f"    INFO {check.get('label')}: expected {check.get('expected')}, got {check.get('actual')}")
           PY
 
       - name: Upload reproduction report and logs
