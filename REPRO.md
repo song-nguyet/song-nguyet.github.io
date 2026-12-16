@@ -40,7 +40,7 @@ Observed on a 7.3 GB Android ARM64 device with an existing cache: **~12 minutes 
 
 **43 checks total: 41 gate the pass/fail result and 2 are informational.** Structural values (parameter counts, byte sizes, tensor counts, dataset counts) must match exactly. Metric values use small absolute tolerances defined in [`repro/baseline_v5_metrics.json`](repro/baseline_v5_metrics.json). Checkpoint SHA-256 values are reported for comparison but are **not** required to match across platforms.
 
-The two **INFO** checks are finite-difference gradient diagnostics. They depend on BLAS and floating-point paths: the author's ARM64 device reports 0.015833 (adapter) and 0.112337 (relay), while GitHub Actions x86_64 reports 0.035333 and 0.084050. They are useful sanity signals, not headline claims, so they do not gate the result.
+The two **INFO** checks are finite-difference gradient diagnostics. They depend on BLAS, floating-point paths, and the finite-difference directions: the author's ARM64 device reported 0.015833 (adapter) and 0.112337 (relay), while two GitHub Actions x86_64 runs reported 0.023869/0.035333 (adapter) and 0.087386/0.084050 (relay). They are useful sanity signals, not headline claims, so they do not gate the result.
 
 One headline value, the adapter's trained mean target probability, is allowed **±1.0 percentage point**: 44.51% on the author's device, 43.71% on x86_64 CI. The adapter's Top-1/Top-5 still match, and both values remain below the direct 0-hop 52.35%, so C03's comparison holds. This is the only widened headline tolerance; it is recorded in the baseline manifest and [CLAIMS.md](CLAIMS.md).
 
