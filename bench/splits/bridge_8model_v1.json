@@ -1,0 +1,5682 @@
+{
+  "schema": 1,
+  "split_id": "bridge-8model-v1",
+  "claim": "C23",
+  "task_family": "cross-family-bridge-matrix",
+  "source": "song-nguyet.github.io/bench/run_t06_cross_family_matrix.py",
+  "seed": 20261217,
+  "total_shared_vocab": 3798,
+  "train_count": 3398,
+  "heldout_count": 400,
+  "selection": "Intersection of leading-space single-token ASCII alphabetic words (length >= 4) across all 8 tokenizers; sorted by Qwen2.5-0.5B token id; last 400 entries of a seeded permutation are held out.",
+  "frozen_on": "2026-12-17",
+  "frozen_before": "no tuning on these 400 held-out words",
+  "models": [
+    {
+      "key": "qwen25_05b",
+      "repo": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "family": "Qwen2.5",
+      "hidden_dim": 896,
+      "prefix": "Ġ"
+    },
+    {
+      "key": "qwen25_15b",
+      "repo": "Qwen/Qwen2.5-1.5B",
+      "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+      "family": "Qwen2.5",
+      "hidden_dim": 1536,
+      "prefix": "Ġ"
+    },
+    {
+      "key": "gpt2",
+      "repo": "openai-community/gpt2",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "family": "GPT-2",
+      "hidden_dim": 768,
+      "prefix": "Ġ"
+    },
+    {
+      "key": "gpt2_medium",
+      "repo": "openai-community/gpt2-medium",
+      "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+      "family": "GPT-2",
+      "hidden_dim": 1024,
+      "prefix": "Ġ"
+    },
+    {
+      "key": "smollm2_135m",
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "family": "SmolLM2",
+      "hidden_dim": 576,
+      "prefix": "Ġ"
+    },
+    {
+      "key": "smollm2_360m",
+      "repo": "HuggingFaceTB/SmolLM2-360M",
+      "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+      "family": "SmolLM2",
+      "hidden_dim": 960,
+      "prefix": "Ġ"
+    },
+    {
+      "key": "pythia_160m",
+      "repo": "EleutherAI/pythia-160m-deduped",
+      "revision": "582159a2dfe3e712a8d47ae83dec95ae3bde8e7e",
+      "family": "Pythia",
+      "hidden_dim": 768,
+      "prefix": "Ġ"
+    },
+    {
+      "key": "tinyllama_11b",
+      "repo": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+      "family": "Llama",
+      "hidden_dim": 2048,
+      "prefix": "▁"
+    }
+  ],
+  "heldout_words": [
+    {
+      "rank_in_split": 0,
+      "word": "that",
+      "token_ids": {
+        "qwen25_05b": 429,
+        "qwen25_15b": 429,
+        "gpt2": 326,
+        "gpt2_medium": 326,
+        "smollm2_135m": 338,
+        "smollm2_360m": 338,
+        "pythia_160m": 326,
+        "tinyllama_11b": 393
+      }
+    },
+    {
+      "rank_in_split": 1,
+      "word": "public",
+      "token_ids": {
+        "qwen25_05b": 584,
+        "qwen25_15b": 584,
+        "gpt2": 1171,
+        "gpt2_medium": 1171,
+        "smollm2_135m": 1360,
+        "smollm2_360m": 1360,
+        "pythia_160m": 1345,
+        "tinyllama_11b": 970
+      }
+    },
+    {
+      "rank_in_split": 2,
+      "word": "value",
+      "token_ids": {
+        "qwen25_05b": 897,
+        "qwen25_15b": 897,
+        "gpt2": 1988,
+        "gpt2_medium": 1988,
+        "smollm2_135m": 1685,
+        "smollm2_360m": 1685,
+        "pythia_160m": 1318,
+        "tinyllama_11b": 995
+      }
+    },
+    {
+      "rank_in_split": 3,
+      "word": "than",
+      "token_ids": {
+        "qwen25_05b": 1091,
+        "qwen25_15b": 1091,
+        "gpt2": 621,
+        "gpt2_medium": 621,
+        "smollm2_135m": 670,
+        "smollm2_360m": 670,
+        "pythia_160m": 685,
+        "tinyllama_11b": 1135
+      }
+    },
+    {
+      "rank_in_split": 4,
+      "word": "list",
+      "token_ids": {
+        "qwen25_05b": 1140,
+        "qwen25_15b": 1140,
+        "gpt2": 1351,
+        "gpt2_medium": 1351,
+        "smollm2_135m": 1398,
+        "smollm2_360m": 1398,
+        "pythia_160m": 1618,
+        "tinyllama_11b": 1051
+      }
+    },
+    {
+      "rank_in_split": 5,
+      "word": "text",
+      "token_ids": {
+        "qwen25_05b": 1467,
+        "qwen25_15b": 1467,
+        "gpt2": 2420,
+        "gpt2_medium": 2420,
+        "smollm2_135m": 1694,
+        "smollm2_360m": 1694,
+        "pythia_160m": 2505,
+        "tinyllama_11b": 1426
+      }
+    },
+    {
+      "rank_in_split": 6,
+      "word": "item",
+      "token_ids": {
+        "qwen25_05b": 1509,
+        "qwen25_15b": 1509,
+        "gpt2": 2378,
+        "gpt2_medium": 2378,
+        "smollm2_135m": 5033,
+        "smollm2_360m": 5033,
+        "pythia_160m": 5382,
+        "tinyllama_11b": 2944
+      }
+    },
+    {
+      "rank_in_split": 7,
+      "word": "years",
+      "token_ids": {
+        "qwen25_05b": 1635,
+        "qwen25_15b": 1635,
+        "gpt2": 812,
+        "gpt2_medium": 812,
+        "smollm2_135m": 929,
+        "smollm2_360m": 929,
+        "pythia_160m": 1107,
+        "tinyllama_11b": 2440
+      }
+    },
+    {
+      "rank_in_split": 8,
+      "word": "many",
+      "token_ids": {
+        "qwen25_05b": 1657,
+        "qwen25_15b": 1657,
+        "gpt2": 867,
+        "gpt2_medium": 867,
+        "smollm2_135m": 800,
+        "smollm2_360m": 800,
+        "pythia_160m": 1142,
+        "tinyllama_11b": 1784
+      }
+    },
+    {
+      "rank_in_split": 9,
+      "word": "good",
+      "token_ids": {
+        "qwen25_05b": 1661,
+        "qwen25_15b": 1661,
+        "gpt2": 922,
+        "gpt2_medium": 922,
+        "smollm2_135m": 1123,
+        "smollm2_360m": 1123,
+        "pythia_160m": 1175,
+        "tinyllama_11b": 1781
+      }
+    },
+    {
+      "rank_in_split": 10,
+      "word": "open",
+      "token_ids": {
+        "qwen25_05b": 1787,
+        "qwen25_15b": 1787,
+        "gpt2": 1280,
+        "gpt2_medium": 1280,
+        "smollm2_135m": 1440,
+        "smollm2_360m": 1440,
+        "pythia_160m": 1527,
+        "tinyllama_11b": 1722
+      }
+    },
+    {
+      "rank_in_split": 11,
+      "word": "sign",
+      "token_ids": {
+        "qwen25_05b": 1841,
+        "qwen25_15b": 1841,
+        "gpt2": 1051,
+        "gpt2_medium": 1051,
+        "smollm2_135m": 914,
+        "smollm2_360m": 914,
+        "pythia_160m": 861,
+        "tinyllama_11b": 1804
+      }
+    },
+    {
+      "rank_in_split": 12,
+      "word": "color",
+      "token_ids": {
+        "qwen25_05b": 1894,
+        "qwen25_15b": 1894,
+        "gpt2": 3124,
+        "gpt2_medium": 3124,
+        "smollm2_135m": 2380,
+        "smollm2_360m": 2380,
+        "pythia_160m": 3295,
+        "tinyllama_11b": 2927
+      }
+    },
+    {
+      "rank_in_split": 13,
+      "word": "oper",
+      "token_ids": {
+        "qwen25_05b": 1997,
+        "qwen25_15b": 1997,
+        "gpt2": 1515,
+        "gpt2_medium": 1515,
+        "smollm2_135m": 1529,
+        "smollm2_360m": 1529,
+        "pythia_160m": 1444,
+        "tinyllama_11b": 1751
+      }
+    },
+    {
+      "rank_in_split": 14,
+      "word": "program",
+      "token_ids": {
+        "qwen25_05b": 2025,
+        "qwen25_15b": 2025,
+        "gpt2": 1430,
+        "gpt2_medium": 1430,
+        "smollm2_135m": 1578,
+        "smollm2_360m": 1578,
+        "pythia_160m": 2086,
+        "tinyllama_11b": 1824
+      }
+    },
+    {
+      "rank_in_split": 15,
+      "word": "code",
+      "token_ids": {
+        "qwen25_05b": 2038,
+        "qwen25_15b": 2038,
+        "gpt2": 2438,
+        "gpt2_medium": 2438,
+        "smollm2_135m": 2909,
+        "smollm2_360m": 2909,
+        "pythia_160m": 2127,
+        "tinyllama_11b": 775
+      }
+    },
+    {
+      "rank_in_split": 16,
+      "word": "direct",
+      "token_ids": {
+        "qwen25_05b": 2118,
+        "qwen25_15b": 2118,
+        "gpt2": 1277,
+        "gpt2_medium": 1277,
+        "smollm2_135m": 1454,
+        "smollm2_360m": 1454,
+        "pythia_160m": 1480,
+        "tinyllama_11b": 1513
+      }
+    },
+    {
+      "rank_in_split": 17,
+      "word": "target",
+      "token_ids": {
+        "qwen25_05b": 2169,
+        "qwen25_15b": 2169,
+        "gpt2": 2496,
+        "gpt2_medium": 2496,
+        "smollm2_135m": 2370,
+        "smollm2_360m": 2370,
+        "pythia_160m": 2303,
+        "tinyllama_11b": 3646
+      }
+    },
+    {
+      "rank_in_split": 18,
+      "word": "extends",
+      "token_ids": {
+        "qwen25_05b": 2239,
+        "qwen25_15b": 2239,
+        "gpt2": 14582,
+        "gpt2_medium": 14582,
+        "smollm2_135m": 11807,
+        "smollm2_360m": 11807,
+        "pythia_160m": 8725,
+        "tinyllama_11b": 4988
+      }
+    },
+    {
+      "rank_in_split": 19,
+      "word": "catch",
+      "token_ids": {
+        "qwen25_05b": 2287,
+        "qwen25_15b": 2287,
+        "gpt2": 4929,
+        "gpt2_medium": 4929,
+        "smollm2_135m": 6063,
+        "smollm2_360m": 6063,
+        "pythia_160m": 5834,
+        "tinyllama_11b": 4380
+      }
+    },
+    {
+      "rank_in_split": 20,
+      "word": "coun",
+      "token_ids": {
+        "qwen25_05b": 2294,
+        "qwen25_15b": 2294,
+        "gpt2": 2289,
+        "gpt2_medium": 2289,
+        "smollm2_135m": 6885,
+        "smollm2_360m": 6885,
+        "pythia_160m": 2258,
+        "tinyllama_11b": 2613
+      }
+    },
+    {
+      "rank_in_split": 21,
+      "word": "power",
+      "token_ids": {
+        "qwen25_05b": 2355,
+        "qwen25_15b": 2355,
+        "gpt2": 1176,
+        "gpt2_medium": 1176,
+        "smollm2_135m": 1149,
+        "smollm2_360m": 1149,
+        "pythia_160m": 1612,
+        "tinyllama_11b": 3081
+      }
+    },
+    {
+      "rank_in_split": 22,
+      "word": "body",
+      "token_ids": {
+        "qwen25_05b": 2487,
+        "qwen25_15b": 2487,
+        "gpt2": 1767,
+        "gpt2_medium": 1767,
+        "smollm2_135m": 1248,
+        "smollm2_360m": 1248,
+        "pythia_160m": 2133,
+        "tinyllama_11b": 3573
+      }
+    },
+    {
+      "rank_in_split": 23,
+      "word": "things",
+      "token_ids": {
+        "qwen25_05b": 2513,
+        "qwen25_15b": 2513,
+        "gpt2": 1243,
+        "gpt2_medium": 1243,
+        "smollm2_135m": 1495,
+        "smollm2_360m": 1495,
+        "pythia_160m": 1841,
+        "tinyllama_11b": 2712
+      }
+    },
+    {
+      "rank_in_split": 24,
+      "word": "source",
+      "token_ids": {
+        "qwen25_05b": 2530,
+        "qwen25_15b": 2530,
+        "gpt2": 2723,
+        "gpt2_medium": 2723,
+        "smollm2_135m": 2257,
+        "smollm2_360m": 2257,
+        "pythia_160m": 2603,
+        "tinyllama_11b": 2752
+      }
+    },
+    {
+      "rank_in_split": 25,
+      "word": "User",
+      "token_ids": {
+        "qwen25_05b": 2657,
+        "qwen25_15b": 2657,
+        "gpt2": 11787,
+        "gpt2_medium": 11787,
+        "smollm2_135m": 11122,
+        "smollm2_360m": 11122,
+        "pythia_160m": 11447,
+        "tinyllama_11b": 4911
+      }
+    },
+    {
+      "rank_in_split": 26,
+      "word": "feel",
+      "token_ids": {
+        "qwen25_05b": 2666,
+        "qwen25_15b": 2666,
+        "gpt2": 1254,
+        "gpt2_medium": 1254,
+        "smollm2_135m": 1407,
+        "smollm2_360m": 1407,
+        "pythia_160m": 1928,
+        "tinyllama_11b": 4459
+      }
+    },
+    {
+      "rank_in_split": 27,
+      "word": "valid",
+      "token_ids": {
+        "qwen25_05b": 2697,
+        "qwen25_15b": 2697,
+        "gpt2": 4938,
+        "gpt2_medium": 4938,
+        "smollm2_135m": 3993,
+        "smollm2_360m": 3993,
+        "pythia_160m": 3588,
+        "tinyllama_11b": 2854
+      }
+    },
+    {
+      "rank_in_split": 28,
+      "word": "load",
+      "token_ids": {
+        "qwen25_05b": 2795,
+        "qwen25_15b": 2795,
+        "gpt2": 3440,
+        "gpt2_medium": 3440,
+        "smollm2_135m": 3509,
+        "smollm2_360m": 3509,
+        "pythia_160m": 3301,
+        "tinyllama_11b": 2254
+      }
+    },
+    {
+      "rank_in_split": 29,
+      "word": "seem",
+      "token_ids": {
+        "qwen25_05b": 2803,
+        "qwen25_15b": 2803,
+        "gpt2": 1283,
+        "gpt2_medium": 1283,
+        "smollm2_135m": 2395,
+        "smollm2_360m": 2395,
+        "pythia_160m": 1646,
+        "tinyllama_11b": 2833
+      }
+    },
+    {
+      "rank_in_split": 30,
+      "word": "company",
+      "token_ids": {
+        "qwen25_05b": 2813,
+        "qwen25_15b": 2813,
+        "gpt2": 1664,
+        "gpt2_medium": 1664,
+        "smollm2_135m": 2727,
+        "smollm2_360m": 2727,
+        "pythia_160m": 2567,
+        "tinyllama_11b": 5001
+      }
+    },
+    {
+      "rank_in_split": 31,
+      "word": "days",
+      "token_ids": {
+        "qwen25_05b": 2849,
+        "qwen25_15b": 2849,
+        "gpt2": 1528,
+        "gpt2_medium": 1528,
+        "smollm2_135m": 2009,
+        "smollm2_360m": 2009,
+        "pythia_160m": 1897,
+        "tinyllama_11b": 3841
+      }
+    },
+    {
+      "rank_in_split": 32,
+      "word": "instance",
+      "token_ids": {
+        "qwen25_05b": 2867,
+        "qwen25_15b": 2867,
+        "gpt2": 4554,
+        "gpt2_medium": 4554,
+        "smollm2_135m": 2648,
+        "smollm2_360m": 2648,
+        "pythia_160m": 4227,
+        "tinyllama_11b": 2777
+      }
+    },
+    {
+      "rank_in_split": 33,
+      "word": "reason",
+      "token_ids": {
+        "qwen25_05b": 2874,
+        "qwen25_15b": 2874,
+        "gpt2": 1738,
+        "gpt2_medium": 1738,
+        "smollm2_135m": 2166,
+        "smollm2_360m": 2166,
+        "pythia_160m": 1921,
+        "tinyllama_11b": 2769
+      }
+    },
+    {
+      "rank_in_split": 34,
+      "word": "offer",
+      "token_ids": {
+        "qwen25_05b": 3010,
+        "qwen25_15b": 3010,
+        "gpt2": 2897,
+        "gpt2_medium": 2897,
+        "smollm2_135m": 2626,
+        "smollm2_360m": 2626,
+        "pythia_160m": 3959,
+        "tinyllama_11b": 5957
+      }
+    },
+    {
+      "rank_in_split": 35,
+      "word": "room",
+      "token_ids": {
+        "qwen25_05b": 3054,
+        "qwen25_15b": 3054,
+        "gpt2": 2119,
+        "gpt2_medium": 2119,
+        "smollm2_135m": 3589,
+        "smollm2_360m": 3589,
+        "pythia_160m": 2316,
+        "tinyllama_11b": 5716
+      }
+    },
+    {
+      "rank_in_split": 36,
+      "word": "talk",
+      "token_ids": {
+        "qwen25_05b": 3061,
+        "qwen25_15b": 3061,
+        "gpt2": 1561,
+        "gpt2_medium": 1561,
+        "smollm2_135m": 3015,
+        "smollm2_360m": 3015,
+        "pythia_160m": 2312,
+        "tinyllama_11b": 5193
+      }
+    },
+    {
+      "rank_in_split": 37,
+      "word": "until",
+      "token_ids": {
+        "qwen25_05b": 3080,
+        "qwen25_15b": 3080,
+        "gpt2": 1566,
+        "gpt2_medium": 1566,
+        "smollm2_135m": 1793,
+        "smollm2_360m": 1793,
+        "pythia_160m": 1919,
+        "tinyllama_11b": 2745
+      }
+    },
+    {
+      "rank_in_split": 38,
+      "word": "near",
+      "token_ids": {
+        "qwen25_05b": 3143,
+        "qwen25_15b": 3143,
+        "gpt2": 1474,
+        "gpt2_medium": 1474,
+        "smollm2_135m": 2141,
+        "smollm2_360m": 2141,
+        "pythia_160m": 2822,
+        "tinyllama_11b": 2978
+      }
+    },
+    {
+      "rank_in_split": 39,
+      "word": "When",
+      "token_ids": {
+        "qwen25_05b": 3197,
+        "qwen25_15b": 3197,
+        "gpt2": 1649,
+        "gpt2_medium": 1649,
+        "smollm2_135m": 1550,
+        "smollm2_360m": 1550,
+        "pythia_160m": 2091,
+        "tinyllama_11b": 1932
+      }
+    },
+    {
+      "rank_in_split": 40,
+      "word": "sever",
+      "token_ids": {
+        "qwen25_05b": 3205,
+        "qwen25_15b": 3205,
+        "gpt2": 1750,
+        "gpt2_medium": 1750,
+        "smollm2_135m": 1474,
+        "smollm2_360m": 1474,
+        "pythia_160m": 1917,
+        "tinyllama_11b": 2775
+      }
+    },
+    {
+      "rank_in_split": 41,
+      "word": "command",
+      "token_ids": {
+        "qwen25_05b": 3210,
+        "qwen25_15b": 3210,
+        "gpt2": 3141,
+        "gpt2_medium": 3141,
+        "smollm2_135m": 3588,
+        "smollm2_360m": 3588,
+        "pythia_160m": 3923,
+        "tinyllama_11b": 1899
+      }
+    },
+    {
+      "rank_in_split": 42,
+      "word": "money",
+      "token_ids": {
+        "qwen25_05b": 3220,
+        "qwen25_15b": 3220,
+        "gpt2": 1637,
+        "gpt2_medium": 1637,
+        "smollm2_135m": 2478,
+        "smollm2_360m": 2478,
+        "pythia_160m": 2583,
+        "tinyllama_11b": 6909
+      }
+    },
+    {
+      "rank_in_split": 43,
+      "word": "told",
+      "token_ids": {
+        "qwen25_05b": 3229,
+        "qwen25_15b": 3229,
+        "gpt2": 1297,
+        "gpt2_medium": 1297,
+        "smollm2_135m": 3783,
+        "smollm2_360m": 3783,
+        "pythia_160m": 2183,
+        "tinyllama_11b": 5429
+      }
+    },
+    {
+      "rank_in_split": 44,
+      "word": "working",
+      "token_ids": {
+        "qwen25_05b": 3238,
+        "qwen25_15b": 3238,
+        "gpt2": 1762,
+        "gpt2_medium": 1762,
+        "smollm2_135m": 1891,
+        "smollm2_360m": 1891,
+        "pythia_160m": 2444,
+        "tinyllama_11b": 1985
+      }
+    },
+    {
+      "rank_in_split": 45,
+      "word": "window",
+      "token_ids": {
+        "qwen25_05b": 3241,
+        "qwen25_15b": 3241,
+        "gpt2": 4324,
+        "gpt2_medium": 4324,
+        "smollm2_135m": 5700,
+        "smollm2_360m": 5700,
+        "pythia_160m": 3497,
+        "tinyllama_11b": 3474
+      }
+    },
+    {
+      "rank_in_split": 46,
+      "word": "city",
+      "token_ids": {
+        "qwen25_05b": 3283,
+        "qwen25_15b": 3283,
+        "gpt2": 1748,
+        "gpt2_medium": 1748,
+        "smollm2_135m": 2240,
+        "smollm2_360m": 2240,
+        "pythia_160m": 2846,
+        "tinyllama_11b": 4272
+      }
+    },
+    {
+      "rank_in_split": 47,
+      "word": "property",
+      "token_ids": {
+        "qwen25_05b": 3343,
+        "qwen25_15b": 3343,
+        "gpt2": 3119,
+        "gpt2_medium": 3119,
+        "smollm2_135m": 3501,
+        "smollm2_360m": 3501,
+        "pythia_160m": 2867,
+        "tinyllama_11b": 2875
+      }
+    },
+    {
+      "rank_in_split": 48,
+      "word": "question",
+      "token_ids": {
+        "qwen25_05b": 3405,
+        "qwen25_15b": 3405,
+        "gpt2": 1808,
+        "gpt2_medium": 1808,
+        "smollm2_135m": 1962,
+        "smollm2_360m": 1962,
+        "pythia_160m": 1953,
+        "tinyllama_11b": 1139
+      }
+    },
+    {
+      "rank_in_split": 49,
+      "word": "cover",
+      "token_ids": {
+        "qwen25_05b": 3421,
+        "qwen25_15b": 3421,
+        "gpt2": 3002,
+        "gpt2_medium": 3002,
+        "smollm2_135m": 3114,
+        "smollm2_360m": 3114,
+        "pythia_160m": 3835,
+        "tinyllama_11b": 4612
+      }
+    },
+    {
+      "rank_in_split": 50,
+      "word": "problem",
+      "token_ids": {
+        "qwen25_05b": 3491,
+        "qwen25_15b": 3491,
+        "gpt2": 1917,
+        "gpt2_medium": 1917,
+        "smollm2_135m": 1732,
+        "smollm2_360m": 1732,
+        "pythia_160m": 1895,
+        "tinyllama_11b": 1108
+      }
+    },
+    {
+      "rank_in_split": 51,
+      "word": "press",
+      "token_ids": {
+        "qwen25_05b": 3493,
+        "qwen25_15b": 3493,
+        "gpt2": 1803,
+        "gpt2_medium": 1803,
+        "smollm2_135m": 1757,
+        "smollm2_360m": 1757,
+        "pythia_160m": 2315,
+        "tinyllama_11b": 3965
+      }
+    },
+    {
+      "rank_in_split": 52,
+      "word": "understand",
+      "token_ids": {
+        "qwen25_05b": 3535,
+        "qwen25_15b": 3535,
+        "gpt2": 1833,
+        "gpt2_medium": 1833,
+        "smollm2_135m": 1044,
+        "smollm2_360m": 1044,
+        "pythia_160m": 2096,
+        "tinyllama_11b": 2274
+      }
+    },
+    {
+      "rank_in_split": 53,
+      "word": "often",
+      "token_ids": {
+        "qwen25_05b": 3545,
+        "qwen25_15b": 3545,
+        "gpt2": 1690,
+        "gpt2_medium": 1690,
+        "smollm2_135m": 1129,
+        "smollm2_360m": 1129,
+        "pythia_160m": 2223,
+        "tinyllama_11b": 4049
+      }
+    },
+    {
+      "rank_in_split": 54,
+      "word": "False",
+      "token_ids": {
+        "qwen25_05b": 3557,
+        "qwen25_15b": 3557,
+        "gpt2": 10352,
+        "gpt2_medium": 10352,
+        "smollm2_135m": 4178,
+        "smollm2_360m": 4178,
+        "pythia_160m": 16708,
+        "tinyllama_11b": 7700
+      }
+    },
+    {
+      "rank_in_split": 55,
+      "word": "Free",
+      "token_ids": {
+        "qwen25_05b": 3574,
+        "qwen25_15b": 3574,
+        "gpt2": 3232,
+        "gpt2_medium": 3232,
+        "smollm2_135m": 7664,
+        "smollm2_360m": 7664,
+        "pythia_160m": 7648,
+        "tinyllama_11b": 12362
+      }
+    },
+    {
+      "rank_in_split": 56,
+      "word": "United",
+      "token_ids": {
+        "qwen25_05b": 3639,
+        "qwen25_15b": 3639,
+        "gpt2": 1578,
+        "gpt2_medium": 1578,
+        "smollm2_135m": 1797,
+        "smollm2_360m": 1797,
+        "pythia_160m": 1986,
+        "tinyllama_11b": 3303
+      }
+    },
+    {
+      "rank_in_split": 57,
+      "word": "root",
+      "token_ids": {
+        "qwen25_05b": 3704,
+        "qwen25_15b": 3704,
+        "gpt2": 6808,
+        "gpt2_medium": 6808,
+        "smollm2_135m": 3752,
+        "smollm2_360m": 3752,
+        "pythia_160m": 5230,
+        "tinyllama_11b": 3876
+      }
+    },
+    {
+      "rank_in_split": 58,
+      "word": "pract",
+      "token_ids": {
+        "qwen25_05b": 3771,
+        "qwen25_15b": 3771,
+        "gpt2": 1970,
+        "gpt2_medium": 1970,
+        "smollm2_135m": 1144,
+        "smollm2_360m": 1144,
+        "pythia_160m": 2283,
+        "tinyllama_11b": 4120
+      }
+    },
+    {
+      "rank_in_split": 59,
+      "word": "together",
+      "token_ids": {
+        "qwen25_05b": 3786,
+        "qwen25_15b": 3786,
+        "gpt2": 1978,
+        "gpt2_medium": 1978,
+        "smollm2_135m": 1592,
+        "smollm2_360m": 1592,
+        "pythia_160m": 2366,
+        "tinyllama_11b": 4208
+      }
+    },
+    {
+      "rank_in_split": 60,
+      "word": "terms",
+      "token_ids": {
+        "qwen25_05b": 3793,
+        "qwen25_15b": 3793,
+        "gpt2": 2846,
+        "gpt2_medium": 2846,
+        "smollm2_135m": 2656,
+        "smollm2_360m": 2656,
+        "pythia_160m": 2426,
+        "tinyllama_11b": 4958
+      }
+    },
+    {
+      "rank_in_split": 61,
+      "word": "apply",
+      "token_ids": {
+        "qwen25_05b": 3796,
+        "qwen25_15b": 3796,
+        "gpt2": 4174,
+        "gpt2_medium": 4174,
+        "smollm2_135m": 3777,
+        "smollm2_360m": 3777,
+        "pythia_160m": 4647,
+        "tinyllama_11b": 3394
+      }
+    },
+    {
+      "rank_in_split": 62,
+      "word": "history",
+      "token_ids": {
+        "qwen25_05b": 3840,
+        "qwen25_15b": 3840,
+        "gpt2": 2106,
+        "gpt2_medium": 2106,
+        "smollm2_135m": 1463,
+        "smollm2_360m": 1463,
+        "pythia_160m": 2892,
+        "tinyllama_11b": 4955
+      }
+    },
+    {
+      "rank_in_split": 63,
+      "word": "official",
+      "token_ids": {
+        "qwen25_05b": 3946,
+        "qwen25_15b": 3946,
+        "gpt2": 1743,
+        "gpt2_medium": 1743,
+        "smollm2_135m": 5326,
+        "smollm2_360m": 5326,
+        "pythia_160m": 3565,
+        "tinyllama_11b": 6221
+      }
+    },
+    {
+      "rank_in_split": 64,
+      "word": "background",
+      "token_ids": {
+        "qwen25_05b": 4004,
+        "qwen25_15b": 4004,
+        "gpt2": 4469,
+        "gpt2_medium": 4469,
+        "smollm2_135m": 3969,
+        "smollm2_360m": 3969,
+        "pythia_160m": 4114,
+        "tinyllama_11b": 3239
+      }
+    },
+    {
+      "rank_in_split": 65,
+      "word": "original",
+      "token_ids": {
+        "qwen25_05b": 4024,
+        "qwen25_15b": 4024,
+        "gpt2": 2656,
+        "gpt2_medium": 2656,
+        "smollm2_135m": 2798,
+        "smollm2_360m": 2798,
+        "pythia_160m": 3236,
+        "tinyllama_11b": 2441
+      }
+    },
+    {
+      "rank_in_split": 66,
+      "word": "frame",
+      "token_ids": {
+        "qwen25_05b": 4034,
+        "qwen25_15b": 4034,
+        "gpt2": 5739,
+        "gpt2_medium": 5739,
+        "smollm2_135m": 6198,
+        "smollm2_360m": 6198,
+        "pythia_160m": 3665,
+        "tinyllama_11b": 3515
+      }
+    },
+    {
+      "rank_in_split": 67,
+      "word": "early",
+      "token_ids": {
+        "qwen25_05b": 4124,
+        "qwen25_15b": 4124,
+        "gpt2": 1903,
+        "gpt2_medium": 1903,
+        "smollm2_135m": 1584,
+        "smollm2_360m": 1584,
+        "pythia_160m": 2393,
+        "tinyllama_11b": 4688
+      }
+    },
+    {
+      "rank_in_split": 68,
+      "word": "vari",
+      "token_ids": {
+        "qwen25_05b": 4151,
+        "qwen25_15b": 4151,
+        "gpt2": 5553,
+        "gpt2_medium": 5553,
+        "smollm2_135m": 1458,
+        "smollm2_360m": 1458,
+        "pythia_160m": 1459,
+        "tinyllama_11b": 1197
+      }
+    },
+    {
+      "rank_in_split": 69,
+      "word": "white",
+      "token_ids": {
+        "qwen25_05b": 4158,
+        "qwen25_15b": 4158,
+        "gpt2": 2330,
+        "gpt2_medium": 2330,
+        "smollm2_135m": 2537,
+        "smollm2_360m": 2537,
+        "pythia_160m": 3168,
+        "tinyllama_11b": 4796
+      }
+    },
+    {
+      "rank_in_split": 70,
+      "word": "pred",
+      "token_ids": {
+        "qwen25_05b": 4162,
+        "qwen25_15b": 4162,
+        "gpt2": 2747,
+        "gpt2_medium": 2747,
+        "smollm2_135m": 1965,
+        "smollm2_360m": 1965,
+        "pythia_160m": 2063,
+        "tinyllama_11b": 4450
+      }
+    },
+    {
+      "rank_in_split": 71,
+      "word": "suggest",
+      "token_ids": {
+        "qwen25_05b": 4190,
+        "qwen25_15b": 4190,
+        "gpt2": 1950,
+        "gpt2_medium": 1950,
+        "smollm2_135m": 1820,
+        "smollm2_360m": 1820,
+        "pythia_160m": 1804,
+        "tinyllama_11b": 4368
+      }
+    },
+    {
+      "rank_in_split": 72,
+      "word": "stream",
+      "token_ids": {
+        "qwen25_05b": 4269,
+        "qwen25_15b": 4269,
+        "gpt2": 4269,
+        "gpt2_medium": 4269,
+        "smollm2_135m": 5390,
+        "smollm2_360m": 5390,
+        "pythia_160m": 5542,
+        "tinyllama_11b": 4840
+      }
+    },
+    {
+      "rank_in_split": 73,
+      "word": "relations",
+      "token_ids": {
+        "qwen25_05b": 4300,
+        "qwen25_15b": 4300,
+        "gpt2": 2316,
+        "gpt2_medium": 2316,
+        "smollm2_135m": 1765,
+        "smollm2_360m": 1765,
+        "pythia_160m": 2493,
+        "tinyllama_11b": 5302
+      }
+    },
+    {
+      "rank_in_split": 74,
+      "word": "Intern",
+      "token_ids": {
+        "qwen25_05b": 4414,
+        "qwen25_15b": 4414,
+        "gpt2": 2445,
+        "gpt2_medium": 2445,
+        "smollm2_135m": 2510,
+        "smollm2_360m": 2510,
+        "pythia_160m": 3749,
+        "tinyllama_11b": 2422
+      }
+    },
+    {
+      "rank_in_split": 75,
+      "word": "clos",
+      "token_ids": {
+        "qwen25_05b": 4496,
+        "qwen25_15b": 4496,
+        "gpt2": 3542,
+        "gpt2_medium": 3542,
+        "smollm2_135m": 2565,
+        "smollm2_360m": 2565,
+        "pythia_160m": 2734,
+        "tinyllama_11b": 4694
+      }
+    },
+    {
+      "rank_in_split": 76,
+      "word": "thread",
+      "token_ids": {
+        "qwen25_05b": 4516,
+        "qwen25_15b": 4516,
+        "gpt2": 4704,
+        "gpt2_medium": 4704,
+        "smollm2_135m": 6566,
+        "smollm2_360m": 6566,
+        "pythia_160m": 6293,
+        "tinyllama_11b": 3244
+      }
+    },
+    {
+      "rank_in_split": 77,
+      "word": "compan",
+      "token_ids": {
+        "qwen25_05b": 4536,
+        "qwen25_15b": 4536,
+        "gpt2": 2463,
+        "gpt2_medium": 2463,
+        "smollm2_135m": 2873,
+        "smollm2_360m": 2873,
+        "pythia_160m": 3795,
+        "tinyllama_11b": 8119
+      }
+    },
+    {
+      "rank_in_split": 78,
+      "word": "environment",
+      "token_ids": {
+        "qwen25_05b": 4573,
+        "qwen25_15b": 4573,
+        "gpt2": 2858,
+        "gpt2_medium": 2858,
+        "smollm2_135m": 1357,
+        "smollm2_360m": 1357,
+        "pythia_160m": 3126,
+        "tinyllama_11b": 5177
+      }
+    },
+    {
+      "rank_in_split": 79,
+      "word": "probably",
+      "token_ids": {
+        "qwen25_05b": 4658,
+        "qwen25_15b": 4658,
+        "gpt2": 2192,
+        "gpt2_medium": 2192,
+        "smollm2_135m": 3105,
+        "smollm2_360m": 3105,
+        "pythia_160m": 3164,
+        "tinyllama_11b": 3117
+      }
+    },
+    {
+      "rank_in_split": 80,
+      "word": "engine",
+      "token_ids": {
+        "qwen25_05b": 4712,
+        "qwen25_15b": 4712,
+        "gpt2": 3113,
+        "gpt2_medium": 3113,
+        "smollm2_135m": 2327,
+        "smollm2_360m": 2327,
+        "pythia_160m": 3948,
+        "tinyllama_11b": 6012
+      }
+    },
+    {
+      "rank_in_split": 81,
+      "word": "ground",
+      "token_ids": {
+        "qwen25_05b": 4910,
+        "qwen25_15b": 4910,
+        "gpt2": 2323,
+        "gpt2_medium": 2323,
+        "smollm2_135m": 2118,
+        "smollm2_360m": 2118,
+        "pythia_160m": 3216,
+        "tinyllama_11b": 5962
+      }
+    },
+    {
+      "rank_in_split": 82,
+      "word": "everyone",
+      "token_ids": {
+        "qwen25_05b": 5019,
+        "qwen25_15b": 5019,
+        "gpt2": 2506,
+        "gpt2_medium": 2506,
+        "smollm2_135m": 2573,
+        "smollm2_360m": 2573,
+        "pythia_160m": 4130,
+        "tinyllama_11b": 14332
+      }
+    },
+    {
+      "rank_in_split": 83,
+      "word": "menu",
+      "token_ids": {
+        "qwen25_05b": 5022,
+        "qwen25_15b": 5022,
+        "gpt2": 6859,
+        "gpt2_medium": 6859,
+        "smollm2_135m": 10592,
+        "smollm2_360m": 10592,
+        "pythia_160m": 8910,
+        "tinyllama_11b": 6143
+      }
+    },
+    {
+      "rank_in_split": 84,
+      "word": "relationship",
+      "token_ids": {
+        "qwen25_05b": 5025,
+        "qwen25_15b": 5025,
+        "gpt2": 2776,
+        "gpt2_medium": 2776,
+        "smollm2_135m": 1986,
+        "smollm2_360m": 1986,
+        "pythia_160m": 2954,
+        "tinyllama_11b": 9443
+      }
+    },
+    {
+      "rank_in_split": 85,
+      "word": "fields",
+      "token_ids": {
+        "qwen25_05b": 5043,
+        "qwen25_15b": 5043,
+        "gpt2": 7032,
+        "gpt2_medium": 7032,
+        "smollm2_135m": 3705,
+        "smollm2_360m": 3705,
+        "pythia_160m": 4910,
+        "tinyllama_11b": 4235
+      }
+    },
+    {
+      "rank_in_split": 86,
+      "word": "cases",
+      "token_ids": {
+        "qwen25_05b": 5048,
+        "qwen25_15b": 5048,
+        "gpt2": 2663,
+        "gpt2_medium": 2663,
+        "smollm2_135m": 2199,
+        "smollm2_360m": 2199,
+        "pythia_160m": 2219,
+        "tinyllama_11b": 4251
+      }
+    },
+    {
+      "rank_in_split": 87,
+      "word": "soon",
+      "token_ids": {
+        "qwen25_05b": 5135,
+        "qwen25_15b": 5135,
+        "gpt2": 2582,
+        "gpt2_medium": 2582,
+        "smollm2_135m": 3318,
+        "smollm2_360m": 3318,
+        "pythia_160m": 3517,
+        "tinyllama_11b": 4720
+      }
+    },
+    {
+      "rank_in_split": 88,
+      "word": "America",
+      "token_ids": {
+        "qwen25_05b": 5159,
+        "qwen25_15b": 5159,
+        "gpt2": 2253,
+        "gpt2_medium": 2253,
+        "smollm2_135m": 2493,
+        "smollm2_360m": 2493,
+        "pythia_160m": 3968,
+        "tinyllama_11b": 6813
+      }
+    },
+    {
+      "rank_in_split": 89,
+      "word": "upon",
+      "token_ids": {
+        "qwen25_05b": 5193,
+        "qwen25_15b": 5193,
+        "gpt2": 2402,
+        "gpt2_medium": 2402,
+        "smollm2_135m": 1980,
+        "smollm2_360m": 1980,
+        "pythia_160m": 2220,
+        "tinyllama_11b": 2501
+      }
+    },
+    {
+      "rank_in_split": 90,
+      "word": "gets",
+      "token_ids": {
+        "qwen25_05b": 5221,
+        "qwen25_15b": 5221,
+        "gpt2": 3011,
+        "gpt2_medium": 3011,
+        "smollm2_135m": 4364,
+        "smollm2_360m": 4364,
+        "pythia_160m": 4850,
+        "tinyllama_11b": 4947
+      }
+    },
+    {
+      "rank_in_split": 91,
+      "word": "commit",
+      "token_ids": {
+        "qwen25_05b": 5266,
+        "qwen25_15b": 5266,
+        "gpt2": 4589,
+        "gpt2_medium": 4589,
+        "smollm2_135m": 2793,
+        "smollm2_360m": 2793,
+        "pythia_160m": 4514,
+        "tinyllama_11b": 9063
+      }
+    },
+    {
+      "rank_in_split": 92,
+      "word": "Service",
+      "token_ids": {
+        "qwen25_05b": 5362,
+        "qwen25_15b": 5362,
+        "gpt2": 4809,
+        "gpt2_medium": 4809,
+        "smollm2_135m": 5538,
+        "smollm2_360m": 5538,
+        "pythia_160m": 6631,
+        "tinyllama_11b": 6692
+      }
+    },
+    {
+      "rank_in_split": 93,
+      "word": "entity",
+      "token_ids": {
+        "qwen25_05b": 5387,
+        "qwen25_15b": 5387,
+        "gpt2": 9312,
+        "gpt2_medium": 9312,
+        "smollm2_135m": 10404,
+        "smollm2_360m": 10404,
+        "pythia_160m": 10726,
+        "tinyllama_11b": 7855
+      }
+    },
+    {
+      "rank_in_split": 94,
+      "word": "feed",
+      "token_ids": {
+        "qwen25_05b": 5395,
+        "qwen25_15b": 5395,
+        "gpt2": 3745,
+        "gpt2_medium": 3745,
+        "smollm2_135m": 2645,
+        "smollm2_360m": 2645,
+        "pythia_160m": 3997,
+        "tinyllama_11b": 8343
+      }
+    },
+    {
+      "rank_in_split": 95,
+      "word": "Brit",
+      "token_ids": {
+        "qwen25_05b": 5450,
+        "qwen25_15b": 5450,
+        "gpt2": 2490,
+        "gpt2_medium": 2490,
+        "smollm2_135m": 2187,
+        "smollm2_360m": 2187,
+        "pythia_160m": 3616,
+        "tinyllama_11b": 3230
+      }
+    },
+    {
+      "rank_in_split": 96,
+      "word": "student",
+      "token_ids": {
+        "qwen25_05b": 5458,
+        "qwen25_15b": 5458,
+        "gpt2": 3710,
+        "gpt2_medium": 3710,
+        "smollm2_135m": 2222,
+        "smollm2_360m": 2222,
+        "pythia_160m": 5974,
+        "tinyllama_11b": 8368
+      }
+    },
+    {
+      "rank_in_split": 97,
+      "word": "court",
+      "token_ids": {
+        "qwen25_05b": 5473,
+        "qwen25_15b": 5473,
+        "gpt2": 2184,
+        "gpt2_medium": 2184,
+        "smollm2_135m": 4772,
+        "smollm2_360m": 4772,
+        "pythia_160m": 1302,
+        "tinyllama_11b": 8973
+      }
+    },
+    {
+      "rank_in_split": 98,
+      "word": "profile",
+      "token_ids": {
+        "qwen25_05b": 5526,
+        "qwen25_15b": 5526,
+        "gpt2": 7034,
+        "gpt2_medium": 7034,
+        "smollm2_135m": 8249,
+        "smollm2_360m": 8249,
+        "pythia_160m": 6222,
+        "tinyllama_11b": 8722
+      }
+    },
+    {
+      "rank_in_split": 99,
+      "word": "damage",
+      "token_ids": {
+        "qwen25_05b": 5557,
+        "qwen25_15b": 5557,
+        "gpt2": 2465,
+        "gpt2_medium": 2465,
+        "smollm2_135m": 3055,
+        "smollm2_360m": 3055,
+        "pythia_160m": 4723,
+        "tinyllama_11b": 18658
+      }
+    },
+    {
+      "rank_in_split": 100,
+      "word": "sched",
+      "token_ids": {
+        "qwen25_05b": 5575,
+        "qwen25_15b": 5575,
+        "gpt2": 6038,
+        "gpt2_medium": 6038,
+        "smollm2_135m": 7667,
+        "smollm2_360m": 7667,
+        "pythia_160m": 8194,
+        "tinyllama_11b": 28598
+      }
+    },
+    {
+      "rank_in_split": 101,
+      "word": "driver",
+      "token_ids": {
+        "qwen25_05b": 5579,
+        "qwen25_15b": 5579,
+        "gpt2": 4639,
+        "gpt2_medium": 4639,
+        "smollm2_135m": 8443,
+        "smollm2_360m": 8443,
+        "pythia_160m": 6254,
+        "tinyllama_11b": 7156
+      }
+    },
+    {
+      "rank_in_split": 102,
+      "word": "category",
+      "token_ids": {
+        "qwen25_05b": 5582,
+        "qwen25_15b": 5582,
+        "gpt2": 6536,
+        "gpt2_medium": 6536,
+        "smollm2_135m": 6881,
+        "smollm2_360m": 6881,
+        "pythia_160m": 7140,
+        "tinyllama_11b": 7663
+      }
+    },
+    {
+      "rank_in_split": 103,
+      "word": "Number",
+      "token_ids": {
+        "qwen25_05b": 5624,
+        "qwen25_15b": 5624,
+        "gpt2": 7913,
+        "gpt2_medium": 7913,
+        "smollm2_135m": 10617,
+        "smollm2_360m": 10617,
+        "pythia_160m": 11057,
+        "tinyllama_11b": 9681
+      }
+    },
+    {
+      "rank_in_split": 104,
+      "word": "road",
+      "token_ids": {
+        "qwen25_05b": 5636,
+        "qwen25_15b": 5636,
+        "gpt2": 2975,
+        "gpt2_medium": 2975,
+        "smollm2_135m": 3398,
+        "smollm2_360m": 3398,
+        "pythia_160m": 3971,
+        "tinyllama_11b": 6520
+      }
+    },
+    {
+      "rank_in_split": 105,
+      "word": "includes",
+      "token_ids": {
+        "qwen25_05b": 5646,
+        "qwen25_15b": 5646,
+        "gpt2": 3407,
+        "gpt2_medium": 3407,
+        "smollm2_135m": 2978,
+        "smollm2_360m": 2978,
+        "pythia_160m": 3797,
+        "tinyllama_11b": 7805
+      }
+    },
+    {
+      "rank_in_split": 106,
+      "word": "insert",
+      "token_ids": {
+        "qwen25_05b": 5656,
+        "qwen25_15b": 5656,
+        "gpt2": 7550,
+        "gpt2_medium": 7550,
+        "smollm2_135m": 7258,
+        "smollm2_360m": 7258,
+        "pythia_160m": 5669,
+        "tinyllama_11b": 4635
+      }
+    },
+    {
+      "rank_in_split": 107,
+      "word": "areas",
+      "token_ids": {
+        "qwen25_05b": 5671,
+        "qwen25_15b": 5671,
+        "gpt2": 3006,
+        "gpt2_medium": 3006,
+        "smollm2_135m": 1721,
+        "smollm2_360m": 1721,
+        "pythia_160m": 3672,
+        "tinyllama_11b": 10161
+      }
+    },
+    {
+      "rank_in_split": 108,
+      "word": "license",
+      "token_ids": {
+        "qwen25_05b": 5723,
+        "qwen25_15b": 5723,
+        "gpt2": 5964,
+        "gpt2_medium": 5964,
+        "smollm2_135m": 9768,
+        "smollm2_360m": 9768,
+        "pythia_160m": 7981,
+        "tinyllama_11b": 19405
+      }
+    },
+    {
+      "rank_in_split": 109,
+      "word": "Long",
+      "token_ids": {
+        "qwen25_05b": 5724,
+        "qwen25_15b": 5724,
+        "gpt2": 5882,
+        "gpt2_medium": 5882,
+        "smollm2_135m": 6880,
+        "smollm2_360m": 6880,
+        "pythia_160m": 8057,
+        "tinyllama_11b": 6242
+      }
+    },
+    {
+      "rank_in_split": 110,
+      "word": "Port",
+      "token_ids": {
+        "qwen25_05b": 5776,
+        "qwen25_15b": 5776,
+        "gpt2": 4347,
+        "gpt2_medium": 4347,
+        "smollm2_135m": 5403,
+        "smollm2_360m": 5403,
+        "pythia_160m": 6162,
+        "tinyllama_11b": 3371
+      }
+    },
+    {
+      "rank_in_split": 111,
+      "word": "goal",
+      "token_ids": {
+        "qwen25_05b": 5795,
+        "qwen25_15b": 5795,
+        "gpt2": 3061,
+        "gpt2_medium": 3061,
+        "smollm2_135m": 3491,
+        "smollm2_360m": 3491,
+        "pythia_160m": 4736,
+        "tinyllama_11b": 7306
+      }
+    },
+    {
+      "rank_in_split": 112,
+      "word": "White",
+      "token_ids": {
+        "qwen25_05b": 5807,
+        "qwen25_15b": 5807,
+        "gpt2": 2635,
+        "gpt2_medium": 2635,
+        "smollm2_135m": 5683,
+        "smollm2_360m": 5683,
+        "pythia_160m": 5219,
+        "tinyllama_11b": 8037
+      }
+    },
+    {
+      "rank_in_split": 113,
+      "word": "grid",
+      "token_ids": {
+        "qwen25_05b": 5827,
+        "qwen25_15b": 5827,
+        "gpt2": 10706,
+        "gpt2_medium": 10706,
+        "smollm2_135m": 6983,
+        "smollm2_360m": 6983,
+        "pythia_160m": 9860,
+        "tinyllama_11b": 6856
+      }
+    },
+    {
+      "rank_in_split": 114,
+      "word": "released",
+      "token_ids": {
+        "qwen25_05b": 5880,
+        "qwen25_15b": 5880,
+        "gpt2": 2716,
+        "gpt2_medium": 2716,
+        "smollm2_135m": 5118,
+        "smollm2_360m": 5118,
+        "pythia_160m": 4439,
+        "tinyllama_11b": 5492
+      }
+    },
+    {
+      "rank_in_split": 115,
+      "word": "Department",
+      "token_ids": {
+        "qwen25_05b": 5887,
+        "qwen25_15b": 5887,
+        "gpt2": 2732,
+        "gpt2_medium": 2732,
+        "smollm2_135m": 3820,
+        "smollm2_360m": 3820,
+        "pythia_160m": 4487,
+        "tinyllama_11b": 10317
+      }
+    },
+    {
+      "rank_in_split": 116,
+      "word": "requ",
+      "token_ids": {
+        "qwen25_05b": 5892,
+        "qwen25_15b": 5892,
+        "gpt2": 1038,
+        "gpt2_medium": 1038,
+        "smollm2_135m": 944,
+        "smollm2_360m": 944,
+        "pythia_160m": 997,
+        "tinyllama_11b": 5054
+      }
+    },
+    {
+      "rank_in_split": 117,
+      "word": "threat",
+      "token_ids": {
+        "qwen25_05b": 5899,
+        "qwen25_15b": 5899,
+        "gpt2": 2372,
+        "gpt2_medium": 2372,
+        "smollm2_135m": 2896,
+        "smollm2_360m": 2896,
+        "pythia_160m": 4322,
+        "tinyllama_11b": 28469
+      }
+    },
+    {
+      "rank_in_split": 118,
+      "word": "rule",
+      "token_ids": {
+        "qwen25_05b": 5912,
+        "qwen25_15b": 5912,
+        "gpt2": 3896,
+        "gpt2_medium": 3896,
+        "smollm2_135m": 3938,
+        "smollm2_360m": 3938,
+        "pythia_160m": 4086,
+        "tinyllama_11b": 5751
+      }
+    },
+    {
+      "rank_in_split": 119,
+      "word": "systems",
+      "token_ids": {
+        "qwen25_05b": 5942,
+        "qwen25_15b": 5942,
+        "gpt2": 3341,
+        "gpt2_medium": 3341,
+        "smollm2_135m": 1734,
+        "smollm2_360m": 1734,
+        "pythia_160m": 2718,
+        "tinyllama_11b": 6757
+      }
+    },
+    {
+      "rank_in_split": 120,
+      "word": "directly",
+      "token_ids": {
+        "qwen25_05b": 5961,
+        "qwen25_15b": 5961,
+        "gpt2": 3264,
+        "gpt2_medium": 3264,
+        "smollm2_135m": 3319,
+        "smollm2_360m": 3319,
+        "pythia_160m": 3587,
+        "tinyllama_11b": 4153
+      }
+    },
+    {
+      "rank_in_split": 121,
+      "word": "inform",
+      "token_ids": {
+        "qwen25_05b": 6051,
+        "qwen25_15b": 6051,
+        "gpt2": 4175,
+        "gpt2_medium": 4175,
+        "smollm2_135m": 3125,
+        "smollm2_360m": 3125,
+        "pythia_160m": 4151,
+        "tinyllama_11b": 1871
+      }
+    },
+    {
+      "rank_in_split": 122,
+      "word": "sample",
+      "token_ids": {
+        "qwen25_05b": 6077,
+        "qwen25_15b": 6077,
+        "gpt2": 6291,
+        "gpt2_medium": 6291,
+        "smollm2_135m": 4315,
+        "smollm2_360m": 4315,
+        "pythia_160m": 3410,
+        "tinyllama_11b": 4559
+      }
+    },
+    {
+      "rank_in_split": 123,
+      "word": "hands",
+      "token_ids": {
+        "qwen25_05b": 6078,
+        "qwen25_15b": 6078,
+        "gpt2": 2832,
+        "gpt2_medium": 2832,
+        "smollm2_135m": 3288,
+        "smollm2_360m": 3288,
+        "pythia_160m": 3564,
+        "tinyllama_11b": 6567
+      }
+    },
+    {
+      "rank_in_split": 124,
+      "word": "Version",
+      "token_ids": {
+        "qwen25_05b": 6079,
+        "qwen25_15b": 6079,
+        "gpt2": 10628,
+        "gpt2_medium": 10628,
+        "smollm2_135m": 13867,
+        "smollm2_360m": 13867,
+        "pythia_160m": 11099,
+        "tinyllama_11b": 10079
+      }
+    },
+    {
+      "rank_in_split": 125,
+      "word": "offers",
+      "token_ids": {
+        "qwen25_05b": 6081,
+        "qwen25_15b": 6081,
+        "gpt2": 4394,
+        "gpt2_medium": 4394,
+        "smollm2_135m": 3362,
+        "smollm2_360m": 3362,
+        "pythia_160m": 6131,
+        "tinyllama_11b": 16688
+      }
+    },
+    {
+      "rank_in_split": 126,
+      "word": "priv",
+      "token_ids": {
+        "qwen25_05b": 6095,
+        "qwen25_15b": 6095,
+        "gpt2": 1953,
+        "gpt2_medium": 1953,
+        "smollm2_135m": 2532,
+        "smollm2_360m": 2532,
+        "pythia_160m": 2294,
+        "tinyllama_11b": 5999
+      }
+    },
+    {
+      "rank_in_split": 127,
+      "word": "remember",
+      "token_ids": {
+        "qwen25_05b": 6099,
+        "qwen25_15b": 6099,
+        "gpt2": 3505,
+        "gpt2_medium": 3505,
+        "smollm2_135m": 2915,
+        "smollm2_360m": 2915,
+        "pythia_160m": 4456,
+        "tinyllama_11b": 6456
+      }
+    },
+    {
+      "rank_in_split": 128,
+      "word": "August",
+      "token_ids": {
+        "qwen25_05b": 6156,
+        "qwen25_15b": 6156,
+        "gpt2": 2932,
+        "gpt2_medium": 2932,
+        "smollm2_135m": 4053,
+        "smollm2_360m": 4053,
+        "pythia_160m": 4223,
+        "tinyllama_11b": 3111
+      }
+    },
+    {
+      "rank_in_split": 129,
+      "word": "paint",
+      "token_ids": {
+        "qwen25_05b": 6177,
+        "qwen25_15b": 6177,
+        "gpt2": 7521,
+        "gpt2_medium": 7521,
+        "smollm2_135m": 7670,
+        "smollm2_360m": 7670,
+        "pythia_160m": 6848,
+        "tinyllama_11b": 10675
+      }
+    },
+    {
+      "rank_in_split": 130,
+      "word": "management",
+      "token_ids": {
+        "qwen25_05b": 6240,
+        "qwen25_15b": 6240,
+        "gpt2": 4542,
+        "gpt2_medium": 4542,
+        "smollm2_135m": 2343,
+        "smollm2_360m": 2343,
+        "pythia_160m": 4323,
+        "tinyllama_11b": 10643
+      }
+    },
+    {
+      "rank_in_split": 131,
+      "word": "finish",
+      "token_ids": {
+        "qwen25_05b": 6248,
+        "qwen25_15b": 6248,
+        "gpt2": 5461,
+        "gpt2_medium": 5461,
+        "smollm2_135m": 9199,
+        "smollm2_360m": 9199,
+        "pythia_160m": 8416,
+        "tinyllama_11b": 8341
+      }
+    },
+    {
+      "rank_in_split": 132,
+      "word": "Democr",
+      "token_ids": {
+        "qwen25_05b": 6251,
+        "qwen25_15b": 6251,
+        "gpt2": 2459,
+        "gpt2_medium": 2459,
+        "smollm2_135m": 15952,
+        "smollm2_360m": 15952,
+        "pythia_160m": 5364,
+        "tinyllama_11b": 14189
+      }
+    },
+    {
+      "rank_in_split": 133,
+      "word": "Health",
+      "token_ids": {
+        "qwen25_05b": 6267,
+        "qwen25_15b": 6267,
+        "gpt2": 3893,
+        "gpt2_medium": 3893,
+        "smollm2_135m": 2379,
+        "smollm2_360m": 2379,
+        "pythia_160m": 4775,
+        "tinyllama_11b": 15202
+      }
+    },
+    {
+      "rank_in_split": 134,
+      "word": "Japan",
+      "token_ids": {
+        "qwen25_05b": 6323,
+        "qwen25_15b": 6323,
+        "gpt2": 2869,
+        "gpt2_medium": 2869,
+        "smollm2_135m": 3085,
+        "smollm2_360m": 3085,
+        "pythia_160m": 4047,
+        "tinyllama_11b": 5546
+      }
+    },
+    {
+      "rank_in_split": 135,
+      "word": "loop",
+      "token_ids": {
+        "qwen25_05b": 6337,
+        "qwen25_15b": 6337,
+        "gpt2": 9052,
+        "gpt2_medium": 9052,
+        "smollm2_135m": 8762,
+        "smollm2_360m": 8762,
+        "pythia_160m": 6287,
+        "tinyllama_11b": 2425
+      }
+    },
+    {
+      "rank_in_split": 136,
+      "word": "wish",
+      "token_ids": {
+        "qwen25_05b": 6426,
+        "qwen25_15b": 6426,
+        "gpt2": 4601,
+        "gpt2_medium": 4601,
+        "smollm2_135m": 6796,
+        "smollm2_360m": 6796,
+        "pythia_160m": 5730,
+        "tinyllama_11b": 6398
+      }
+    },
+    {
+      "rank_in_split": 137,
+      "word": "seconds",
+      "token_ids": {
+        "qwen25_05b": 6486,
+        "qwen25_15b": 6486,
+        "gpt2": 4201,
+        "gpt2_medium": 4201,
+        "smollm2_135m": 7345,
+        "smollm2_360m": 7345,
+        "pythia_160m": 7253,
+        "tinyllama_11b": 6923
+      }
+    },
+    {
+      "rank_in_split": 138,
+      "word": "configuration",
+      "token_ids": {
+        "qwen25_05b": 6546,
+        "qwen25_15b": 6546,
+        "gpt2": 8398,
+        "gpt2_medium": 8398,
+        "smollm2_135m": 9696,
+        "smollm2_360m": 9696,
+        "pythia_160m": 6661,
+        "tinyllama_11b": 5285
+      }
+    },
+    {
+      "rank_in_split": 139,
+      "word": "sites",
+      "token_ids": {
+        "qwen25_05b": 6594,
+        "qwen25_15b": 6594,
+        "gpt2": 5043,
+        "gpt2_medium": 5043,
+        "smollm2_135m": 3879,
+        "smollm2_360m": 3879,
+        "pythia_160m": 4375,
+        "tinyllama_11b": 11840
+      }
+    },
+    {
+      "rank_in_split": 140,
+      "word": "Friday",
+      "token_ids": {
+        "qwen25_05b": 6602,
+        "qwen25_15b": 6602,
+        "gpt2": 3217,
+        "gpt2_medium": 3217,
+        "smollm2_135m": 11655,
+        "smollm2_360m": 11655,
+        "pythia_160m": 6794,
+        "tinyllama_11b": 28728
+      }
+    },
+    {
+      "rank_in_split": 141,
+      "word": "messages",
+      "token_ids": {
+        "qwen25_05b": 6605,
+        "qwen25_15b": 6605,
+        "gpt2": 6218,
+        "gpt2_medium": 6218,
+        "smollm2_135m": 5894,
+        "smollm2_360m": 5894,
+        "pythia_160m": 8169,
+        "tinyllama_11b": 7191
+      }
+    },
+    {
+      "rank_in_split": 142,
+      "word": "heard",
+      "token_ids": {
+        "qwen25_05b": 6617,
+        "qwen25_15b": 6617,
+        "gpt2": 2982,
+        "gpt2_medium": 2982,
+        "smollm2_135m": 3984,
+        "smollm2_360m": 3984,
+        "pythia_160m": 3735,
+        "tinyllama_11b": 6091
+      }
+    },
+    {
+      "rank_in_split": 143,
+      "word": "pain",
+      "token_ids": {
+        "qwen25_05b": 6646,
+        "qwen25_15b": 6646,
+        "gpt2": 2356,
+        "gpt2_medium": 2356,
+        "smollm2_135m": 1556,
+        "smollm2_360m": 1556,
+        "pythia_160m": 3075,
+        "tinyllama_11b": 6788
+      }
+    },
+    {
+      "rank_in_split": 144,
+      "word": "hear",
+      "token_ids": {
+        "qwen25_05b": 6723,
+        "qwen25_15b": 6723,
+        "gpt2": 3285,
+        "gpt2_medium": 3285,
+        "smollm2_135m": 4875,
+        "smollm2_360m": 4875,
+        "pythia_160m": 4089,
+        "tinyllama_11b": 8293
+      }
+    },
+    {
+      "rank_in_split": 145,
+      "word": "basic",
+      "token_ids": {
+        "qwen25_05b": 6770,
+        "qwen25_15b": 6770,
+        "gpt2": 4096,
+        "gpt2_medium": 4096,
+        "smollm2_135m": 2987,
+        "smollm2_360m": 2987,
+        "pythia_160m": 5044,
+        "tinyllama_11b": 6996
+      }
+    },
+    {
+      "rank_in_split": 146,
+      "word": "positive",
+      "token_ids": {
+        "qwen25_05b": 6785,
+        "qwen25_15b": 6785,
+        "gpt2": 3967,
+        "gpt2_medium": 3967,
+        "smollm2_135m": 2731,
+        "smollm2_360m": 2731,
+        "pythia_160m": 2762,
+        "tinyllama_11b": 6374
+      }
+    },
+    {
+      "rank_in_split": 147,
+      "word": "temper",
+      "token_ids": {
+        "qwen25_05b": 6797,
+        "qwen25_15b": 6797,
+        "gpt2": 4124,
+        "gpt2_medium": 4124,
+        "smollm2_135m": 2000,
+        "smollm2_360m": 2000,
+        "pythia_160m": 2660,
+        "tinyllama_11b": 6238
+      }
+    },
+    {
+      "rank_in_split": 148,
+      "word": "prem",
+      "token_ids": {
+        "qwen25_05b": 6811,
+        "qwen25_15b": 6811,
+        "gpt2": 4199,
+        "gpt2_medium": 4199,
+        "smollm2_135m": 6410,
+        "smollm2_360m": 6410,
+        "pythia_160m": 5398,
+        "tinyllama_11b": 5188
+      }
+    },
+    {
+      "rank_in_split": 149,
+      "word": "lack",
+      "token_ids": {
+        "qwen25_05b": 6853,
+        "qwen25_15b": 6853,
+        "gpt2": 3092,
+        "gpt2_medium": 3092,
+        "smollm2_135m": 3096,
+        "smollm2_360m": 3096,
+        "pythia_160m": 3480,
+        "tinyllama_11b": 10225
+      }
+    },
+    {
+      "rank_in_split": 150,
+      "word": "none",
+      "token_ids": {
+        "qwen25_05b": 6857,
+        "qwen25_15b": 6857,
+        "gpt2": 4844,
+        "gpt2_medium": 4844,
+        "smollm2_135m": 7182,
+        "smollm2_360m": 7182,
+        "pythia_160m": 5293,
+        "tinyllama_11b": 5642
+      }
+    },
+    {
+      "rank_in_split": 151,
+      "word": "meas",
+      "token_ids": {
+        "qwen25_05b": 6893,
+        "qwen25_15b": 6893,
+        "gpt2": 2212,
+        "gpt2_medium": 2212,
+        "smollm2_135m": 1499,
+        "smollm2_360m": 1499,
+        "pythia_160m": 1510,
+        "tinyllama_11b": 7540
+      }
+    },
+    {
+      "rank_in_split": 152,
+      "word": "Note",
+      "token_ids": {
+        "qwen25_05b": 7036,
+        "qwen25_15b": 7036,
+        "gpt2": 5740,
+        "gpt2_medium": 5740,
+        "smollm2_135m": 8326,
+        "smollm2_360m": 8326,
+        "pythia_160m": 5838,
+        "tinyllama_11b": 3940
+      }
+    },
+    {
+      "rank_in_split": 153,
+      "word": "equipment",
+      "token_ids": {
+        "qwen25_05b": 7096,
+        "qwen25_15b": 7096,
+        "gpt2": 5112,
+        "gpt2_medium": 5112,
+        "smollm2_135m": 3813,
+        "smollm2_360m": 3813,
+        "pythia_160m": 6500,
+        "tinyllama_11b": 21083
+      }
+    },
+    {
+      "rank_in_split": 154,
+      "word": "proced",
+      "token_ids": {
+        "qwen25_05b": 7103,
+        "qwen25_15b": 7103,
+        "gpt2": 5131,
+        "gpt2_medium": 5131,
+        "smollm2_135m": 3390,
+        "smollm2_360m": 3390,
+        "pythia_160m": 3352,
+        "tinyllama_11b": 6449
+      }
+    },
+    {
+      "rank_in_split": 155,
+      "word": "Call",
+      "token_ids": {
+        "qwen25_05b": 7143,
+        "qwen25_15b": 7143,
+        "gpt2": 4889,
+        "gpt2_medium": 4889,
+        "smollm2_135m": 9472,
+        "smollm2_360m": 9472,
+        "pythia_160m": 9368,
+        "tinyllama_11b": 8251
+      }
+    },
+    {
+      "rank_in_split": 156,
+      "word": "London",
+      "token_ids": {
+        "qwen25_05b": 7148,
+        "qwen25_15b": 7148,
+        "gpt2": 3576,
+        "gpt2_medium": 3576,
+        "smollm2_135m": 4528,
+        "smollm2_360m": 4528,
+        "pythia_160m": 4693,
+        "tinyllama_11b": 4517
+      }
+    },
+    {
+      "rank_in_split": 157,
+      "word": "beginning",
+      "token_ids": {
+        "qwen25_05b": 7167,
+        "qwen25_15b": 7167,
+        "gpt2": 3726,
+        "gpt2_medium": 3726,
+        "smollm2_135m": 3616,
+        "smollm2_360m": 3616,
+        "pythia_160m": 5068,
+        "tinyllama_11b": 6763
+      }
+    },
+    {
+      "rank_in_split": 158,
+      "word": "movement",
+      "token_ids": {
+        "qwen25_05b": 7203,
+        "qwen25_15b": 7203,
+        "gpt2": 3356,
+        "gpt2_medium": 3356,
+        "smollm2_135m": 2891,
+        "smollm2_360m": 2891,
+        "pythia_160m": 4866,
+        "tinyllama_11b": 10298
+      }
+    },
+    {
+      "rank_in_split": 159,
+      "word": "foreign",
+      "token_ids": {
+        "qwen25_05b": 7214,
+        "qwen25_15b": 7214,
+        "gpt2": 3215,
+        "gpt2_medium": 3215,
+        "smollm2_135m": 4359,
+        "smollm2_360m": 4359,
+        "pythia_160m": 5639,
+        "tinyllama_11b": 9117
+      }
+    },
+    {
+      "rank_in_split": 160,
+      "word": "thinking",
+      "token_ids": {
+        "qwen25_05b": 7274,
+        "qwen25_15b": 7274,
+        "gpt2": 3612,
+        "gpt2_medium": 3612,
+        "smollm2_135m": 3039,
+        "smollm2_360m": 3039,
+        "pythia_160m": 4680,
+        "tinyllama_11b": 7291
+      }
+    },
+    {
+      "rank_in_split": 161,
+      "word": "sets",
+      "token_ids": {
+        "qwen25_05b": 7289,
+        "qwen25_15b": 7289,
+        "gpt2": 5621,
+        "gpt2_medium": 5621,
+        "smollm2_135m": 5208,
+        "smollm2_360m": 5208,
+        "pythia_160m": 5239,
+        "tinyllama_11b": 6166
+      }
+    },
+    {
+      "rank_in_split": 162,
+      "word": "celebr",
+      "token_ids": {
+        "qwen25_05b": 7345,
+        "qwen25_15b": 7345,
+        "gpt2": 4681,
+        "gpt2_medium": 4681,
+        "smollm2_135m": 4010,
+        "smollm2_360m": 4010,
+        "pythia_160m": 6615,
+        "tinyllama_11b": 10894
+      }
+    },
+    {
+      "rank_in_split": 163,
+      "word": "officials",
+      "token_ids": {
+        "qwen25_05b": 7359,
+        "qwen25_15b": 7359,
+        "gpt2": 2828,
+        "gpt2_medium": 2828,
+        "smollm2_135m": 6229,
+        "smollm2_360m": 6229,
+        "pythia_160m": 6338,
+        "tinyllama_11b": 24921
+      }
+    },
+    {
+      "rank_in_split": 164,
+      "word": "effective",
+      "token_ids": {
+        "qwen25_05b": 7373,
+        "qwen25_15b": 7373,
+        "gpt2": 4050,
+        "gpt2_medium": 4050,
+        "smollm2_135m": 2430,
+        "smollm2_360m": 2430,
+        "pythia_160m": 3576,
+        "tinyllama_11b": 11828
+      }
+    },
+    {
+      "rank_in_split": 165,
+      "word": "digital",
+      "token_ids": {
+        "qwen25_05b": 7377,
+        "qwen25_15b": 7377,
+        "gpt2": 4875,
+        "gpt2_medium": 4875,
+        "smollm2_135m": 3182,
+        "smollm2_360m": 3182,
+        "pythia_160m": 5865,
+        "tinyllama_11b": 13436
+      }
+    },
+    {
+      "rank_in_split": 166,
+      "word": "cart",
+      "token_ids": {
+        "qwen25_05b": 7406,
+        "qwen25_15b": 7406,
+        "gpt2": 6383,
+        "gpt2_medium": 6383,
+        "smollm2_135m": 6657,
+        "smollm2_360m": 6657,
+        "pythia_160m": 7281,
+        "tinyllama_11b": 7774
+      }
+    },
+    {
+      "rank_in_split": 167,
+      "word": "Even",
+      "token_ids": {
+        "qwen25_05b": 7418,
+        "qwen25_15b": 7418,
+        "gpt2": 3412,
+        "gpt2_medium": 3412,
+        "smollm2_135m": 3742,
+        "smollm2_360m": 3742,
+        "pythia_160m": 4952,
+        "tinyllama_11b": 7753
+      }
+    },
+    {
+      "rank_in_split": 168,
+      "word": "accur",
+      "token_ids": {
+        "qwen25_05b": 7419,
+        "qwen25_15b": 7419,
+        "gpt2": 4431,
+        "gpt2_medium": 4431,
+        "smollm2_135m": 2997,
+        "smollm2_360m": 2997,
+        "pythia_160m": 3933,
+        "tinyllama_11b": 7913
+      }
+    },
+    {
+      "rank_in_split": 169,
+      "word": "killed",
+      "token_ids": {
+        "qwen25_05b": 7425,
+        "qwen25_15b": 7425,
+        "gpt2": 2923,
+        "gpt2_medium": 2923,
+        "smollm2_135m": 5375,
+        "smollm2_360m": 5375,
+        "pythia_160m": 5339,
+        "tinyllama_11b": 9445
+      }
+    },
+    {
+      "rank_in_split": 170,
+      "word": "testing",
+      "token_ids": {
+        "qwen25_05b": 7497,
+        "qwen25_15b": 7497,
+        "gpt2": 4856,
+        "gpt2_medium": 4856,
+        "smollm2_135m": 3728,
+        "smollm2_360m": 3728,
+        "pythia_160m": 5175,
+        "tinyllama_11b": 6724
+      }
+    },
+    {
+      "rank_in_split": 171,
+      "word": "feet",
+      "token_ids": {
+        "qwen25_05b": 7541,
+        "qwen25_15b": 7541,
+        "gpt2": 3625,
+        "gpt2_medium": 3625,
+        "smollm2_135m": 3282,
+        "smollm2_360m": 3282,
+        "pythia_160m": 4669,
+        "tinyllama_11b": 6900
+      }
+    },
+    {
+      "rank_in_split": 172,
+      "word": "reset",
+      "token_ids": {
+        "qwen25_05b": 7585,
+        "qwen25_15b": 7585,
+        "gpt2": 13259,
+        "gpt2_medium": 13259,
+        "smollm2_135m": 15453,
+        "smollm2_360m": 15453,
+        "pythia_160m": 14932,
+        "tinyllama_11b": 10092
+      }
+    },
+    {
+      "rank_in_split": 173,
+      "word": "Star",
+      "token_ids": {
+        "qwen25_05b": 7679,
+        "qwen25_15b": 7679,
+        "gpt2": 2907,
+        "gpt2_medium": 2907,
+        "smollm2_135m": 9901,
+        "smollm2_360m": 9901,
+        "pythia_160m": 8141,
+        "tinyllama_11b": 7828
+      }
+    },
+    {
+      "rank_in_split": 174,
+      "word": "confirm",
+      "token_ids": {
+        "qwen25_05b": 7683,
+        "qwen25_15b": 7683,
+        "gpt2": 6216,
+        "gpt2_medium": 6216,
+        "smollm2_135m": 5143,
+        "smollm2_360m": 5143,
+        "pythia_160m": 6583,
+        "tinyllama_11b": 9659
+      }
+    },
+    {
+      "rank_in_split": 175,
+      "word": "advert",
+      "token_ids": {
+        "qwen25_05b": 7690,
+        "qwen25_15b": 7690,
+        "gpt2": 6728,
+        "gpt2_medium": 6728,
+        "smollm2_135m": 7508,
+        "smollm2_360m": 7508,
+        "pythia_160m": 7314,
+        "tinyllama_11b": 18811
+      }
+    },
+    {
+      "rank_in_split": 176,
+      "word": "sing",
+      "token_ids": {
+        "qwen25_05b": 7780,
+        "qwen25_15b": 7780,
+        "gpt2": 1702,
+        "gpt2_medium": 1702,
+        "smollm2_135m": 1900,
+        "smollm2_360m": 1900,
+        "pythia_160m": 1625,
+        "tinyllama_11b": 1809
+      }
+    },
+    {
+      "rank_in_split": 177,
+      "word": "successfully",
+      "token_ids": {
+        "qwen25_05b": 7790,
+        "qwen25_15b": 7790,
+        "gpt2": 7675,
+        "gpt2_medium": 7675,
+        "smollm2_135m": 6026,
+        "smollm2_360m": 6026,
+        "pythia_160m": 8379,
+        "tinyllama_11b": 8472
+      }
+    },
+    {
+      "rank_in_split": 178,
+      "word": "beyond",
+      "token_ids": {
+        "qwen25_05b": 7797,
+        "qwen25_15b": 7797,
+        "gpt2": 3675,
+        "gpt2_medium": 3675,
+        "smollm2_135m": 3070,
+        "smollm2_360m": 3070,
+        "pythia_160m": 4457,
+        "tinyllama_11b": 8724
+      }
+    },
+    {
+      "rank_in_split": 179,
+      "word": "Green",
+      "token_ids": {
+        "qwen25_05b": 7840,
+        "qwen25_15b": 7840,
+        "gpt2": 3469,
+        "gpt2_medium": 3469,
+        "smollm2_135m": 4910,
+        "smollm2_360m": 4910,
+        "pythia_160m": 6115,
+        "tinyllama_11b": 7646
+      }
+    },
+    {
+      "rank_in_split": 180,
+      "word": "British",
+      "token_ids": {
+        "qwen25_05b": 7855,
+        "qwen25_15b": 7855,
+        "gpt2": 3517,
+        "gpt2_medium": 3517,
+        "smollm2_135m": 2938,
+        "smollm2_360m": 2938,
+        "pythia_160m": 4782,
+        "tinyllama_11b": 4908
+      }
+    },
+    {
+      "rank_in_split": 181,
+      "word": "correspond",
+      "token_ids": {
+        "qwen25_05b": 7866,
+        "qwen25_15b": 7866,
+        "gpt2": 6053,
+        "gpt2_medium": 6053,
+        "smollm2_135m": 4855,
+        "smollm2_360m": 4855,
+        "pythia_160m": 2723,
+        "tinyllama_11b": 3928
+      }
+    },
+    {
+      "rank_in_split": 182,
+      "word": "Index",
+      "token_ids": {
+        "qwen25_05b": 8008,
+        "qwen25_15b": 8008,
+        "gpt2": 12901,
+        "gpt2_medium": 12901,
+        "smollm2_135m": 11454,
+        "smollm2_360m": 11454,
+        "pythia_160m": 13193,
+        "tinyllama_11b": 11374
+      }
+    },
+    {
+      "rank_in_split": 183,
+      "word": "calling",
+      "token_ids": {
+        "qwen25_05b": 8098,
+        "qwen25_15b": 8098,
+        "gpt2": 4585,
+        "gpt2_medium": 4585,
+        "smollm2_135m": 8743,
+        "smollm2_360m": 8743,
+        "pythia_160m": 6789,
+        "tinyllama_11b": 5432
+      }
+    },
+    {
+      "rank_in_split": 184,
+      "word": "Rich",
+      "token_ids": {
+        "qwen25_05b": 8107,
+        "qwen25_15b": 8107,
+        "gpt2": 3998,
+        "gpt2_medium": 3998,
+        "smollm2_135m": 5565,
+        "smollm2_360m": 5565,
+        "pythia_160m": 5612,
+        "tinyllama_11b": 4385
+      }
+    },
+    {
+      "rank_in_split": 185,
+      "word": "followed",
+      "token_ids": {
+        "qwen25_05b": 8110,
+        "qwen25_15b": 8110,
+        "gpt2": 3940,
+        "gpt2_medium": 3940,
+        "smollm2_135m": 3922,
+        "smollm2_360m": 3922,
+        "pythia_160m": 3560,
+        "tinyllama_11b": 5643
+      }
+    },
+    {
+      "rank_in_split": 186,
+      "word": "slight",
+      "token_ids": {
+        "qwen25_05b": 8112,
+        "qwen25_15b": 8112,
+        "gpt2": 3731,
+        "gpt2_medium": 3731,
+        "smollm2_135m": 11682,
+        "smollm2_360m": 11682,
+        "pythia_160m": 4512,
+        "tinyllama_11b": 7248
+      }
+    },
+    {
+      "rank_in_split": 187,
+      "word": "larger",
+      "token_ids": {
+        "qwen25_05b": 8131,
+        "qwen25_15b": 8131,
+        "gpt2": 4025,
+        "gpt2_medium": 4025,
+        "smollm2_135m": 3227,
+        "smollm2_360m": 3227,
+        "pythia_160m": 4067,
+        "tinyllama_11b": 7200
+      }
+    },
+    {
+      "rank_in_split": 188,
+      "word": "completed",
+      "token_ids": {
+        "qwen25_05b": 8145,
+        "qwen25_15b": 8145,
+        "gpt2": 5668,
+        "gpt2_medium": 5668,
+        "smollm2_135m": 5371,
+        "smollm2_360m": 5371,
+        "pythia_160m": 6312,
+        "tinyllama_11b": 8676
+      }
+    },
+    {
+      "rank_in_split": 189,
+      "word": "columns",
+      "token_ids": {
+        "qwen25_05b": 8147,
+        "qwen25_15b": 8147,
+        "gpt2": 15180,
+        "gpt2_medium": 15180,
+        "smollm2_135m": 8935,
+        "smollm2_360m": 8935,
+        "pythia_160m": 9930,
+        "tinyllama_11b": 4341
+      }
+    },
+    {
+      "rank_in_split": 190,
+      "word": "Amazon",
+      "token_ids": {
+        "qwen25_05b": 8176,
+        "qwen25_15b": 8176,
+        "gpt2": 6186,
+        "gpt2_medium": 6186,
+        "smollm2_135m": 9860,
+        "smollm2_360m": 9860,
+        "pythia_160m": 10550,
+        "tinyllama_11b": 16631
+      }
+    },
+    {
+      "rank_in_split": 191,
+      "word": "negative",
+      "token_ids": {
+        "qwen25_05b": 8225,
+        "qwen25_15b": 8225,
+        "gpt2": 4633,
+        "gpt2_medium": 4633,
+        "smollm2_135m": 3524,
+        "smollm2_360m": 3524,
+        "pythia_160m": 4016,
+        "tinyllama_11b": 8178
+      }
+    },
+    {
+      "rank_in_split": 192,
+      "word": "rout",
+      "token_ids": {
+        "qwen25_05b": 8242,
+        "qwen25_15b": 8242,
+        "gpt2": 3441,
+        "gpt2_medium": 3441,
+        "smollm2_135m": 3079,
+        "smollm2_360m": 3079,
+        "pythia_160m": 5557,
+        "tinyllama_11b": 6745
+      }
+    },
+    {
+      "rank_in_split": 193,
+      "word": "Research",
+      "token_ids": {
+        "qwen25_05b": 8319,
+        "qwen25_15b": 8319,
+        "gpt2": 4992,
+        "gpt2_medium": 4992,
+        "smollm2_135m": 2904,
+        "smollm2_360m": 2904,
+        "pythia_160m": 5489,
+        "tinyllama_11b": 10550
+      }
+    },
+    {
+      "rank_in_split": 194,
+      "word": "reviews",
+      "token_ids": {
+        "qwen25_05b": 8379,
+        "qwen25_15b": 8379,
+        "gpt2": 8088,
+        "gpt2_medium": 8088,
+        "smollm2_135m": 9470,
+        "smollm2_360m": 9470,
+        "pythia_160m": 10123,
+        "tinyllama_11b": 21804
+      }
+    },
+    {
+      "rank_in_split": 195,
+      "word": "Times",
+      "token_ids": {
+        "qwen25_05b": 8523,
+        "qwen25_15b": 8523,
+        "gpt2": 3782,
+        "gpt2_medium": 3782,
+        "smollm2_135m": 7790,
+        "smollm2_360m": 7790,
+        "pythia_160m": 7717,
+        "tinyllama_11b": 10277
+      }
+    },
+    {
+      "rank_in_split": 196,
+      "word": "terror",
+      "token_ids": {
+        "qwen25_05b": 8648,
+        "qwen25_15b": 8648,
+        "gpt2": 3246,
+        "gpt2_medium": 3246,
+        "smollm2_135m": 8953,
+        "smollm2_360m": 8953,
+        "pythia_160m": 7075,
+        "tinyllama_11b": 15115
+      }
+    },
+    {
+      "rank_in_split": 197,
+      "word": "fear",
+      "token_ids": {
+        "qwen25_05b": 8679,
+        "qwen25_15b": 8679,
+        "gpt2": 3252,
+        "gpt2_medium": 3252,
+        "smollm2_135m": 3696,
+        "smollm2_360m": 3696,
+        "pythia_160m": 4709,
+        "tinyllama_11b": 8866
+      }
+    },
+    {
+      "rank_in_split": 198,
+      "word": "reality",
+      "token_ids": {
+        "qwen25_05b": 8729,
+        "qwen25_15b": 8729,
+        "gpt2": 3950,
+        "gpt2_medium": 3950,
+        "smollm2_135m": 4174,
+        "smollm2_360m": 4174,
+        "pythia_160m": 6612,
+        "tinyllama_11b": 16832
+      }
+    },
+    {
+      "rank_in_split": 199,
+      "word": "attacks",
+      "token_ids": {
+        "qwen25_05b": 8776,
+        "qwen25_15b": 8776,
+        "gpt2": 3434,
+        "gpt2_medium": 3434,
+        "smollm2_135m": 5926,
+        "smollm2_360m": 5926,
+        "pythia_160m": 8104,
+        "tinyllama_11b": 16661
+      }
+    },
+    {
+      "rank_in_split": 200,
+      "word": "chain",
+      "token_ids": {
+        "qwen25_05b": 8781,
+        "qwen25_15b": 8781,
+        "gpt2": 6333,
+        "gpt2_medium": 6333,
+        "smollm2_135m": 5891,
+        "smollm2_360m": 5891,
+        "pythia_160m": 5931,
+        "tinyllama_11b": 9704
+      }
+    },
+    {
+      "rank_in_split": 201,
+      "word": "church",
+      "token_ids": {
+        "qwen25_05b": 8817,
+        "qwen25_15b": 8817,
+        "gpt2": 4928,
+        "gpt2_medium": 4928,
+        "smollm2_135m": 4538,
+        "smollm2_360m": 4538,
+        "pythia_160m": 6105,
+        "tinyllama_11b": 6586
+      }
+    },
+    {
+      "rank_in_split": 202,
+      "word": "trail",
+      "token_ids": {
+        "qwen25_05b": 8849,
+        "qwen25_15b": 8849,
+        "gpt2": 8025,
+        "gpt2_medium": 8025,
+        "smollm2_135m": 11231,
+        "smollm2_360m": 11231,
+        "pythia_160m": 11693,
+        "tinyllama_11b": 26203
+      }
+    },
+    {
+      "rank_in_split": 203,
+      "word": "prim",
+      "token_ids": {
+        "qwen25_05b": 8860,
+        "qwen25_15b": 8860,
+        "gpt2": 2684,
+        "gpt2_medium": 2684,
+        "smollm2_135m": 1996,
+        "smollm2_360m": 1996,
+        "pythia_160m": 2248,
+        "tinyllama_11b": 1903
+      }
+    },
+    {
+      "rank_in_split": 204,
+      "word": "constit",
+      "token_ids": {
+        "qwen25_05b": 8952,
+        "qwen25_15b": 8952,
+        "gpt2": 7892,
+        "gpt2_medium": 7892,
+        "smollm2_135m": 6878,
+        "smollm2_360m": 6878,
+        "pythia_160m": 3598,
+        "tinyllama_11b": 20016
+      }
+    },
+    {
+      "rank_in_split": 205,
+      "word": "thousands",
+      "token_ids": {
+        "qwen25_05b": 9037,
+        "qwen25_15b": 9037,
+        "gpt2": 4138,
+        "gpt2_medium": 4138,
+        "smollm2_135m": 4327,
+        "smollm2_360m": 4327,
+        "pythia_160m": 6763,
+        "tinyllama_11b": 17202
+      }
+    },
+    {
+      "rank_in_split": 206,
+      "word": "lose",
+      "token_ids": {
+        "qwen25_05b": 9052,
+        "qwen25_15b": 9052,
+        "gpt2": 4425,
+        "gpt2_medium": 4425,
+        "smollm2_135m": 5946,
+        "smollm2_360m": 5946,
+        "pythia_160m": 7168,
+        "tinyllama_11b": 14074
+      }
+    },
+    {
+      "rank_in_split": 207,
+      "word": "defense",
+      "token_ids": {
+        "qwen25_05b": 9055,
+        "qwen25_15b": 9055,
+        "gpt2": 3761,
+        "gpt2_medium": 3761,
+        "smollm2_135m": 7991,
+        "smollm2_360m": 7991,
+        "pythia_160m": 5684,
+        "tinyllama_11b": 26406
+      }
+    },
+    {
+      "rank_in_split": 208,
+      "word": "wire",
+      "token_ids": {
+        "qwen25_05b": 9067,
+        "qwen25_15b": 9067,
+        "gpt2": 6503,
+        "gpt2_medium": 6503,
+        "smollm2_135m": 6192,
+        "smollm2_360m": 6192,
+        "pythia_160m": 6371,
+        "tinyllama_11b": 8014
+      }
+    },
+    {
+      "rank_in_split": 209,
+      "word": "Council",
+      "token_ids": {
+        "qwen25_05b": 9074,
+        "qwen25_15b": 9074,
+        "gpt2": 4281,
+        "gpt2_medium": 4281,
+        "smollm2_135m": 5299,
+        "smollm2_360m": 5299,
+        "pythia_160m": 6456,
+        "tinyllama_11b": 8831
+      }
+    },
+    {
+      "rank_in_split": 210,
+      "word": "trial",
+      "token_ids": {
+        "qwen25_05b": 9091,
+        "qwen25_15b": 9091,
+        "gpt2": 4473,
+        "gpt2_medium": 4473,
+        "smollm2_135m": 5992,
+        "smollm2_360m": 5992,
+        "pythia_160m": 2332,
+        "tinyllama_11b": 14260
+      }
+    },
+    {
+      "rank_in_split": 211,
+      "word": "destination",
+      "token_ids": {
+        "qwen25_05b": 9106,
+        "qwen25_15b": 9106,
+        "gpt2": 10965,
+        "gpt2_medium": 10965,
+        "smollm2_135m": 10420,
+        "smollm2_360m": 10420,
+        "pythia_160m": 12095,
+        "tinyllama_11b": 12551
+      }
+    },
+    {
+      "rank_in_split": 212,
+      "word": "protection",
+      "token_ids": {
+        "qwen25_05b": 9135,
+        "qwen25_15b": 9135,
+        "gpt2": 4800,
+        "gpt2_medium": 4800,
+        "smollm2_135m": 3542,
+        "smollm2_360m": 3542,
+        "pythia_160m": 6055,
+        "tinyllama_11b": 13047
+      }
+    },
+    {
+      "rank_in_split": 213,
+      "word": "smaller",
+      "token_ids": {
+        "qwen25_05b": 9155,
+        "qwen25_15b": 9155,
+        "gpt2": 4833,
+        "gpt2_medium": 4833,
+        "smollm2_135m": 3764,
+        "smollm2_360m": 3764,
+        "pythia_160m": 4577,
+        "tinyllama_11b": 7968
+      }
+    },
+    {
+      "rank_in_split": 214,
+      "word": "clin",
+      "token_ids": {
+        "qwen25_05b": 9218,
+        "qwen25_15b": 9218,
+        "gpt2": 5327,
+        "gpt2_medium": 5327,
+        "smollm2_135m": 3475,
+        "smollm2_360m": 3475,
+        "pythia_160m": 2681,
+        "tinyllama_11b": 24899
+      }
+    },
+    {
+      "rank_in_split": 215,
+      "word": "applied",
+      "token_ids": {
+        "qwen25_05b": 9251,
+        "qwen25_15b": 9251,
+        "gpt2": 5625,
+        "gpt2_medium": 5625,
+        "smollm2_135m": 4035,
+        "smollm2_360m": 4035,
+        "pythia_160m": 3732,
+        "tinyllama_11b": 7436
+      }
+    },
+    {
+      "rank_in_split": 216,
+      "word": "finding",
+      "token_ids": {
+        "qwen25_05b": 9271,
+        "qwen25_15b": 9271,
+        "gpt2": 4917,
+        "gpt2_medium": 4917,
+        "smollm2_135m": 4212,
+        "smollm2_360m": 4212,
+        "pythia_160m": 4560,
+        "tinyllama_11b": 9138
+      }
+    },
+    {
+      "rank_in_split": 217,
+      "word": "cars",
+      "token_ids": {
+        "qwen25_05b": 9331,
+        "qwen25_15b": 9331,
+        "gpt2": 5006,
+        "gpt2_medium": 5006,
+        "smollm2_135m": 5989,
+        "smollm2_360m": 5989,
+        "pythia_160m": 8458,
+        "tinyllama_11b": 18647
+      }
+    },
+    {
+      "rank_in_split": 218,
+      "word": "thanks",
+      "token_ids": {
+        "qwen25_05b": 9339,
+        "qwen25_15b": 9339,
+        "gpt2": 5176,
+        "gpt2_medium": 5176,
+        "smollm2_135m": 6954,
+        "smollm2_360m": 6954,
+        "pythia_160m": 6701,
+        "tinyllama_11b": 3969
+      }
+    },
+    {
+      "rank_in_split": 219,
+      "word": "cancer",
+      "token_ids": {
+        "qwen25_05b": 9387,
+        "qwen25_15b": 9387,
+        "gpt2": 4890,
+        "gpt2_medium": 4890,
+        "smollm2_135m": 2173,
+        "smollm2_360m": 2173,
+        "pythia_160m": 2923,
+        "tinyllama_11b": 23900
+      }
+    },
+    {
+      "rank_in_split": 220,
+      "word": "earth",
+      "token_ids": {
+        "qwen25_05b": 9393,
+        "qwen25_15b": 9393,
+        "gpt2": 4534,
+        "gpt2_medium": 4534,
+        "smollm2_135m": 3103,
+        "smollm2_360m": 3103,
+        "pythia_160m": 6149,
+        "tinyllama_11b": 8437
+      }
+    },
+    {
+      "rank_in_split": 221,
+      "word": "Level",
+      "token_ids": {
+        "qwen25_05b": 9395,
+        "qwen25_15b": 9395,
+        "gpt2": 5684,
+        "gpt2_medium": 5684,
+        "smollm2_135m": 9673,
+        "smollm2_360m": 9673,
+        "pythia_160m": 15557,
+        "tinyllama_11b": 21597
+      }
+    },
+    {
+      "rank_in_split": 222,
+      "word": "species",
+      "token_ids": {
+        "qwen25_05b": 9419,
+        "qwen25_15b": 9419,
+        "gpt2": 4693,
+        "gpt2_medium": 4693,
+        "smollm2_135m": 1772,
+        "smollm2_360m": 1772,
+        "pythia_160m": 3417,
+        "tinyllama_11b": 6606
+      }
+    },
+    {
+      "rank_in_split": 223,
+      "word": "traffic",
+      "token_ids": {
+        "qwen25_05b": 9442,
+        "qwen25_15b": 9442,
+        "gpt2": 4979,
+        "gpt2_medium": 4979,
+        "smollm2_135m": 5442,
+        "smollm2_360m": 5442,
+        "pythia_160m": 7137,
+        "tinyllama_11b": 12469
+      }
+    },
+    {
+      "rank_in_split": 224,
+      "word": "officer",
+      "token_ids": {
+        "qwen25_05b": 9452,
+        "qwen25_15b": 9452,
+        "gpt2": 3818,
+        "gpt2_medium": 3818,
+        "smollm2_135m": 9791,
+        "smollm2_360m": 9791,
+        "pythia_160m": 5908,
+        "tinyllama_11b": 12139
+      }
+    },
+    {
+      "rank_in_split": 225,
+      "word": "Access",
+      "token_ids": {
+        "qwen25_05b": 9549,
+        "qwen25_15b": 9549,
+        "gpt2": 8798,
+        "gpt2_medium": 8798,
+        "smollm2_135m": 7196,
+        "smollm2_360m": 7196,
+        "pythia_160m": 13135,
+        "tinyllama_11b": 11028
+      }
+    },
+    {
+      "rank_in_split": 226,
+      "word": "Management",
+      "token_ids": {
+        "qwen25_05b": 9551,
+        "qwen25_15b": 9551,
+        "gpt2": 8549,
+        "gpt2_medium": 8549,
+        "smollm2_135m": 5827,
+        "smollm2_360m": 5827,
+        "pythia_160m": 11354,
+        "tinyllama_11b": 15057
+      }
+    },
+    {
+      "rank_in_split": 227,
+      "word": "incred",
+      "token_ids": {
+        "qwen25_05b": 9653,
+        "qwen25_15b": 9653,
+        "gpt2": 4878,
+        "gpt2_medium": 4878,
+        "smollm2_135m": 5009,
+        "smollm2_360m": 5009,
+        "pythia_160m": 9209,
+        "tinyllama_11b": 29811
+      }
+    },
+    {
+      "rank_in_split": 228,
+      "word": "Less",
+      "token_ids": {
+        "qwen25_05b": 9668,
+        "qwen25_15b": 9668,
+        "gpt2": 12892,
+        "gpt2_medium": 12892,
+        "smollm2_135m": 11373,
+        "smollm2_360m": 11373,
+        "pythia_160m": 15405,
+        "tinyllama_11b": 27898
+      }
+    },
+    {
+      "rank_in_split": 229,
+      "word": "parties",
+      "token_ids": {
+        "qwen25_05b": 9677,
+        "qwen25_15b": 9677,
+        "gpt2": 4671,
+        "gpt2_medium": 4671,
+        "smollm2_135m": 5491,
+        "smollm2_360m": 5491,
+        "pythia_160m": 4676,
+        "tinyllama_11b": 13973
+      }
+    },
+    {
+      "rank_in_split": 230,
+      "word": "registered",
+      "token_ids": {
+        "qwen25_05b": 9681,
+        "qwen25_15b": 9681,
+        "gpt2": 6823,
+        "gpt2_medium": 6823,
+        "smollm2_135m": 10394,
+        "smollm2_360m": 10394,
+        "pythia_160m": 9856,
+        "tinyllama_11b": 15443
+      }
+    },
+    {
+      "rank_in_split": 231,
+      "word": "appeared",
+      "token_ids": {
+        "qwen25_05b": 9723,
+        "qwen25_15b": 9723,
+        "gpt2": 4120,
+        "gpt2_medium": 4120,
+        "smollm2_135m": 6254,
+        "smollm2_360m": 6254,
+        "pythia_160m": 5420,
+        "tinyllama_11b": 7470
+      }
+    },
+    {
+      "rank_in_split": 232,
+      "word": "completion",
+      "token_ids": {
+        "qwen25_05b": 9755,
+        "qwen25_15b": 9755,
+        "gpt2": 11939,
+        "gpt2_medium": 11939,
+        "smollm2_135m": 11423,
+        "smollm2_360m": 11423,
+        "pythia_160m": 12240,
+        "tinyllama_11b": 13285
+      }
+    },
+    {
+      "rank_in_split": 233,
+      "word": "kitchen",
+      "token_ids": {
+        "qwen25_05b": 9780,
+        "qwen25_15b": 9780,
+        "gpt2": 9592,
+        "gpt2_medium": 9592,
+        "smollm2_135m": 9902,
+        "smollm2_360m": 9902,
+        "pythia_160m": 8576,
+        "tinyllama_11b": 29181
+      }
+    },
+    {
+      "rank_in_split": 234,
+      "word": "assign",
+      "token_ids": {
+        "qwen25_05b": 9793,
+        "qwen25_15b": 9793,
+        "gpt2": 8333,
+        "gpt2_medium": 8333,
+        "smollm2_135m": 3812,
+        "smollm2_360m": 3812,
+        "pythia_160m": 9212,
+        "tinyllama_11b": 3566
+      }
+    },
+    {
+      "rank_in_split": 235,
+      "word": "south",
+      "token_ids": {
+        "qwen25_05b": 9806,
+        "qwen25_15b": 9806,
+        "gpt2": 5366,
+        "gpt2_medium": 5366,
+        "smollm2_135m": 4203,
+        "smollm2_360m": 4203,
+        "pythia_160m": 6420,
+        "tinyllama_11b": 7062
+      }
+    },
+    {
+      "rank_in_split": 236,
+      "word": "driving",
+      "token_ids": {
+        "qwen25_05b": 9842,
+        "qwen25_15b": 9842,
+        "gpt2": 5059,
+        "gpt2_medium": 5059,
+        "smollm2_135m": 5828,
+        "smollm2_360m": 5828,
+        "pythia_160m": 6276,
+        "tinyllama_11b": 19500
+      }
+    },
+    {
+      "rank_in_split": 237,
+      "word": "reverse",
+      "token_ids": {
+        "qwen25_05b": 9931,
+        "qwen25_15b": 9931,
+        "gpt2": 9575,
+        "gpt2_medium": 9575,
+        "smollm2_135m": 8535,
+        "smollm2_360m": 8535,
+        "pythia_160m": 8107,
+        "tinyllama_11b": 11837
+      }
+    },
+    {
+      "rank_in_split": 238,
+      "word": "skill",
+      "token_ids": {
+        "qwen25_05b": 9947,
+        "qwen25_15b": 9947,
+        "gpt2": 5032,
+        "gpt2_medium": 5032,
+        "smollm2_135m": 5753,
+        "smollm2_360m": 5753,
+        "pythia_160m": 10861,
+        "tinyllama_11b": 19911
+      }
+    },
+    {
+      "rank_in_split": 239,
+      "word": "husband",
+      "token_ids": {
+        "qwen25_05b": 9972,
+        "qwen25_15b": 9972,
+        "gpt2": 5229,
+        "gpt2_medium": 5229,
+        "smollm2_135m": 8360,
+        "smollm2_360m": 8360,
+        "pythia_160m": 5938,
+        "tinyllama_11b": 10216
+      }
+    },
+    {
+      "rank_in_split": 240,
+      "word": "apparent",
+      "token_ids": {
+        "qwen25_05b": 9981,
+        "qwen25_15b": 9981,
+        "gpt2": 4156,
+        "gpt2_medium": 4156,
+        "smollm2_135m": 6096,
+        "smollm2_360m": 6096,
+        "pythia_160m": 5165,
+        "tinyllama_11b": 20295
+      }
+    },
+    {
+      "rank_in_split": 241,
+      "word": "holds",
+      "token_ids": {
+        "qwen25_05b": 9982,
+        "qwen25_15b": 9982,
+        "gpt2": 6622,
+        "gpt2_medium": 6622,
+        "smollm2_135m": 6650,
+        "smollm2_360m": 6650,
+        "pythia_160m": 6556,
+        "tinyllama_11b": 8640
+      }
+    },
+    {
+      "rank_in_split": 242,
+      "word": "senior",
+      "token_ids": {
+        "qwen25_05b": 9990,
+        "qwen25_15b": 9990,
+        "gpt2": 4664,
+        "gpt2_medium": 4664,
+        "smollm2_135m": 8299,
+        "smollm2_360m": 8299,
+        "pythia_160m": 8474,
+        "tinyllama_11b": 16336
+      }
+    },
+    {
+      "rank_in_split": 243,
+      "word": "mostly",
+      "token_ids": {
+        "qwen25_05b": 10008,
+        "qwen25_15b": 10008,
+        "gpt2": 4632,
+        "gpt2_medium": 4632,
+        "smollm2_135m": 5199,
+        "smollm2_360m": 5199,
+        "pythia_160m": 6571,
+        "tinyllama_11b": 11149
+      }
+    },
+    {
+      "rank_in_split": 244,
+      "word": "occurred",
+      "token_ids": {
+        "qwen25_05b": 10017,
+        "qwen25_15b": 10017,
+        "gpt2": 5091,
+        "gpt2_medium": 5091,
+        "smollm2_135m": 5691,
+        "smollm2_360m": 5691,
+        "pythia_160m": 5866,
+        "tinyllama_11b": 10761
+      }
+    },
+    {
+      "rank_in_split": 245,
+      "word": "ignore",
+      "token_ids": {
+        "qwen25_05b": 10034,
+        "qwen25_15b": 10034,
+        "gpt2": 8856,
+        "gpt2_medium": 8856,
+        "smollm2_135m": 9905,
+        "smollm2_360m": 9905,
+        "pythia_160m": 11823,
+        "tinyllama_11b": 11455
+      }
+    },
+    {
+      "rank_in_split": 246,
+      "word": "blank",
+      "token_ids": {
+        "qwen25_05b": 10113,
+        "qwen25_15b": 10113,
+        "gpt2": 9178,
+        "gpt2_medium": 9178,
+        "smollm2_135m": 8884,
+        "smollm2_360m": 8884,
+        "pythia_160m": 9912,
+        "tinyllama_11b": 9654
+      }
+    },
+    {
+      "rank_in_split": 247,
+      "word": "verify",
+      "token_ids": {
+        "qwen25_05b": 10146,
+        "qwen25_15b": 10146,
+        "gpt2": 11767,
+        "gpt2_medium": 11767,
+        "smollm2_135m": 12198,
+        "smollm2_360m": 12198,
+        "pythia_160m": 12654,
+        "tinyllama_11b": 11539
+      }
+    },
+    {
+      "rank_in_split": 248,
+      "word": "north",
+      "token_ids": {
+        "qwen25_05b": 10200,
+        "qwen25_15b": 10200,
+        "gpt2": 5093,
+        "gpt2_medium": 5093,
+        "smollm2_135m": 4081,
+        "smollm2_360m": 4081,
+        "pythia_160m": 6146,
+        "tinyllama_11b": 6641
+      }
+    },
+    {
+      "rank_in_split": 249,
+      "word": "prime",
+      "token_ids": {
+        "qwen25_05b": 10250,
+        "qwen25_15b": 10250,
+        "gpt2": 6994,
+        "gpt2_medium": 6994,
+        "smollm2_135m": 9552,
+        "smollm2_360m": 9552,
+        "pythia_160m": 4335,
+        "tinyllama_11b": 6019
+      }
+    },
+    {
+      "rank_in_split": 250,
+      "word": "phase",
+      "token_ids": {
+        "qwen25_05b": 10262,
+        "qwen25_15b": 10262,
+        "gpt2": 7108,
+        "gpt2_medium": 7108,
+        "smollm2_135m": 5239,
+        "smollm2_360m": 5239,
+        "pythia_160m": 3408,
+        "tinyllama_11b": 8576
+      }
+    },
+    {
+      "rank_in_split": 251,
+      "word": "properly",
+      "token_ids": {
+        "qwen25_05b": 10277,
+        "qwen25_15b": 10277,
+        "gpt2": 6105,
+        "gpt2_medium": 6105,
+        "smollm2_135m": 5000,
+        "smollm2_360m": 5000,
+        "pythia_160m": 6283,
+        "tinyllama_11b": 6284
+      }
+    },
+    {
+      "rank_in_split": 252,
+      "word": "procedure",
+      "token_ids": {
+        "qwen25_05b": 10324,
+        "qwen25_15b": 10324,
+        "gpt2": 8771,
+        "gpt2_medium": 8771,
+        "smollm2_135m": 5643,
+        "smollm2_360m": 5643,
+        "pythia_160m": 5199,
+        "tinyllama_11b": 8792
+      }
+    },
+    {
+      "rank_in_split": 253,
+      "word": "homes",
+      "token_ids": {
+        "qwen25_05b": 10415,
+        "qwen25_15b": 10415,
+        "gpt2": 5682,
+        "gpt2_medium": 5682,
+        "smollm2_135m": 4711,
+        "smollm2_360m": 4711,
+        "pythia_160m": 9076,
+        "tinyllama_11b": 17774
+      }
+    },
+    {
+      "rank_in_split": 254,
+      "word": "presented",
+      "token_ids": {
+        "qwen25_05b": 10449,
+        "qwen25_15b": 10449,
+        "gpt2": 5545,
+        "gpt2_medium": 5545,
+        "smollm2_135m": 4529,
+        "smollm2_360m": 4529,
+        "pythia_160m": 3559,
+        "tinyllama_11b": 9132
+      }
+    },
+    {
+      "rank_in_split": 255,
+      "word": "incident",
+      "token_ids": {
+        "qwen25_05b": 10455,
+        "qwen25_15b": 10455,
+        "gpt2": 4519,
+        "gpt2_medium": 4519,
+        "smollm2_135m": 9208,
+        "smollm2_360m": 9208,
+        "pythia_160m": 7119,
+        "tinyllama_11b": 15134
+      }
+    },
+    {
+      "rank_in_split": 256,
+      "word": "helping",
+      "token_ids": {
+        "qwen25_05b": 10476,
+        "qwen25_15b": 10476,
+        "gpt2": 5742,
+        "gpt2_medium": 5742,
+        "smollm2_135m": 4307,
+        "smollm2_360m": 4307,
+        "pythia_160m": 9073,
+        "tinyllama_11b": 19912
+      }
+    },
+    {
+      "rank_in_split": 257,
+      "word": "Rights",
+      "token_ids": {
+        "qwen25_05b": 10512,
+        "qwen25_15b": 10512,
+        "gpt2": 6923,
+        "gpt2_medium": 6923,
+        "smollm2_135m": 6180,
+        "smollm2_360m": 6180,
+        "pythia_160m": 12484,
+        "tinyllama_11b": 26863
+      }
+    },
+    {
+      "rank_in_split": 258,
+      "word": "communication",
+      "token_ids": {
+        "qwen25_05b": 10535,
+        "qwen25_15b": 10535,
+        "gpt2": 6946,
+        "gpt2_medium": 6946,
+        "smollm2_135m": 2908,
+        "smollm2_360m": 2908,
+        "pythia_160m": 5511,
+        "tinyllama_11b": 12084
+      }
+    },
+    {
+      "rank_in_split": 259,
+      "word": "alternative",
+      "token_ids": {
+        "qwen25_05b": 10555,
+        "qwen25_15b": 10555,
+        "gpt2": 5559,
+        "gpt2_medium": 5559,
+        "smollm2_135m": 4168,
+        "smollm2_360m": 4168,
+        "pythia_160m": 5795,
+        "tinyllama_11b": 8671
+      }
+    },
+    {
+      "rank_in_split": 260,
+      "word": "survey",
+      "token_ids": {
+        "qwen25_05b": 10572,
+        "qwen25_15b": 10572,
+        "gpt2": 5526,
+        "gpt2_medium": 5526,
+        "smollm2_135m": 4867,
+        "smollm2_360m": 4867,
+        "pythia_160m": 6630,
+        "tinyllama_11b": 18994
+      }
+    },
+    {
+      "rank_in_split": 261,
+      "word": "intr",
+      "token_ids": {
+        "qwen25_05b": 10582,
+        "qwen25_15b": 10582,
+        "gpt2": 9913,
+        "gpt2_medium": 9913,
+        "smollm2_135m": 10773,
+        "smollm2_360m": 10773,
+        "pythia_160m": 4996,
+        "tinyllama_11b": 11158
+      }
+    },
+    {
+      "rank_in_split": 262,
+      "word": "Jesus",
+      "token_ids": {
+        "qwen25_05b": 10588,
+        "qwen25_15b": 10588,
+        "gpt2": 5803,
+        "gpt2_medium": 5803,
+        "smollm2_135m": 3886,
+        "smollm2_360m": 3886,
+        "pythia_160m": 7670,
+        "tinyllama_11b": 13825
+      }
+    },
+    {
+      "rank_in_split": 263,
+      "word": "Care",
+      "token_ids": {
+        "qwen25_05b": 10627,
+        "qwen25_15b": 10627,
+        "gpt2": 7276,
+        "gpt2_medium": 7276,
+        "smollm2_135m": 5960,
+        "smollm2_360m": 5960,
+        "pythia_160m": 9776,
+        "tinyllama_11b": 10057
+      }
+    },
+    {
+      "rank_in_split": 264,
+      "word": "comfortable",
+      "token_ids": {
+        "qwen25_05b": 10655,
+        "qwen25_15b": 10655,
+        "gpt2": 6792,
+        "gpt2_medium": 6792,
+        "smollm2_135m": 6761,
+        "smollm2_360m": 6761,
+        "pythia_160m": 9848,
+        "tinyllama_11b": 25561
+      }
+    },
+    {
+      "rank_in_split": 265,
+      "word": "tells",
+      "token_ids": {
+        "qwen25_05b": 10742,
+        "qwen25_15b": 10742,
+        "gpt2": 4952,
+        "gpt2_medium": 4952,
+        "smollm2_135m": 6200,
+        "smollm2_360m": 6200,
+        "pythia_160m": 8599,
+        "tinyllama_11b": 10603
+      }
+    },
+    {
+      "rank_in_split": 266,
+      "word": "apart",
+      "token_ids": {
+        "qwen25_05b": 10747,
+        "qwen25_15b": 10747,
+        "gpt2": 5475,
+        "gpt2_medium": 5475,
+        "smollm2_135m": 5215,
+        "smollm2_360m": 5215,
+        "pythia_160m": 7419,
+        "tinyllama_11b": 12435
+      }
+    },
+    {
+      "rank_in_split": 267,
+      "word": "mouth",
+      "token_ids": {
+        "qwen25_05b": 10780,
+        "qwen25_15b": 10780,
+        "gpt2": 5422,
+        "gpt2_medium": 5422,
+        "smollm2_135m": 4388,
+        "smollm2_360m": 4388,
+        "pythia_160m": 6208,
+        "tinyllama_11b": 13394
+      }
+    },
+    {
+      "rank_in_split": 268,
+      "word": "bought",
+      "token_ids": {
+        "qwen25_05b": 10788,
+        "qwen25_15b": 10788,
+        "gpt2": 5839,
+        "gpt2_medium": 5839,
+        "smollm2_135m": 10897,
+        "smollm2_360m": 10897,
+        "pythia_160m": 8686,
+        "tinyllama_11b": 18093
+      }
+    },
+    {
+      "rank_in_split": 269,
+      "word": "coffee",
+      "token_ids": {
+        "qwen25_05b": 10799,
+        "qwen25_15b": 10799,
+        "gpt2": 6891,
+        "gpt2_medium": 6891,
+        "smollm2_135m": 6728,
+        "smollm2_360m": 6728,
+        "pythia_160m": 8574,
+        "tinyllama_11b": 26935
+      }
+    },
+    {
+      "rank_in_split": 270,
+      "word": "absolutely",
+      "token_ids": {
+        "qwen25_05b": 10875,
+        "qwen25_15b": 10875,
+        "gpt2": 5543,
+        "gpt2_medium": 5543,
+        "smollm2_135m": 10556,
+        "smollm2_360m": 10556,
+        "pythia_160m": 8839,
+        "tinyllama_11b": 13312
+      }
+    },
+    {
+      "rank_in_split": 271,
+      "word": "substant",
+      "token_ids": {
+        "qwen25_05b": 10913,
+        "qwen25_15b": 10913,
+        "gpt2": 5925,
+        "gpt2_medium": 5925,
+        "smollm2_135m": 5405,
+        "smollm2_360m": 5405,
+        "pythia_160m": 4326,
+        "tinyllama_11b": 20446
+      }
+    },
+    {
+      "rank_in_split": 272,
+      "word": "twice",
+      "token_ids": {
+        "qwen25_05b": 10917,
+        "qwen25_15b": 10917,
+        "gpt2": 5403,
+        "gpt2_medium": 5403,
+        "smollm2_135m": 6757,
+        "smollm2_360m": 6757,
+        "pythia_160m": 7019,
+        "tinyllama_11b": 8951
+      }
+    },
+    {
+      "rank_in_split": 273,
+      "word": "River",
+      "token_ids": {
+        "qwen25_05b": 10948,
+        "qwen25_15b": 10948,
+        "gpt2": 5866,
+        "gpt2_medium": 5866,
+        "smollm2_135m": 3992,
+        "smollm2_360m": 3992,
+        "pythia_160m": 7121,
+        "tinyllama_11b": 6163
+      }
+    },
+    {
+      "rank_in_split": 274,
+      "word": "windows",
+      "token_ids": {
+        "qwen25_05b": 11030,
+        "qwen25_15b": 11030,
+        "gpt2": 9168,
+        "gpt2_medium": 9168,
+        "smollm2_135m": 8393,
+        "smollm2_360m": 8393,
+        "pythia_160m": 8323,
+        "tinyllama_11b": 5417
+      }
+    },
+    {
+      "rank_in_split": 275,
+      "word": "sides",
+      "token_ids": {
+        "qwen25_05b": 11067,
+        "qwen25_15b": 11067,
+        "gpt2": 5389,
+        "gpt2_medium": 5389,
+        "smollm2_135m": 5882,
+        "smollm2_360m": 5882,
+        "pythia_160m": 7123,
+        "tinyllama_11b": 11192
+      }
+    },
+    {
+      "rank_in_split": 276,
+      "word": "typically",
+      "token_ids": {
+        "qwen25_05b": 11136,
+        "qwen25_15b": 11136,
+        "gpt2": 6032,
+        "gpt2_medium": 6032,
+        "smollm2_135m": 3431,
+        "smollm2_360m": 3431,
+        "pythia_160m": 5431,
+        "tinyllama_11b": 12234
+      }
+    },
+    {
+      "rank_in_split": 277,
+      "word": "causes",
+      "token_ids": {
+        "qwen25_05b": 11137,
+        "qwen25_15b": 11137,
+        "gpt2": 5640,
+        "gpt2_medium": 5640,
+        "smollm2_135m": 2981,
+        "smollm2_360m": 2981,
+        "pythia_160m": 5997,
+        "tinyllama_11b": 9946
+      }
+    },
+    {
+      "rank_in_split": 278,
+      "word": "Head",
+      "token_ids": {
+        "qwen25_05b": 11203,
+        "qwen25_15b": 11203,
+        "gpt2": 7123,
+        "gpt2_medium": 7123,
+        "smollm2_135m": 9413,
+        "smollm2_360m": 9413,
+        "pythia_160m": 12318,
+        "tinyllama_11b": 12252
+      }
+    },
+    {
+      "rank_in_split": 279,
+      "word": "developing",
+      "token_ids": {
+        "qwen25_05b": 11220,
+        "qwen25_15b": 11220,
+        "gpt2": 5922,
+        "gpt2_medium": 5922,
+        "smollm2_135m": 2941,
+        "smollm2_360m": 2941,
+        "pythia_160m": 6684,
+        "tinyllama_11b": 14338
+      }
+    },
+    {
+      "rank_in_split": 280,
+      "word": "requested",
+      "token_ids": {
+        "qwen25_05b": 11223,
+        "qwen25_15b": 11223,
+        "gpt2": 9167,
+        "gpt2_medium": 9167,
+        "smollm2_135m": 13682,
+        "smollm2_360m": 13682,
+        "pythia_160m": 9521,
+        "tinyllama_11b": 13877
+      }
+    },
+    {
+      "rank_in_split": 281,
+      "word": "processes",
+      "token_ids": {
+        "qwen25_05b": 11364,
+        "qwen25_15b": 11364,
+        "gpt2": 7767,
+        "gpt2_medium": 7767,
+        "smollm2_135m": 3078,
+        "smollm2_360m": 3078,
+        "pythia_160m": 4870,
+        "tinyllama_11b": 10174
+      }
+    },
+    {
+      "rank_in_split": 282,
+      "word": "profit",
+      "token_ids": {
+        "qwen25_05b": 11372,
+        "qwen25_15b": 11372,
+        "gpt2": 7630,
+        "gpt2_medium": 7630,
+        "smollm2_135m": 8543,
+        "smollm2_360m": 8543,
+        "pythia_160m": 11528,
+        "tinyllama_11b": 21665
+      }
+    },
+    {
+      "rank_in_split": 283,
+      "word": "Democratic",
+      "token_ids": {
+        "qwen25_05b": 11396,
+        "qwen25_15b": 11396,
+        "gpt2": 4390,
+        "gpt2_medium": 4390,
+        "smollm2_135m": 12507,
+        "smollm2_360m": 12507,
+        "pythia_160m": 9922,
+        "tinyllama_11b": 19083
+      }
+    },
+    {
+      "rank_in_split": 284,
+      "word": "percentage",
+      "token_ids": {
+        "qwen25_05b": 11414,
+        "qwen25_15b": 11414,
+        "gpt2": 5873,
+        "gpt2_medium": 5873,
+        "smollm2_135m": 7311,
+        "smollm2_360m": 7311,
+        "pythia_160m": 7155,
+        "tinyllama_11b": 19649
+      }
+    },
+    {
+      "rank_in_split": 285,
+      "word": "creates",
+      "token_ids": {
+        "qwen25_05b": 11450,
+        "qwen25_15b": 11450,
+        "gpt2": 8075,
+        "gpt2_medium": 8075,
+        "smollm2_135m": 5593,
+        "smollm2_360m": 5593,
+        "pythia_160m": 10513,
+        "tinyllama_11b": 10017
+      }
+    },
+    {
+      "rank_in_split": 286,
+      "word": "king",
+      "token_ids": {
+        "qwen25_05b": 11477,
+        "qwen25_15b": 11477,
+        "gpt2": 5822,
+        "gpt2_medium": 5822,
+        "smollm2_135m": 4197,
+        "smollm2_360m": 4197,
+        "pythia_160m": 6963,
+        "tinyllama_11b": 6989
+      }
+    },
+    {
+      "rank_in_split": 287,
+      "word": "politics",
+      "token_ids": {
+        "qwen25_05b": 11500,
+        "qwen25_15b": 11500,
+        "gpt2": 4819,
+        "gpt2_medium": 4819,
+        "smollm2_135m": 5993,
+        "smollm2_360m": 5993,
+        "pythia_160m": 8672,
+        "tinyllama_11b": 22661
+      }
+    },
+    {
+      "rank_in_split": 288,
+      "word": "protocol",
+      "token_ids": {
+        "qwen25_05b": 11507,
+        "qwen25_15b": 11507,
+        "gpt2": 8435,
+        "gpt2_medium": 8435,
+        "smollm2_135m": 6529,
+        "smollm2_360m": 6529,
+        "pythia_160m": 7241,
+        "tinyllama_11b": 9608
+      }
+    },
+    {
+      "rank_in_split": 289,
+      "word": "supports",
+      "token_ids": {
+        "qwen25_05b": 11554,
+        "qwen25_15b": 11554,
+        "gpt2": 6971,
+        "gpt2_medium": 6971,
+        "smollm2_135m": 6569,
+        "smollm2_360m": 6569,
+        "pythia_160m": 8525,
+        "tinyllama_11b": 11286
+      }
+    },
+    {
+      "rank_in_split": 290,
+      "word": "extended",
+      "token_ids": {
+        "qwen25_05b": 11577,
+        "qwen25_15b": 11577,
+        "gpt2": 7083,
+        "gpt2_medium": 7083,
+        "smollm2_135m": 6470,
+        "smollm2_360m": 6470,
+        "pythia_160m": 6508,
+        "tinyllama_11b": 10410
+      }
+    },
+    {
+      "rank_in_split": 291,
+      "word": "impl",
+      "token_ids": {
+        "qwen25_05b": 11605,
+        "qwen25_15b": 11605,
+        "gpt2": 4114,
+        "gpt2_medium": 4114,
+        "smollm2_135m": 5102,
+        "smollm2_360m": 5102,
+        "pythia_160m": 3898,
+        "tinyllama_11b": 13374
+      }
+    },
+    {
+      "rank_in_split": 292,
+      "word": "songs",
+      "token_ids": {
+        "qwen25_05b": 11674,
+        "qwen25_15b": 11674,
+        "gpt2": 7259,
+        "gpt2_medium": 7259,
+        "smollm2_135m": 8786,
+        "smollm2_360m": 8786,
+        "pythia_160m": 9575,
+        "tinyllama_11b": 12516
+      }
+    },
+    {
+      "rank_in_split": 293,
+      "word": "passion",
+      "token_ids": {
+        "qwen25_05b": 11677,
+        "qwen25_15b": 11677,
+        "gpt2": 7506,
+        "gpt2_medium": 7506,
+        "smollm2_135m": 6521,
+        "smollm2_360m": 6521,
+        "pythia_160m": 9908,
+        "tinyllama_11b": 15935
+      }
+    },
+    {
+      "rank_in_split": 294,
+      "word": "loan",
+      "token_ids": {
+        "qwen25_05b": 11679,
+        "qwen25_15b": 11679,
+        "gpt2": 8063,
+        "gpt2_medium": 8063,
+        "smollm2_135m": 11001,
+        "smollm2_360m": 11001,
+        "pythia_160m": 10119,
+        "tinyllama_11b": 24806
+      }
+    },
+    {
+      "rank_in_split": 295,
+      "word": "detailed",
+      "token_ids": {
+        "qwen25_05b": 11682,
+        "qwen25_15b": 11682,
+        "gpt2": 6496,
+        "gpt2_medium": 6496,
+        "smollm2_135m": 5861,
+        "smollm2_360m": 5861,
+        "pythia_160m": 7000,
+        "tinyllama_11b": 13173
+      }
+    },
+    {
+      "rank_in_split": 296,
+      "word": "recover",
+      "token_ids": {
+        "qwen25_05b": 11731,
+        "qwen25_15b": 11731,
+        "gpt2": 8551,
+        "gpt2_medium": 8551,
+        "smollm2_135m": 8516,
+        "smollm2_360m": 8516,
+        "pythia_160m": 9295,
+        "tinyllama_11b": 9792
+      }
+    },
+    {
+      "rank_in_split": 297,
+      "word": "victim",
+      "token_ids": {
+        "qwen25_05b": 11734,
+        "qwen25_15b": 11734,
+        "gpt2": 3117,
+        "gpt2_medium": 3117,
+        "smollm2_135m": 5232,
+        "smollm2_360m": 5232,
+        "pythia_160m": 5487,
+        "tinyllama_11b": 28985
+      }
+    },
+    {
+      "rank_in_split": 298,
+      "word": "treated",
+      "token_ids": {
+        "qwen25_05b": 11758,
+        "qwen25_15b": 11758,
+        "gpt2": 5716,
+        "gpt2_medium": 5716,
+        "smollm2_135m": 4838,
+        "smollm2_360m": 4838,
+        "pythia_160m": 4127,
+        "tinyllama_11b": 14914
+      }
+    },
+    {
+      "rank_in_split": 299,
+      "word": "interests",
+      "token_ids": {
+        "qwen25_05b": 11772,
+        "qwen25_15b": 11772,
+        "gpt2": 5353,
+        "gpt2_medium": 5353,
+        "smollm2_135m": 4694,
+        "smollm2_360m": 4694,
+        "pythia_160m": 6284,
+        "tinyllama_11b": 20017
+      }
+    },
+    {
+      "rank_in_split": 300,
+      "word": "Share",
+      "token_ids": {
+        "qwen25_05b": 11775,
+        "qwen25_15b": 11775,
+        "gpt2": 8734,
+        "gpt2_medium": 8734,
+        "smollm2_135m": 10690,
+        "smollm2_360m": 10690,
+        "pythia_160m": 20930,
+        "tinyllama_11b": 26849
+      }
+    },
+    {
+      "rank_in_split": 301,
+      "word": "drivers",
+      "token_ids": {
+        "qwen25_05b": 11788,
+        "qwen25_15b": 11788,
+        "gpt2": 6643,
+        "gpt2_medium": 6643,
+        "smollm2_135m": 9346,
+        "smollm2_360m": 9346,
+        "pythia_160m": 10865,
+        "tinyllama_11b": 18563
+      }
+    },
+    {
+      "rank_in_split": 302,
+      "word": "Technology",
+      "token_ids": {
+        "qwen25_05b": 11791,
+        "qwen25_15b": 11791,
+        "gpt2": 8987,
+        "gpt2_medium": 8987,
+        "smollm2_135m": 5804,
+        "smollm2_360m": 5804,
+        "pythia_160m": 10784,
+        "tinyllama_11b": 17968
+      }
+    },
+    {
+      "rank_in_split": 303,
+      "word": "snow",
+      "token_ids": {
+        "qwen25_05b": 11794,
+        "qwen25_15b": 11794,
+        "gpt2": 6729,
+        "gpt2_medium": 6729,
+        "smollm2_135m": 5806,
+        "smollm2_360m": 5806,
+        "pythia_160m": 8762,
+        "tinyllama_11b": 15007
+      }
+    },
+    {
+      "rank_in_split": 304,
+      "word": "substantial",
+      "token_ids": {
+        "qwen25_05b": 11924,
+        "qwen25_15b": 11924,
+        "gpt2": 8904,
+        "gpt2_medium": 8904,
+        "smollm2_135m": 7264,
+        "smollm2_360m": 7264,
+        "pythia_160m": 6832,
+        "tinyllama_11b": 23228
+      }
+    },
+    {
+      "rank_in_split": 305,
+      "word": "Area",
+      "token_ids": {
+        "qwen25_05b": 12030,
+        "qwen25_15b": 12030,
+        "gpt2": 9498,
+        "gpt2_medium": 9498,
+        "smollm2_135m": 11132,
+        "smollm2_360m": 11132,
+        "pythia_160m": 14564,
+        "tinyllama_11b": 18320
+      }
+    },
+    {
+      "rank_in_split": 306,
+      "word": "relatively",
+      "token_ids": {
+        "qwen25_05b": 12040,
+        "qwen25_15b": 12040,
+        "gpt2": 5365,
+        "gpt2_medium": 5365,
+        "smollm2_135m": 4543,
+        "smollm2_360m": 4543,
+        "pythia_160m": 4942,
+        "tinyllama_11b": 13774
+      }
+    },
+    {
+      "rank_in_split": 307,
+      "word": "closer",
+      "token_ids": {
+        "qwen25_05b": 12128,
+        "qwen25_15b": 12128,
+        "gpt2": 5699,
+        "gpt2_medium": 5699,
+        "smollm2_135m": 5567,
+        "smollm2_360m": 5567,
+        "pythia_160m": 8003,
+        "tinyllama_11b": 17649
+      }
+    },
+    {
+      "rank_in_split": 308,
+      "word": "confidence",
+      "token_ids": {
+        "qwen25_05b": 12136,
+        "qwen25_15b": 12136,
+        "gpt2": 6628,
+        "gpt2_medium": 6628,
+        "smollm2_135m": 6204,
+        "smollm2_360m": 6204,
+        "pythia_160m": 7162,
+        "tinyllama_11b": 16420
+      }
+    },
+    {
+      "rank_in_split": 309,
+      "word": "trouble",
+      "token_ids": {
+        "qwen25_05b": 12264,
+        "qwen25_15b": 12264,
+        "gpt2": 5876,
+        "gpt2_medium": 5876,
+        "smollm2_135m": 7241,
+        "smollm2_360m": 7241,
+        "pythia_160m": 7596,
+        "tinyllama_11b": 7458
+      }
+    },
+    {
+      "rank_in_split": 310,
+      "word": "Mexico",
+      "token_ids": {
+        "qwen25_05b": 12270,
+        "qwen25_15b": 12270,
+        "gpt2": 5828,
+        "gpt2_medium": 5828,
+        "smollm2_135m": 5647,
+        "smollm2_360m": 5647,
+        "pythia_160m": 8987,
+        "tinyllama_11b": 12568
+      }
+    },
+    {
+      "rank_in_split": 311,
+      "word": "robot",
+      "token_ids": {
+        "qwen25_05b": 12305,
+        "qwen25_15b": 12305,
+        "gpt2": 9379,
+        "gpt2_medium": 9379,
+        "smollm2_135m": 8085,
+        "smollm2_360m": 8085,
+        "pythia_160m": 15688,
+        "tinyllama_11b": 19964
+      }
+    },
+    {
+      "rank_in_split": 312,
+      "word": "oblig",
+      "token_ids": {
+        "qwen25_05b": 12331,
+        "qwen25_15b": 12331,
+        "gpt2": 6263,
+        "gpt2_medium": 6263,
+        "smollm2_135m": 7237,
+        "smollm2_360m": 7237,
+        "pythia_160m": 7206,
+        "tinyllama_11b": 10788
+      }
+    },
+    {
+      "rank_in_split": 313,
+      "word": "tested",
+      "token_ids": {
+        "qwen25_05b": 12510,
+        "qwen25_15b": 12510,
+        "gpt2": 6789,
+        "gpt2_medium": 6789,
+        "smollm2_135m": 6326,
+        "smollm2_360m": 6326,
+        "pythia_160m": 5762,
+        "tinyllama_11b": 9528
+      }
+    },
+    {
+      "rank_in_split": 314,
+      "word": "Walk",
+      "token_ids": {
+        "qwen25_05b": 12554,
+        "qwen25_15b": 12554,
+        "gpt2": 6857,
+        "gpt2_medium": 6857,
+        "smollm2_135m": 13436,
+        "smollm2_360m": 13436,
+        "pythia_160m": 11255,
+        "tinyllama_11b": 12878
+      }
+    },
+    {
+      "rank_in_split": 315,
+      "word": "Medic",
+      "token_ids": {
+        "qwen25_05b": 12566,
+        "qwen25_15b": 12566,
+        "gpt2": 5786,
+        "gpt2_medium": 5786,
+        "smollm2_135m": 4685,
+        "smollm2_360m": 4685,
+        "pythia_160m": 9718,
+        "tinyllama_11b": 22247
+      }
+    },
+    {
+      "rank_in_split": 316,
+      "word": "stroke",
+      "token_ids": {
+        "qwen25_05b": 12654,
+        "qwen25_15b": 12654,
+        "gpt2": 14000,
+        "gpt2_medium": 14000,
+        "smollm2_135m": 7994,
+        "smollm2_360m": 7994,
+        "pythia_160m": 9980,
+        "tinyllama_11b": 19782
+      }
+    },
+    {
+      "rank_in_split": 317,
+      "word": "increases",
+      "token_ids": {
+        "qwen25_05b": 12703,
+        "qwen25_15b": 12703,
+        "gpt2": 5732,
+        "gpt2_medium": 5732,
+        "smollm2_135m": 4495,
+        "smollm2_360m": 4495,
+        "pythia_160m": 5459,
+        "tinyllama_11b": 16415
+      }
+    },
+    {
+      "rank_in_split": 318,
+      "word": "Guide",
+      "token_ids": {
+        "qwen25_05b": 12712,
+        "qwen25_15b": 12712,
+        "gpt2": 10005,
+        "gpt2_medium": 10005,
+        "smollm2_135m": 7870,
+        "smollm2_360m": 7870,
+        "pythia_160m": 16398,
+        "tinyllama_11b": 16886
+      }
+    },
+    {
+      "rank_in_split": 319,
+      "word": "industrial",
+      "token_ids": {
+        "qwen25_05b": 12785,
+        "qwen25_15b": 12785,
+        "gpt2": 7593,
+        "gpt2_medium": 7593,
+        "smollm2_135m": 4674,
+        "smollm2_360m": 4674,
+        "pythia_160m": 9787,
+        "tinyllama_11b": 18408
+      }
+    },
+    {
+      "rank_in_split": 320,
+      "word": "edges",
+      "token_ids": {
+        "qwen25_05b": 12822,
+        "qwen25_15b": 12822,
+        "gpt2": 13015,
+        "gpt2_medium": 13015,
+        "smollm2_135m": 8938,
+        "smollm2_360m": 8938,
+        "pythia_160m": 9297,
+        "tinyllama_11b": 12770
+      }
+    },
+    {
+      "rank_in_split": 321,
+      "word": "reporting",
+      "token_ids": {
+        "qwen25_05b": 12827,
+        "qwen25_15b": 12827,
+        "gpt2": 6447,
+        "gpt2_medium": 6447,
+        "smollm2_135m": 8518,
+        "smollm2_360m": 8518,
+        "pythia_160m": 9610,
+        "tinyllama_11b": 23415
+      }
+    },
+    {
+      "rank_in_split": 322,
+      "word": "dimension",
+      "token_ids": {
+        "qwen25_05b": 12871,
+        "qwen25_15b": 12871,
+        "gpt2": 15793,
+        "gpt2_medium": 15793,
+        "smollm2_135m": 10646,
+        "smollm2_360m": 10646,
+        "pythia_160m": 7877,
+        "tinyllama_11b": 9927
+      }
+    },
+    {
+      "rank_in_split": 323,
+      "word": "Francisco",
+      "token_ids": {
+        "qwen25_05b": 12879,
+        "qwen25_15b": 12879,
+        "gpt2": 6033,
+        "gpt2_medium": 6033,
+        "smollm2_135m": 10463,
+        "smollm2_360m": 10463,
+        "pythia_160m": 10765,
+        "tinyllama_11b": 8970
+      }
+    },
+    {
+      "rank_in_split": 324,
+      "word": "facing",
+      "token_ids": {
+        "qwen25_05b": 12880,
+        "qwen25_15b": 12880,
+        "gpt2": 6476,
+        "gpt2_medium": 6476,
+        "smollm2_135m": 6371,
+        "smollm2_360m": 6371,
+        "pythia_160m": 10268,
+        "tinyllama_11b": 14870
+      }
+    },
+    {
+      "rank_in_split": 325,
+      "word": "hurt",
+      "token_ids": {
+        "qwen25_05b": 12898,
+        "qwen25_15b": 12898,
+        "gpt2": 5938,
+        "gpt2_medium": 5938,
+        "smollm2_135m": 9285,
+        "smollm2_360m": 9285,
+        "pythia_160m": 8513,
+        "tinyllama_11b": 21682
+      }
+    },
+    {
+      "rank_in_split": 326,
+      "word": "Coll",
+      "token_ids": {
+        "qwen25_05b": 12905,
+        "qwen25_15b": 12905,
+        "gpt2": 7778,
+        "gpt2_medium": 7778,
+        "smollm2_135m": 11020,
+        "smollm2_360m": 11020,
+        "pythia_160m": 10595,
+        "tinyllama_11b": 13435
+      }
+    },
+    {
+      "rank_in_split": 327,
+      "word": "Aust",
+      "token_ids": {
+        "qwen25_05b": 12926,
+        "qwen25_15b": 12926,
+        "gpt2": 2517,
+        "gpt2_medium": 2517,
+        "smollm2_135m": 2650,
+        "smollm2_360m": 2650,
+        "pythia_160m": 3752,
+        "tinyllama_11b": 3330
+      }
+    },
+    {
+      "rank_in_split": 328,
+      "word": "Army",
+      "token_ids": {
+        "qwen25_05b": 13011,
+        "qwen25_15b": 13011,
+        "gpt2": 5407,
+        "gpt2_medium": 5407,
+        "smollm2_135m": 6290,
+        "smollm2_360m": 6290,
+        "pythia_160m": 8663,
+        "tinyllama_11b": 8811
+      }
+    },
+    {
+      "rank_in_split": 329,
+      "word": "facts",
+      "token_ids": {
+        "qwen25_05b": 13064,
+        "qwen25_15b": 13064,
+        "gpt2": 6419,
+        "gpt2_medium": 6419,
+        "smollm2_135m": 5307,
+        "smollm2_360m": 5307,
+        "pythia_160m": 5441,
+        "tinyllama_11b": 17099
+      }
+    },
+    {
+      "rank_in_split": 330,
+      "word": "isol",
+      "token_ids": {
+        "qwen25_05b": 13098,
+        "qwen25_15b": 13098,
+        "gpt2": 7010,
+        "gpt2_medium": 7010,
+        "smollm2_135m": 4874,
+        "smollm2_360m": 4874,
+        "pythia_160m": 4186,
+        "tinyllama_11b": 11695
+      }
+    },
+    {
+      "rank_in_split": 331,
+      "word": "approximately",
+      "token_ids": {
+        "qwen25_05b": 13187,
+        "qwen25_15b": 13187,
+        "gpt2": 6702,
+        "gpt2_medium": 6702,
+        "smollm2_135m": 4723,
+        "smollm2_360m": 4723,
+        "pythia_160m": 5512,
+        "tinyllama_11b": 14235
+      }
+    },
+    {
+      "rank_in_split": 332,
+      "word": "Four",
+      "token_ids": {
+        "qwen25_05b": 13322,
+        "qwen25_15b": 13322,
+        "gpt2": 6675,
+        "gpt2_medium": 6675,
+        "smollm2_135m": 8920,
+        "smollm2_360m": 8920,
+        "pythia_160m": 7874,
+        "tinyllama_11b": 12458
+      }
+    },
+    {
+      "rank_in_split": 333,
+      "word": "Georg",
+      "token_ids": {
+        "qwen25_05b": 13326,
+        "qwen25_15b": 13326,
+        "gpt2": 6850,
+        "gpt2_medium": 6850,
+        "smollm2_135m": 7743,
+        "smollm2_360m": 7743,
+        "pythia_160m": 9309,
+        "tinyllama_11b": 6158
+      }
+    },
+    {
+      "rank_in_split": 334,
+      "word": "temporary",
+      "token_ids": {
+        "qwen25_05b": 13340,
+        "qwen25_15b": 13340,
+        "gpt2": 8584,
+        "gpt2_medium": 8584,
+        "smollm2_135m": 8849,
+        "smollm2_360m": 8849,
+        "pythia_160m": 11287,
+        "tinyllama_11b": 13201
+      }
+    },
+    {
+      "rank_in_split": 335,
+      "word": "recovery",
+      "token_ids": {
+        "qwen25_05b": 13351,
+        "qwen25_15b": 13351,
+        "gpt2": 7628,
+        "gpt2_medium": 7628,
+        "smollm2_135m": 5888,
+        "smollm2_360m": 5888,
+        "pythia_160m": 7355,
+        "tinyllama_11b": 24205
+      }
+    },
+    {
+      "rank_in_split": 336,
+      "word": "disk",
+      "token_ids": {
+        "qwen25_05b": 13364,
+        "qwen25_15b": 13364,
+        "gpt2": 11898,
+        "gpt2_medium": 11898,
+        "smollm2_135m": 10599,
+        "smollm2_360m": 10599,
+        "pythia_160m": 7592,
+        "tinyllama_11b": 8086
+      }
+    },
+    {
+      "rank_in_split": 337,
+      "word": "heav",
+      "token_ids": {
+        "qwen25_05b": 13405,
+        "qwen25_15b": 13405,
+        "gpt2": 6002,
+        "gpt2_medium": 6002,
+        "smollm2_135m": 2751,
+        "smollm2_360m": 2751,
+        "pythia_160m": 3573,
+        "tinyllama_11b": 14200
+      }
+    },
+    {
+      "rank_in_split": 338,
+      "word": "Effect",
+      "token_ids": {
+        "qwen25_05b": 13449,
+        "qwen25_15b": 13449,
+        "gpt2": 7896,
+        "gpt2_medium": 7896,
+        "smollm2_135m": 9383,
+        "smollm2_360m": 9383,
+        "pythia_160m": 12032,
+        "tinyllama_11b": 26475
+      }
+    },
+    {
+      "rank_in_split": 339,
+      "word": "scheduled",
+      "token_ids": {
+        "qwen25_05b": 13537,
+        "qwen25_15b": 13537,
+        "gpt2": 7530,
+        "gpt2_medium": 7530,
+        "smollm2_135m": 13831,
+        "smollm2_360m": 13831,
+        "pythia_160m": 11526,
+        "tinyllama_11b": 21467
+      }
+    },
+    {
+      "rank_in_split": 340,
+      "word": "potentially",
+      "token_ids": {
+        "qwen25_05b": 13581,
+        "qwen25_15b": 13581,
+        "gpt2": 6196,
+        "gpt2_medium": 6196,
+        "smollm2_135m": 5101,
+        "smollm2_360m": 5101,
+        "pythia_160m": 7826,
+        "tinyllama_11b": 19998
+      }
+    },
+    {
+      "rank_in_split": 341,
+      "word": "tiny",
+      "token_ids": {
+        "qwen25_05b": 13673,
+        "qwen25_15b": 13673,
+        "gpt2": 7009,
+        "gpt2_medium": 7009,
+        "smollm2_135m": 5383,
+        "smollm2_360m": 5383,
+        "pythia_160m": 10058,
+        "tinyllama_11b": 21577
+      }
+    },
+    {
+      "rank_in_split": 342,
+      "word": "Script",
+      "token_ids": {
+        "qwen25_05b": 13710,
+        "qwen25_15b": 13710,
+        "gpt2": 12327,
+        "gpt2_medium": 12327,
+        "smollm2_135m": 11456,
+        "smollm2_360m": 11456,
+        "pythia_160m": 20378,
+        "tinyllama_11b": 14415
+      }
+    },
+    {
+      "rank_in_split": 343,
+      "word": "replacement",
+      "token_ids": {
+        "qwen25_05b": 13723,
+        "qwen25_15b": 13723,
+        "gpt2": 9014,
+        "gpt2_medium": 9014,
+        "smollm2_135m": 10048,
+        "smollm2_360m": 10048,
+        "pythia_160m": 5407,
+        "tinyllama_11b": 16920
+      }
+    },
+    {
+      "rank_in_split": 344,
+      "word": "Again",
+      "token_ids": {
+        "qwen25_05b": 13759,
+        "qwen25_15b": 13759,
+        "gpt2": 6521,
+        "gpt2_medium": 6521,
+        "smollm2_135m": 9490,
+        "smollm2_360m": 9490,
+        "pythia_160m": 10036,
+        "tinyllama_11b": 11454
+      }
+    },
+    {
+      "rank_in_split": 345,
+      "word": "revolution",
+      "token_ids": {
+        "qwen25_05b": 13791,
+        "qwen25_15b": 13791,
+        "gpt2": 5854,
+        "gpt2_medium": 5854,
+        "smollm2_135m": 5245,
+        "smollm2_360m": 5245,
+        "pythia_160m": 10532,
+        "tinyllama_11b": 19479
+      }
+    },
+    {
+      "rank_in_split": 346,
+      "word": "uniform",
+      "token_ids": {
+        "qwen25_05b": 13794,
+        "qwen25_15b": 13794,
+        "gpt2": 8187,
+        "gpt2_medium": 8187,
+        "smollm2_135m": 8281,
+        "smollm2_360m": 8281,
+        "pythia_160m": 6447,
+        "tinyllama_11b": 9090
+      }
+    },
+    {
+      "rank_in_split": 347,
+      "word": "specify",
+      "token_ids": {
+        "qwen25_05b": 13837,
+        "qwen25_15b": 13837,
+        "gpt2": 11986,
+        "gpt2_medium": 11986,
+        "smollm2_135m": 13265,
+        "smollm2_360m": 13265,
+        "pythia_160m": 13199,
+        "tinyllama_11b": 6084
+      }
+    },
+    {
+      "rank_in_split": 348,
+      "word": "tack",
+      "token_ids": {
+        "qwen25_05b": 13870,
+        "qwen25_15b": 13870,
+        "gpt2": 6331,
+        "gpt2_medium": 6331,
+        "smollm2_135m": 7895,
+        "smollm2_360m": 7895,
+        "pythia_160m": 11463,
+        "tinyllama_11b": 22002
+      }
+    },
+    {
+      "rank_in_split": 349,
+      "word": "existence",
+      "token_ids": {
+        "qwen25_05b": 13885,
+        "qwen25_15b": 13885,
+        "gpt2": 6224,
+        "gpt2_medium": 6224,
+        "smollm2_135m": 5387,
+        "smollm2_360m": 5387,
+        "pythia_160m": 6242,
+        "tinyllama_11b": 10379
+      }
+    },
+    {
+      "rank_in_split": 350,
+      "word": "generic",
+      "token_ids": {
+        "qwen25_05b": 13954,
+        "qwen25_15b": 13954,
+        "gpt2": 14276,
+        "gpt2_medium": 14276,
+        "smollm2_135m": 15959,
+        "smollm2_360m": 15959,
+        "pythia_160m": 12314,
+        "tinyllama_11b": 10035
+      }
+    },
+    {
+      "rank_in_split": 351,
+      "word": "opposite",
+      "token_ids": {
+        "qwen25_05b": 14002,
+        "qwen25_15b": 14002,
+        "gpt2": 6697,
+        "gpt2_medium": 6697,
+        "smollm2_135m": 7011,
+        "smollm2_360m": 7011,
+        "pythia_160m": 7285,
+        "tinyllama_11b": 11564
+      }
+    },
+    {
+      "rank_in_split": 352,
+      "word": "Digital",
+      "token_ids": {
+        "qwen25_05b": 14102,
+        "qwen25_15b": 14102,
+        "gpt2": 10231,
+        "gpt2_medium": 10231,
+        "smollm2_135m": 9116,
+        "smollm2_360m": 9116,
+        "pythia_160m": 16132,
+        "tinyllama_11b": 15918
+      }
+    },
+    {
+      "rank_in_split": 353,
+      "word": "colle",
+      "token_ids": {
+        "qwen25_05b": 14148,
+        "qwen25_15b": 14148,
+        "gpt2": 6367,
+        "gpt2_medium": 6367,
+        "smollm2_135m": 2940,
+        "smollm2_360m": 2940,
+        "pythia_160m": 7755,
+        "tinyllama_11b": 23056
+      }
+    },
+    {
+      "rank_in_split": 354,
+      "word": "legs",
+      "token_ids": {
+        "qwen25_05b": 14201,
+        "qwen25_15b": 14201,
+        "gpt2": 7405,
+        "gpt2_medium": 7405,
+        "smollm2_135m": 7225,
+        "smollm2_360m": 7225,
+        "pythia_160m": 9246,
+        "tinyllama_11b": 21152
+      }
+    },
+    {
+      "rank_in_split": 355,
+      "word": "derived",
+      "token_ids": {
+        "qwen25_05b": 14257,
+        "qwen25_15b": 14257,
+        "gpt2": 10944,
+        "gpt2_medium": 10944,
+        "smollm2_135m": 6435,
+        "smollm2_360m": 6435,
+        "pythia_160m": 6012,
+        "tinyllama_11b": 10723
+      }
+    },
+    {
+      "rank_in_split": 356,
+      "word": "declared",
+      "token_ids": {
+        "qwen25_05b": 14275,
+        "qwen25_15b": 14275,
+        "gpt2": 6875,
+        "gpt2_medium": 6875,
+        "smollm2_135m": 8275,
+        "smollm2_360m": 8275,
+        "pythia_160m": 8884,
+        "tinyllama_11b": 8052
+      }
+    },
+    {
+      "rank_in_split": 357,
+      "word": "listening",
+      "token_ids": {
+        "qwen25_05b": 14289,
+        "qwen25_15b": 14289,
+        "gpt2": 8680,
+        "gpt2_medium": 8680,
+        "smollm2_135m": 6858,
+        "smollm2_360m": 6858,
+        "pythia_160m": 11298,
+        "tinyllama_11b": 19866
+      }
+    },
+    {
+      "rank_in_split": 358,
+      "word": "structures",
+      "token_ids": {
+        "qwen25_05b": 14389,
+        "qwen25_15b": 14389,
+        "gpt2": 8573,
+        "gpt2_medium": 8573,
+        "smollm2_135m": 3626,
+        "smollm2_360m": 3626,
+        "pythia_160m": 5289,
+        "tinyllama_11b": 12286
+      }
+    },
+    {
+      "rank_in_split": 359,
+      "word": "magazine",
+      "token_ids": {
+        "qwen25_05b": 14418,
+        "qwen25_15b": 14418,
+        "gpt2": 7093,
+        "gpt2_medium": 7093,
+        "smollm2_135m": 11612,
+        "smollm2_360m": 11612,
+        "pythia_160m": 11338,
+        "tinyllama_11b": 14853
+      }
+    },
+    {
+      "rank_in_split": 360,
+      "word": "crypt",
+      "token_ids": {
+        "qwen25_05b": 14436,
+        "qwen25_15b": 14436,
+        "gpt2": 8194,
+        "gpt2_medium": 8194,
+        "smollm2_135m": 9450,
+        "smollm2_360m": 9450,
+        "pythia_160m": 10105,
+        "tinyllama_11b": 24941
+      }
+    },
+    {
+      "rank_in_split": 361,
+      "word": "reprodu",
+      "token_ids": {
+        "qwen25_05b": 14503,
+        "qwen25_15b": 14503,
+        "gpt2": 8186,
+        "gpt2_medium": 8186,
+        "smollm2_135m": 6000,
+        "smollm2_360m": 6000,
+        "pythia_160m": 7598,
+        "tinyllama_11b": 9483
+      }
+    },
+    {
+      "rank_in_split": 362,
+      "word": "responses",
+      "token_ids": {
+        "qwen25_05b": 14507,
+        "qwen25_15b": 14507,
+        "gpt2": 9109,
+        "gpt2_medium": 9109,
+        "smollm2_135m": 5928,
+        "smollm2_360m": 5928,
+        "pythia_160m": 6128,
+        "tinyllama_11b": 20890
+      }
+    },
+    {
+      "rank_in_split": 363,
+      "word": "covers",
+      "token_ids": {
+        "qwen25_05b": 14521,
+        "qwen25_15b": 14521,
+        "gpt2": 8698,
+        "gpt2_medium": 8698,
+        "smollm2_135m": 7725,
+        "smollm2_360m": 7725,
+        "pythia_160m": 10949,
+        "tinyllama_11b": 18469
+      }
+    },
+    {
+      "rank_in_split": 364,
+      "word": "threads",
+      "token_ids": {
+        "qwen25_05b": 14564,
+        "qwen25_15b": 14564,
+        "gpt2": 14390,
+        "gpt2_medium": 14390,
+        "smollm2_135m": 14708,
+        "smollm2_360m": 14708,
+        "pythia_160m": 17059,
+        "tinyllama_11b": 9717
+      }
+    },
+    {
+      "rank_in_split": 365,
+      "word": "recording",
+      "token_ids": {
+        "qwen25_05b": 14633,
+        "qwen25_15b": 14633,
+        "gpt2": 8296,
+        "gpt2_medium": 8296,
+        "smollm2_135m": 10016,
+        "smollm2_360m": 10016,
+        "pythia_160m": 7663,
+        "tinyllama_11b": 16867
+      }
+    },
+    {
+      "rank_in_split": 366,
+      "word": "Tour",
+      "token_ids": {
+        "qwen25_05b": 14644,
+        "qwen25_15b": 14644,
+        "gpt2": 9852,
+        "gpt2_medium": 9852,
+        "smollm2_135m": 14257,
+        "smollm2_360m": 14257,
+        "pythia_160m": 11997,
+        "tinyllama_11b": 6371
+      }
+    },
+    {
+      "rank_in_split": 367,
+      "word": "younger",
+      "token_ids": {
+        "qwen25_05b": 14650,
+        "qwen25_15b": 14650,
+        "gpt2": 7099,
+        "gpt2_medium": 7099,
+        "smollm2_135m": 6813,
+        "smollm2_360m": 6813,
+        "pythia_160m": 9243,
+        "tinyllama_11b": 20023
+      }
+    },
+    {
+      "rank_in_split": 368,
+      "word": "Never",
+      "token_ids": {
+        "qwen25_05b": 14695,
+        "qwen25_15b": 14695,
+        "gpt2": 7236,
+        "gpt2_medium": 7236,
+        "smollm2_135m": 8008,
+        "smollm2_360m": 8008,
+        "pythia_160m": 9018,
+        "tinyllama_11b": 12391
+      }
+    },
+    {
+      "rank_in_split": 369,
+      "word": "exposed",
+      "token_ids": {
+        "qwen25_05b": 14900,
+        "qwen25_15b": 14900,
+        "gpt2": 7362,
+        "gpt2_medium": 7362,
+        "smollm2_135m": 5451,
+        "smollm2_360m": 5451,
+        "pythia_160m": 7329,
+        "tinyllama_11b": 19884
+      }
+    },
+    {
+      "rank_in_split": 370,
+      "word": "Islam",
+      "token_ids": {
+        "qwen25_05b": 14910,
+        "qwen25_15b": 14910,
+        "gpt2": 3449,
+        "gpt2_medium": 3449,
+        "smollm2_135m": 5048,
+        "smollm2_360m": 5048,
+        "pythia_160m": 8033,
+        "tinyllama_11b": 16427
+      }
+    },
+    {
+      "rank_in_split": 371,
+      "word": "slide",
+      "token_ids": {
+        "qwen25_05b": 14983,
+        "qwen25_15b": 14983,
+        "gpt2": 10649,
+        "gpt2_medium": 10649,
+        "smollm2_135m": 12697,
+        "smollm2_360m": 12697,
+        "pythia_160m": 14518,
+        "tinyllama_11b": 20343
+      }
+    },
+    {
+      "rank_in_split": 372,
+      "word": "realized",
+      "token_ids": {
+        "qwen25_05b": 15043,
+        "qwen25_15b": 15043,
+        "gpt2": 6939,
+        "gpt2_medium": 6939,
+        "smollm2_135m": 6638,
+        "smollm2_360m": 6638,
+        "pythia_160m": 8156,
+        "tinyllama_11b": 16387
+      }
+    },
+    {
+      "rank_in_split": 373,
+      "word": "clothes",
+      "token_ids": {
+        "qwen25_05b": 15097,
+        "qwen25_15b": 15097,
+        "gpt2": 8242,
+        "gpt2_medium": 8242,
+        "smollm2_135m": 8809,
+        "smollm2_360m": 8809,
+        "pythia_160m": 10015,
+        "tinyllama_11b": 22095
+      }
+    },
+    {
+      "rank_in_split": 374,
+      "word": "Daniel",
+      "token_ids": {
+        "qwen25_05b": 15118,
+        "qwen25_15b": 15118,
+        "gpt2": 7806,
+        "gpt2_medium": 7806,
+        "smollm2_135m": 10789,
+        "smollm2_360m": 10789,
+        "pythia_160m": 10213,
+        "tinyllama_11b": 8432
+      }
+    },
+    {
+      "rank_in_split": 375,
+      "word": "permitted",
+      "token_ids": {
+        "qwen25_05b": 15129,
+        "qwen25_15b": 15129,
+        "gpt2": 10431,
+        "gpt2_medium": 10431,
+        "smollm2_135m": 12738,
+        "smollm2_360m": 12738,
+        "pythia_160m": 11460,
+        "tinyllama_11b": 21905
+      }
+    },
+    {
+      "rank_in_split": 376,
+      "word": "suspect",
+      "token_ids": {
+        "qwen25_05b": 15207,
+        "qwen25_15b": 15207,
+        "gpt2": 4099,
+        "gpt2_medium": 4099,
+        "smollm2_135m": 10221,
+        "smollm2_360m": 10221,
+        "pythia_160m": 9101,
+        "tinyllama_11b": 12326
+      }
+    },
+    {
+      "rank_in_split": 377,
+      "word": "processed",
+      "token_ids": {
+        "qwen25_05b": 15233,
+        "qwen25_15b": 15233,
+        "gpt2": 13686,
+        "gpt2_medium": 13686,
+        "smollm2_135m": 8484,
+        "smollm2_360m": 8484,
+        "pythia_160m": 11742,
+        "tinyllama_11b": 19356
+      }
+    },
+    {
+      "rank_in_split": 378,
+      "word": "rein",
+      "token_ids": {
+        "qwen25_05b": 15244,
+        "qwen25_15b": 15244,
+        "gpt2": 6865,
+        "gpt2_medium": 6865,
+        "smollm2_135m": 5616,
+        "smollm2_360m": 5616,
+        "pythia_160m": 9838,
+        "tinyllama_11b": 15561
+      }
+    },
+    {
+      "rank_in_split": 379,
+      "word": "parallel",
+      "token_ids": {
+        "qwen25_05b": 15279,
+        "qwen25_15b": 15279,
+        "gpt2": 10730,
+        "gpt2_medium": 10730,
+        "smollm2_135m": 7623,
+        "smollm2_360m": 7623,
+        "pythia_160m": 7529,
+        "tinyllama_11b": 8943
+      }
+    },
+    {
+      "rank_in_split": 380,
+      "word": "recognize",
+      "token_ids": {
+        "qwen25_05b": 15282,
+        "qwen25_15b": 15282,
+        "gpt2": 7564,
+        "gpt2_medium": 7564,
+        "smollm2_135m": 5221,
+        "smollm2_360m": 5221,
+        "pythia_160m": 9446,
+        "tinyllama_11b": 18720
+      }
+    },
+    {
+      "rank_in_split": 381,
+      "word": "screens",
+      "token_ids": {
+        "qwen25_05b": 15310,
+        "qwen25_15b": 15310,
+        "gpt2": 8947,
+        "gpt2_medium": 8947,
+        "smollm2_135m": 13128,
+        "smollm2_360m": 13128,
+        "pythia_160m": 14584,
+        "tinyllama_11b": 11844
+      }
+    },
+    {
+      "rank_in_split": 382,
+      "word": "campus",
+      "token_ids": {
+        "qwen25_05b": 15319,
+        "qwen25_15b": 15319,
+        "gpt2": 7611,
+        "gpt2_medium": 7611,
+        "smollm2_135m": 11476,
+        "smollm2_360m": 11476,
+        "pythia_160m": 13790,
+        "tinyllama_11b": 24165
+      }
+    },
+    {
+      "rank_in_split": 383,
+      "word": "evolution",
+      "token_ids": {
+        "qwen25_05b": 15379,
+        "qwen25_15b": 15379,
+        "gpt2": 6954,
+        "gpt2_medium": 6954,
+        "smollm2_135m": 4162,
+        "smollm2_360m": 4162,
+        "pythia_160m": 5606,
+        "tinyllama_11b": 14675
+      }
+    },
+    {
+      "rank_in_split": 384,
+      "word": "pushed",
+      "token_ids": {
+        "qwen25_05b": 15391,
+        "qwen25_15b": 15391,
+        "gpt2": 7121,
+        "gpt2_medium": 7121,
+        "smollm2_135m": 12227,
+        "smollm2_360m": 12227,
+        "pythia_160m": 10184,
+        "tinyllama_11b": 18760
+      }
+    },
+    {
+      "rank_in_split": 385,
+      "word": "thin",
+      "token_ids": {
+        "qwen25_05b": 15430,
+        "qwen25_15b": 15430,
+        "gpt2": 7888,
+        "gpt2_medium": 7888,
+        "smollm2_135m": 5607,
+        "smollm2_360m": 5607,
+        "pythia_160m": 6906,
+        "tinyllama_11b": 16835
+      }
+    },
+    {
+      "rank_in_split": 386,
+      "word": "bias",
+      "token_ids": {
+        "qwen25_05b": 15470,
+        "qwen25_15b": 15470,
+        "gpt2": 10690,
+        "gpt2_medium": 10690,
+        "smollm2_135m": 8542,
+        "smollm2_360m": 8542,
+        "pythia_160m": 8492,
+        "tinyllama_11b": 24003
+      }
+    },
+    {
+      "rank_in_split": 387,
+      "word": "injured",
+      "token_ids": {
+        "qwen25_05b": 15532,
+        "qwen25_15b": 15532,
+        "gpt2": 6686,
+        "gpt2_medium": 6686,
+        "smollm2_135m": 11442,
+        "smollm2_360m": 11442,
+        "pythia_160m": 11062,
+        "tinyllama_11b": 28606
+      }
+    },
+    {
+      "rank_in_split": 388,
+      "word": "accessible",
+      "token_ids": {
+        "qwen25_05b": 15614,
+        "qwen25_15b": 15614,
+        "gpt2": 9857,
+        "gpt2_medium": 9857,
+        "smollm2_135m": 6962,
+        "smollm2_360m": 6962,
+        "pythia_160m": 12482,
+        "tinyllama_11b": 15579
+      }
+    },
+    {
+      "rank_in_split": 389,
+      "word": "editing",
+      "token_ids": {
+        "qwen25_05b": 15664,
+        "qwen25_15b": 15664,
+        "gpt2": 12857,
+        "gpt2_medium": 12857,
+        "smollm2_135m": 12099,
+        "smollm2_360m": 12099,
+        "pythia_160m": 14835,
+        "tinyllama_11b": 16278
+      }
+    },
+    {
+      "rank_in_split": 390,
+      "word": "stuck",
+      "token_ids": {
+        "qwen25_05b": 15700,
+        "qwen25_15b": 15700,
+        "gpt2": 7819,
+        "gpt2_medium": 7819,
+        "smollm2_135m": 12210,
+        "smollm2_360m": 12210,
+        "pythia_160m": 10960,
+        "tinyllama_11b": 10771
+      }
+    },
+    {
+      "rank_in_split": 391,
+      "word": "certificate",
+      "token_ids": {
+        "qwen25_05b": 15748,
+        "qwen25_15b": 15748,
+        "gpt2": 10703,
+        "gpt2_medium": 10703,
+        "smollm2_135m": 14418,
+        "smollm2_360m": 14418,
+        "pythia_160m": 14204,
+        "tinyllama_11b": 12289
+      }
+    },
+    {
+      "rank_in_split": 392,
+      "word": "bars",
+      "token_ids": {
+        "qwen25_05b": 15904,
+        "qwen25_15b": 15904,
+        "gpt2": 9210,
+        "gpt2_medium": 9210,
+        "smollm2_135m": 13256,
+        "smollm2_360m": 13256,
+        "pythia_160m": 8965,
+        "tinyllama_11b": 22306
+      }
+    },
+    {
+      "rank_in_split": 393,
+      "word": "bread",
+      "token_ids": {
+        "qwen25_05b": 16002,
+        "qwen25_15b": 16002,
+        "gpt2": 8509,
+        "gpt2_medium": 8509,
+        "smollm2_135m": 6956,
+        "smollm2_360m": 6956,
+        "pythia_160m": 10238,
+        "tinyllama_11b": 18423
+      }
+    },
+    {
+      "rank_in_split": 394,
+      "word": "hopes",
+      "token_ids": {
+        "qwen25_05b": 16005,
+        "qwen25_15b": 16005,
+        "gpt2": 7176,
+        "gpt2_medium": 7176,
+        "smollm2_135m": 11073,
+        "smollm2_360m": 11073,
+        "pythia_160m": 13079,
+        "tinyllama_11b": 26926
+      }
+    },
+    {
+      "rank_in_split": 395,
+      "word": "bless",
+      "token_ids": {
+        "qwen25_05b": 16072,
+        "qwen25_15b": 16072,
+        "gpt2": 12012,
+        "gpt2_medium": 12012,
+        "smollm2_135m": 9737,
+        "smollm2_360m": 9737,
+        "pythia_160m": 11736,
+        "tinyllama_11b": 17065
+      }
+    },
+    {
+      "rank_in_split": 396,
+      "word": "everybody",
+      "token_ids": {
+        "qwen25_05b": 16083,
+        "qwen25_15b": 16083,
+        "gpt2": 7288,
+        "gpt2_medium": 7288,
+        "smollm2_135m": 14786,
+        "smollm2_360m": 14786,
+        "pythia_160m": 11648,
+        "tinyllama_11b": 26077
+      }
+    },
+    {
+      "rank_in_split": 397,
+      "word": "writers",
+      "token_ids": {
+        "qwen25_05b": 16093,
+        "qwen25_15b": 16093,
+        "gpt2": 8786,
+        "gpt2_medium": 8786,
+        "smollm2_135m": 6578,
+        "smollm2_360m": 6578,
+        "pythia_160m": 11597,
+        "tinyllama_11b": 23550
+      }
+    },
+    {
+      "rank_in_split": 398,
+      "word": "Korean",
+      "token_ids": {
+        "qwen25_05b": 16134,
+        "qwen25_15b": 16134,
+        "gpt2": 6983,
+        "gpt2_medium": 6983,
+        "smollm2_135m": 10916,
+        "smollm2_360m": 10916,
+        "pythia_160m": 13247,
+        "tinyllama_11b": 22467
+      }
+    },
+    {
+      "rank_in_split": 399,
+      "word": "indicated",
+      "token_ids": {
+        "qwen25_05b": 16317,
+        "qwen25_15b": 16317,
+        "gpt2": 8203,
+        "gpt2_medium": 8203,
+        "smollm2_135m": 8217,
+        "smollm2_360m": 8217,
+        "pythia_160m": 4860,
+        "tinyllama_11b": 18694
+      }
+    }
+  ]
+}

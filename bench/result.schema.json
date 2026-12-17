@@ -28,7 +28,7 @@
       "additionalProperties": false,
       "required": ["task_id", "split_id", "split_sha256", "seed", "budget"],
       "properties": {
-        "task_id": {"enum": ["T01", "T02", "T03", "T04", "T05"]},
+        "task_id": {"enum": ["T01", "T02", "T03", "T04", "T05", "T06"]},
         "split_id": {"type": "string", "minLength": 1},
         "split_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
         "seed": {"type": "integer"},
