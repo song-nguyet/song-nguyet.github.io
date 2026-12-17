@@ -43,6 +43,7 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C20** | 5-seed T05b K=2 multi-slot relay & least-squares Tuned Lens | `K2_factorized` **KL 1.0835 bits (95% CI 0.985–1.182)**, Dual-Top-5 **32.5% (22.4–42.6%)**, Top-1 **18.75%**, **279.7 ms**; still loses to 1-pass `"<w1> or <w2>"` **B3-Top2 (0.6085 bits, 37.5%, 75.0%)**; tuned lens cuts L28 KL **2.32 → 0.18 bits** (L26 6.81 → 0.36, L0 16.82 → 5.15) | `measured (internal)` | `bench/run_t05b_multislot_and_tuned_lens.py` |
 | **C21** | T04b L26 causal-shadow scrubbing vs adaptive attackers | `proj_k8` cuts adaptive A2 L26 shadow Top-5 **13.75% → 10.0%** while keeping **67.5% Top-1** (unscrubbed 68.75%), but A1 stays **18.75%** (chance 0.477%); stronger scrubs reach **2.5–5%** leak only by destroying utility (**25–36% Top-1**) — linear scrubbing is **not** a privacy fix | `measured (internal)` | `bench/run_t04b_shadow_scrub.py` |
 | **C22** | NTP v0.3 (AEAD + HKDF) dual-implementation conformance | 76-byte wire `0x04`: **ChaCha20-Poly1305** encrypted payload + **HKDF-SHA-256** subkeys + per-seq nonce + anti-replay; Rust↔Python **bit-exact** vector, live replay rejected, **13 negative vectors** rejected per implementation; pre-shared key only, no DH | `measured (internal)` | `bench/test_ntp_conformance.py` |
+| **C23** | T06 cross-family bridge matrix (8 models / 5 families, 56 directed pairs) | Held-out 400-word Top-1 **98.91%** [98.86–98.96], Top-5 **99.86%**, cosine **0.5379**; full 3,798-word bank Top-1 **82.56%** [82.18–82.93], Top-5 **98.78%**, Top-10 **99.39%**; B1 raw **0.30%** held-out / **0.04%** full; same-family (6) 100.0% / 99.58%, cross-family (50) 98.78% / 80.51% | `measured (internal)` | `bench/run_t06_cross_family_matrix.py` |
 
 ---
 
@@ -252,6 +253,19 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Evidence.** [`NTP-v0.3.md`](NTP-v0.3.md) · `bench/test_ntp_conformance.py` · `neuralese-sdk` `crates/neuralese-sdk-core/src/ntp_v03.rs` + `python/neuralese_sdk/ntp03.py` · test vector above.
 
+## C23 — T06 cross-family bridge matrix (8 models, 5 families, 56 directed pairs)
+
+**Measured.** On the frozen `bridge-8model-v1` split (`7f59682c…`: 3,798 shared single-token words, 3,398 train pool / 400 held-out), strict SVD Orthogonal Procrustes was fitted on 2,048 train words per seed (seeds `301..305`) for all 56 directed pairs among 8 open-weight embedding tables from 5 families: Qwen2.5-0.5B/1.5B (896/1536-D), GPT-2/GPT-2-medium (768/1024-D), SmolLM2-135M/360M (576/960-D), Pythia-160M-deduped (768-D), and TinyLlama-1.1B-Chat (2048-D).
+
+- **Held-out 400-word bank** (5-seed macro mean over 56 pairs): Top-1 **98.9063%** (95% CI **[98.8556, 98.9569]**), Top-5 **99.8554%**, Top-10 **99.9214%**, cosine **0.5379**; pair range Top-1 **93.8–100.0%**. Same-family 6 pairs **100.0%** Top-1; cross-family 50 pairs **98.775%** (CI [98.7183, 98.8317]).
+- **Full 3,798-word bank**: Top-1 **82.5571%** (CI **[82.1795, 82.9348]**), Top-5 **98.7839%**, Top-10 **99.3893%**; same-family **99.5833%** vs cross-family **80.514%** Top-1. Pair range **22.65–100.0%**; **29/56** pairs reach ≥90% Top-1, **42/56** ≥80%, **49/56** ≥50%. The seven pairs below 50% all target TinyLlama or Pythia (e.g. `qwen25_15b → tinyllama_11b` **22.65%** full-bank Top-1 but **97.85%** Top-5 and **98.05%** held-out Top-1); three pairs reach **100.0%** full-bank Top-1 (GPT-2 ↔ GPT-2-medium and SmolLM2-360M → SmolLM2-135M).
+- **B1 raw control** (truncate/zero-pad, unit-normalized): held-out Top-1 **0.2991%**, Top-5 **1.2634%**, Top-10 **2.5804%**, cosine **0.0012**; full-bank Top-1 **0.0446%**, Top-5 **0.1875%**. **B2** is the main method above. **B3** is not applicable (the surface word is identical in both tokenizers, so text lookup would trivially reach 100% while measuring no geometry); **B0** is not defined.
+- **Cost.** **0.1094 ms/word** for mapping + 400-word retrieval on CPU (Android 13 aarch64, Python 3.14.10, NumPy 2.5.5); full run **751.1 s** for 280 fits/evaluations. Fit time is excluded.
+
+**Not measured / limits.** Embedding geometry only: no transformer forward pass, no sentence translation, no semantic composition, no 30-layer relay on the extra models, and no comparison to text reasoning. The bank is frequency-biased by construction (ASCII alphabetic single-token leading-space words length ≥4 shared by all 8 tokenizers); six models are sliced to embedding rows 0–16,383 while Pythia and TinyLlama use full tables. Held-out Top-1 is on a 400-word bank (chance 0.25%), while the full-bank Top-1 (82.56%) is the harder retrieval number; both are reported side by side. The five seeds vary only the 2,048-word fit subset on one frozen split, so the tight CIs describe subset sensitivity, not dataset variability. Same-family pairs are two sizes of the same model family and share tokenizer/training lineage; the 50 cross-family pairs are the cross-family evidence. Author-run, self-reported; external independent reproductions: **0**.
+
+**Evidence.** `bench/run_t06_cross_family_matrix.py` · split `bench/splits/bridge_8model_v1.json` (`7f59682cac28e69dff84f1cba30b87901b39daa92bfeb60a2ed7bec2057d44be`) · artifact `bench/t06_bridge_matrix_report.json` (`d334030a2870de3fcd0dbe8a5fdab277ef44e6fe13aaac7ae8072ad6ff5ea616`) · chart `assets/t06_cross_family_bridge_matrix.png` · result `bench/results/nb2-internal-t06-bridge-matrix-8model-5seed.json` · commit `e0975ef`.
+
 ---
 
 ## Formal studios — layers VI–X
@@ -307,6 +321,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | 2026-12-16 | Added **C19**: 5-seed T05 superposition relay, 30-layer Logit Lens and NTP v0.2 (`HMAC-SHA-256-128`) conformance. |
 | 2026-12-17 | Added **C20–C22**: T05b K=2 multi-slot relay + least-squares Tuned Lens, T04b L26 causal-shadow scrubbing vs adaptive attackers (honest negative trade-off), and NTP v0.3 (`ChaCha20-Poly1305` AEAD + `HKDF-SHA-256`) spec + dual-implementation conformance. |
 | 2026-12-17 | Opened the public call for independent reproductions ([Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2)) and a third-party NTP v0.3 decoder request ([Issue #1 comment](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)). External reproductions remain **0**; no ledger value changed. |
+| 2026-12-17 | Added **C23**: T06 cross-family bridge matrix (8 models / 5 families, 56 directed pairs × 5 seeds) — held-out 400-word Top-1 98.91% / Top-5 99.86%; full 3,798-word bank Top-1 82.56% / Top-5 98.78%; B1 raw 0.30% / 0.04%; embedding geometry only, no forward passes. External reproductions remain **0**. |
 
 ---
 

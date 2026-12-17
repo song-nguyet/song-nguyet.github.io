@@ -178,9 +178,9 @@
 
 ### Phase 0 status — 2026-12-17
 
-Done in-repo: items 1–3, 6–12 (release note EN/VI + SVGs; ledger C01–C22; licenses/community files; `make repro` green in CI; Bench v2 cards T01–T05, result schema, validator, 5 frozen split hashes and 7 schema-valid internal rows including T05b multi-slot + tuned lens and T04b L26 shadow scrubbing; NTP frame v0.1 + v0.2 + v0.3 specs with Rust/pure-Python conformance, negative vectors and anti-replay; wheel built and imported in a clean venv; flagship preprint draft v1.1 covering C01–C22 with CI compile; loopback two-phone harness; Notes #1–#4; profile README updated; hub `CITATION.cff` added). Metadata for item 4 is added to the 8 repos and the hub.
+Done in-repo: items 1–3, 6–12 (release note EN/VI + SVGs; ledger C01–C23; licenses/community files; `make repro` green in CI; Bench v2 cards T01–T06, result schema, validator, 6 frozen split hashes and 8 schema-valid internal rows including T05b multi-slot + tuned lens, T04b L26 shadow scrubbing, and T06 cross-family bridge matrix (8 open-weight models / 5 families, 56 directed pairs × 5 seeds); NTP frame v0.1 + v0.2 + v0.3 specs with Rust/pure-Python conformance, negative vectors and anti-replay; wheel built and imported in a clean venv; flagship preprint draft v1.2 covering C01–C23 with CI compile; loopback two-phone harness; Notes #1–#5; profile README updated; hub `CITATION.cff` added). Metadata for item 4 is added to the 8 repos and the hub.
 
-Pending owner action: item 4 — Zenodo archive/DOI (GitHub login required); item 5 — profile bio (`user` token scope), repo pins (GitHub UI), and deletion of 35 zero-ahead forks (explicit approval + `delete_repo` scope); PyPI publication (maintainer token); the second physical phone run. External independent reproductions remain **0**.
+Pending owner action: item 4 — Zenodo archive/DOI (GitHub login required); item 5 — profile bio (`user` token scope), repo pins (GitHub UI), and deletion of 35 zero-ahead forks (explicit approval + `delete_repo` scope); PyPI publication (maintainer token); the second physical phone run. External independent reproductions remain **0**. T06 brings 8 open-weight models / 5 families into Bench v2 as an internal embedding-geometry matrix, but the Phase 1 exit criterion (live benchmark with ≥5 baselines and external submissions) is **not yet met**.
 
 ---
 

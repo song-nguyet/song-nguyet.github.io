@@ -26,7 +26,7 @@ jobs:
         run: |
           tectonic paper/flagship_empirical_v1.tex
           mv paper/flagship_empirical_v1.pdf Flagship_Cross_Family_Latent_Relay_v1.pdf
-          tar -czf Flagship_Empirical_arXiv_v1.tar.gz -C paper flagship_empirical_v1.tex ../assets/phase2_scaling_and_redteam.png ../assets/t05_superposition_and_logit_lens.png ../assets/t05b_multislot_and_tuned_lens.png ../assets/t04b_shadow_scrub_pareto.png
+          tar -czf Flagship_Empirical_arXiv_v1.tar.gz -C paper flagship_empirical_v1.tex ../assets/phase2_scaling_and_redteam.png ../assets/t05_superposition_and_logit_lens.png ../assets/t05b_multislot_and_tuned_lens.png ../assets/t04b_shadow_scrub_pareto.png ../assets/t06_cross_family_bridge_matrix.png
       - uses: actions/upload-artifact@v4
         with:
           name: flagship-empirical-paper-v1

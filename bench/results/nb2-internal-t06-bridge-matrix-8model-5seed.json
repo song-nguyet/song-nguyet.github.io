@@ -1,0 +1,97 @@
+{
+  "schema_version": "neuralese-bench-result/2.0",
+  "submission": {
+    "id": "nb2-internal-t06-bridge-matrix-8model-5seed",
+    "date": "2026-12-17",
+    "submitter": "song-nguyet",
+    "self_reported": true,
+    "notes": "T06 cross-family bridge matrix: 8 open-weight models across 5 families, 56 directed pairs, strict SVD Orthogonal Procrustes fitted on 2,048 words/seed (seeds 301..305) and evaluated on 400 held-out shared single-token words and the full 3,798-word shared bank. Fidelity fields are macro means over the 56 directed pairs against the 400-word held-out target bank (chance 0.25%); full-bank Top-1 82.56% / Top-5 98.78% / Top-10 99.39% are in the note and report. Embedding geometry only, no forward passes."
+  },
+  "task": {
+    "task_id": "T06",
+    "split_id": "bridge-8model-v1",
+    "split_sha256": "7f59682cac28e69dff84f1cba30b87901b39daa92bfeb60a2ed7bec2057d44be",
+    "seed": 301,
+    "budget": {
+      "device": "Android 13 aarch64, Python 3.14.10, NumPy 2.5.5 (CPU)",
+      "latency_status": "measured",
+      "latency_ms_per_thought": 0.1094,
+      "bytes_status": "not_measured",
+      "bytes_per_thought": null,
+      "tokens_or_flops": "8 frozen embedding tables; 56 directed pairs x 5 seeds; 1 d_src x d_tgt matrix multiply per word; no transformer forward pass (latency is held-out 400-word retrieval, not a wire roundtrip)"
+    }
+  },
+  "model": {
+    "name": "T06 8-model cross-family embedding bridge matrix (56 directed pairs)",
+    "family": "Qwen2.5 + GPT-2 + SmolLM2 + Pythia + Llama",
+    "params": 4363797984,
+    "dtype": "BF16/F16/F32 embedding tables, float32 compute"
+  },
+  "environment": {
+    "os": "Android 13",
+    "cpu": "aarch64",
+    "python": "3.14.10",
+    "numpy": "2.5.5"
+  },
+  "metrics": {
+    "fidelity": {
+      "top1_pct": 98.9063,
+      "top5_pct": 99.8554,
+      "top10_pct": 99.9214,
+      "cosine": 0.5379,
+      "ci95": {
+        "top1_low": 98.8556,
+        "top1_high": 98.9569
+      }
+    },
+    "cost": {
+      "latency_ms_per_thought": 0.1094,
+      "throughput_per_s": 9140.77
+    }
+  },
+  "baselines": [
+    {
+      "id": "B0",
+      "status": "not_applicable",
+      "note": "No 0-hop prompt in a shared-word embedding retrieval task."
+    },
+    {
+      "id": "B1",
+      "status": "measured",
+      "top1_pct": 0.2991,
+      "top5_pct": 1.2634,
+      "top10_pct": 2.5804,
+      "cosine": 0.0012,
+      "note": "Raw truncation/zero-pad to target dimension, unit-normalized, no training. Full-bank Top-1 0.0446% / Top-5 0.1875% / Top-10 0.3438% (pair mean)."
+    },
+    {
+      "id": "B2",
+      "status": "measured",
+      "top1_pct": 98.9063,
+      "top5_pct": 99.8554,
+      "top10_pct": 99.9214,
+      "cosine": 0.5379,
+      "note": "Strict SVD Orthogonal Procrustes (main method of C23), 2,048 train words/seed x 5 seeds. Full-bank Top-1 82.5571% / Top-5 98.7839% / Top-10 99.3893%. Same-family (6 pairs) held-out Top-1 100.0%; cross-family (50 pairs) 98.775%."
+    },
+    {
+      "id": "B3",
+      "status": "not_applicable",
+      "note": "Surface word identity is trivially 100% lookup on the shared bank; T06 measures embedding geometry only."
+    }
+  ],
+  "evidence": {
+    "command": "python3 bench/run_t06_cross_family_matrix.py --cache-dir <pinned cache>",
+    "commit": "e0975eff5e57a4dd9424b19d7cc17b128377c29f",
+    "artifact_path": "bench/t06_bridge_matrix_report.json",
+    "artifact_sha256": "d334030a2870de3fcd0dbe8a5fdab277ef44e6fe13aaac7ae8072ad6ff5ea616",
+    "report_url": "https://song-nguyet.github.io/bench/t06_bridge_matrix_report.json"
+  },
+  "caveats": [
+    "Single-token lexical embedding retrieval only: no forward pass, sentence reasoning, or end-to-end relay.",
+    "Six models are sliced to embedding rows 0..16,383; Pythia and TinyLlama use full tables. The shared bank is therefore frequency-biased (3,798 words).",
+    "Five seeds are 2,048-word train-subset replicates on one frozen split; held-out words are never fitted.",
+    "B3 text is not applicable because the surface word is identical in source and target tokenizers; it would be a trivial 100% lookup.",
+    "Author-run, self-reported; external independent reproductions remain 0."
+  ],
+  "status": "measured"
+}

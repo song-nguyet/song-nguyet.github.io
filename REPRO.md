@@ -124,7 +124,7 @@ C01–C04 are the claims that can be rerun on CPU in minutes from a small pinned
 We are openly asking for outside reruns and challenges: **[Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2)**. Three entry points:
 
 1. run `make repro` (C01–C04) and file a reproduction report;
-2. rerun or refute one Phase 2 claim C16–C22 from [`bench/`](bench/);
+2. rerun or refute one Phase 1–2 claim C16–C23 from [`bench/`](bench/);
 3. write an independent NTP v0.3 decoder from [`NTP-v0.3.md`](NTP-v0.3.md) alone (vector and ask in [Issue #1](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)).
 
 A clean “did not reproduce” is a valid row in the external ledger; every current row is author-run, and there is no payment — only public credit.
