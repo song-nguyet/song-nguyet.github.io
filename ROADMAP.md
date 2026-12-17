@@ -176,6 +176,12 @@
 11. Start the "Two phones, no cloud" demo spike (Pocket Lab ↔ Ollama over LAN, measure bytes/latency/fidelity).
 12. Publish *Neuralese Note #1*: the roadmap in plain language + one chart from Bench v2 design.
 
+### Phase 0 status — 2026-12-17
+
+Done in-repo: items 1–3, 6–12 (release note EN/VI + SVGs; ledger C01–C19; licenses/community files; `make repro` green in CI; Bench v2 cards T01–T05, result schema, validator, 5 frozen split hashes and 5 schema-valid internal rows; NTP frame v0.1 + v0.2 specs with Rust/pure-Python conformance and negative vectors; wheel built and imported in a clean venv; flagship outline, abstract and LaTeX preprint; loopback two-phone harness; Notes #1–#3; profile README updated). Metadata for item 4 is added to the 8 repos and the hub.
+
+Pending owner action: item 4 — Zenodo archive/DOI (GitHub login required); item 5 — profile bio (`user` token scope), repo pins (GitHub UI), and deletion of 35 zero-ahead forks (explicit approval + `delete_repo` scope); PyPI publication (maintainer token); the second physical phone run. External independent reproductions remain **0**.
+
 ---
 
 *Review cadence: progress note at the start of each month; this document is revised only at phase boundaries or when a gate is passed. Feedback: open an issue or discussion on [song-nguyet.github.io](https://github.com/song-nguyet/song-nguyet.github.io).*
