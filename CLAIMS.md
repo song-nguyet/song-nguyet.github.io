@@ -306,6 +306,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | 2026-12-16 | Added **C16–C18**: 5-seed 95% CIs, real **B3 Text-CoT** baseline (showing where text wins at `r=384`), strict **SVD Orthogonal Procrustes** correction to C04's Ridge baseline, adaptive white-box red-team breaking fixed-rank `SSPJ(r=512)` + `SSPJ-v2` curve + `L26` 18.75% Top-5 shadow leak disclosure, and Rust↔Python NTP v0.1 conformance. |
 | 2026-12-16 | Added **C19**: 5-seed T05 superposition relay, 30-layer Logit Lens and NTP v0.2 (`HMAC-SHA-256-128`) conformance. |
 | 2026-12-17 | Added **C20–C22**: T05b K=2 multi-slot relay + least-squares Tuned Lens, T04b L26 causal-shadow scrubbing vs adaptive attackers (honest negative trade-off), and NTP v0.3 (`ChaCha20-Poly1305` AEAD + `HKDF-SHA-256`) spec + dual-implementation conformance. |
+| 2026-12-17 | Opened the public call for independent reproductions ([Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2)) and a third-party NTP v0.3 decoder request ([Issue #1 comment](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)). External reproductions remain **0**; no ledger value changed. |
 
 ---
 

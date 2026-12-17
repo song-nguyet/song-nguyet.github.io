@@ -2,7 +2,7 @@
 
 This page explains the **one-command internal reproduction** for the three headline JKO v5.0.0 results. It is deliberately narrow: it proves that the released CPU scripts still produce the released metrics from pinned inputs on a clean machine. It does **not** turn a claim into an independent reproduction.
 
-> **External independent reproductions: 0** (as of 2026-12-16). See [CLAIMS.md](CLAIMS.md).
+> **External independent reproductions: 0** (as of 2026-12-17). See [CLAIMS.md](CLAIMS.md) and the public call in [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2).
 
 ## Quick start
 
@@ -118,6 +118,16 @@ No GPU, Docker, or cloud account is required. The harness has been exercised on 
 ## Why only three runs?
 
 C01–C04 are the claims that can be rerun on CPU in minutes from a small pinned cache. C05 uses the same SmolLM2 cache but is a separate benchmark; C06–C12 and C15 live in their own repositories with their own tests and artifacts; C13 is an Android APK plus benchmark; C14 is communication material. Each claim's evidence line in [CLAIMS.md](CLAIMS.md) points to its script and artifact. Expanding the harness is a Phase 1 task, not a Phase 0 promise.
+
+## Call for independent reproductions
+
+We are openly asking for outside reruns and challenges: **[Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2)**. Three entry points:
+
+1. run `make repro` (C01–C04) and file a reproduction report;
+2. rerun or refute one Phase 2 claim C16–C22 from [`bench/`](bench/);
+3. write an independent NTP v0.3 decoder from [`NTP-v0.3.md`](NTP-v0.3.md) alone (vector and ask in [Issue #1](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)).
+
+A clean “did not reproduce” is a valid row in the external ledger; every current row is author-run, and there is no payment — only public credit.
 
 ## Report a result
 
