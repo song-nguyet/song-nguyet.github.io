@@ -1,19 +1,30 @@
-Cross-family continuous latent relay: gains, limits, and a small open benchmark
+Cross-family continuous latent relay: gains, negative results, adaptive red-teaming,
+shadow scrubbing, and a confidential frame
 
-Can a small language model pass a concept to a different model family through a
-continuous latent channel, without decoding to text? We study this question on
-three small open models -- Qwen2.5-0.5B, GPT-2 and SmolLM2-135M -- and on small,
-fully specified tasks. A 30-layer relay lifts one-token concept accuracy from
-8.33% to 33.33% Top-1 (75.0% Top-5) on 12 held-out tasks, against a 58.33%
-text-oracle upper bound. A 3-model bridge retrieves 100% of 400 held-out words
-at one hop and 99.75% at two hops, against 48.0% and 2.25% for linear
-Procrustes. A 30-layer latent adapter reaches 75.0% Top-1, but this ties a
-direct 0-hop readout and loses on Top-5 (91.67% vs 100%) and mean target
-probability (44.51% vs 52.35%); we report it as a negative result about latent
-reasoning, not a win. A spectral-subspace firewall drops a tested covert
-channel from 98.54% to 49.71% bit accuracy while retaining 96.88% task utility
-in a separate probe. All results are single-run, author-measured, and currently
-have zero external reproductions. We release pinned sources, frozen splits,
-artifact hashes and a one-command CPU reproduction, and we state where text
-still wins. The contribution is a measured baseline and an honest failure map,
-not a claim of general latent reasoning.
+Can a small language model pass a concept or an uncollapsed hypothesis mixture to
+a different model family through a continuous latent channel, without decoding
+to text? We study this question on three small open models -- Qwen2.5-0.5B,
+GPT-2 and SmolLM2-135M -- and on small, fully specified tasks. A 30-layer relay
+lifts one-token concept accuracy from 8.33% to 33.33% Top-1 (78.33% Top-5) on 12
+held-out tasks, against a 58.33% Top-1 text baseline at rank 384. A 3-model
+bridge retrieves 97.50%/97.75%/97.50% of 4,015 words at one/two/three hops under
+strict SVD Orthogonal Procrustes, narrowing the nonlinear SiLU margin to
++0.65..+1.25 points. A 30-layer latent adapter reaches 75.0% Top-1, but this
+ties a direct 0-hop readout and loses on Top-5 (91.67% vs 100%) and mean target
+probability (44.51% vs 52.35%); we report it as a negative result. An adaptive
+white-box attacker breaks fixed-rank SSPJ (100% covert-bit survival), motivating
+randomized-rank boundary-dither SSPJ-v2 (~50% survival at 99.05-100% lexical
+retention). On 16 held-out superposition mixtures, one continuous slot reaches
+KL 1.13 bits versus 0.61 bits for an explicit 2-word text prompt; giving the
+channel two continuous slots (KL 1.08 bits, Dual-Top-5 32.5%) narrows but does
+not close the gap. On the Layer-26 split-inference shadow, linear scrubbing
+reduces a stronger adaptive attacker from 13.75% to 10.0% Top-5 only by lowering
+utility Top-1 from 68.75% to 67.5%, while a weaker attacker stays at 18.75%
+against 0.477% chance; it is not a privacy guarantee. A 76-byte NTP v0.3 frame
+adds RFC 8439 ChaCha20-Poly1305 AEAD payload encryption and RFC 5869 HKDF-SHA-256
+subkeys under a pre-shared key only (no forward secrecy), with two author-written
+implementations passing conformance. All results are author-measured and
+currently have zero external reproductions. We release pinned sources, frozen
+splits, artifact hashes and a one-command CPU reproduction. The contribution is a
+measured baseline and an honest failure map, not a claim of general latent
+reasoning.

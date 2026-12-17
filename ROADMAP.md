@@ -178,7 +178,7 @@
 
 ### Phase 0 status — 2026-12-17
 
-Done in-repo: items 1–3, 6–12 (release note EN/VI + SVGs; ledger C01–C22; licenses/community files; `make repro` green in CI; Bench v2 cards T01–T05, result schema, validator, 5 frozen split hashes and 7 schema-valid internal rows including T05b multi-slot + tuned lens and T04b L26 shadow scrubbing; NTP frame v0.1 + v0.2 + v0.3 specs with Rust/pure-Python conformance, negative vectors and anti-replay; wheel built and imported in a clean venv; flagship outline, abstract and LaTeX preprint; loopback two-phone harness; Notes #1–#3; profile README updated). Metadata for item 4 is added to the 8 repos and the hub.
+Done in-repo: items 1–3, 6–12 (release note EN/VI + SVGs; ledger C01–C22; licenses/community files; `make repro` green in CI; Bench v2 cards T01–T05, result schema, validator, 5 frozen split hashes and 7 schema-valid internal rows including T05b multi-slot + tuned lens and T04b L26 shadow scrubbing; NTP frame v0.1 + v0.2 + v0.3 specs with Rust/pure-Python conformance, negative vectors and anti-replay; wheel built and imported in a clean venv; flagship preprint draft v1.1 covering C01–C22 with CI compile; loopback two-phone harness; Notes #1–#4; profile README updated; hub `CITATION.cff` added). Metadata for item 4 is added to the 8 repos and the hub.
 
 Pending owner action: item 4 — Zenodo archive/DOI (GitHub login required); item 5 — profile bio (`user` token scope), repo pins (GitHub UI), and deletion of 35 zero-ahead forks (explicit approval + `delete_repo` scope); PyPI publication (maintainer token); the second physical phone run. External independent reproductions remain **0**.
 
