@@ -1,6 +1,6 @@
 {
   "title": "Neuralese Baseline 2026 v5.0.0 — Claims Ledger, One-Command Reproduction and Ecosystem Hub",
-  "description": "<p>The public hub for the Neuralese Baseline 2026 (v5.0.0): an evidence ledger for 15 claims (C01-C15), a pinned one-command CPU reproduction for C01-C04, the 2027 roadmap, and the index of the ecosystem. Every headline number is tied to a script, seed, artifact hash and stated limitation. External independent reproductions: 0 as of 2026-12-16; the physics-inspired studios (layers VI-X) are formal models on synthetic systems, not empirical neuralese evidence.</p>",
+  "description": "<p>The public hub for the Neuralese Baseline 2026 (v5.0.0): an evidence ledger for 22 claims (C01-C22; Baseline C01-C15 plus Phase 1-2 internal results C16-C22), a pinned one-command CPU reproduction for C01-C04, the 2027 roadmap, NeuraleseBench v2 task cards/results, and NTP frame v0.1/v0.2/v0.3 specifications. Every headline number is tied to a script, seed, artifact hash and stated limitation. External independent reproductions: 0 as of 2026-12-17; the physics-inspired studios (layers VI-X) are formal models on synthetic systems, not empirical neuralese evidence.</p>",
   "upload_type": "software",
   "publication_date": "2026-12-16",
   "version": "5.0.0",
@@ -35,5 +35,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Baseline 2026 is frozen for 90 days (to 2027-03-15). Rerun C01-C04 with `make repro`. External independent reproductions: 0 as of 2026-12-16."
+  "notes": "Baseline 2026 is frozen for 90 days (to 2027-03-15). Rerun C01-C04 with `make repro`. Phase 1-2 internal results C16-C22 are measured (internal) and are not external reproductions. External independent reproductions: 0 as of 2026-12-17."
 }

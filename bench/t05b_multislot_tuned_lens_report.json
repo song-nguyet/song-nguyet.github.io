@@ -1,0 +1,785 @@
+{
+  "task": "T05b Multi-Slot (K=2) Superposition Relay + Least-Squares Tuned Lens",
+  "split_id": "superposition-16-heldout-v1",
+  "split_sha256": "ed35dd5b30c4b902e47ccac8de523095d8d53a8bcbae7fd336e3f4a97e7d5735",
+  "seeds": [
+    4001,
+    4002,
+    4003,
+    4004,
+    4005
+  ],
+  "receiver_layout": "[prefix] [slot_a] ' or' [slot_b] [bridge]  (same 3-position layout as B3-Top2 '<w1> or <w2>')",
+  "per_seed": {
+    "K2_free": [
+      {
+        "seed": 4001,
+        "primary_top1_pct": 12.5,
+        "dual_top5_recall_pct": 18.75,
+        "kl_bits": 1.3178,
+        "pair_prob_mass_pct": 8.66,
+        "latency_ms_per_thought": 278.81
+      },
+      {
+        "seed": 4002,
+        "primary_top1_pct": 6.25,
+        "dual_top5_recall_pct": 6.25,
+        "kl_bits": 1.2502,
+        "pair_prob_mass_pct": 10.42,
+        "latency_ms_per_thought": 353.98
+      },
+      {
+        "seed": 4003,
+        "primary_top1_pct": 12.5,
+        "dual_top5_recall_pct": 18.75,
+        "kl_bits": 1.03,
+        "pair_prob_mass_pct": 11.37,
+        "latency_ms_per_thought": 439.92
+      },
+      {
+        "seed": 4004,
+        "primary_top1_pct": 0.0,
+        "dual_top5_recall_pct": 12.5,
+        "kl_bits": 1.1031,
+        "pair_prob_mass_pct": 9.23,
+        "latency_ms_per_thought": 280.19
+      },
+      {
+        "seed": 4005,
+        "primary_top1_pct": 12.5,
+        "dual_top5_recall_pct": 18.75,
+        "kl_bits": 0.9542,
+        "pair_prob_mass_pct": 12.75,
+        "latency_ms_per_thought": 278.12
+      }
+    ],
+    "K2_factorized": [
+      {
+        "seed": 4001,
+        "primary_top1_pct": 18.75,
+        "dual_top5_recall_pct": 37.5,
+        "kl_bits": 1.09,
+        "pair_prob_mass_pct": 12.85,
+        "latency_ms_per_thought": 280.35
+      },
+      {
+        "seed": 4002,
+        "primary_top1_pct": 18.75,
+        "dual_top5_recall_pct": 18.75,
+        "kl_bits": 1.2182,
+        "pair_prob_mass_pct": 11.66,
+        "latency_ms_per_thought": 283.68
+      },
+      {
+        "seed": 4003,
+        "primary_top1_pct": 25.0,
+        "dual_top5_recall_pct": 37.5,
+        "kl_bits": 1.0272,
+        "pair_prob_mass_pct": 13.56,
+        "latency_ms_per_thought": 276.66
+      },
+      {
+        "seed": 4004,
+        "primary_top1_pct": 18.75,
+        "dual_top5_recall_pct": 31.25,
+        "kl_bits": 1.039,
+        "pair_prob_mass_pct": 12.34,
+        "latency_ms_per_thought": 278.49
+      },
+      {
+        "seed": 4005,
+        "primary_top1_pct": 12.5,
+        "dual_top5_recall_pct": 37.5,
+        "kl_bits": 1.0429,
+        "pair_prob_mass_pct": 12.92,
+        "latency_ms_per_thought": 279.31
+      }
+    ]
+  },
+  "K2_free_5seed": {
+    "primary_top1_pct": {
+      "mean": 8.75,
+      "std": 5.5902,
+      "low": 1.8089,
+      "high": 15.6911
+    },
+    "dual_top5_recall_pct": {
+      "mean": 15.0,
+      "std": 5.5902,
+      "low": 8.0589,
+      "high": 21.9411
+    },
+    "kl_bits": {
+      "mean": 1.1311,
+      "std": 0.1511,
+      "low": 0.9434,
+      "high": 1.3187
+    },
+    "pair_prob_mass_pct": {
+      "mean": 10.486,
+      "std": 1.6449,
+      "low": 8.4435,
+      "high": 12.5285
+    },
+    "latency_ms_per_thought": {
+      "mean": 326.204,
+      "std": 71.3764,
+      "low": 237.5784,
+      "high": 414.8296
+    }
+  },
+  "K2_factorized_5seed": {
+    "primary_top1_pct": {
+      "mean": 18.75,
+      "std": 4.4194,
+      "low": 13.2626,
+      "high": 24.2374
+    },
+    "dual_top5_recall_pct": {
+      "mean": 32.5,
+      "std": 8.149,
+      "low": 22.3817,
+      "high": 42.6183
+    },
+    "kl_bits": {
+      "mean": 1.0835,
+      "std": 0.079,
+      "low": 0.9853,
+      "high": 1.1816
+    },
+    "pair_prob_mass_pct": {
+      "mean": 12.666,
+      "std": 0.7099,
+      "low": 11.7845,
+      "high": 13.5475
+    },
+    "latency_ms_per_thought": {
+      "mean": 279.698,
+      "std": 2.6039,
+      "low": 276.4649,
+      "high": 282.9311
+    }
+  },
+  "reference_this_run": {
+    "B3_top2_or_prompt_1pass": {
+      "primary_top1_pct": 75.0,
+      "dual_top5_recall_pct": 37.5,
+      "kl_bits": 0.6085,
+      "pair_prob_mass_pct": 22.95,
+      "latency_ms_per_thought": 268.67,
+      "receiver_forward_passes": 1
+    },
+    "B0_2pass_text_ensemble": {
+      "primary_top1_pct": 93.75,
+      "dual_top5_recall_pct": 93.75,
+      "kl_bits": 0.0,
+      "pair_prob_mass_pct": 33.54,
+      "receiver_forward_passes": 2
+    }
+  },
+  "reference_C19_K1_slot_5seed": {
+    "primary_top1_pct": {
+      "mean": 28.75,
+      "std": 3.4233,
+      "low": 24.4995,
+      "high": 33.0005
+    },
+    "dual_top5_recall_pct": {
+      "mean": 17.5,
+      "std": 10.2698,
+      "low": 4.7484,
+      "high": 30.2516
+    },
+    "kl_bits": {
+      "mean": 1.1292,
+      "std": 0.1097,
+      "low": 0.993,
+      "high": 1.2653
+    },
+    "pair_prob_mass_pct": {
+      "mean": 11.736,
+      "std": 1.3418,
+      "low": 10.0699,
+      "high": 13.4021
+    },
+    "latency_ms_per_thought": {
+      "mean": 160.042,
+      "std": 8.157,
+      "low": 149.9137,
+      "high": 170.1703
+    },
+    "receiver_forward_passes": 1
+  },
+  "tuned_lens": {
+    "method": "per-layer ridge affine translator h_29 ~ A_l [h_l;1], decoded by the model's final RMSNorm + tied unembedding",
+    "train_prompts": 400,
+    "train_token_positions": 3638,
+    "eval_prompts": 28,
+    "eval_positions": 112,
+    "position_0_excluded": true,
+    "translator_file_sha256": "69164e318ada06b416f4f8e08035109a9e5dea80a03fce8d8508ed75d49bc54b",
+    "translator_bytes": 38552960,
+    "per_layer": [
+      {
+        "layer": 0,
+        "raw_logit_lens_kl_bits": 16.8198,
+        "tuned_lens_kl_bits": 5.1464,
+        "raw_top1_agreement_pct": 0.89,
+        "tuned_top1_agreement_pct": 37.5,
+        "raw_function_or_punct_top1_pct": 75.0,
+        "tuned_function_or_punct_top1_pct": 66.07
+      },
+      {
+        "layer": 1,
+        "raw_logit_lens_kl_bits": 19.3591,
+        "tuned_lens_kl_bits": 4.6833,
+        "raw_top1_agreement_pct": 0.0,
+        "tuned_top1_agreement_pct": 38.39,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 81.25
+      },
+      {
+        "layer": 2,
+        "raw_logit_lens_kl_bits": 18.1609,
+        "tuned_lens_kl_bits": 3.0842,
+        "raw_top1_agreement_pct": 0.0,
+        "tuned_top1_agreement_pct": 41.07,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 94.64
+      },
+      {
+        "layer": 3,
+        "raw_logit_lens_kl_bits": 19.2047,
+        "tuned_lens_kl_bits": 2.6744,
+        "raw_top1_agreement_pct": 0.0,
+        "tuned_top1_agreement_pct": 44.64,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 94.64
+      },
+      {
+        "layer": 4,
+        "raw_logit_lens_kl_bits": 19.615,
+        "tuned_lens_kl_bits": 2.625,
+        "raw_top1_agreement_pct": 0.0,
+        "tuned_top1_agreement_pct": 47.32,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 93.75
+      },
+      {
+        "layer": 5,
+        "raw_logit_lens_kl_bits": 20.0752,
+        "tuned_lens_kl_bits": 2.5274,
+        "raw_top1_agreement_pct": 0.89,
+        "tuned_top1_agreement_pct": 54.46,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 96.43
+      },
+      {
+        "layer": 6,
+        "raw_logit_lens_kl_bits": 20.144,
+        "tuned_lens_kl_bits": 2.5681,
+        "raw_top1_agreement_pct": 0.89,
+        "tuned_top1_agreement_pct": 45.54,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 82.14
+      },
+      {
+        "layer": 7,
+        "raw_logit_lens_kl_bits": 20.865,
+        "tuned_lens_kl_bits": 2.5041,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 53.57,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 93.75
+      },
+      {
+        "layer": 8,
+        "raw_logit_lens_kl_bits": 21.9817,
+        "tuned_lens_kl_bits": 2.4094,
+        "raw_top1_agreement_pct": 0.89,
+        "tuned_top1_agreement_pct": 56.25,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 94.64
+      },
+      {
+        "layer": 9,
+        "raw_logit_lens_kl_bits": 22.7546,
+        "tuned_lens_kl_bits": 2.2449,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 54.46,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 91.96
+      },
+      {
+        "layer": 10,
+        "raw_logit_lens_kl_bits": 22.1911,
+        "tuned_lens_kl_bits": 2.4634,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 46.43,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 83.04
+      },
+      {
+        "layer": 11,
+        "raw_logit_lens_kl_bits": 22.0724,
+        "tuned_lens_kl_bits": 2.2825,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 55.36,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 82.14
+      },
+      {
+        "layer": 12,
+        "raw_logit_lens_kl_bits": 21.9994,
+        "tuned_lens_kl_bits": 2.3242,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 40.18,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 78.57
+      },
+      {
+        "layer": 13,
+        "raw_logit_lens_kl_bits": 21.8036,
+        "tuned_lens_kl_bits": 2.0265,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 49.11,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 85.71
+      },
+      {
+        "layer": 14,
+        "raw_logit_lens_kl_bits": 21.8757,
+        "tuned_lens_kl_bits": 1.8844,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 53.57,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 83.93
+      },
+      {
+        "layer": 15,
+        "raw_logit_lens_kl_bits": 22.1683,
+        "tuned_lens_kl_bits": 1.9125,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 53.57,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 91.07
+      },
+      {
+        "layer": 16,
+        "raw_logit_lens_kl_bits": 21.574,
+        "tuned_lens_kl_bits": 1.7471,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 66.96,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 84.82
+      },
+      {
+        "layer": 17,
+        "raw_logit_lens_kl_bits": 20.9932,
+        "tuned_lens_kl_bits": 1.7164,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 55.36,
+        "raw_function_or_punct_top1_pct": 96.43,
+        "tuned_function_or_punct_top1_pct": 73.21
+      },
+      {
+        "layer": 18,
+        "raw_logit_lens_kl_bits": 20.7687,
+        "tuned_lens_kl_bits": 1.5483,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 68.75,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 84.82
+      },
+      {
+        "layer": 19,
+        "raw_logit_lens_kl_bits": 19.2945,
+        "tuned_lens_kl_bits": 1.8021,
+        "raw_top1_agreement_pct": 1.79,
+        "tuned_top1_agreement_pct": 66.07,
+        "raw_function_or_punct_top1_pct": 89.29,
+        "tuned_function_or_punct_top1_pct": 83.93
+      },
+      {
+        "layer": 20,
+        "raw_logit_lens_kl_bits": 18.1726,
+        "tuned_lens_kl_bits": 1.4739,
+        "raw_top1_agreement_pct": 14.29,
+        "tuned_top1_agreement_pct": 50.0,
+        "raw_function_or_punct_top1_pct": 89.29,
+        "tuned_function_or_punct_top1_pct": 65.18
+      },
+      {
+        "layer": 21,
+        "raw_logit_lens_kl_bits": 17.83,
+        "tuned_lens_kl_bits": 1.3056,
+        "raw_top1_agreement_pct": 14.29,
+        "tuned_top1_agreement_pct": 50.0,
+        "raw_function_or_punct_top1_pct": 100.0,
+        "tuned_function_or_punct_top1_pct": 75.89
+      },
+      {
+        "layer": 22,
+        "raw_logit_lens_kl_bits": 16.3179,
+        "tuned_lens_kl_bits": 0.9025,
+        "raw_top1_agreement_pct": 16.07,
+        "tuned_top1_agreement_pct": 56.25,
+        "raw_function_or_punct_top1_pct": 97.32,
+        "tuned_function_or_punct_top1_pct": 70.54
+      },
+      {
+        "layer": 23,
+        "raw_logit_lens_kl_bits": 14.3523,
+        "tuned_lens_kl_bits": 0.7701,
+        "raw_top1_agreement_pct": 41.07,
+        "tuned_top1_agreement_pct": 62.5,
+        "raw_function_or_punct_top1_pct": 89.29,
+        "tuned_function_or_punct_top1_pct": 63.39
+      },
+      {
+        "layer": 24,
+        "raw_logit_lens_kl_bits": 9.5671,
+        "tuned_lens_kl_bits": 0.5776,
+        "raw_top1_agreement_pct": 51.79,
+        "tuned_top1_agreement_pct": 62.5,
+        "raw_function_or_punct_top1_pct": 89.29,
+        "tuned_function_or_punct_top1_pct": 60.71
+      },
+      {
+        "layer": 25,
+        "raw_logit_lens_kl_bits": 8.0414,
+        "tuned_lens_kl_bits": 0.4632,
+        "raw_top1_agreement_pct": 58.04,
+        "tuned_top1_agreement_pct": 66.96,
+        "raw_function_or_punct_top1_pct": 99.11,
+        "tuned_function_or_punct_top1_pct": 70.54
+      },
+      {
+        "layer": 26,
+        "raw_logit_lens_kl_bits": 6.8138,
+        "tuned_lens_kl_bits": 0.3625,
+        "raw_top1_agreement_pct": 75.89,
+        "tuned_top1_agreement_pct": 76.79,
+        "raw_function_or_punct_top1_pct": 88.39,
+        "tuned_function_or_punct_top1_pct": 59.82
+      },
+      {
+        "layer": 27,
+        "raw_logit_lens_kl_bits": 4.4126,
+        "tuned_lens_kl_bits": 0.2268,
+        "raw_top1_agreement_pct": 82.14,
+        "tuned_top1_agreement_pct": 89.29,
+        "raw_function_or_punct_top1_pct": 84.82,
+        "tuned_function_or_punct_top1_pct": 69.64
+      },
+      {
+        "layer": 28,
+        "raw_logit_lens_kl_bits": 2.3173,
+        "tuned_lens_kl_bits": 0.1764,
+        "raw_top1_agreement_pct": 82.14,
+        "tuned_top1_agreement_pct": 93.75,
+        "raw_function_or_punct_top1_pct": 83.04,
+        "tuned_function_or_punct_top1_pct": 71.43
+      }
+    ],
+    "france_waterfall": [
+      {
+        "layer": 0,
+        "raw_top3": [
+          {
+            "token": "Âł",
+            "prob_pct": 72.39
+          },
+          {
+            "token": " the",
+            "prob_pct": 14.43
+          },
+          {
+            "token": " a",
+            "prob_pct": 11.03
+          }
+        ],
+        "tuned_top3": [
+          {
+            "token": " the",
+            "prob_pct": 32.24
+          },
+          {
+            "token": "Ċ",
+            "prob_pct": 28.1
+          },
+          {
+            "token": " a",
+            "prob_pct": 3.55
+          }
+        ]
+      },
+      {
+        "layer": 4,
+        "raw_top3": [
+          {
+            "token": " ",
+            "prob_pct": 50.58
+          },
+          {
+            "token": ",",
+            "prob_pct": 22.44
+          },
+          {
+            "token": " the",
+            "prob_pct": 11.95
+          }
+        ],
+        "tuned_top3": [
+          {
+            "token": " Rome",
+            "prob_pct": 21.02
+          },
+          {
+            "token": " Paris",
+            "prob_pct": 15.27
+          },
+          {
+            "token": " the",
+            "prob_pct": 6.71
+          }
+        ]
+      },
+      {
+        "layer": 8,
+        "raw_top3": [
+          {
+            "token": ",",
+            "prob_pct": 58.34
+          },
+          {
+            "token": " ",
+            "prob_pct": 24.4
+          },
+          {
+            "token": "Âł",
+            "prob_pct": 6.63
+          }
+        ],
+        "tuned_top3": [
+          {
+            "token": " Rome",
+            "prob_pct": 20.22
+          },
+          {
+            "token": " Paris",
+            "prob_pct": 12.78
+          },
+          {
+            "token": " the",
+            "prob_pct": 8.1
+          }
+        ]
+      },
+      {
+        "layer": 12,
+        "raw_top3": [
+          {
+            "token": ".",
+            "prob_pct": 57.46
+          },
+          {
+            "token": " ",
+            "prob_pct": 17.32
+          },
+          {
+            "token": "-",
+            "prob_pct": 12.97
+          }
+        ],
+        "tuned_top3": [
+          {
+            "token": " Paris",
+            "prob_pct": 14.61
+          },
+          {
+            "token": " Rome",
+            "prob_pct": 13.48
+          },
+          {
+            "token": " London",
+            "prob_pct": 7.01
+          }
+        ]
+      },
+      {
+        "layer": 16,
+        "raw_top3": [
+          {
+            "token": ".",
+            "prob_pct": 59.19
+          },
+          {
+            "token": "-",
+            "prob_pct": 28.01
+          },
+          {
+            "token": ",",
+            "prob_pct": 7.33
+          }
+        ],
+        "tuned_top3": [
+          {
+            "token": " Paris",
+            "prob_pct": 11.68
+          },
+          {
+            "token": " London",
+            "prob_pct": 8.37
+          },
+          {
+            "token": " Rome",
+            "prob_pct": 7.34
+          }
+        ]
+      },
+      {
+        "layer": 20,
+        "raw_top3": [
+          {
+            "token": ",",
+            "prob_pct": 44.75
+          },
+          {
+            "token": ".",
+            "prob_pct": 43.25
+          },
+          {
+            "token": "Ċ",
+            "prob_pct": 6.05
+          }
+        ],
+        "tuned_top3": [
+          {
+            "token": " Paris",
+            "prob_pct": 20.72
+          },
+          {
+            "token": " Naples",
+            "prob_pct": 7.63
+          },
+          {
+            "token": " Rome",
+            "prob_pct": 7.18
+          }
+        ]
+      },
+      {
+        "layer": 24,
+        "raw_top3": [
+          {
+            "token": " the",
+            "prob_pct": 37.13
+          },
+          {
+            "token": "Ċ",
+            "prob_pct": 21.0
+          },
+          {
+            "token": " ",
+            "prob_pct": 11.83
+          }
+        ],
+        "tuned_top3": [
+          {
+            "token": " Paris",
+            "prob_pct": 16.54
+          },
+          {
+            "token": " London",
+            "prob_pct": 11.51
+          },
+          {
+            "token": " Rome",
+            "prob_pct": 6.31
+          }
+        ]
+      },
+      {
+        "layer": 27,
+        "raw_top3": [
+          {
+            "token": " the",
+            "prob_pct": 34.93
+          },
+          {
+            "token": " her",
+            "prob_pct": 12.97
+          },
+          {
+            "token": "Ċ",
+            "prob_pct": 6.64
+          }
+        ],
+        "tuned_top3": [
+          {
+            "token": " Paris",
+            "prob_pct": 29.59
+          },
+          {
+            "token": " London",
+            "prob_pct": 7.62
+          },
+          {
+            "token": " the",
+            "prob_pct": 5.37
+          }
+        ]
+      },
+      {
+        "layer": 28,
+        "raw_top3": [
+          {
+            "token": " the",
+            "prob_pct": 7.51
+          },
+          {
+            "token": " her",
+            "prob_pct": 4.45
+          },
+          {
+            "token": " Gen",
+            "prob_pct": 3.86
+          }
+        ],
+        "tuned_top3": [
+          {
+            "token": " Paris",
+            "prob_pct": 31.29
+          },
+          {
+            "token": " London",
+            "prob_pct": 8.28
+          },
+          {
+            "token": " Berlin",
+            "prob_pct": 4.97
+          }
+        ]
+      },
+      {
+        "layer": 29,
+        "final_top3": [
+          {
+            "token": " Paris",
+            "prob_pct": 24.63
+          },
+          {
+            "token": " London",
+            "prob_pct": 8.8
+          },
+          {
+            "token": " Madrid",
+            "prob_pct": 5.84
+          }
+        ]
+      }
+    ]
+  },
+  "runtime_seconds": 1339.37
+}

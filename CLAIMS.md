@@ -1,6 +1,6 @@
 # Claims ledger — Neuralese Baseline 2026
 
-> **Version:** `v5.0.0` · **Frozen:** 2026-12-15 · **Ledger updated:** 2026-12-16
+> **Version:** `v5.0.0` · **Frozen:** 2026-12-15 · **Ledger updated:** 2026-12-17
 > **External independent reproductions:** **0**
 > **One-command internal reproduction:** `make repro` (covers C01–C04)
 
@@ -40,6 +40,9 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C17** | 5-seed T02 1/2/3-hop scaling & strict Orthogonal Procrustes | Full 4,015-word Top-1: **98.75% (1-hop) → 98.40% (2-hop) → 97.70% (3-hop)**; strict SVD Orthogonal Procrustes reaches **97.50% / 97.75% / 97.50%** (eliminating C04's non-orthogonal Ridge hubness collapse) | `measured (internal)` | `bench/run_phase2_scaling_and_redteam.py` |
 | **C18** | Adaptive white-box red-team (SSPJ & L26 shadow) + NTP v0.1 conformance | Fixed-rank `SSPJ(r=512)` **fails (100% survival)** vs white-box `[480:512)` QIM; randomized-rank `SSPJ-v2` restores **~50.0%** in tested boundary bands; L26 last-token Ridge shadow probe: **0.0% Top-1 / 18.75% Top-5**; Rust↔Python NTP v0.1 **52 B bit-exact** | `measured (internal)` | `bench/run_phase2_scaling_and_redteam.py` + `bench/test_ntp_conformance.py` |
 | **C19** | 5-seed T05 superposition relay, 30L Logit Lens & NTP v0.2 (HMAC-SHA-256-128) | 1-pass continuous slot **KL 1.129 bits (95% CI 0.993–1.265)** beats greedy 1-word **B3-Top1 (1.418 bits)** & **B2 (1.200 bits)**, while 2-word `"<w1> or <w2>"` **B3-Top2 wins (0.609 bits, 37.5% Dual-Top-5)**; `neuralese_sdk.lens` recovers **60%/40%** mixture (`100%` energy); 76-byte `NTP v0.2` Rust↔Python **bit-exact + anti-replay** | `measured (internal)` | `bench/run_t05_superposition_and_lens.py` + `bench/test_ntp_conformance.py` |
+| **C20** | 5-seed T05b K=2 multi-slot relay & least-squares Tuned Lens | `K2_factorized` **KL 1.0835 bits (95% CI 0.985–1.182)**, Dual-Top-5 **32.5% (22.4–42.6%)**, Top-1 **18.75%**, **279.7 ms**; still loses to 1-pass `"<w1> or <w2>"` **B3-Top2 (0.6085 bits, 37.5%, 75.0%)**; tuned lens cuts L28 KL **2.32 → 0.18 bits** (L26 6.81 → 0.36, L0 16.82 → 5.15) | `measured (internal)` | `bench/run_t05b_multislot_and_tuned_lens.py` |
+| **C21** | T04b L26 causal-shadow scrubbing vs adaptive attackers | `proj_k8` cuts adaptive A2 L26 shadow Top-5 **13.75% → 10.0%** while keeping **67.5% Top-1** (unscrubbed 68.75%), but A1 stays **18.75%** (chance 0.477%); stronger scrubs reach **2.5–5%** leak only by destroying utility (**25–36% Top-1**) — linear scrubbing is **not** a privacy fix | `measured (internal)` | `bench/run_t04b_shadow_scrub.py` |
+| **C22** | NTP v0.3 (AEAD + HKDF) dual-implementation conformance | 76-byte wire `0x04`: **ChaCha20-Poly1305** encrypted payload + **HKDF-SHA-256** subkeys + per-seq nonce + anti-replay; Rust↔Python **bit-exact** vector, live replay rejected, **13 negative vectors** rejected per implementation; pre-shared key only, no DH | `measured (internal)` | `bench/test_ntp_conformance.py` |
 
 ---
 
@@ -211,6 +214,44 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Evidence.** `bench/run_t05_superposition_and_lens.py` & `bench/test_ntp_conformance.py` · artifacts `bench/t05_superposition_report.json` (`617f17de78e85284…`) and `bench/neuralese_lens_30layer_trace.json` (`16e1b62611ba1a1e…`) · schema-valid row `bench/results/nb2-internal-t05-superposition-5seed.json`.
 
+## C20 — 5-seed T05b multi-slot (K=2) superposition relay & least-squares Tuned Lens
+
+**Measured.**
+- **Multi-slot `T05b` (`superposition-16-heldout-v1`, SHA-256 `ed35dd5b…`, 5 seeds `4001..4005`, matched 1-pass receiver budget):**
+  - **`K2_factorized`** (sender factorizes the mixture into its top-2 non-negative OMP atoms, sends each atom's continuous vector through one shared relay into `[prefix, c1, " or", c2, bridge]`; 4,608 B/thought): **KL 1.0835 bits** (95% CI **[0.9853, 1.1816]**), Dual-Target Simultaneous Top-5 Recall **32.50%** (95% CI **[22.38%, 42.62%]**), Primary Top-1 **18.75%** (95% CI **[13.26%, 24.24%]**), mean pair probability mass **12.67%**, latency **279.70 ms/thought**.
+  - **`K2_free`** (two independently initialised relays both read the full mixture): KL **1.1311 bits**, Dual-Top-5 **15.0%**, Primary Top-1 **8.75%**, latency **326.20 ms/thought**.
+  - Against the C19 `K1_slot` 5-seed reference (KL **1.1292 bits**, Dual-Top-5 **17.5%**, Top-1 **28.75%**, **160.04 ms**), `K2_factorized` improves KL by **0.046 bits** and Dual-Top-5 by **+15.0 points**, but **loses 10.0 points Top-1** and costs **+119.7 ms/thought**.
+  - Baselines recomputed in the same run: **`B3-Top2-1Pass`** (`"<w1> or <w2>"` text prompt, 1 pass, **268.67 ms**) reaches **KL 0.6085 bits**, Dual-Top-5 **37.5%**, Primary Top-1 **75.0%**, pair mass **22.95%**; **`B0`** 2-pass text ensemble (`2×` receiver compute) reaches **KL 0.0000 bits**, **93.75% / 93.75%**, pair mass 33.54%.
+  - **Conclusion:** giving the continuous channel two Layer-0 slots narrows but does **not** close the gap; explicit 2-word text (`B3-Top2-1Pass`) still wins on KL, Primary Top-1, Dual-Top-5 and latency.
+- **Least-squares affine Tuned Lens (`neuralese_sdk`-style 30-layer `SmolLM2-135M`):** For every layer `l ∈ 0..28`, ridge-fit `h_29 ≈ A_l [h_l; 1]` on **400 training prompts / 3,638 token positions** (subjects disjoint from held-out words) and decode through the model's final RMSNorm + tied unembedding; evaluate on **28 prompts / 112 positions**, position 0 excluded. At **L28**: KL **2.3173 → 0.1764 bits**, Top-1 agreement **82.14% → 93.75%**. At **L26**: KL **6.8138 → 0.3625 bits** (agreement 75.89% → 76.79%; function/punctuation Top-1 88.39% → 59.82%). At **L0**: KL **16.8198 → 5.1464 bits** (agreement 0.89% → 37.5%), and L4–L12 remain **2.32–2.63 bits**. The tuned lens makes early layers far more readable than raw Logit Lens, but low-layer distributions are still not semantically faithful to the final layer.
+
+**Not measured / limits.** Internal single model, single receiver, 16 held-out mixtures, 5 seeds; the `" or"` connector is a text token shared by all K=2 rows. `K2_factorized` uses the sender's top-2 OMP atoms (the same sender atomization as `B3-Top2`). The tuned lens is the closed-form least-squares variant (Belrose et al., 2023 use KL-trained translators), covers 112 evaluation positions and does not model the 38.55 MB translator file (SHA-256 `69164e31…`, not committed). No external independent reproductions.
+
+**Evidence.** `bench/run_t05b_multislot_and_tuned_lens.py` · artifact `bench/t05b_multislot_tuned_lens_report.json` (`3162287fc613da61…`) · chart `assets/t05b_multislot_and_tuned_lens.png` · schema-valid row `bench/results/nb2-internal-t05b-multislot-k2-5seed.json`.
+
+## C21 — T04b L26 causal-shadow scrubbing vs adaptive attackers (honest negative trade-off)
+
+**Measured.** On the frozen `ucb-16-heldout-v1` split (`6c8b7aa9…`, 5 seeds `801..805`), after L26 prefix redaction of the 30-layer split inference (C18), a defender-side linear scrub (removing top-`k` principal subject-variation directions per template position, fit on 300 background subjects disjoint from evaluation) or Gaussian noise is tested against **adaptive** Ridge attackers re-trained on the scrubbed states:
+- **A1** (C18 protocol: Ridge on the 20 train items) reaches **18.75% Top-5** on 16 unseen subjects against a 1,049-word dictionary; it stays **18.75%** under every projection and noise setting except `noise_1.0` (15.0%).
+- **A2** (stronger: Ridge on 300 extra background subjects) drops from **13.75%** (95% CI **[7.26%, 20.24%]**, median rank 76.4) with no defense to **10.0%** (95% CI **[3.06%, 16.94%]**, median rank 100.6) at **`proj_k8`**, at the cost of utility Top-1 **68.75% → 67.5%** (98.2% retained) and Top-5 **81.25% → 76.25%** (unredacted reference Top-1 68.75% / Top-5 87.5%).
+- Aggressive settings reduce A2 Top-5 further — **8.75%** at `proj_k64` (utility Top-1 53.75%), **5.0%** at `proj_k128` (36.25%), **3.75%** at `proj_k32+noise_0.5` (42.5%), **2.5%** at `noise_1.0` (25.0%, A1 15.0%) — but all remain far above **0.477%** chance and destroy downstream utility.
+- **Conclusion:** defender-side linear scrubbing **trades a small amount of leak for a disproportionate loss of utility**; no tested setting removes the L26 shadow at usable utility. This is evidence *against* treating prefix zeroing + linear scrub as a privacy guarantee.
+
+**Not measured / limits.** Linear attackers only — a non-linear attacker could recover more; the defense is **not** differential privacy. Sixteen evaluation subjects, so one subject is 6.25 points; dictionary 1,049 words; single model, single layer (L26), single split; defender/attacker background sets are fixed at 300 subjects per seed. Self-reported internal run; external independent reproductions: **0**.
+
+**Evidence.** `bench/run_t04b_shadow_scrub.py` · artifact `bench/t04b_shadow_scrub_report.json` (`1417ace8e9a00b9f…`) · chart `assets/t04b_shadow_scrub_pareto.png` · schema-valid row `bench/results/nb2-internal-t04b-shadow-scrub-5seed.json`.
+
+## C22 — NTP frame v0.3 (`ChaCha20-Poly1305` AEAD + `HKDF-SHA-256`)
+
+**Measured.**
+- **`NTP Frame v0.3` (`NTP-v0.3.md`, 76 bytes, wire `0x04`):** same 44-byte header + 16-byte payload + 16-byte tag layout as v0.2, but the 16-byte MERA payload is **encrypted** with RFC 8439 `ChaCha20-Poly1305` (header authenticated as AAD; constant-time Poly1305 tag check before decryption) and subkeys (`aead_key`, `nonce_iv`, `commit_key`) are derived with RFC 5869 `HKDF-SHA-256` salted with `le16(kid) || le64(basis_id)`; per-frame nonce is `nonce_iv XOR (0^32 || le64(seq_nonce))`; 64-packet sliding replay window.
+- **Dual implementation conformance:** zero-dependency Rust (`ntp_v03.rs`) and pure-Python stdlib (`ntp03.py`) both pass RFC 5869 / RFC 8439 known-answer tests and reproduce the 76-byte seq-1 test vector (`4e545032041f0100…e313a0`) byte-for-byte; the ciphertext differs from the v0.2 cleartext payload; Rust↔Python live HTTP interop (`/v2/ntp03-pack`, `/v2/ntp03-verify-unpack`) passes, including stateful replay rejection.
+- **Negative vectors:** both implementations reject all **13** v0.3 vectors (duplicate replay of `seq_nonce=1`, 1-bit header tamper, 1-bit ciphertext tamper, 1-bit tag tamper, wrong `kid`, wrong `basis_id`, `seq_nonce=0`, reserved flag, missing `FLAG_MERA_16X`, reserved witness bit, signed `NaN` payload, signed `+Inf` payload, CHSH-policy witness violation). Combined v0.1/v0.2/v0.3 conformance runner rejects 25 audit events.
+
+**Not measured / limits.** Pre-shared key only (no Diffie–Hellman, no forward secrecy); `nonce_iv` is deterministic from `(IKM, kid, basis_id)`, so the sender must never reuse `seq_nonce` under the same key or confidentiality breaks; the 44-byte header metadata remains cleartext; replay protection is a receiver-side in-memory 64-packet window; the witness is self-asserted; payload is fixed at 4 floats; the default internal IKM is a public test key; both implementations are author-written (external third-party implementations: **0**), with no formal verification or side-channel audit.
+
+**Evidence.** [`NTP-v0.3.md`](NTP-v0.3.md) · `bench/test_ntp_conformance.py` · `neuralese-sdk` `crates/neuralese-sdk-core/src/ntp_v03.rs` + `python/neuralese_sdk/ntp03.py` · test vector above.
+
 ---
 
 ## Formal studios — layers VI–X
@@ -244,7 +285,7 @@ These five repos are **formal/mathematical studios on synthetic systems**. They 
 
 | Date | Claim | Reporter | Environment | Verdict | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | **0 external reproductions as of 2026-12-16** | — |
+| — | — | — | — | **0 external reproductions as of 2026-12-17** | — |
 
 To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/reproducibility_report.yml`). A clean “did not reproduce” is a valid and useful result. Reports are cited only with the reporter's consent and are labelled `external` once the evidence is public.
 
@@ -263,6 +304,8 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | 2026-12-16 | Initial ledger for Baseline 2026 `v5.0.0`. C01–C15 recorded; external reproductions 0; formal studios VI–X separated from empirical claims. |
 | 2026-12-16 | Cross-platform harness: gradient diagnostics marked **INFO**; adapter trained mean-target tolerance widened to **±1.0 point** after the x86_64 CI run (43.71 vs 44.51). No headline conclusion changed. |
 | 2026-12-16 | Added **C16–C18**: 5-seed 95% CIs, real **B3 Text-CoT** baseline (showing where text wins at `r=384`), strict **SVD Orthogonal Procrustes** correction to C04's Ridge baseline, adaptive white-box red-team breaking fixed-rank `SSPJ(r=512)` + `SSPJ-v2` curve + `L26` 18.75% Top-5 shadow leak disclosure, and Rust↔Python NTP v0.1 conformance. |
+| 2026-12-16 | Added **C19**: 5-seed T05 superposition relay, 30-layer Logit Lens and NTP v0.2 (`HMAC-SHA-256-128`) conformance. |
+| 2026-12-17 | Added **C20–C22**: T05b K=2 multi-slot relay + least-squares Tuned Lens, T04b L26 causal-shadow scrubbing vs adaptive attackers (honest negative trade-off), and NTP v0.3 (`ChaCha20-Poly1305` AEAD + `HKDF-SHA-256`) spec + dual-implementation conformance. |
 
 ---
 

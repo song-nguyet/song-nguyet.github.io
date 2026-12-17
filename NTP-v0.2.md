@@ -2,6 +2,7 @@
 
 > **Status:** draft `v0.2` for public comment · **Wire identifier:** `NTP2` · **Wire version:** `0x03` · **Published:** 2026-12-16
 > **Supersedes open issues #1, #2, #4, #5, #6 of:** [`NTP.md` (frame v0.1, wire `0x02`)](NTP.md) — v0.1 remains supported for backward compatibility
+> **Follow-up:** [`NTP-v0.3.md` (frame v0.3, wire `0x04`)](NTP-v0.3.md) keeps the same 76-byte layout and adds `ChaCha20-Poly1305` AEAD payload confidentiality + `HKDF-SHA-256` key separation — v0.2 remains supported for backward compatibility
 > **Implementations:** Rust (`neuralese-sdk`, `crates/neuralese-sdk-core/src/ntp_v02.rs`, zero external crates) + pure-Python stdlib (`neuralese-sdk`, `python/neuralese_sdk/ntp02.py`, `hashlib`/`hmac`)
 > **Comment thread:** [Issue #1 on `song-nguyet.github.io`](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)
 
@@ -61,9 +62,11 @@ Total size: **44-byte header + 16-byte payload + 16-byte `HMAC-SHA-256-128` tag 
 4e545032031f0100400004000100000000000000b60c95c8695b2746d20009fbaebfe70eff033e37d90200008135983fd95dbbbe193cfe3bccccf93a28f7ab91ce3ef6b910c089c7558de2ac
 ```
 
-## 5. Remaining limits (open for v0.3)
+## 5. Remaining limits (v0.3 follow-up)
 
-1. **No confidentiality (cleartext payload):** `HMAC-SHA-256-128` authenticates integrity and origin, **not** secrecy. Any passive observer on the LAN can read the 4 MERA floats. Use TLS/WireGuard or upgrade v0.3 to an AEAD (`ChaCha20-Poly1305` / `AES-256-GCM`).
+> **Resolved in [`NTP-v0.3.md`](NTP-v0.3.md) (wire `0x04`, 76 B):** item 1 is addressed with RFC 8439 `ChaCha20-Poly1305` AEAD payload encryption and RFC 5869 `HKDF-SHA-256` key separation. Items 2–4 remain open.
+
+1. **No confidentiality (cleartext payload):** `HMAC-SHA-256-128` authenticates integrity and origin, **not** secrecy. Any passive observer on the LAN can read the 4 MERA floats. Use TLS/WireGuard or upgrade to v0.3's `ChaCha20-Poly1305` AEAD.
 2. **Pre-shared key only:** `kid` selects an out-of-band key; no Diffie–Hellman session handshake is defined yet.
 3. **Self-asserted witness & fixed 4-float payload:** unchanged from v0.1.
 4. **No external third-party implementation yet:** both Rust and Python implementations are author-written.

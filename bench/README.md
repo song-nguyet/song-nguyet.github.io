@@ -1,6 +1,6 @@
 # NeuraleseBench v2 — design draft
 
-> **Status:** design draft `v0.1`, 2026-12-16. **Not a live leaderboard.** No external submissions yet.
+> **Status:** design draft `v0.1`, 2026-12-17. **Not a live leaderboard.** No external submissions yet.
 > **Replaces:** the single opaque composite score in Bench v1. The headline is a set of separate, checkable metrics.
 > **Related:** [CLAIMS.md](../CLAIMS.md) · [REPRO.md](../REPRO.md) · [MEASURED.md](../MEASURED.md) · [ROADMAP.md](../ROADMAP.md)
 
@@ -17,8 +17,8 @@ The rule is simple: **a result is a JSON object with a task, a split hash, a see
 | **T01** | Concept relay | Map a held-out one-token concept from a source model (Qwen2.5-0.5B) into a target model (SmolLM2-135M) | Top-1 / Top-5, mean target probability | C01: 33.33 / 75.0 / 16.73 on 12 held-out tasks |
 | **T02** | Multi-hop bridge | Retrieve a word through 1 or 2 cross-family embedding hops | Top-1 / Top-10, cosine | C04: 100 / 99.75 Top-1 on 400 held-out words |
 | **T03** | Latent reasoning | Answer a short deductive prompt through latent steps instead of decoded text | Mean target probability, Top-1, latency | C03: 75.0 Top-1 / 44.51 mean prob; C05: 60.6 mean prob |
-| **T04** | Stealth & firewall | Carry a covert bit payload, then survive SSPJ / SSPJ-v2 | Covert bit accuracy before/after, utility retained | C02, C06, C07, C18: fixed SSPJ broken (100%) by white-box; SSPJ-v2 restores ~50% |
-| **T05** | Superposition relay | Pass a 2-concept epistemic mixture `(c1, c2, alpha)` in 1 receiver pass | `KL(p* \|\| p_hat)` (bits), Dual-Target Top-5 Recall | C19: continuous slot KL 1.13b beats 1-word B3-Top1 (1.42b); 2-word B3-Top2 wins (0.61b) |
+| **T04** | Stealth & firewall | Carry a covert bit payload, then survive SSPJ / SSPJ-v2; T04b adds L26 split-inference shadow scrubbing | Covert bit accuracy before/after, utility retained, adaptive subject Top-5 leak | C02, C06, C07, C18: fixed SSPJ broken (100%) by white-box; SSPJ-v2 restores ~50%. C21: L26 adaptive A2 shadow Top-5 **13.75% → 10.0%** at `proj_k8` for **67.5%** utility Top-1; stronger scrubs reach 2.5–5% only by dropping utility to 25–36%; A1 stays **18.75%** (chance 0.477%) |
+| **T05** | Superposition relay | Pass a 2-concept epistemic mixture `(c1, c2, alpha)` in 1 receiver pass; T05b adds a K=2 multi-slot variant | `KL(p* \|\| p_hat)` (bits), Dual-Target Top-5 Recall | C19: continuous slot KL 1.13b beats 1-word B3-Top1 (1.42b); 2-word B3-Top2 wins (0.61b). C20: K2-factorized **KL 1.08b / Dual-Top-5 32.5% / Top-1 18.75%** still loses to B3-Top2 (**0.61b / 37.5% / 75.0%**) |
 
 Task cards live in [`tasks/`](tasks/). Each card fixes the input, output, split, metric, budget and non-goals. A submission that changes a card is a new task, not a better score.
 
@@ -80,11 +80,14 @@ Self-reported rows are shown with a label. A row becomes `external` only when th
 - No comparing numbers from different split hashes or different budgets.
 - No headline number without a claims-ledger row in the hub.
 
-## Current status (2026-12-16)
+## Current status (2026-12-17)
 
-- Task cards: 4 (`T01`–`T04`).
-- Result schema: `neuralese-bench-result/2.0` (`validate_result.py` passes on all 4 internal JSON rows).
-- Frozen splits: **4 of 4** (`relay-12-heldout-v1`, `adapter-12-heldout-v1`, `ucb-16-heldout-v1`, `multihop-400-heldout-v1`).
+- Task cards: 5 (`T01`–`T05`). T04b and T05b are variant rows of T04/T05 and carry their exact protocol in the result `submission.notes`.
+- Result schema: `neuralese-bench-result/2.0` (`validate_result.py` passes on all **7** internal JSON rows).
+- Frozen splits: **5 of 5** (`relay-12-heldout-v1`, `adapter-12-heldout-v1`, `ucb-16-heldout-v1`, `multihop-400-heldout-v1`, `superposition-16-heldout-v1`).
 - Multi-seed + 95% CI harness & baselines (`B0`, `B1`, `B2`, `B3` real Text-CoT + adaptive white-box red-team): [`run_phase2_scaling_and_redteam.py`](run_phase2_scaling_and_redteam.py) → [`phase2_scaling_and_redteam_report.json`](phase2_scaling_and_redteam_report.json) (claims **C16–C18**).
-- Dual-implementation NTP v0.1 conformance suite: [`test_ntp_conformance.py`](test_ntp_conformance.py) (Rust HTTP proxy ↔ pure-Python stdlib `neuralese_sdk.ntp2`).
+- Superposition relay + 30-layer Logit Lens: [`run_t05_superposition_and_lens.py`](run_t05_superposition_and_lens.py) → [`t05_superposition_report.json`](t05_superposition_report.json) (claim **C19**).
+- K=2 multi-slot relay + least-squares Tuned Lens: [`run_t05b_multislot_and_tuned_lens.py`](run_t05b_multislot_and_tuned_lens.py) → [`t05b_multislot_tuned_lens_report.json`](t05b_multislot_tuned_lens_report.json) · chart [`assets/t05b_multislot_and_tuned_lens.png`](../assets/t05b_multislot_and_tuned_lens.png) (claim **C20**).
+- L26 causal-shadow scrubbing vs adaptive attackers: [`run_t04b_shadow_scrub.py`](run_t04b_shadow_scrub.py) → [`t04b_shadow_scrub_report.json`](t04b_shadow_scrub_report.json) · chart [`assets/t04b_shadow_scrub_pareto.png`](../assets/t04b_shadow_scrub_pareto.png) (claim **C21**).
+- Dual-implementation NTP conformance suite: [`test_ntp_conformance.py`](test_ntp_conformance.py) covers v0.1 (`52B`), v0.2 (`76B` HMAC-SHA-256-128) and v0.3 (`76B` ChaCha20-Poly1305 AEAD + HKDF-SHA-256); specs [`NTP.md`](../NTP.md), [`NTP-v0.2.md`](../NTP-v0.2.md), [`NTP-v0.3.md`](../NTP-v0.3.md) (claim **C22**).
 - External submissions: **0** (all rows in `results/` are marked `self_reported: true`).
