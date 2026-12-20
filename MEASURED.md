@@ -1,8 +1,8 @@
 # What is actually measured in v5.0
 
-> **Baseline 2026 (`v5.0.0`) · published 2026-12-16, revised 2026-12-17 · [Tiếng Việt](MEASURED.vi.md)**
+> **Baseline 2026 (`v5.0.0`) · published 2026-12-16, revised 2026-12-20 · [Tiếng Việt](MEASURED.vi.md)**
 > One chart, one table, one paragraph on what is not yet known. Every number below belongs to a row in [CLAIMS.md](CLAIMS.md), where you can find its script, seed, artifact SHA-256 and stated limits. To rerun C01–C04 yourself, use [REPRO.md](REPRO.md) (`make repro`).
-> **Scope:** this note freezes the Baseline 2026 evidence (C01–C15, v5.0.0). Later Phase 1–2 additions (C16–C19: 5-seed intervals, real B3 Text-CoT, adaptive white-box red-team, T05 superposition, NTP frame v0.2) live in [CLAIMS.md](CLAIMS.md) and are not part of the frozen baseline.
+> **Scope:** this note freezes the Baseline 2026 evidence (C01–C15, v5.0.0). Later Phase 1–2 additions (C16–C23: 5-seed intervals, real B3 Text-CoT, adaptive white-box red-team, T05/T05b multi-slot & tuned lens, T04b L26 shadow scrubbing, NTP frames v0.2–v0.3 and T06 8-model / 5-family bridge matrix) live in [CLAIMS.md](CLAIMS.md) and are not part of the frozen baseline.
 
 ![What is actually measured in v5.0: Top-1 accuracy on held-out tasks](assets/measured-v5.svg)
 
@@ -37,7 +37,7 @@ Four headline results rerun from one command on a CPU. They are real measurement
 
 ## What is not yet known
 
-Twelve to sixteen tasks per claim, one token per task in the relay and adapter, one training run per claim, and three small models (124M–0.5B parameters). **Nobody outside the project has reproduced any number**, so every row is `measured (internal)`, `demo` or `formal model`, and the external ledger is empty. At the freeze there was no scaling study, no confidence interval across seeds, and no adaptive red-team of the SSPJ/STMS defence. C16–C19, added after the freeze, now report 5-seed intervals, 1–3-hop lexical retrieval and one adaptive white-box probe, while the external ledger stays empty. The physics-inspired studios (layers VI–X) are formal models on synthetic systems — they are not evidence that a real LLM has the corresponding property, and no physics analogy is used as empirical proof. The 1.13× speedup in C05 is one machine and one vocabulary. The 100% bridge result is 400-word embedding retrieval, not free-form reasoning. Cross-platform runs also show that finite-difference gradient diagnostics and the adapter's mean target probability drift with BLAS and CPU: `make repro` gates **41** structural and headline checks and reports **2** gradient diagnostics as INFO. A clean “did not reproduce” is a useful result; the ledger is designed to record it.
+Twelve to sixteen tasks per claim, one token per task in the relay and adapter, one training run per claim, and three small models (124M–0.5B parameters). **Nobody outside the project has reproduced any number**, so every row is `measured (internal)`, `demo` or `formal model`, and the external ledger is empty. At the freeze there was no scaling study, no confidence interval across seeds, and no adaptive red-team of the SSPJ/STMS defence. C16–C23, added after the freeze, now report 5-seed intervals, 1–3-hop lexical retrieval, one adaptive white-box probe, multi-slot/tuned-lens and shadow-scrubbing tests, NTP v0.2–v0.3 conformance and an 8-model / 5-family embedding bridge matrix, while the external ledger stays empty. The physics-inspired studios (layers VI–X) are formal models on synthetic systems — they are not evidence that a real LLM has the corresponding property, and no physics analogy is used as empirical proof. The 1.13× speedup in C05 is one machine and one vocabulary. The 100% bridge result is 400-word embedding retrieval, not free-form reasoning. Cross-platform runs also show that finite-difference gradient diagnostics and the adapter's mean target probability drift with BLAS and CPU: `make repro` gates **41** structural and headline checks and reports **2** gradient diagnostics as INFO. A clean “did not reproduce” is a useful result; the ledger is designed to record it.
 
 ## How to check a claim
 
@@ -48,4 +48,4 @@ Twelve to sixteen tasks per claim, one token per task in the relay and adapter, 
 
 ---
 
-*Code is MIT-licensed; this note, the chart and the table are CC BY 4.0. External independent reproductions: **0** as of 2026-12-17.*
+*Code is MIT-licensed; this note, the chart and the table are CC BY 4.0. External independent reproductions: **0** as of 2026-12-20.*

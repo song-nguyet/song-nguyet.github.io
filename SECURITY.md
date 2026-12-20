@@ -7,7 +7,8 @@
 | `song-nguyet.github.io` `main` | Supported | Hub site, reproduction harness, docs |
 | Neuralese Baseline `v5.0.0` (all 13 ecosystem repos) | Supported for fixes | 90-day freeze from 2026-12-15; patch releases only |
 | Older tags and pre-`v5.0.0` releases | Unsupported | May contain known issues; upgrade before reporting |
-| `neuralese-pocket-lab` `v3.0.0` APK | Supported | Offline Android build; report the exact APK SHA-256 |
+| `neuralese-pocket-lab` `v4.0.0` APK | Supported | Offline Android build; current CI rebuild hash in [CLAIMS.md](CLAIMS.md) C13; report the exact APK SHA-256 |
+| `neuralese-pocket-lab` `v3.0.0` and earlier APKs | Unsupported | May contain known issues; upgrade before reporting |
 
 ## Reporting a vulnerability
 

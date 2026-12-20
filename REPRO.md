@@ -2,7 +2,7 @@
 
 This page explains the **one-command internal reproduction** for the three headline JKO v5.0.0 results. It is deliberately narrow: it proves that the released CPU scripts still produce the released metrics from pinned inputs on a clean machine. It does **not** turn a claim into an independent reproduction.
 
-> **External independent reproductions: 0** (as of 2026-12-17). See [CLAIMS.md](CLAIMS.md) and the public call in [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2).
+> **External independent reproductions: 0** (as of 2026-12-20). See [CLAIMS.md](CLAIMS.md) and the public call in [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2).
 
 ## Quick start
 

@@ -1,6 +1,6 @@
 # Claims ledger — Neuralese Baseline 2026
 
-> **Version:** `v5.0.0` · **Frozen:** 2026-12-15 · **Ledger updated:** 2026-12-17
+> **Version:** `v5.0.0` · **Frozen:** 2026-12-15 · **Ledger updated:** 2026-12-20
 > **External independent reproductions:** **0**
 > **One-command internal reproduction:** `make repro` (covers C01–C04)
 
@@ -311,7 +311,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 | Date | Claim | Reporter | Environment | Verdict | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | **0 external reproductions as of 2026-12-17** | — |
+| — | — | — | — | **0 external reproductions as of 2026-12-20** | — |
 
 To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/reproducibility_report.yml`). A clean “did not reproduce” is a valid and useful result. Reports are cited only with the reporter's consent and are labelled `external` once the evidence is public.
 
@@ -334,6 +334,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | 2026-12-17 | Added **C20–C22**: T05b K=2 multi-slot relay + least-squares Tuned Lens, T04b L26 causal-shadow scrubbing vs adaptive attackers (honest negative trade-off), and NTP v0.3 (`ChaCha20-Poly1305` AEAD + `HKDF-SHA-256`) spec + dual-implementation conformance. |
 | 2026-12-17 | Opened the public call for independent reproductions ([Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2)) and a third-party NTP v0.3 decoder request ([Issue #1 comment](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)). External reproductions remain **0**; no ledger value changed. |
 | 2026-12-17 | Added **C23**: T06 cross-family bridge matrix (8 models / 5 families, 56 directed pairs × 5 seeds) — held-out 400-word Top-1 98.91% / Top-5 99.86%; full 3,798-word bank Top-1 82.56% / Top-5 98.78%; B1 raw 0.30% / 0.04%; embedding geometry only, no forward passes. External reproductions remain **0**. |
+| 2026-12-20 | Updated **C13** after the CI rebuild of the Pocket Lab v4.0.0 APK (`637,776` bytes, SHA-256 `e095aad4734accacbed80c1ecede66a6efed76ac4520aa3112d194f9c68eec01`, 19 files) adding the offline `NTP` v0.1–v0.3 frame inspector; the 2026-12-16 build (`630,331` bytes, SHA-256 `a8c1e602bb1d5dfea3cfeec9ba7f6e617be6e9189f41caa71d5439929b79b708`) was replaced in place at the same release asset. Released `neuralese-sdk` v4.1.0 (wheel/sdist/PDF assets; PyPI publication still pending). External independent reproductions remain **0**; no measured value changed. |
 
 ---
 

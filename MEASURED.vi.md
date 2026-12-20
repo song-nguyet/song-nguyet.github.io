@@ -1,8 +1,8 @@
 # Điều thực sự được đo trong v5.0
 
-> **Baseline 2026 (`v5.0.0`) · công bố 2026-12-16, sửa 2026-12-17 · [English](MEASURED.md)**
+> **Baseline 2026 (`v5.0.0`) · công bố 2026-12-16, sửa 2026-12-20 · [English](MEASURED.md)**
 > Một biểu đồ, một bảng, một đoạn về những gì chưa biết. Mọi con số dưới đây thuộc một dòng trong [CLAIMS.md](CLAIMS.md), nơi có script, seed, SHA-256 của artifact và giới hạn đã ghi. Muốn tự chạy lại C01–C04, xem [REPRO.md](REPRO.md) (`make repro`).
-> **Phạm vi:** ghi chú này đóng băng bằng chứng Baseline 2026 (C01–C15, v5.0.0). Các bổ sung Phase 1–2 sau đó (C16–C19: khoảng tin cậy 5 seed, B3 Text-CoT thật, red-team thích ứng, T05 superposition, NTP frame v0.2) nằm trong [CLAIMS.md](CLAIMS.md) và không thuộc baseline đã đóng băng.
+> **Phạm vi:** ghi chú này đóng băng bằng chứng Baseline 2026 (C01–C15, v5.0.0). Các bổ sung Phase 1–2 sau đó (C16–C23: khoảng tin cậy 5 seed, B3 Text-CoT thật, red-team thích ứng hộp trắng, T05/T05b multi-slot & tuned lens, T04b shadow scrubbing L26, NTP frame v0.2–v0.3 và ma trận bridge T06 8 mô hình / 5 họ) nằm trong [CLAIMS.md](CLAIMS.md) và không thuộc baseline đã đóng băng.
 
 ![Điều thực sự được đo trong v5.0: độ chính xác Top-1 trên tập held-out](assets/measured-v5.vi.svg)
 
@@ -37,7 +37,7 @@ Bốn kết quả đầu chạy lại được bằng một lệnh trên CPU. Đ
 
 ## Những gì chưa biết
 
-Mỗi tuyên bố chỉ có mười hai đến mười sáu tác vụ, một token mỗi tác vụ ở relay và adapter, một lần huấn luyện, và ba mô hình nhỏ (124M–0.5B tham số). **Chưa có ai bên ngoài dự án tái lập bất kỳ con số nào**, nên mọi dòng là `measured (internal)`, `demo` hoặc `formal model`, và sổ tái lập bên ngoài đang trống. Ở thời điểm đóng băng chưa có nghiên cứu scaling, chưa có khoảng tin cậy qua nhiều seed, và chưa có red-team thích ứng cho phòng thủ SSPJ/STMS. C16–C19, bổ sung sau đóng băng, nay có khoảng tin cậy 5 seed, truy hồi từ vựng 1–3 hop và một probe red-team hộp trắng thích ứng, nhưng sổ bên ngoài vẫn trống. Các studio lấy cảm hứng vật lý (tầng VI–X) là mô hình hình thức trên hệ tổng hợp — không phải bằng chứng rằng LLM thật có tính chất tương ứng, và không có phép loại suy vật lý nào được dùng làm bằng chứng thực nghiệm. Mức tăng tốc 1.13× ở C05 chỉ là một máy, một từ vựng. Kết quả bridge 100% là truy hồi embedding trên 400 từ, không phải suy luận tự do. Chạy trên nhiều nền tảng cũng cho thấy chẩn đoán gradient sai phân hữu hạn và xác suất đích trung bình của adapter trôi theo BLAS và CPU: `make repro` gate **41** check cấu trúc và headline, còn **2** chẩn đoán gradient chỉ báo INFO. Một báo cáo “không tái lập được” là kết quả hữu ích; sổ được thiết kế để ghi lại điều đó.
+Mỗi tuyên bố chỉ có mười hai đến mười sáu tác vụ, một token mỗi tác vụ ở relay và adapter, một lần huấn luyện, và ba mô hình nhỏ (124M–0.5B tham số). **Chưa có ai bên ngoài dự án tái lập bất kỳ con số nào**, nên mọi dòng là `measured (internal)`, `demo` hoặc `formal model`, và sổ tái lập bên ngoài đang trống. Ở thời điểm đóng băng chưa có nghiên cứu scaling, chưa có khoảng tin cậy qua nhiều seed, và chưa có red-team thích ứng cho phòng thủ SSPJ/STMS. C16–C23, bổ sung sau đóng băng, nay có khoảng tin cậy 5 seed, truy hồi từ vựng 1–3 hop, một probe red-team hộp trắng thích ứng, kiểm thử multi-slot/tuned-lens và shadow scrubbing, conformance NTP v0.2–v0.3 và ma trận bridge embedding 8 mô hình / 5 họ, nhưng sổ bên ngoài vẫn trống. Các studio lấy cảm hứng vật lý (tầng VI–X) là mô hình hình thức trên hệ tổng hợp — không phải bằng chứng rằng LLM thật có tính chất tương ứng, và không có phép loại suy vật lý nào được dùng làm bằng chứng thực nghiệm. Mức tăng tốc 1.13× ở C05 chỉ là một máy, một từ vựng. Kết quả bridge 100% là truy hồi embedding trên 400 từ, không phải suy luận tự do. Chạy trên nhiều nền tảng cũng cho thấy chẩn đoán gradient sai phân hữu hạn và xác suất đích trung bình của adapter trôi theo BLAS và CPU: `make repro` gate **41** check cấu trúc và headline, còn **2** chẩn đoán gradient chỉ báo INFO. Một báo cáo “không tái lập được” là kết quả hữu ích; sổ được thiết kế để ghi lại điều đó.
 
 ## Cách kiểm chứng một tuyên bố
 
@@ -48,4 +48,4 @@ Mỗi tuyên bố chỉ có mười hai đến mười sáu tác vụ, một tok
 
 ---
 
-*Code dùng giấy phép MIT; ghi chú này, biểu đồ và bảng dùng CC BY 4.0. Tái lập độc lập bên ngoài: **0** tính đến 2026-12-17.*
+*Code dùng giấy phép MIT; ghi chú này, biểu đồ và bảng dùng CC BY 4.0. Tái lập độc lập bên ngoài: **0** tính đến 2026-12-20.*

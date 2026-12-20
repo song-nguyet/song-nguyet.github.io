@@ -182,6 +182,18 @@ Done in-repo: items 1–3, 6–12 (release note EN/VI + SVGs; ledger C01–C23; 
 
 Pending owner action: item 4 — Zenodo archive/DOI (GitHub login required); item 5 — profile bio (`user` token scope), repo pins (GitHub UI), and deletion of 35 zero-ahead forks (explicit approval + `delete_repo` scope); PyPI publication (maintainer token); the second physical phone run. External independent reproductions remain **0**. T06 brings 8 open-weight models / 5 families into Bench v2 as an internal embedding-geometry matrix, but the Phase 1 exit criterion (live benchmark with ≥5 baselines and external submissions) is **not yet met**.
 
+### Phase 0 status update — 2026-12-20
+
+Completed since the 2026-12-17 note:
+
+- `neuralese-sdk` **v4.1.0** released 2026-12-20: Rust + pure-Python `NTP` v0.1–v0.3, WebGPU WGSL shader, SSPJ firewall proxy v1, wheel/sdist and architecture PDF attached to the GitHub release; CI, Release and Pages green. Wheel built and imported in a clean venv; **PyPI publication is still pending** a maintainer token.
+- `neuralese-pocket-lab` **v4.0.0** now bundles the offline pure-JS `NTP` v0.1–v0.3 frame inspector (9 crypto vectors). The current release asset is the **2026-12-20 CI rebuild** (`637,776` bytes, SHA-256 `e095aad4734accacbed80c1ecede66a6efed76ac4520aa3112d194f9c68eec01`, 19 files): CI-built and archive-inspected, **not reinstalled on a physical device** (the 2026-12-16 build was the device-run one). Push-triggered CI no longer uploads or overwrites the release asset; attachment happens only on `release` or manual dispatch. Metadata (`CITATION.cff`, `.zenodo.json`, `codemeta.json`) is synced to `v4.0.0`.
+- Hub and profile READMEs, `CLAIMS.md` (C13 + changelog), `MEASURED*.md` and `SECURITY.md` are synced to the current releases. All 13 ecosystem repos now carry `.zenodo.json` and `codemeta.json`.
+- Separate, non-Decalogy workbench `voynich-lab` **v0.2.0**: MIT code + CC BY 4.0 original content, `CITATION.cff`, offline CI (127 tests; frozen `HYPOTHESES.md` SHA-256 verified before the real-data run). Phase 2 results are pre-registered statistical decisions — **not a decipherment**; raw data/transcriptions remain gitignored.
+- Satellite `jepa-neuralese` remains **outside** the frozen 13-repo Baseline: a formal model on synthetic systems, not empirical neuralese evidence (see hub README for its current release).
+
+Still pending owner action before Phase 0 can close: **Zenodo archive/DOI** (GitHub login) — **0 DOIs**; **PyPI** token; profile bio (`user` scope), repository pins (GitHub UI), and cleanup of **40 forks** (`delete_repo` scope after explicit approval); second physical phone run. External independent reproductions: **0**; external expert review: **0**. The Phase 0 exit criterion “all repos archived with DOIs” is **not met** as of 2026-12-20; the phase ends 2026-12-31.
+
 ---
 
 *Review cadence: progress note at the start of each month; this document is revised only at phase boundaries or when a gate is passed. Feedback: open an issue or discussion on [song-nguyet.github.io](https://github.com/song-nguyet/song-nguyet.github.io).*
