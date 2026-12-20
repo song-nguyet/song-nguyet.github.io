@@ -186,6 +186,7 @@ Pending owner action: item 4 — Zenodo archive/DOI (GitHub login required); ite
 
 Completed since the 2026-12-17 note:
 
+- Hub repository tagged and released **`v5.0.0`** on 2026-12-20 as the Baseline 2026 evidence snapshot (ready for Zenodo archiving once the maintainer logs in).
 - `neuralese-sdk` **v4.1.0** released 2026-12-20: Rust + pure-Python `NTP` v0.1–v0.3, WebGPU WGSL shader, SSPJ firewall proxy v1, wheel/sdist and architecture PDF attached to the GitHub release; CI, Release and Pages green. Wheel built and imported in a clean venv; **PyPI publication is still pending** a maintainer token.
 - `neuralese-pocket-lab` **v4.0.0** now bundles the offline pure-JS `NTP` v0.1–v0.3 frame inspector (9 crypto vectors). The current release asset is the **2026-12-20 CI rebuild** (`637,776` bytes, SHA-256 `e095aad4734accacbed80c1ecede66a6efed76ac4520aa3112d194f9c68eec01`, 19 files): CI-built and archive-inspected, **not reinstalled on a physical device** (the 2026-12-16 build was the device-run one). Push-triggered CI no longer uploads or overwrites the release asset; attachment happens only on `release` or manual dispatch. Metadata (`CITATION.cff`, `.zenodo.json`, `codemeta.json`) is synced to `v4.0.0`.
 - Hub and profile READMEs, `CLAIMS.md` (C13 + changelog), `MEASURED*.md` and `SECURITY.md` are synced to the current releases. All 13 ecosystem repos now carry `.zenodo.json` and `codemeta.json`.
