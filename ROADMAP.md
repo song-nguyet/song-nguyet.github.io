@@ -24,7 +24,7 @@
   - 30-layer `SmolLM2-135M` Latent-CoT adapter (`2.0 MB`, `516,099` params): `75%` Top-1 / `91.67%` Top-5;
   - 3-LLM bridge `cross_family_3llm_bridge_v3.safetensors` (`16.6 MB`, `4.35M` params): `99.75%` Top-1 / `100.00%` Top-10.
 - Cross-family `neuralese-stego-sspj` v2.0.0: `4,149` shared BPE words, `384` unseen, bridge cosine `0.7254`, Top-10 `73.18%`, `100%` covert bits at `100%` Qwen Top-1 stealth; SSPJ collapses decoding to `50.65%`.
-- Rust CLI (`neuralese-cli`), local HTTP firewall proxy, MCP server, Python bridge, signed offline Android APK v3.0.0, all CI green.
+- Rust CLI (`neuralese-cli`), local HTTP firewall proxy, MCP server, Python bridge, signed offline Android APK v3.0.0 (v4.0.0 since 2026-12-20), all CI green.
 
 **Missing (the honest gaps, as of this date):**
 
@@ -33,7 +33,7 @@
 - **No one-line install.** No PyPI package (`neuralese` on PyPI is an unrelated project; the available name is `neuralese-sdk`), no crates.io distribution, no Docker image.
 - **Benchmark v1 is self-curated.** ~12 internal rows, tiny model set (SmolLM2-135M, GPT-2, Qwen2.5-0.5B), one opaque composite score, no external submissions, no confidence intervals or pre-registration.
 - **Headline scope is narrow.** Small models and small word-set tasks; scaling, multi-hop compounding and failure modes are unknown. Claims live across READMEs and monographs without a single ledger separating *measured*, *demo* and *conjecture* — especially for the physics-inspired layers (VI–X).
-- **Hygiene debt:** hub repo has no `LICENSE`; 8 of 12 repos lack `.zenodo.json` / `codemeta.json`; no community files; profile bio/pins still pending; 34 zero-ahead forks clutter the account.
+- **Hygiene debt (as of 15 Dec 2026; mostly resolved by 2026-12-20 — see the status update below):** hub repo has no `LICENSE`; 8 of 12 repos lack `.zenodo.json` / `codemeta.json`; no community files; profile bio/pins still pending; 34 zero-ahead forks clutter the account.
 - **Security claims are not independently red-teamed** and the technology is dual-use.
 
 ---
@@ -193,7 +193,7 @@ Completed since the 2026-12-17 note:
 - Separate, non-Decalogy workbench `voynich-lab` **v0.2.0**: MIT code + CC BY 4.0 original content, `CITATION.cff`, offline CI (127 tests; frozen `HYPOTHESES.md` SHA-256 verified before the real-data run). Phase 2 results are pre-registered statistical decisions — **not a decipherment**; raw data/transcriptions remain gitignored.
 - Satellite `jepa-neuralese` remains **outside** the frozen 13-repo Baseline: a formal model on synthetic systems, not empirical neuralese evidence (see hub README for its current release).
 
-Still pending owner action before Phase 0 can close: **Zenodo archive/DOI** (GitHub login) — **0 DOIs**; **PyPI** token; profile bio (`user` scope), repository pins (GitHub UI), and cleanup of **40 forks** (`delete_repo` scope after explicit approval); second physical phone run. External independent reproductions: **0**; external expert review: **0**. The Phase 0 exit criterion “all repos archived with DOIs” is **not met** as of 2026-12-20; the phase ends 2026-12-31.
+Still pending owner action before Phase 0 can close: **Zenodo archive/DOI** (GitHub login) — **0 DOIs**; **PyPI** token; profile bio (`user` scope), repository pins (GitHub UI), and cleanup of **38 zero-ahead forks** (of 40 total; `emrg` and `google-ultra` contain commits, so keep or review them) (`delete_repo` scope after explicit approval); second physical phone run. External independent reproductions: **0**; external expert review: **0**. The Phase 0 exit criterion “all repos archived with DOIs” is **not met** as of 2026-12-20; the phase ends 2026-12-31.
 
 ---
 
