@@ -38,7 +38,7 @@ All 13 repositories already carry `.zenodo.json` and a published GitHub release:
 | `ads-cft-neuralese` | `v1.0.0` | `1.0.0` |
 | `category-topos-neuralese` | `v1.0.0` | `1.0.0` |
 
-Optional, outside the frozen 13: `jepa-neuralese` `v1.4.0` (metadata `1.4.0`; formal model, not empirical neuralese evidence) and `voynich-lab` `v0.2.0` (separate workbench; MIT code + CC BY 4.0 content; no `.zenodo.json` yet).
+Optional, outside the frozen 13: `jepa-neuralese` (satellite; latest release `v1.4.1` of 2026-12-20, but its package/metadata files still say `1.4.0` — reconcile before archiving; a formal model, not empirical neuralese evidence) and `voynich-lab` `v0.2.0` (separate workbench; MIT code + CC BY 4.0 content; no `.zenodo.json` yet).
 
 Steps:
 1. Sign in at <https://zenodo.org> using the GitHub account `song-nguyet`.
