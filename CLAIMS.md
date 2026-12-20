@@ -290,7 +290,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 | Repository | What the telemetry shows | Artifact SHA-256 (prefix) |
 | :--- | :--- | :--- |
-| [`jepa-neuralese` `v1.2.0`](https://github.com/song-nguyet/jepa-neuralese) | SJ-1 two-sided-whitened predictor = canonical correlations (numeric identity); SJ-3 Koopman/EDMD leading ρ **0.99914** vs analytic **0.995** (**0.42%** rel. error); T2 linear probe **0.787**; T1 invariance **0.725** — MAE/SimCLR/JEPA all tie; **SJ-5 not supported** (MLP = spectral = eigenfunction planner = **0.2**, oracle **1.0** at H=25). | `226623d9dfc7c175…` |
+| [`jepa-neuralese` `v1.3.0`](https://github.com/song-nguyet/jepa-neuralese) | SJ-1/SJ-2/SJ-3 formal results unchanged; SJ-5 not supported (learned planners = **0.2**, oracle **1.0**). **v1.3 corrected an optimizer bug** that had left pre-v1.3 encoders untrained — their learning numbers are withdrawn. Corrected T1: invariance SimCLR **0.725** > MAE 0.717 > JEPA 0.713; linear probe JEPA **0.890** > SimCLR 0.885 > MAE 0.821. | `f9b64d307642e93c…` |
 
 **Status:** `formal model (synthetic system)` · rerun `cargo test --release && cargo run --release --bin jepa-cli -- verify-all artifacts`. Full ledger: [jepa-neuralese/CLAIMS.md](https://github.com/song-nguyet/jepa-neuralese/blob/main/CLAIMS.md).
 
