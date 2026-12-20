@@ -31,7 +31,7 @@ Bốn kết quả đầu chạy lại được bằng một lệnh trên CPU. Đ
 | **C10** | Holonomy chu trình sheaf 3 mô hình | Holonomy chuẩn hoá **0.8924**; cắt → **64** global section, frustration 0 | `measured (internal)` | thủ công |
 | **C11** | Chứng minh, RMT, crosscoder của AXIOM-SHARK | **5/5** định lý trong kernel riêng; RMT z **320.875 → 1.244**; triệt tiêu covert **100%** | `formal model` | thủ công |
 | **C12** | Audit 10 tầng của Neuralese SDK | Cả 10 tầng được chứng nhận trong **3.5 ms**; self-test MCP / HTTP / NTP-2 đều qua | `measured (internal)` | thủ công |
-| **C13** | APK Pocket Lab v4.0.0 | Demo Android offline đã ký; cài và chạy được | `demo` | thủ công |
+| **C13** | APK Pocket Lab v4.0.0 | Demo Android offline đã ký (+ trình kiểm tra `NTP` v0.1–v0.3 offline); build CI, bản cũ đã chạy trên thiết bị | `demo` | thủ công |
 | **C14** | Hub, phim, PDF | Sản phẩm truyền thông | `demo` | không áp dụng |
 | **C15** | Bus nhận thức 13 repo (K=3) | **31.25%** Top-1 / **68.75%** Top-5 trên 16 tác vụ chưa thấy; split privacy đảo ngược **100% → 0%**, giữ **68.75%** Top-1 | `measured (internal)` | thủ công |
 

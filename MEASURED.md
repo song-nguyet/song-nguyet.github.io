@@ -31,7 +31,7 @@ Four headline results rerun from one command on a CPU. They are real measurement
 | **C10** | Sheaf 3-LLM cycle holonomy | Normalized holonomy **0.8924**; cut → **64** global sections, frustration 0 | `measured (internal)` | manual |
 | **C11** | AXIOM-SHARK proofs, RMT, crosscoder | **5/5** theorems in its own kernel; RMT z **320.875 → 1.244**; **100%** covert suppression | `formal model` | manual |
 | **C12** | Neuralese SDK 10-layer audit | All 10 layers certified in **3.5 ms**; MCP / HTTP / NTP-2 self-tests pass | `measured (internal)` | manual |
-| **C13** | Pocket Lab v4.0.0 APK | Signed offline Android demo; installs and runs | `demo` | manual |
+| **C13** | Pocket Lab v4.0.0 APK | Signed offline Android demo (+ offline `NTP` v0.1–v0.3 inspector); built in CI, device-run on earlier build | `demo` | manual |
 | **C14** | Hub site, film, PDFs | Communication artifacts | `demo` | n/a |
 | **C15** | 13-repo cognitive bus (K=3) | **31.25%** Top-1 / **68.75%** Top-5 on 16 unseen tasks; split privacy **100% → 0%** inversion, **68.75%** Top-1 retained | `measured (internal)` | manual |
 

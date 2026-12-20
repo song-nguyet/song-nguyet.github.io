@@ -150,11 +150,11 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 ## C13 — Pocket Lab v4.0.0 APK
 
-**Demo.** A signed Android APK (`Neuralese_Pocket_Lab_v4.0.0.apk`, **630,331 bytes**, SHA-256 `a8c1e602bb1d5dfea3cfeec9ba7f6e617be6e9189f41caa71d5439929b79b708`) installs and runs an offline WebView-based demo of the cognitive bus. A lightweight check finds **no `INTERNET` permission string** in the manifest and **no `http(s)://` URLs** in `classes.dex`.
+**Demo.** A signed Android APK (`Neuralese_Pocket_Lab_v4.0.0.apk`, **637,776 bytes**, SHA-256 `e095aad4734accacbed80c1ecede66a6efed76ac4520aa3112d194f9c68eec01`) is built in CI and bundles the offline WebView-based demo of the cognitive bus plus the pure-JS offline `NTP` frame inspector v0.1–v0.3 (`assets/ntp_inspector.js`, 9 crypto test vectors). A lightweight check finds **no `INTERNET` permission string** in the manifest and **no `http(s)://` URLs** in `classes.dex`. The 2026-12-16 build was manually installed and run on a device; the 2026-12-20 rebuild is CI-built and archive-inspected but was **not** reinstalled on a physical device.
 
 **Not measured / limits.** “60 FPS” in the README is a UI claim, **not measured in an artifact** by this ledger. No full network audit, no Play Store review, no security audit of the WebView bridge. Treat it as a demo, not a hardened app.
 
-**Evidence.** GitHub release `v4.0.0` · APK hash above · 18 files, 2,082,401 bytes uncompressed.
+**Evidence.** GitHub release `v4.0.0` · APK hash above · 19 files, 2,101,526 bytes uncompressed. The 2026-12-16 build (`630,331` bytes, SHA-256 `a8c1e602bb1d5dfea3cfeec9ba7f6e617be6e9189f41caa71d5439929b79b708`, 18 files, 2,082,401 bytes uncompressed) was replaced in place at the same release asset on 2026-12-20.
 
 ## C14 — Hub site, film, PDFs
 
