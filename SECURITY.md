@@ -9,6 +9,8 @@
 | Older tags and pre-`v5.0.0` releases | Unsupported | May contain known issues; upgrade before reporting |
 | `neuralese-pocket-lab` `v4.0.0` APK | Supported | Offline Android build; current CI rebuild hash in [CLAIMS.md](CLAIMS.md) C13; report the exact APK SHA-256 |
 | `neuralese-pocket-lab` `v3.0.0` and earlier APKs | Unsupported | May contain known issues; upgrade before reporting |
+| `neuralese-sdk` `v4.1.0` | Supported for fixes | Wheel/sdist/PDF and native binaries on the GitHub release; PyPI publication pending (see `neuralese-sdk/PYPI.md`) |
+| `neuralese-sdk` `v4.0.0` and earlier | Unsupported | Upgrade to `v4.1.0` before reporting |
 
 ## Reporting a vulnerability
 

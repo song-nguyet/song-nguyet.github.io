@@ -49,7 +49,7 @@ Steps:
 
 ## 2. PyPI publication for `neuralese-sdk`
 
-Status: **404**. The repo now has `.github/workflows/publish_pypi.yml` (token-free GitHub OIDC trusted publishing) and the runbook [`neuralese-sdk/PYPI.md`](https://github.com/song-nguyet/neuralese-sdk/blob/main/PYPI.md). Owner step: add the pending trusted publisher on <https://pypi.org/manage/account/publishing/> once (project `neuralese-sdk`, owner `song-nguyet`, repo `neuralese-sdk`, workflow `publish_pypi.yml`, environment `pypi`), then run the workflow with ref `v4.1.0`. Token fallback is documented there.
+Status: **404**. The repo now has `.github/workflows/publish_pypi.yml` (token-free GitHub OIDC trusted publishing), a CI job that builds/`twine check`s/installs the wheel on every push, and the runbook [`neuralese-sdk/PYPI.md`](https://github.com/song-nguyet/neuralese-sdk/blob/main/PYPI.md). Owner step: add the pending trusted publisher on <https://pypi.org/manage/account/publishing/> once (project `neuralese-sdk`, owner `song-nguyet`, repo `neuralese-sdk`, workflow `publish_pypi.yml`, environment `pypi`), then run the workflow with ref `v4.1.0`. Token fallback is documented there.
 
 ## 3. GitHub profile bio and pins
 
