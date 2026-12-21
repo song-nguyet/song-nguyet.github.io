@@ -11,6 +11,7 @@ date-released: "2026-12-20"
 license: "MIT"
 repository-code: "https://github.com/song-nguyet/song-nguyet.github.io"
 url: "https://song-nguyet.github.io/"
+doi: "10.5281/zenodo.25434840"
 keywords:
   - neuralese
   - post-language-ai

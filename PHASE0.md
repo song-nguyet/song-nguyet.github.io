@@ -1,7 +1,7 @@
 # Phase 0 close-out runbook — Neuralese Baseline 2026
 
 > Deadline: **2026-12-31**. Baseline frozen **2026-12-15** (`v5.0.0`).
-> Status as of **2026-12-20**: in-repo work is done; every remaining exit item needs owner credentials/UI, an explicit approval, or external people. Nothing below is silently assumed complete.
+> Status as of **2026-12-20**: Zenodo archiving is enabled on all 13 repos and **2 DOIs are issued** (hub `v5.0.0`, SDK `v4.1.0`); the other 11 releases predate enablement and need archive-only patch releases. Every remaining exit item needs owner credentials/UI, an explicit approval, or external people. Nothing below is silently assumed complete.
 
 ## Exit criteria status
 
@@ -12,7 +12,7 @@
 | Three headline results reproduce from one command on a clean machine | **Met internally** | `make repro` green in GitHub Actions; **0 external independent reproductions**. |
 | Plain-language release note (EN + VI) | **Met** | `MEASURED.md`, `MEASURED.vi.md`, SVG chart. |
 | Hygiene files merged; metadata on all 13 hub + ecosystem repos | **Met** | Licenses, community files, `.zenodo.json`, `codemeta.json`, `CITATION.cff`; audit 2026-12-20: all 13 ecosystem repos have a published release and matching metadata. |
-| All 12 ecosystem repos archived with DOIs | **Not met — 0 DOIs** | Zenodo login required; see §1. |
+| All 12 ecosystem repos archived with DOIs | **In progress — 2 of 13 repos have DOIs** | Hub `v5.0.0` → [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840); SDK `v4.1.0` → [`10.5281/zenodo.25434157`](https://doi.org/10.5281/zenodo.25434157). Zenodo webhooks verified on all 13; 11 releases predate enablement and need archive-only patch releases; see §1. |
 | Profile bio and repository pins | **Not met** | Token needs `user` scope; pins are UI-only; see §3. |
 | Zero-ahead forks removed | **Not met** | 38 of 40 forks are zero-ahead; needs `delete_repo` scope and explicit approval; see §4. |
 
@@ -38,12 +38,23 @@ All 13 repositories already carry `.zenodo.json` and a published GitHub release:
 | `ads-cft-neuralese` | `v1.0.0` | `1.0.0` |
 | `category-topos-neuralese` | `v1.0.0` | `1.0.0` |
 
-Optional, outside the frozen 13: `jepa-neuralese` (satellite; latest release `v1.4.1` of 2026-12-20, but its package/metadata files still say `1.4.0` — reconcile before archiving; a formal model, not empirical neuralese evidence) and `voynich-lab` `v0.2.0` (separate workbench; MIT code + CC BY 4.0 content; no `.zenodo.json` yet).
+### Verified DOIs (2026-12-20)
+
+Zenodo GitHub webhooks were verified present on all 13 repos (`gh api repos/song-nguyet/<repo>/hooks`). Zenodo archives only releases published **after** the repository is enabled; two releases published after enablement are archived, both resolving via `https://doi.org/...` and carrying a Zenodo source zip:
+
+| Repository | Release archived | DOI | Record version | Archived file |
+| :--- | :--- | :--- | :---: | :--- |
+| `song-nguyet.github.io` | `v5.0.1` (baseline `v5.0.0`; docs-only patch) | [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840) | `5.0.0` | `song-nguyet.github.io-v5.0.1.zip` |
+| `neuralese-sdk` | `v4.1.0` | [`10.5281/zenodo.25434157`](https://doi.org/10.5281/zenodo.25434157) | `4.1.0` | `neuralese-sdk-v4.1.0.zip` |
+
+The other 11 repos have the webhook enabled, but their latest releases (2026-12-14 to 2026-12-16) predate enablement. Cut an **archive-only patch release** on the existing commit (no code or metadata-version change; keep the baseline release marked latest) to trigger archiving: `jko-neuralese` `v5.0.1`; `holoneuralese`, `sheaf-neuralese`, `neuralese-stego-sspj`, `axiom-latentshark` `v2.0.1`; `neuralese-pocket-lab` `v4.0.1`; `koopman-neuralese`, `quantum-fisher-neuralese`, `yang-mills-rg-neuralese`, `ads-cft-neuralese`, `category-topos-neuralese` `v1.0.1`.
+
+Optional, outside the frozen 13: `jepa-neuralese` (satellite; latest release `v1.4.1` of 2026-12-20, but its package/metadata files still say `1.4.0` — reconcile before archiving; no Zenodo webhook as of 2026-12-20; a formal model, not empirical neuralese evidence) and `voynich-lab` `v0.2.0` (separate workbench; MIT code + CC BY 4.0 content; no `.zenodo.json` or Zenodo webhook yet).
 
 Steps:
-1. Sign in at <https://zenodo.org> using the GitHub account `song-nguyet`.
-2. Open <https://zenodo.org/account/settings/github/> and enable archiving for the 13 repositories above.
-3. Zenodo archives **new** releases created after the repository is enabled. If an existing release is not retroactively archived (or no Archive action is offered), cut a **metadata-only patch release** on each repo (for example `v5.0.2`, `v4.1.1`, `v4.0.1`, `v1.4.1`). Patch releases are allowed by the freeze; do not add a layer or move existing tags.
+1. ~~Sign in at <https://zenodo.org> and enable archiving for the 13 repositories.~~ **Verified done for all 13** (webhooks present on 2026-12-20).
+2. ~~Open <https://zenodo.org/account/settings/github/> and enable archiving.~~ **Verified done** — both DOIs above are published.
+3. Zenodo archives **new** releases created after the repository is enabled. For the remaining 11, cut an archive-only patch release on the existing commit (tags listed above; no code change, no metadata-version change, no tag moved); optionally attach/re-upload the baseline assets if the release workflow does not. Patch releases are allowed by the freeze; do not add a layer or move existing tags. After the DOI is issued, restore the baseline release as latest (`make_latest`).
 4. Record every DOI and add it to the hub `README.md`, `CLAIMS.md` (evidence section), and each repo `README.md`/`CITATION.cff` as appropriate.
 5. Verify each DOI resolves (`https://doi.org/10.5281/zenodo.<record>`), then update the Phase 0 status in `ROADMAP.md` and the hub release notes.
 
