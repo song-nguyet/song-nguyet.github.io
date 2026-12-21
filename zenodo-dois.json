@@ -1,6 +1,6 @@
 {
   "verified_at": "2026-12-21",
-  "count": 13,
+  "count": 14,
   "records": [
     {
       "repo": "song-nguyet.github.io",
@@ -192,6 +192,21 @@
       "record_version": "1.0.0",
       "publication_date": "2026-12-15",
       "archived_file": "song-nguyet/category-topos-neuralese-v1.0.1.zip",
+      "status": "published",
+      "doi_http_status": 200,
+      "doi_redirect": null,
+      "verified_at": "2026-12-21"
+    },
+    {
+      "repo": "universal-cognitive-bus",
+      "release": "v1.0.1",
+      "doi": "10.5281/zenodo.25468318",
+      "doi_url": "https://doi.org/10.5281/zenodo.25468318",
+      "concept_doi": "10.5281/zenodo.25468317",
+      "record_url": "https://zenodo.org/records/25468318",
+      "record_version": "1.0.0",
+      "publication_date": "2026-12-16",
+      "archived_file": "song-nguyet/universal-cognitive-bus-v1.0.1.zip",
       "status": "published",
       "doi_http_status": 200,
       "doi_redirect": null,

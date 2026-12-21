@@ -67,7 +67,7 @@
 - **Plain-language release note (EN + VI):** *"What is actually measured in v5.0"* — one chart, one table, one paragraph on what is *not* yet known.
 - **Hygiene:** add a hub `LICENSE` (MIT for code, CC BY 4.0 for text/figures/film); `CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates (repro report, benchmark submission, security report); add `.zenodo.json` + `codemeta.json` to the remaining 8 repos and archive a DOI-bearing baseline release; publish Zenodo DOIs everywhere; finish profile bio + pins; delete the 34 zero-ahead forks after owner approval.
 
-**Exit criteria:** three headline results reproduce from one command on a clean machine; all 13 repositories (hub + 12 ecosystem repos) archived with DOIs; `CLAIMS.md` public; hygiene files merged.
+**Exit criteria:** three headline results reproduce from one command on a clean machine; all 14 repositories (hub + 13 ecosystem repos) archived with DOIs; `CLAIMS.md` public; hygiene files merged.
 
 ---
 
@@ -125,7 +125,7 @@
 
 | Quarter | Headline | Measurable proof |
 | :--- | :--- | :--- |
-| **Q4 2026** | Freeze & clean Baseline 2026 | 3 results from one command; 13 DOIs; `CLAIMS.md`; hygiene merged |
+| **Q4 2026** | Freeze & clean Baseline 2026 | 3 results from one command; 14 DOIs; `CLAIMS.md`; hygiene merged |
 | **Q1 2027** | Checkable: Bench v2, PyPI, NTP v0.1 | ≥3 external repros; ≥8 models / ≥5 baselines; arXiv #1; ≥1 external submission |
 | **Q2 2027** | Matter: scaling, security, demos | Stretch Top-1 ≥50% / Top-5 ≥85%; red-team report; 2-phone demo; 2 papers submitted |
 | **Q3 2027** | Protocol: NTP v1.0 + open round | 2+ interoperable implementations; ≥3 external submissions; ≥1 acceptance/workshop |
@@ -199,7 +199,8 @@ Still pending before Phase 0 can close: **Zenodo archive/DOI** — **2 of 13 rep
 
 ### Phase 0 status update — 2026-12-21
 
-- **Zenodo archive complete: 13 of 13 repositories have a verified DOI.** The 11 releases that predated Zenodo enablement were archived through archive-only patch releases created with `--latest=false` on the existing `main` commits: `jko-neuralese` `v5.0.2`, `holoneuralese` `v2.0.1`, `sheaf-neuralese` `v2.0.1`, `neuralese-stego-sspj` `v2.0.1`, `axiom-latentshark` `v2.0.1`, `neuralese-pocket-lab` `v4.0.1`, `koopman-neuralese` `v1.0.1`, `quantum-fisher-neuralese` `v1.0.1`, `yang-mills-rg-neuralese` `v1.0.1`, `ads-cft-neuralese` `v1.0.1`, `category-topos-neuralese` `v1.0.1`. No code, metadata version or measured value changed, and every baseline release remains marked latest.
+- **Zenodo archive complete: 14 of 14 public Neuralese repositories have a verified DOI** (hub + 13 ecosystem repos). The 12 releases that predated Zenodo enablement were archived through archive-only patch releases created with `--latest=false` on the existing `main` commits: `jko-neuralese` `v5.0.2`, `holoneuralese` `v2.0.1`, `sheaf-neuralese` `v2.0.1`, `neuralese-stego-sspj` `v2.0.1`, `axiom-latentshark` `v2.0.1`, `neuralese-pocket-lab` `v4.0.1`, `koopman-neuralese` `v1.0.1`, `quantum-fisher-neuralese` `v1.0.1`, `yang-mills-rg-neuralese` `v1.0.1`, `ads-cft-neuralese` `v1.0.1`, `category-topos-neuralese` `v1.0.1`, `universal-cognitive-bus` `v1.0.1`. No code, metadata version or measured value changed, and every baseline release remains marked latest.
+- **`universal-cognitive-bus` (`v1.0.0`, 2026-12-16)** was found by a follow-up audit on 2026-12-21: a public ecosystem repository in the hub's 13-repository table with its Zenodo webhook enabled, but its release predated enablement. It was archived via archive-only patch `v1.0.1` → [`10.5281/zenodo.25468318`](https://doi.org/10.5281/zenodo.25468318); `v1.0.0` remains latest and its assets were not touched. This raises the total from the earlier 13/13 (hub + 12 audited repos) to **14/14** (hub + 13 ecosystem repos).
 - Every DOI resolves (HTTP 200) and each Zenodo record carries the GitHub source zip. The full table is in [PHASE0.md §1](PHASE0.md); the machine-readable ledger is [`zenodo-dois.json`](zenodo-dois.json).
 - `jko-neuralese` needed a second patch (`v5.0.2`): the first deposit was rejected because `.zenodo.json` declared `publication`/`monograph`; it is now `software` with a description (commit `b411a9b`). While that metadata commit was pushed, the release workflow rebuilt and re-uploaded binaries and PDFs to the `v5.0.0` release (same source commit). All release workflows now guard upload steps with `if: github.event_name != 'push'`, so pushes can no longer overwrite release assets.
 - Still pending before Phase 0 can close: **PyPI** trusted publisher (one-time web step; token fallback available); profile bio (`user` scope), repository pins (GitHub UI) and deletion of the **38 zero-ahead forks** (`delete_repo` scope after explicit approval); second physical phone run and APK reinstall; external independent reproductions **0** and external expert review **0**. The Phase 0 exit criterion “all repos archived with DOIs” is now met; the phase ends 2026-12-31.
