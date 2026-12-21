@@ -28,3 +28,6 @@ references:
   - type: generic
     title: "Neuralese 2027 roadmap"
     url: "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/ROADMAP.md"
+  - type: generic
+    title: "Zenodo DOI ledger for all 13 repositories"
+    url: "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/zenodo-dois.json"

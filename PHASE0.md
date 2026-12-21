@@ -1,7 +1,7 @@
 # Phase 0 close-out runbook — Neuralese Baseline 2026
 
 > Deadline: **2026-12-31**. Baseline frozen **2026-12-15** (`v5.0.0`).
-> Status as of **2026-12-20**: Zenodo archiving is enabled on all 13 repos and **2 DOIs are issued** (hub `v5.0.0`, SDK `v4.1.0`); the other 11 releases predate enablement and need archive-only patch releases. Every remaining exit item needs owner credentials/UI, an explicit approval, or external people. Nothing below is silently assumed complete.
+> Status as of **2026-12-21**: **all 13 repositories are archived on Zenodo with verified DOIs** (13/13; every DOI resolves and the record carries the GitHub source zip). The 11 late repos were archived through archive-only patch releases that keep their baseline releases marked latest. Remaining Phase 0 items need owner credentials/UI, an explicit approval, or external people. Nothing below is silently assumed complete.
 
 ## Exit criteria status
 
@@ -12,51 +12,47 @@
 | Three headline results reproduce from one command on a clean machine | **Met internally** | `make repro` green in GitHub Actions; **0 external independent reproductions**. |
 | Plain-language release note (EN + VI) | **Met** | `MEASURED.md`, `MEASURED.vi.md`, SVG chart. |
 | Hygiene files merged; metadata on all 13 hub + ecosystem repos | **Met** | Licenses, community files, `.zenodo.json`, `codemeta.json`, `CITATION.cff`; audit 2026-12-20: all 13 ecosystem repos have a published release and matching metadata. |
-| All 12 ecosystem repos archived with DOIs | **In progress — 2 of 13 repos have DOIs** | Hub `v5.0.0` → [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840); SDK `v4.1.0` → [`10.5281/zenodo.25434157`](https://doi.org/10.5281/zenodo.25434157). Zenodo webhooks verified on all 13; 11 releases predate enablement and need archive-only patch releases; see §1. |
+| All 12 ecosystem repos archived with DOIs | **Met — 13 of 13 repositories have verified DOIs** | Hub `v5.0.0` → [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840); SDK `v4.1.0` → [`10.5281/zenodo.25434157`](https://doi.org/10.5281/zenodo.25434157); the 11 remaining repos via archive-only patch releases. Every DOI resolves and carries the source zip; machine-readable ledger [`zenodo-dois.json`](zenodo-dois.json) (verified 2026-12-21). See §1. |
 | Profile bio and repository pins | **Not met** | Token needs `user` scope; pins are UI-only; see §3. |
 | Zero-ahead forks removed | **Not met** | 38 of 40 forks are zero-ahead; needs `delete_repo` scope and explicit approval; see §4. |
 
 Tracked but outside the Phase 0 exit list: **PyPI publication** of `neuralese-sdk` (404; token-free workflow ready — see §2), **second physical phone** run (§5), **APK v4.0.0 reinstall** (§5), external independent reproductions (§6).
 
-## 1. Zenodo archive + DOIs (owner, web login)
+## 1. Zenodo archive + DOIs — done (2026-12-21)
 
-All 13 repositories already carry `.zenodo.json` and a published GitHub release:
+All 13 repositories are archived. Each DOI was checked on 2026-12-21: `https://doi.org/<doi>` resolves (HTTP 200 to the Zenodo record) and the record contains the GitHub source zip. The machine-readable copy is [`zenodo-dois.json`](zenodo-dois.json).
 
-| Repository | Latest release | `.zenodo.json` / `codemeta.json` / `CITATION.cff` |
-| :--- | :--- | :--- |
-| `song-nguyet.github.io` | `v5.0.1` | `5.0.0` (baseline version; `v5.0.1` is docs-only) |
-| `jko-neuralese` | `v5.0.0` | `5.0.0` |
-| `holoneuralese` | `v2.0.0` | `2.0.0` |
-| `sheaf-neuralese` | `v2.0.0` | `2.0.0` |
-| `neuralese-stego-sspj` | `v2.0.0` | `2.0.0` |
-| `axiom-latentshark` | `v2.0.0` | `2.0.0` |
-| `neuralese-sdk` | `v4.1.0` | `4.1.0` |
-| `neuralese-pocket-lab` | `v4.0.0` | `4.0.0` |
-| `koopman-neuralese` | `v1.0.0` | `1.0.0` |
-| `quantum-fisher-neuralese` | `v1.0.0` | `1.0.0` |
-| `yang-mills-rg-neuralese` | `v1.0.0` | `1.0.0` |
-| `ads-cft-neuralese` | `v1.0.0` | `1.0.0` |
-| `category-topos-neuralese` | `v1.0.0` | `1.0.0` |
+| Repository | Release archived | DOI | Concept DOI | Record version | Archived file | Baseline release (still latest) |
+| :--- | :--- | :--- | :--- | :---: | :--- | :--- |
+| `song-nguyet.github.io` | `v5.0.1` (docs-only patch) | [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840) | `10.5281/zenodo.25434616` | `5.0.0` | `song-nguyet.github.io-v5.0.1.zip` | `v5.0.0` |
+| `jko-neuralese` | `v5.0.2` | [`10.5281/zenodo.25467830`](https://doi.org/10.5281/zenodo.25467830) | `10.5281/zenodo.25467829` | `5.0.0` | `jko-neuralese-v5.0.2.zip` | `v5.0.0` |
+| `holoneuralese` | `v2.0.1` | [`10.5281/zenodo.25467742`](https://doi.org/10.5281/zenodo.25467742) | `10.5281/zenodo.25467741` | `2.0.0` | `holoneuralese-v2.0.1.zip` | `v2.0.0` |
+| `sheaf-neuralese` | `v2.0.1` | [`10.5281/zenodo.25467753`](https://doi.org/10.5281/zenodo.25467753) | `10.5281/zenodo.25467752` | `2.0.0` | `sheaf-neuralese-v2.0.1.zip` | `v2.0.0` |
+| `neuralese-stego-sspj` | `v2.0.1` | [`10.5281/zenodo.25467762`](https://doi.org/10.5281/zenodo.25467762) | `10.5281/zenodo.25467761` | `2.0.0` | `neuralese-stego-sspj-v2.0.1.zip` | `v2.0.0` |
+| `axiom-latentshark` | `v2.0.1` | [`10.5281/zenodo.25467764`](https://doi.org/10.5281/zenodo.25467764) | `10.5281/zenodo.25467763` | `2.0.0` | `axiom-latentshark-v2.0.1.zip` | `v2.0.0` |
+| `neuralese-sdk` | `v4.1.0` | [`10.5281/zenodo.25434157`](https://doi.org/10.5281/zenodo.25434157) | `10.5281/zenodo.25434155` | `4.1.0` | `neuralese-sdk-v4.1.0.zip` | `v4.1.0` |
+| `neuralese-pocket-lab` | `v4.0.1` | [`10.5281/zenodo.25467768`](https://doi.org/10.5281/zenodo.25467768) | `10.5281/zenodo.25467767` | `4.0.0` | `neuralese-pocket-lab-v4.0.1.zip` | `v4.0.0` |
+| `koopman-neuralese` | `v1.0.1` | [`10.5281/zenodo.25467773`](https://doi.org/10.5281/zenodo.25467773) | `10.5281/zenodo.25467772` | `1.0.0` | `koopman-neuralese-v1.0.1.zip` | `v1.0.0` |
+| `quantum-fisher-neuralese` | `v1.0.1` | [`10.5281/zenodo.25467777`](https://doi.org/10.5281/zenodo.25467777) | `10.5281/zenodo.25467776` | `1.0.0` | `quantum-fisher-neuralese-v1.0.1.zip` | `v1.0.0` |
+| `yang-mills-rg-neuralese` | `v1.0.1` | [`10.5281/zenodo.25467779`](https://doi.org/10.5281/zenodo.25467779) | `10.5281/zenodo.25467778` | `1.0.0` | `yang-mills-rg-neuralese-v1.0.1.zip` | `v1.0.0` |
+| `ads-cft-neuralese` | `v1.0.1` | [`10.5281/zenodo.25467782`](https://doi.org/10.5281/zenodo.25467782) | `10.5281/zenodo.25467781` | `1.0.0` | `ads-cft-neuralese-v1.0.1.zip` | `v1.0.0` |
+| `category-topos-neuralese` | `v1.0.1` | [`10.5281/zenodo.25467711`](https://doi.org/10.5281/zenodo.25467711) | `10.5281/zenodo.25467710` | `1.0.0` | `category-topos-neuralese-v1.0.1.zip` | `v1.0.0` |
 
-### Verified DOIs (2026-12-20)
+How the 11 late repos were archived:
 
-Zenodo GitHub webhooks were verified present on all 13 repos (`gh api repos/song-nguyet/<repo>/hooks`). Zenodo archives only releases published **after** the repository is enabled; two releases published after enablement are archived, both resolving via `https://doi.org/...` and carrying a Zenodo source zip:
+- Each patch release was created with `gh release create <tag> --target main --latest=false` on the existing commit. No code, metadata version, measured value or published tag changed, and every baseline release remains the repository's latest release.
+- Release workflows that rebuild or re-upload assets were temporarily disabled while each patch release was created, so only Zenodo received the event, then re-enabled immediately. The `neuralese-sdk` release workflow was already release-only.
+- `jko-neuralese` needed a second patch (`v5.0.2`). The first deposit (`v5.0.1`) was rejected because `.zenodo.json` declared `upload_type: publication` + `publication_type: monograph`; Zenodo returned HTTP 500 on the webhook. The metadata was corrected to `software` with a description (commit `b411a9b`) and `v5.0.2` was archived. While that metadata commit was pushed, the push-triggered release workflow rebuilt and re-uploaded the native binaries, `jko_kernels.wasm` and the two PDFs to the `v5.0.0` release; the source commit is unchanged. Upload steps in every repo's release workflows now carry `if: github.event_name != 'push'`, so a push can no longer overwrite release assets.
 
-| Repository | Release archived | DOI | Record version | Archived file |
-| :--- | :--- | :--- | :---: | :--- |
-| `song-nguyet.github.io` | `v5.0.1` (baseline `v5.0.0`; docs-only patch) | [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840) | `5.0.0` | `song-nguyet.github.io-v5.0.1.zip` |
-| `neuralese-sdk` | `v4.1.0` | [`10.5281/zenodo.25434157`](https://doi.org/10.5281/zenodo.25434157) | `4.1.0` | `neuralese-sdk-v4.1.0.zip` |
+Steps (all verified done):
 
-The other 11 repos have the webhook enabled, but their latest releases (2026-12-14 to 2026-12-16) predate enablement. Cut an **archive-only patch release** on the existing commit (no code or metadata-version change; keep the baseline release marked latest) to trigger archiving: `jko-neuralese` `v5.0.1`; `holoneuralese`, `sheaf-neuralese`, `neuralese-stego-sspj`, `axiom-latentshark` `v2.0.1`; `neuralese-pocket-lab` `v4.0.1`; `koopman-neuralese`, `quantum-fisher-neuralese`, `yang-mills-rg-neuralese`, `ads-cft-neuralese`, `category-topos-neuralese` `v1.0.1`.
+1. ~~Sign in at <https://zenodo.org> and enable archiving for the 13 repositories.~~ **Done** (webhooks present on all 13, 2026-12-20).
+2. ~~Open <https://zenodo.org/account/settings/github/> and enable archiving.~~ **Done** — all 13 records are published.
+3. ~~Cut archive-only patch releases for the 11 late repos; keep the baseline release latest.~~ **Done 2026-12-21** — tags and DOIs in the table above.
+4. ~~Record every DOI in the hub `README.md`, `CLAIMS.md` and each repo's `README.md`/`CITATION.cff`.~~ **Done** — plus the machine-readable ledger [`zenodo-dois.json`](zenodo-dois.json).
+5. ~~Verify each DOI resolves, then update the Phase 0 status in `ROADMAP.md`.~~ **Done 2026-12-21** — all 13 returned HTTP 200.
 
-Optional, outside the frozen 13: `jepa-neuralese` (satellite; latest release `v1.4.1` of 2026-12-20, but its package/metadata files still say `1.4.0` — reconcile before archiving; no Zenodo webhook as of 2026-12-20; a formal model, not empirical neuralese evidence) and `voynich-lab` `v0.2.0` (separate workbench; MIT code + CC BY 4.0 content; no `.zenodo.json` or Zenodo webhook yet).
-
-Steps:
-1. ~~Sign in at <https://zenodo.org> and enable archiving for the 13 repositories.~~ **Verified done for all 13** (webhooks present on 2026-12-20).
-2. ~~Open <https://zenodo.org/account/settings/github/> and enable archiving.~~ **Verified done** — both DOIs above are published.
-3. Zenodo archives **new** releases created after the repository is enabled. For the remaining 11, cut an archive-only patch release on the existing commit (tags listed above; no code change, no metadata-version change, no tag moved); optionally attach/re-upload the baseline assets if the release workflow does not. Patch releases are allowed by the freeze; do not add a layer or move existing tags. After the DOI is issued, restore the baseline release as latest (`make_latest`).
-4. Record every DOI and add it to the hub `README.md`, `CLAIMS.md` (evidence section), and each repo `README.md`/`CITATION.cff` as appropriate.
-5. Verify each DOI resolves (`https://doi.org/10.5281/zenodo.<record>`), then update the Phase 0 status in `ROADMAP.md` and the hub release notes.
+Optional, outside the frozen 13: `jepa-neuralese` (satellite; no Zenodo webhook as of 2026-12-21; a formal model, not empirical neuralese evidence) and `voynich-lab` `v0.2.0` (separate workbench; MIT code + CC BY 4.0 content; no `.zenodo.json` or Zenodo webhook yet).
 
 ## 2. PyPI publication for `neuralese-sdk`
 
