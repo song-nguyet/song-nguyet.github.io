@@ -22,7 +22,7 @@ Tracked but outside the Phase 0 exit list: **PyPI publication** of `neuralese-sd
 
 All 14 repositories are archived. Each DOI was checked on 2026-12-21: `https://doi.org/<doi>` resolves (HTTP 200 to the Zenodo record) and the record contains the GitHub source zip. The machine-readable copy is [`zenodo-dois.json`](zenodo-dois.json).
 
-| Repository | Release archived | DOI | Concept DOI | Record version | Archived file | Baseline release (still latest) |
+| Repository | Release archived | DOI | Concept DOI | Record version | Archived file | Baseline release |
 | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | `song-nguyet.github.io` | `v5.0.1` (docs-only patch) | [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840) | `10.5281/zenodo.25434616` | `5.0.0` | `song-nguyet.github.io-v5.0.1.zip` | `v5.0.0` |
 | `jko-neuralese` | `v5.0.2` | [`10.5281/zenodo.25467830`](https://doi.org/10.5281/zenodo.25467830) | `10.5281/zenodo.25467829` | `5.0.0` | `jko-neuralese-v5.0.2.zip` | `v5.0.0` |
@@ -38,6 +38,8 @@ All 14 repositories are archived. Each DOI was checked on 2026-12-21: `https://d
 | `ads-cft-neuralese` | `v1.0.1` | [`10.5281/zenodo.25467782`](https://doi.org/10.5281/zenodo.25467782) | `10.5281/zenodo.25467781` | `1.0.0` | `ads-cft-neuralese-v1.0.1.zip` | `v1.0.0` |
 | `category-topos-neuralese` | `v1.0.1` | [`10.5281/zenodo.25467711`](https://doi.org/10.5281/zenodo.25467711) | `10.5281/zenodo.25467710` | `1.0.0` | `category-topos-neuralese-v1.0.1.zip` | `v1.0.0` |
 | `universal-cognitive-bus` | `v1.0.1` | [`10.5281/zenodo.25468318`](https://doi.org/10.5281/zenodo.25468318) | `10.5281/zenodo.25468317` | `1.0.0` | `universal-cognitive-bus-v1.0.1.zip` | `v1.0.0` |
+
+In the 13 ecosystem repositories the baseline release is the latest release; in the hub, docs-only `v5.0.1` is the latest release while `v5.0.0` remains Baseline 2026.
 
 How the 12 late repos were archived:
 
