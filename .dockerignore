@@ -1,0 +1,8 @@
+.git
+.github
+.repro
+.repro-container
+.venv
+venv
+**/__pycache__
+**/*.pyc

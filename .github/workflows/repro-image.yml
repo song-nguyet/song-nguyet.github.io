@@ -1,0 +1,118 @@
+name: Repro Container
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "repro/**"
+      - "Makefile"
+      - ".github/workflows/repro-image.yml"
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "repro/**"
+      - "Makefile"
+      - ".github/workflows/repro-image.yml"
+  workflow_dispatch:
+  schedule:
+    # Monthly sanity check, one month after the main Repro workflow.
+    - cron: "43 3 1 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repro-image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  container:
+    name: Container reproduction (C01–C04)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Check out the hub
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build the reproduction image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: |
+            neuralese-repro:ci
+            ghcr.io/song-nguyet/neuralese-repro:latest
+            ghcr.io/song-nguyet/neuralese-repro:sha-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Cache pinned reproduction inputs
+        uses: actions/cache@v4
+        with:
+          path: .repro-container
+          key: neuralese-repro-container-${{ runner.os }}-${{ hashFiles('repro/baseline_v5_metrics.json') }}
+          restore-keys: |
+            neuralese-repro-container-${{ runner.os }}-
+
+      - name: Run make repro inside the container
+        run: |
+          mkdir -p .repro-container
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -v "$PWD/.repro-container:/work/.repro" \
+            neuralese-repro:ci
+
+      - name: Verify the container report passed
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path(".repro-container/repro_report.json")
+          report = json.loads(path.read_text(encoding="utf-8"))
+          print("Result:", report.get("result"))
+          print("Environment:", report.get("environment"))
+          print("Summary:", report.get("summary"))
+          if report.get("result") != "PASS":
+              raise SystemExit("Container reproduction did not pass")
+          for run in report.get("runs", []):
+              print(f"- {run['id']}: {run['status']} ({run.get('gating_passed')}/{run.get('gating_checks')} gating)")
+          if report.get("environment", {}).get("system") != "Linux":
+              raise SystemExit("Unexpected container environment")
+          PY
+
+      - name: Upload container reproduction report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repro-container-report-${{ github.run_id }}
+          path: |
+            .repro-container/repro_report.json
+            .repro-container/logs/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish the verified image to GHCR
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          docker push ghcr.io/song-nguyet/neuralese-repro:latest
+          docker push ghcr.io/song-nguyet/neuralese-repro:sha-${{ github.sha }}
