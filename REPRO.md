@@ -2,7 +2,7 @@
 
 This page explains the **one-command internal reproduction** for the three headline JKO v5.0.0 results. It is deliberately narrow: it proves that the released CPU scripts still produce the released metrics from pinned inputs on a clean machine. It does **not** turn a claim into an independent reproduction.
 
-> **External independent reproductions: 0** (as of 2026-12-20). See [CLAIMS.md](CLAIMS.md) and the public call in [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2).
+> **External independent reproductions: 0** (as of 2026-12-21). See [CLAIMS.md](CLAIMS.md) and the public call in [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2).
 
 ## Quick start
 
@@ -27,6 +27,31 @@ To start over:
 make repro-clean
 make repro
 ```
+
+## Container image (`linux/amd64`)
+
+A prebuilt CPU image is published to GitHub Container Registry only after the
+full reproduction passes inside it:
+
+```bash
+docker run --rm ghcr.io/song-nguyet/neuralese-repro:latest
+```
+
+The image is built from this repository's [`Dockerfile`](Dockerfile) (Python
+3.12, pinned NumPy/Pillow, `git`, `make`, DejaVu fonts) and runs the same
+`make repro` harness. To keep the report and logs on the host, mount the
+workspace:
+
+```bash
+docker run --rm -v "$PWD/.repro:/work/.repro" ghcr.io/song-nguyet/neuralese-repro:latest
+```
+
+Verified 2026-12-21 in [Repro Container run 50710755624](https://github.com/song-nguyet/song-nguyet.github.io/actions/runs/50710755624):
+all three runs passed on Linux x86_64 with Python 3.12.16, NumPy 2.5.5 and
+Pillow 13.0.0; image digest `sha256:a26f2d370eee1c881f5dd6b6d99cb3979523c1db776cb975d3f9ef8082d7d213`.
+The published image is `linux/amd64` only. On other architectures run
+`make repro` directly or build the image locally with
+`docker build -t neuralese-repro .`.
 
 ## What it runs
 
