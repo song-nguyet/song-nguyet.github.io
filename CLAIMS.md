@@ -312,7 +312,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 | Date | Claim | Reporter | Environment | Verdict | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | **0 external reproductions as of 2026-12-20** | — |
+| — | — | — | — | **0 external reproductions as of 2026-12-21** | — |
 
 To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/reproducibility_report.yml`). A clean “did not reproduce” is a valid and useful result. Reports are cited only with the reporter's consent and are labelled `external` once the evidence is public.
 
