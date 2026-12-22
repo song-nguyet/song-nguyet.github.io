@@ -1,7 +1,7 @@
 # Phase 0 close-out runbook — Neuralese Baseline 2026
 
 > Deadline: **2026-12-31**. Baseline frozen **2026-12-15** (`v5.0.0`).
-> Status as of **2026-12-21**: **all 14 public Neuralese repositories are archived on Zenodo with verified DOIs** (14/14 = hub + 13 ecosystem repositories, including `universal-cognitive-bus`; every DOI resolves and the record carries the GitHub source zip). The 12 late repos were archived through archive-only patch releases that keep their baseline releases marked latest. Remaining Phase 0 items need owner credentials/UI, an explicit approval, or external people. Nothing below is silently assumed complete.
+> Status as of **2026-12-22**: **all 14 public Neuralese repositories are archived on Zenodo with verified DOIs** (14/14 = hub + 13 ecosystem repositories, including `universal-cognitive-bus`; every DOI resolves and the record carries the GitHub source zip). The 12 late repos were archived through archive-only patch releases that keep their baseline releases marked latest. **Owner decision 2026-12-22: no forks will be deleted; fork removal is waived (see §4).** Remaining Phase 0 items need owner credentials/UI or external people. Nothing below is silently assumed complete.
 
 ## Exit criteria status
 
@@ -14,7 +14,7 @@
 | Hygiene files merged; metadata on hub + ecosystem repos | **Met** | Licenses, community files, `.zenodo.json`, `codemeta.json`, `CITATION.cff`; all 14 public Neuralese repositories (hub + 13 ecosystem repos) have a published release and matching metadata; the follow-up audit on 2026-12-21 added `universal-cognitive-bus`. |
 | All ecosystem repos archived with DOIs | **Met — 14 of 14 repositories have verified DOIs** | Hub `v5.0.0` → [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840); SDK `v4.1.0` → [`10.5281/zenodo.25434157`](https://doi.org/10.5281/zenodo.25434157); the 12 remaining repos via archive-only patch releases, including `universal-cognitive-bus` → [`10.5281/zenodo.25468318`](https://doi.org/10.5281/zenodo.25468318). Every DOI resolves and carries the source zip; machine-readable ledger [`zenodo-dois.json`](zenodo-dois.json) (verified 2026-12-21). See §1. |
 | Profile bio and repository pins | **Not met** | Token needs `user` scope; pins are UI-only; see §3. |
-| Zero-ahead forks removed | **Not met** | 38 of 40 forks are zero-ahead; needs `delete_repo` scope and explicit approval; see §4. |
+| Zero-ahead forks removed | **Waived by owner — forks kept** | Owner decision 2026-12-22: **no forks will be deleted**; all 40 remain, no `delete_repo` scope is requested, see §4. |
 
 Tracked but outside the Phase 0 exit list: **PyPI publication** of `neuralese-sdk` (404; token-free workflow ready — see §2), **second physical phone** run (§5), **APK v4.0.0 reinstall** (§5), external independent reproductions (§6).
 
@@ -64,46 +64,25 @@ Status: **404**. The repo now has `.github/workflows/publish_pypi.yml` (token-fr
 
 ## 3. GitHub profile bio and pins
 
-Current token scopes: `gist`, `read:org`, `repo`, `workflow` (no `user`, no `delete_repo`).
+Current token scopes: `gist`, `read:org`, `repo`, `workflow` (no `user`; `delete_repo` is not needed — forks are kept by owner decision, see §4).
 
 ```bash
-gh auth refresh -h github.com -s user,delete_repo
+gh auth refresh -h github.com -s user
 # bio (max 160 chars); adjust the wording as you like:
 gh api user -X PATCH -f bio="Independent post-language AI research · Neuralese Baseline 2026 (v5.0.0) · pocket JEPA lab · Voynich workbench · AI agents on a phone"
 ```
 
 Pins are UI-only: profile page → **Customize your pins**. Current pins: `nemro`, `holoneuralese`, `neuralese-stego-sspj`, `axiom-latentshark`, `ai-lab-cockpit`, `emrg`. Suggested set: `song-nguyet.github.io`, `jko-neuralese`, `neuralese-sdk`, `neuralese-pocket-lab`, `holoneuralese`, `neuralese-stego-sspj`.
 
-## 4. Zero-ahead forks (destructive — explicit approval required)
+## 4. Forks — owner decision: keep (do not delete)
 
-Audit 2026-12-20: **40 forks, 38 zero-ahead**, 2 with commits (`emrg` ahead 1, `google-ultra` ahead 19 — keep or review them). Dry-run list (read-only):
+**Decision (owner, 2026-12-22): do not delete any fork.** All forks are kept
+as-is. No `delete_repo` scope is needed and no fork cleanup is pending or
+authorized. Future agents/maintainers must not call `gh api -X DELETE` on any
+fork and must not treat fork deletion as a Phase 0 blocker.
 
-```python
-import concurrent.futures, json, subprocess
-
-repos = json.loads(subprocess.check_output(
-    ["gh", "api", "--paginate", "user/repos?per_page=100&affiliation=owner"]))
-forks = [r for r in repos if r.get("fork")]
-
-def inspect(r):
-    name = r["name"]
-    d = json.loads(subprocess.check_output(["gh", "api", f"repos/song-nguyet/{name}"]))
-    parent = (d.get("parent") or {}).get("full_name")
-    pb = (d.get("parent") or {}).get("default_branch")
-    if not parent:
-        return name, None, None
-    out = json.loads(subprocess.check_output(
-        ["gh", "api", f"repos/{parent}/compare/{pb}...song-nguyet:{d['default_branch']}"]))
-    return name, parent, out.get("ahead_by")
-
-with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-    rows = list(ex.map(inspect, forks))
-zero = [name for name, _, ahead in rows if ahead == 0]
-print(f"{len(zero)} zero-ahead of {len(rows)} forks")
-print("\n".join(sorted(zero)))
-```
-
-After reviewing the list and approving deletion, refresh with `delete_repo` scope (§3) and delete only the reviewed names with `gh api -X DELETE repos/song-nguyet/<name>`. Do not delete `emrg` or `google-ultra`.
+Audit for the record (2026-12-20, read-only): **40 forks, 38 zero-ahead**, 2
+with commits (`emrg` ahead 1, `google-ultra` ahead 19). All 40 remain.
 
 ## 5. APK v4.0.0 reinstall and second physical phone
 

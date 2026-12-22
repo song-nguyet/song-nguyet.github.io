@@ -65,7 +65,7 @@
 - **`CLAIMS.md` — the claims ledger.** A single table: claim → script → seed → artifact/hash → status (`measured` / `demo` / `conjecture`) → limitation. Covers all headline numbers plus explicit scope notes for layers VI–X. Publish it in the hub and link every README to it.
 - **One-command reproduction.** `make repro` (or `neuralese repro`) reruns the three headline JKO results on CPU with pinned data and prints a pass/fail table; container image + CI job that proves it from a clean checkout.
 - **Plain-language release note (EN + VI):** *"What is actually measured in v5.0"* — one chart, one table, one paragraph on what is *not* yet known.
-- **Hygiene:** add a hub `LICENSE` (MIT for code, CC BY 4.0 for text/figures/film); `CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates (repro report, benchmark submission, security report); add `.zenodo.json` + `codemeta.json` to the remaining 8 repos and archive a DOI-bearing baseline release; publish Zenodo DOIs everywhere; finish profile bio + pins; delete the 34 zero-ahead forks after owner approval.
+- **Hygiene:** add a hub `LICENSE` (MIT for code, CC BY 4.0 for text/figures/film); `CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates (repro report, benchmark submission, security report); add `.zenodo.json` + `codemeta.json` to the remaining 8 repos and archive a DOI-bearing baseline release; publish Zenodo DOIs everywhere; finish profile bio + pins; fork cleanup was proposed but **declined by the owner on 2026-12-22 — forks are kept**.
 
 **Exit criteria:** three headline results reproduce from one command on a clean machine; all 14 repositories (hub + 13 ecosystem repos) archived with DOIs; `CLAIMS.md` public; hygiene files merged.
 
@@ -167,7 +167,7 @@
 2. Write `CLAIMS.md`: 10–15 headline claims mapped to scripts, seeds, artifact paths/hashes, status and limitations.
 3. Add hub `LICENSE` (MIT + CC BY 4.0), `CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates.
 4. Add `.zenodo.json` + `codemeta.json` to the 8 missing repos; archive baseline release with DOI; link DOIs from READMEs.
-5. Profile: update bio, pin `song-nguyet.github.io`, `jko-neuralese`, `neuralese-sdk`, `neuralese-pocket-lab`, `holoneuralese`, `neuralese-stego-sspj`; remove 34 zero-ahead forks after owner approval.
+5. Profile: update bio, pin `song-nguyet.github.io`, `jko-neuralese`, `neuralese-sdk`, `neuralese-pocket-lab`, `holoneuralese`, `neuralese-stego-sspj`; fork removal was declined by the owner on 2026-12-22 — forks are kept.
 6. Ship `make repro` and test it on a clean machine (and on Termux/phone if practical).
 7. Draft NeuraleseBench v2 task cards + result JSON schema; add the first 3 baselines (raw transfer, linear Procrustes, text CoT).
 8. Write the one-page NTP v0.1 header spec and open a public comment issue.
@@ -204,7 +204,12 @@ Still pending before Phase 0 can close: **Zenodo archive/DOI** — **2 of 13 rep
 - Every DOI resolves (HTTP 200) and each Zenodo record carries the GitHub source zip. The full table is in [PHASE0.md §1](PHASE0.md); the machine-readable ledger is [`zenodo-dois.json`](zenodo-dois.json).
 - **One-command reproduction now ships a verified CPU container image.** The [`Dockerfile`](Dockerfile) and [Repro Container workflow](.github/workflows/repro-image.yml) build the image, run the full `make repro` inside it, and publish to GHCR only after all three runs pass. Verified 2026-12-21 in [run 50710755624](https://github.com/song-nguyet/song-nguyet.github.io/actions/runs/50710755624) on Linux x86_64 (Python 3.12.16, NumPy 2.5.5, Pillow 13.0.0): **PASS**; image digest `sha256:a26f2d370eee1c881f5dd6b6d99cb3979523c1db776cb975d3f9ef8082d7d213`, pull with `docker run --rm ghcr.io/song-nguyet/neuralese-repro:latest` (`linux/amd64`). External independent reproductions remain **0**.
 - `jko-neuralese` needed a second patch (`v5.0.2`): the first deposit was rejected because `.zenodo.json` declared `publication`/`monograph`; it is now `software` with a description (commit `b411a9b`). While that metadata commit was pushed, the release workflow rebuilt and re-uploaded binaries and PDFs to the `v5.0.0` release (same source commit). All release workflows now guard upload steps with `if: github.event_name != 'push'`, so pushes can no longer overwrite release assets.
-- Still pending before Phase 0 can close: **PyPI** trusted publisher (one-time web step; token fallback available); profile bio (`user` scope), repository pins (GitHub UI) and deletion of the **38 zero-ahead forks** (`delete_repo` scope after explicit approval); second physical phone run and APK reinstall; external independent reproductions **0** and external expert review **0**. The Phase 0 exit criterion “all repos archived with DOIs” is now met; the phase ends 2026-12-31.
+- Still pending before Phase 0 can close: **PyPI** trusted publisher (one-time web step; token fallback available); profile bio (`user` scope) and repository pins (GitHub UI); second physical phone run and APK reinstall; external independent reproductions **0** and external expert review **0**. The Phase 0 exit criterion “all repos archived with DOIs” is now met and **fork deletion is waived by owner decision (2026-12-22: forks are kept)**; the phase ends 2026-12-31.
+
+### Phase 0 status update — 2026-12-22
+
+- **Owner decision: no forks will be deleted.** All 40 forks remain; no `delete_repo` permission is requested and fork cleanup is no longer a pending Phase 0 item. The destructive fork-deletion instructions were removed from [PHASE0.md](PHASE0.md) §4.
+- Remaining pending items are unchanged: PyPI trusted publisher, profile bio/pins, second physical phone run and APK reinstall, external independent reproductions **0** and external expert review **0**. The Phase 0 exit criterion “all repos archived with DOIs” remains met (14/14).
 
 ---
 
