@@ -2,7 +2,7 @@
 
 This page explains the **one-command internal reproduction** for the three headline JKO v5.0.0 results. It is deliberately narrow: it proves that the released CPU scripts still produce the released metrics from pinned inputs on a clean machine. It does **not** turn a claim into an independent reproduction.
 
-> **External independent reproductions: 0** (as of 2026-12-21). See [CLAIMS.md](CLAIMS.md) and the public call in [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2).
+> **External independent reproductions: 0** (as of 2026-12-22). See [CLAIMS.md](CLAIMS.md) and the public call in [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2).
 
 ## Quick start
 
@@ -150,7 +150,7 @@ We are openly asking for outside reruns and challenges: **[Issue #2](https://git
 
 1. run `make repro` (C01–C04) and file a reproduction report;
 2. rerun or refute one Phase 1–2 claim C16–C23 from [`bench/`](bench/);
-3. write an independent NTP v0.3 decoder from [`NTP-v0.3.md`](NTP-v0.3.md) alone (vector and ask in [Issue #1](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)).
+3. write an independent NTP v0.3 decoder from [`NTP-v0.3.md`](NTP-v0.3.md) alone (one AI-agent wire-level check exists; an end-to-end decoder is still open — vector and ask in [Issue #1](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)).
 
 A clean “did not reproduce” is a valid row in the external ledger; every current row is author-run, and there is no payment — only public credit.
 

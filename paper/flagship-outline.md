@@ -57,7 +57,7 @@ Plain-text copy: [`abstract.txt`](abstract.txt). LaTeX source: [`flagship_empiri
 - The adapter ties the direct readout; it is not a general CoT improvement.
 - SSPJ/STMS results and T04b are probes against specified attackers (adaptive linear/ridge), not a security or differential-privacy proof.
 - Tuned lens is the closed-form least-squares variant (112 evaluation positions), not KL-trained translators; the translator file is not committed.
-- NTP v0.3 is pre-shared-key only (no DH/forward secrecy), header metadata is cleartext, senders must never reuse `seq_nonce`, default keys are public test keys, and both implementations are author-written with no external third-party implementation or audit.
+- NTP v0.3 is pre-shared-key only (no DH/forward secrecy), header metadata is cleartext, senders must never reuse `seq_nonce`, default keys are public test keys, and the two reference implementations are author-written; one independent AI-agent wire-level decoder (2026-12-17) reproduced the v0.3 vector and negative cases using the §5 decimal floats and `phase_commit` as inputs (not an end-to-end MERA derivation), with no formal verification or production security audit.
 - Cross-platform gradient diagnostics and the adapter mean probability drift; policy is documented.
 - The physics-inspired studios (VI–X) are formal models and are **out of scope** for the empirical paper except as clearly labelled context.
 

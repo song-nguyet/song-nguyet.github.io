@@ -1,6 +1,7 @@
 # NTP frame v0.3 — 76-byte confidential latent packet with ChaCha20-Poly1305 AEAD, HKDF-SHA-256 & anti-replay
 
 > **Status:** draft `v0.3` for public comment · **Wire identifier:** `NTP2` · **Wire version:** `0x04` · **Published:** 2026-12-17
+> **Updated:** 2026-12-22 (clarified §3.3/§4 Poly1305 MAC input; recorded third-party wire check in §7)
 > **Follows:** [`NTP-v0.2.md` (frame v0.2, wire `0x03`)](NTP-v0.2.md) and [`NTP.md` (frame v0.1, wire `0x02`)](NTP.md) — v0.1 and v0.2 remain supported for backward compatibility
 > **Implementations:** Rust (`neuralese-sdk`, `crates/neuralese-sdk-core/src/ntp_v03.rs`, zero external crates) + pure-Python stdlib (`neuralese-sdk`, `python/neuralese_sdk/ntp03.py`)
 > **Conformance runner:** [`bench/test_ntp_conformance.py`](bench/test_ntp_conformance.py)
@@ -68,7 +69,8 @@ This follows the RFC 8446 §5.3 / TLS 1.3 per-record nonce construction. **Nonce
 - `aad = frame[0..44]` (the full 44-byte header)
 - `plaintext = 16 bytes` = four little-endian `f32` values of the sanitized -> isometric MERA `16×` bulk IR
 - `ciphertext = ChaCha20(key=aead_key, counter=1, nonce, plaintext)`
-- `tag = Poly1305(OTK, pad16(aad) || pad16(ciphertext) || le64(len(aad)) || le64(len(ciphertext)))`, where `OTK = ChaCha20(key=aead_key, counter=0, nonce)[0..32]`
+- `tag = Poly1305(OTK, aad || pad16(aad) || ciphertext || pad16(ciphertext) || le64(len(aad)) || le64(len(ciphertext)))`, where `OTK = ChaCha20(key=aead_key, counter=0, nonce)[0..32]` and `pad16(x)` appends `(16 - (len(x) mod 16)) mod 16` zero bytes (RFC 8439 §2.8.1)
+- For this fixed 44-byte AAD / 16-byte ciphertext frame, the MAC input is exactly `frame[0..44] || 00 00 00 00 || frame[44..60] || le64(44) || le64(16)` (`pad16` of the 16-byte ciphertext is zero-length)
 - `frame = aad || ciphertext || tag`
 
 ## 4. Verification & anti-replay order
@@ -79,7 +81,7 @@ This follows the RFC 8446 §5.3 / TLS 1.3 per-record nonce construction. **Nonce
 4. `(boundary_dim, bulk_ir_dim) == (64, 4)`.
 5. `seq_nonce >= 1`.
 6. `basis_id == SHA-256(expected_basis_descriptor)[0..8]`.
-7. Derive subkeys with HKDF-SHA-256. Recompute the Poly1305 tag over `frame[0..44] || frame[44..60]` and compare in **constant time** against `frame[60..76]`. **Reject before decryption and never mutate replay state before this check passes.**
+7. Derive subkeys with HKDF-SHA-256. Recompute the Poly1305 tag over the §3.3 MAC input (fixed lengths: `frame[0..44] || 00 00 00 00 || frame[44..60] || le64(44) || le64(16)`) and compare in **constant time** against `frame[60..76]`. **Reject before decryption and never mutate replay state before this check passes.**
 8. Check `seq_nonce` freshness against the 64-packet sliding replay window (`Ntp02ReplayWindow`, RFC 6479 style), without accepting yet.
 9. Witness policy & reserved witness bits (`0xFFFF_0000_0000_FC00 == 0`).
 10. Decrypt the 16-byte payload and require all four `f32` values to be finite (`!is_nan() && !is_infinite()`).
@@ -128,9 +130,9 @@ An independent implementation must reproduce the full 152-hex-char frame for thi
 4. **Receiver-side replay window only.** The 64-packet sliding window is in-memory in the reference implementations and resets on restart; there is no wall-clock expiry, TTL or clock synchronization in the frame.
 5. **Default IKM is public.** `DEFAULT_NTP03_IKM32` exists so test vectors are reproducible; it provides no security. Deployments must inject their own secret key material (there is no key-management API beyond passing `ikm`/`kid`).
 6. **Self-asserted witness & fixed 4-float payload.** Unchanged from v0.1/v0.2. The witness is a sender claim, not a remotely verifiable proof.
-7. **Author-written implementations only.** Both the zero-dependency Rust and pure-Python stdlib implementations were written by the author and checked against RFC 5869 / RFC 8439 known-answer vectors and each other. No external third-party implementation, formal verification, power/timing side-channel audit or production cryptographic review exists yet. **Do not treat v0.3 as a production security protocol.**
+7. **Author-written reference implementations; one third-party wire check.** Both the zero-dependency Rust and pure-Python stdlib reference implementations were written by the author and checked against RFC 5869 / RFC 8439 known-answer vectors and each other. A third-party wire-level decoder by an AI agent (Pactrover, 2026-12-17) reproduced the published vector and negative cases from the draft spec, but it took the §5 decimal floats and `phase_commit` as inputs rather than deriving them from `thought`. No independent end-to-end implementation, formal verification, power/timing side-channel audit or production cryptographic review exists yet. **Do not treat v0.3 as a production security protocol.**
 
-## 7. Conformance status (2026-12-17)
+## 7. Conformance status (updated 2026-12-22; reference conformance 2026-12-17)
 
 | Item | Status |
 | :--- | :--- |
@@ -138,10 +140,10 @@ An independent implementation must reproduce the full 152-hex-char frame for thi
 | Implementation #2 (pure Python stdlib) | `neuralese-sdk` v4.0.0 (`python/neuralese_sdk/ntp03.py`, zero Rust subprocess): reproduces the 76-byte vector; RFC known-answer self-test |
 | Cross-language conformance & negative vectors | [`bench/test_ntp_conformance.py`](bench/test_ntp_conformance.py): Rust↔Python HTTP interop for v0.1/v0.2/v0.3, live replay rejection for v0.2/v0.3, **13 negative vectors per implementation for v0.3** (replay, header/ciphertext/tag 1-bit tamper, wrong `kid`, wrong `basis_id`, zero `seq_nonce`, reserved flag, missing MERA flag, reserved witness, signed `NaN`, signed `+Inf`, CHSH policy violation) |
 | HTTP proxy endpoints | `POST /v2/ntp03-pack`, `POST /v2/ntp03-verify-unpack`; `GET /health` reports `ntp_spec: "v0.1,v0.2,v0.3"` |
-| External third-party implementation | **none** (both implementations above are author-written) |
+| External third-party wire check | **1** — Pactrover (AI agent), 2026-12-17: independent Python decoder written from the [draft at `0307e54`](https://github.com/song-nguyet/song-nguyet.github.io/blob/0307e54ef13ae3d63ab8be5d4aa54d9bc3082c43/NTP-v0.3.md) without reading either reference implementation or the conformance runner (per Pactrover's report); reproduced the 76-byte frame, all three HKDF values and payload `8135983fd95dbbbe193cfe3bccccf93a`; rejected all 608 single-bit mutations (including every `kid`/`basis_id` bit), replay and `seq_nonce=0`, plus separately tagged frames with invalid flags/witness, CHSH 20001, Heyting 728 or `NaN`/`+Inf`/`-Inf` payloads, without advancing replay state. Scope: it used the §5 decimal floats and `phase_commit` as inputs, so this is a wire check, not an independent MERA projection/phase-quantization derivation or security audit. [Issue #1 comment](https://github.com/song-nguyet/song-nguyet.github.io/issues/1#issuecomment-7798283389); reported script re-run by the maintainer on 2026-12-22 (PASS). |
 | Public comment issue | [Issue #1](https://github.com/song-nguyet/song-nguyet.github.io/issues/1) |
 
-An external implementation written by someone outside this project without reading our source remains a Phase 3 exit criterion.
+An independent end-to-end implementation written by someone outside this project from the specs alone — including deriving the payload from `thought` rather than using §5 floats — and without reading our source remains a Phase 3 exit criterion. The wire check above is not a formal security audit or expert review; external independent empirical reproductions remain **0**.
 
 ---
 
