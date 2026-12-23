@@ -23,6 +23,7 @@ from causal_relay_stats import (  # noqa: E402
     build_cross_family_donors,
     build_within_family_pairs,
     canonical_json_sha256,
+    cross_family_single_prompt_contrast,
     derive_stream_rng,
     derive_stream_seed,
     evaluate_decision_rule,
@@ -109,6 +110,13 @@ class TestCausalRelayPureFunctions(unittest.TestCase):
         self.assertAlmostEqual(symmetric_swap_contrast(-1.0, -3.0, -0.5, -2.5), 2.0)
         self.assertAlmostEqual(null_slot_contrast(-1.0, -4.0, -3.0, -2.0), 2.0)
         self.assertAlmostEqual(residual_patch_recovery(-1.0, -3.0, -0.5, -2.5), 2.0)
+        # Cross-family design-literal contrast uses prompt i for both answer terms.
+        self.assertAlmostEqual(cross_family_single_prompt_contrast(-1.0, -3.0, -0.5, -1.5), 1.5)
+        # Same-prompt formula equals symmetric swap only when prompts share prefix/suffix;
+        # with a different donor prompt the two computed contrasts can differ.
+        lit = cross_family_single_prompt_contrast(-1.0, -3.0, -0.5, -1.5)
+        two_prompt = symmetric_swap_contrast(-1.0, -3.0, -0.2, -2.0)
+        self.assertNotAlmostEqual(lit, two_prompt)
 
     def test_student_t_ci95_df4(self) -> None:
         ci = student_t_ci95([1.0, 1.0, 1.0, 1.0, 1.0])

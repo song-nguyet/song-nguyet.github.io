@@ -79,6 +79,19 @@ def symmetric_swap_contrast(
     return 0.5 * ((float(l_i_yi_ci) - float(l_i_yi_cp)) + (float(l_p_yp_cp) - float(l_p_yp_ci)))
 
 
+def cross_family_single_prompt_contrast(
+    l_i_yi_ci: float,
+    l_i_yi_cd: float,
+    l_i_yd_cd: float,
+    l_i_yd_ci: float,
+) -> float:
+    """Design §5.5 cross-family exploratory contrast (both terms on prompt i):
+    Delta_i^cross = 0.5 * ((L_i(y_i; c_i) - L_i(y_i; c_d)) + (L_i(y_d; c_d) - L_i(y_d; c_i))).
+    Only equals the two-prompt symmetric swap when prompts i and d share the same prefix/suffix.
+    """
+    return 0.5 * ((float(l_i_yi_ci) - float(l_i_yi_cd)) + (float(l_i_yd_cd) - float(l_i_yd_ci)))
+
+
 def null_slot_contrast(l_gold: float, l_zero: float, l_g1: float, l_g2: float) -> float:
     """Delta_null_i = L_i(y_i; c_i) - (L_i(y_i; 0) + L_i(y_i; g1) + L_i(y_i; g2)) / 3."""
     return float(l_gold) - (float(l_zero) + float(l_g1) + float(l_g2)) / 3.0

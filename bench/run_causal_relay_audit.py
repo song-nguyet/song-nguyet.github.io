@@ -39,6 +39,7 @@ from causal_relay_stats import (  # noqa: E402
     FAMILY_ORDER,
     QUARANTINE_WORDS,
     canonical_json_sha256,
+    cross_family_single_prompt_contrast,
     derive_stream_rng,
     derive_stream_seed,
     evaluate_decision_rule,
@@ -381,7 +382,7 @@ def render_audit_chart(rep: dict, out_png: Path) -> str:
     bars = [
         ("B0 full-text oracle (0-hop)", bs["B0_direct_0hop_oracle"]["top1_pct"], bs["B0_direct_0hop_oracle"]["top5_pct"], (148, 163, 184)),
         ("B3 text relay r=384", bs["B3_text_cot_relay_r384"]["top1_pct"], bs["B3_text_cot_relay_r384"]["top5_pct"], (56, 189, 248)),
-        ("B2 Procrustes (bg 3840)", bs["B2_orth_procrustes_background"]["top1_pct"], bs["B2_orth_procrustes_background"]["top5_pct"], (167, 139, 250)),
+        (f"B2 Procrustes (bg {rep['split'].get('background_row_count', '?')})", bs["B2_orth_procrustes_background"]["top1_pct"], bs["B2_orth_procrustes_background"]["top5_pct"], (167, 139, 250)),
         ("B1 raw unaligned", bs["B1_raw_unaligned"]["top1_pct"], bs["B1_raw_unaligned"]["top5_pct"], (248, 113, 113)),
         ("Gold relay slot (5-seed)", cm["gold"]["top1_pct"]["mean"], cm["gold"]["top5_pct"]["mean"], (52, 211, 153)),
         ("Donor relay slot (5-seed)", cm["donor"]["top1_pct"]["mean"], cm["donor"]["top5_pct"]["mean"], (251, 191, 36)),
@@ -631,7 +632,10 @@ def main() -> int:
     item_fams = [it["family"] for it in heldout_items]
     sub_fams = [id_to_item[sid]["family"] for sid in subset_ids]
 
-    primary_effects = ["H1_delta_sym", "H2_delta_null", "H3_drop_slot", "H3_drop_ctrl", "H3_spec_diff", "H4_r_slot_29", "EXP_cross_family_sym"]
+    primary_effects = [
+        "H1_delta_sym", "H2_delta_null", "H3_drop_slot", "H3_drop_ctrl", "H3_spec_diff",
+        "H4_r_slot_29", "EXP_cross_family_sym", "EXP_cross_family_two_prompt_sym",
+    ]
     seed_eff_means: Dict[str, List[float]] = {k: [] for k in primary_effects}
     item_eff_mat: Dict[str, List[List[float]]] = {k: [] for k in primary_effects}
     cond_seed_acc: Dict[str, Dict[str, List[float]]] = {
@@ -642,6 +646,7 @@ def main() -> int:
     gold_beats_donor_rates: List[float] = []
 
     sub_dsym_seeds: List[float] = []
+    sub_dsym_items_mat: List[List[float]] = []  # [5][16]
     sub_rslot_mat: List[List[List[float]]] = []   # [5][31][16]
     sub_rfinal_mat: List[List[List[float]]] = []  # [5][31][16]
     sub_ko_mat: List[List[List[float]]] = []      # [5][30][16]
@@ -799,7 +804,14 @@ def main() -> int:
             dr_ctrl = d_sym - d_sym_mc
             spec_diff = dr_slot - dr_ctrl
             r29 = residual_patch_recovery(h4_l29_lp[iid][yi], lp_donor[iid][yi], lp_donor[iid][yp], h4_l29_lp[iid][yp])
-            d_cross = symmetric_swap_contrast(lp_gold[iid][yi], lp_cross_donor[iid][yi], lp_gold[cid][yd], lp_cross_rev[iid][yd])
+            # Pre-registered design §5.5 single-prompt cross-family exploratory contrast
+            d_cross = cross_family_single_prompt_contrast(
+                lp_gold[iid][yi], lp_cross_donor[iid][yi], lp_cross_donor[iid][yd], lp_gold[iid][yd]
+            )
+            # Secondary symmetric two-prompt variant (exploratory, post-hoc descriptive; prefixes differ across families)
+            d_cross_two = symmetric_swap_contrast(
+                lp_gold[iid][yi], lp_cross_donor[iid][yi], lp_gold[cid][yd], lp_cross_rev[iid][yd]
+            )
 
             eff_seed["H1_delta_sym"].append(d_sym)
             eff_seed["H2_delta_null"].append(d_null)
@@ -808,6 +820,7 @@ def main() -> int:
             eff_seed["H3_spec_diff"].append(spec_diff)
             eff_seed["H4_r_slot_29"].append(r29)
             eff_seed["EXP_cross_family_sym"].append(d_cross)
+            eff_seed["EXP_cross_family_two_prompt_sym"].append(d_cross_two)
 
             top1_g = int(np.argmax(lp_gold[iid]))
             top1_d = int(np.argmax(lp_donor[iid]))
@@ -830,13 +843,16 @@ def main() -> int:
                 "L_donor_mctrl_yi": r6(lp_donor_mctrl[iid][yi]), "L_donor_mctrl_yp": r6(lp_donor_mctrl[iid][yp]),
                 "L_h4_l29_yi": r6(h4_l29_lp[iid][yi]), "L_h4_l29_yp": r6(h4_l29_lp[iid][yp]),
                 "L_gold_cross_donor_yi": r6(lp_cross_donor[iid][yi]),
+                "L_gold_i_yd": r6(lp_gold[iid][yd]),
+                "L_cross_donor_yd": r6(lp_cross_donor[iid][yd]),
                 "L_gold_prompt_d_donor_yd": r6(lp_gold[cid][yd]),
                 "L_cross_prompt_d_with_ci_yd": r6(lp_cross_rev[iid][yd]),
                 "gold_rank": g_rank, "donor_rank": d_rank, "gold_rank_under_donor": gold_rank_under_donor,
                 "switched_top1": bool(top1_g != top1_d),
                 "delta_sym": r6(d_sym), "delta_null": r6(d_null),
                 "drop_slot": r6(dr_slot), "drop_ctrl": r6(dr_ctrl),
-                "spec_diff": r6(spec_diff), "r_slot_29": r6(r29), "exp_cross_sym": r6(d_cross),
+                "spec_diff": r6(spec_diff), "r_slot_29": r6(r29),
+                "exp_cross_sym": r6(d_cross), "exp_cross_two_prompt_sym": r6(d_cross_two),
             })
 
         # Condition accuracies
@@ -906,6 +922,7 @@ def main() -> int:
 
         sub_dsym_mean = float(np.mean(sub_dsym_items))
         sub_dsym_seeds.append(sub_dsym_mean)
+        sub_dsym_items_mat.append(list(sub_dsym_items))
         sub_rslot_mat.append(rs_seed)
         sub_rfinal_mat.append(rf_seed)
         sub_ko_mat.append(ko_seed)
@@ -921,6 +938,7 @@ def main() -> int:
                 "drop_slot": row["drop_slot"], "drop_ctrl": row["drop_ctrl"],
                 "spec_diff": row["spec_diff"], "r_slot_29": row["r_slot_29"],
                 "exp_cross_sym": row["exp_cross_sym"],
+                "exp_cross_two_prompt_sym": row["exp_cross_two_prompt_sym"],
             }
             for row in per_item_rows
         ]
@@ -950,6 +968,7 @@ def main() -> int:
             "subset_delta_sym_mean": round(sub_dsym_mean, 6),
             "subset_circuit_profile_means": sub_profile_seed_means,
             "cross_family_exploratory_effect_mean": round(float(np.mean(eff_seed["EXP_cross_family_sym"])), 6),
+            "cross_family_two_prompt_exploratory_effect_mean": round(float(np.mean(eff_seed["EXP_cross_family_two_prompt_sym"])), 6),
             "seed_wall_seconds": round(time.perf_counter() - ts_sd, 2),
         })
         per_item_dump["seeds"][str(sd)] = per_item_rows
@@ -962,8 +981,10 @@ def main() -> int:
             f"H4={per_seed_reports[-1]['effect_means']['H4_r_slot_29']:+.3f}",
             flush=True,
         )
+        check_runtime_guard(t0, f"seed_{sd}_end")
 
     # ---------------------------------------------------------------- Stage 6: Aggregate & Decide
+    check_runtime_guard(t0, "stage_6_start")
     print("[Stage 6/6] Aggregating statistics, Holm correction, circuit profiles & writing artifacts...", flush=True)
     aggregates: Dict[str, Any] = {}
     raw_sf_ps: Dict[str, float] = {}
@@ -996,6 +1017,10 @@ def main() -> int:
             entry["description"] = "control-key attention knockout drop; used only inside H3 co-primary specificity difference"
         elif k == "EXP_cross_family_sym":
             entry["exploratory_only"] = True
+            entry["description"] = "design §5.5 cross-family exploratory contrast (both terms on prompt i); no hypothesis or threshold"
+        elif k == "EXP_cross_family_two_prompt_sym":
+            entry["exploratory_only"] = True
+            entry["description"] = "post-hoc secondary symmetric two-prompt cross-family swap variant (prompts i and d differ in prefix); descriptive only, not the pre-registered exploratory contrast"
         aggregates[k] = entry
 
     holm_keys = ["H1_delta_sym", "H2_delta_null", "H3_drop_slot", "H4_r_slot_29"]
@@ -1052,6 +1077,7 @@ def main() -> int:
     })
     aggregates["H3_drop_ctrl"].update({"threshold_nats": None, "criteria": None})
     aggregates["EXP_cross_family_sym"].update({"threshold_nats": None, "criteria": None})
+    aggregates["EXP_cross_family_two_prompt_sym"].update({"threshold_nats": None, "criteria": None})
 
     # Exploratory circuit subset aggregation + Holm across layers within each curve
     sub_denom = float(np.mean(sub_dsym_seeds))
@@ -1086,6 +1112,33 @@ def main() -> int:
         "single_layer_ko_drop_0_to_29": agg_layer_curve(sub_ko_mat, 300, 300),
     }
 
+    # Subset-profile identity checks (plan Task 5 / design §5.5-§5.6): R_slot(0)=Δsym^subset,
+    # R_slot(30)=0, R_final(0)=0, R_final(30)=Δsym^subset on the 16-item circuit subset.
+    dsym_mat = np.asarray(sub_dsym_items_mat, dtype=np.float64)
+    rslot_arr = np.asarray(sub_rslot_mat, dtype=np.float64)
+    rfinal_arr = np.asarray(sub_rfinal_mat, dtype=np.float64)
+    profile_tol = 1e-4
+    profile_checks = {
+        "tolerance": profile_tol,
+        "max_abs_dev_R_slot_0_vs_subset_delta_sym": float(np.max(np.abs(rslot_arr[:, 0, :] - dsym_mat))),
+        "max_abs_R_slot_30": float(np.max(np.abs(rslot_arr[:, 30, :]))),
+        "max_abs_R_final_0": float(np.max(np.abs(rfinal_arr[:, 0, :]))),
+        "max_abs_dev_R_final_30_vs_subset_delta_sym": float(np.max(np.abs(rfinal_arr[:, 30, :] - dsym_mat))),
+    }
+    profile_checks["all_passed"] = all(
+        float(profile_checks[k]) < profile_tol
+        for k in (
+            "max_abs_dev_R_slot_0_vs_subset_delta_sym",
+            "max_abs_R_slot_30",
+            "max_abs_R_final_0",
+            "max_abs_dev_R_final_30_vs_subset_delta_sym",
+        )
+    )
+    if not profile_checks["all_passed"]:
+        raise RuntimeError(f"Subset profile identity checks failed: {profile_checks}")
+    exploratory_profiles["profile_manipulation_checks"] = profile_checks
+    manip["subset_profile_checks"] = profile_checks
+
     cond_summary = {
         cname: {m: student_t_ci95(vals) for m, vals in mdict.items()}
         for cname, mdict in cond_seed_acc.items()
@@ -1115,6 +1168,7 @@ def main() -> int:
                 "bootstrap_item_effect_index": {
                     "H1_delta_sym": 0, "H2_delta_null": 1, "H3_drop_slot": 2, "H3_drop_ctrl": 3,
                     "H3_spec_diff": 4, "H4_r_slot_29": 5, "EXP_cross_family_sym": 6,
+                    "EXP_cross_family_two_prompt_sym": 7,
                     "exploratory_R_slot_layers_0_to_30": "100 + layer (0..30)",
                     "exploratory_R_final_layers_0_to_30": "200 + layer (0..30)",
                     "exploratory_single_layer_ko_drop_0_to_29": "300 + layer (0..29)",
@@ -1166,10 +1220,12 @@ def main() -> int:
         "exploratory_profiles": exploratory_profiles,
         "protocol_deviations": protocol_deviations(canon_sha),
         "provenance_note": (
-            "One earlier invocation on 2026-12-23 was stopped during seed 4101 training before any seed completed "
-            "to correct report-schema omissions and add protocol-deviation records; it wrote no artifacts. "
-            "Its partial outputs were not used to change the frozen split, seeds, thresholds, hypotheses or intervention "
-            "definitions. This final run started from scratch."
+            "Two earlier invocations on 2026-12-23 were stopped during seed 4101 training before any seed completed "
+            "and before any held-out relay evaluation: the first to correct report-schema omissions and add "
+            "protocol-deviation records; the second to fix a chart baseline-row-count label, expose the design-literal "
+            "cross-family exploratory contrast alongside a secondary two-prompt variant, and add subset-profile "
+            "identity checks. Neither wrote artifacts. Partial outputs were not used to change the frozen split, "
+            "seeds, thresholds, hypotheses or intervention definitions. This final run started from scratch."
         ),
         "limitations": [
             "Static Qwen2.5-0.5B token-embedding sender only; NO Qwen transformer forward pass or contextual hidden state is computed. Results do not generalise to a contextual sender or free-form reasoning.",
@@ -1180,6 +1236,7 @@ def main() -> int:
             "Internal self-reported evidence; external independent empirical reproductions, expert review and security audit remain 0. No new PDA/DOI/version claim is made by this study.",
             "Platform-dependent numerics: logit/numerical tolerances are explicit; comparisons are metric-level, not checkpoint-byte identity.",
             "Frozen-split protocol deviations are listed in protocol_deviations (held-out pair order/ID assignment and circuit-subset RNG call differ from the literal design pseudocode); the split was committed before any relay training or held-out evaluation and was kept unchanged.",
+            "Cross-family exploratory contrast follows the design §5.5 single-prompt formula; a secondary symmetric two-prompt variant is reported descriptively only and is not the pre-registered exploratory contrast.",
         ],
         "artifacts": {
             "command": "python3 bench/run_causal_relay_audit.py",
