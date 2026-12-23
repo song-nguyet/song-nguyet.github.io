@@ -650,7 +650,7 @@ def main() -> int:
                     it = train_items[int(idx)]
                     c0, r_cache = relay.forward(it["q_sspj384"])
                     seq = np.concatenate([it["pfx_emb"], c0[None, :], it["sfx_emb"]], axis=0)
-                    p_out, nll_val, d_seq = forward_and_backward_30layers(engine, seq, it["target_id"])
+                    nll_val, p_out, d_seq = forward_and_backward_30layers(engine, seq, it["target_id"])
                     ep_losses.append(float(nll_val))
                     g_item = relay.grad_single(d_seq[it["s_pos"]], r_cache)
                     for k in relay.names:
@@ -691,6 +691,7 @@ def main() -> int:
         lp_gold_mctrl: Dict[str, np.ndarray] = {}
         lp_donor_mctrl: Dict[str, np.ndarray] = {}
         lp_cross_donor: Dict[str, np.ndarray] = {}
+        lp_cross_rev: Dict[str, np.ndarray] = {}
 
         zero_vec = np.zeros((engine.hidden_size,), dtype=np.float32)
 
@@ -736,8 +737,9 @@ def main() -> int:
             lp_gold_mctrl[iid] = log_softmax_f64(forward_hooked(engine, make_seq(it, slots[iid]), attn_knockout=m_ctrl)[0])
             lp_donor_mctrl[iid] = log_softmax_f64(forward_hooked(engine, make_seq(it, slots[pid]), attn_knockout=m_ctrl)[0])
 
-            # Cross-family exploratory donor
+            # Cross-family exploratory donor (both directions: prompt i w/ c_d and prompt d w/ c_i)
             lp_cross_donor[iid] = log_softmax_f64(forward_hooked(engine, make_seq(it, slots[cid]))[0])
+            lp_cross_rev[iid] = log_softmax_f64(forward_hooked(engine, make_seq(id_to_item[cid], slots[iid]))[0])
 
         # Compute per-item metrics on all 48 held-out items
         eff_seed: Dict[str, List[float]] = {k: [] for k in primary_effects}
@@ -760,7 +762,7 @@ def main() -> int:
             dr_ctrl = d_sym - d_sym_mc
             spec_diff = dr_slot - dr_ctrl
             r29 = residual_patch_recovery(h4_l29_lp[iid][yi], lp_donor[iid][yi], lp_donor[iid][yp], h4_l29_lp[iid][yp])
-            d_cross = symmetric_swap_contrast(lp_gold[iid][yi], lp_cross_donor[iid][yi], lp_gold[cid][yd], lp_cross_donor[cid][yd])
+            d_cross = symmetric_swap_contrast(lp_gold[iid][yi], lp_cross_donor[iid][yi], lp_gold[cid][yd], lp_cross_rev[iid][yd])
 
             eff_seed["H1_delta_sym"].append(d_sym)
             eff_seed["H2_delta_null"].append(d_null)
@@ -843,21 +845,19 @@ def main() -> int:
                 rs_seed[l].append(residual_patch_recovery(lp_ps[yi], lp_donor[sid][yi], lp_donor[sid][yp], lp_ps[yp]))
                 rf_seed[l].append(residual_patch_recovery(lp_pf[yi], lp_donor[sid][yi], lp_donor[sid][yp], lp_pf[yp]))
 
-            seq_g = make_seq(it, slots[sid])
-            seq_d = make_seq(it, slots[pid])
-            # Partner runs for subset single-layer KO: use partner item's own prompt
+            # Partner runs for subset single-layer KO: capture boundaries once & continue from layer l
             it_p = id_to_item[pid]
             seq_len_p = it_p["pfx_emb"].shape[0] + 1 + it_p["sfx_emb"].shape[0]
             sp_p = it_p["s_pos"]
-            seq_pg = make_seq(it_p, slots[pid])
-            seq_pd = make_seq(it_p, slots[sid])
+            _, _, bounds_pg = forward_hooked(engine, make_seq(it_p, slots[pid]), capture_boundaries=True)
+            _, _, bounds_pd = forward_hooked(engine, make_seq(it_p, slots[sid]), capture_boundaries=True)
             for l in range(30):
                 ko_i = {l: [(seq_len - 1, s_pos)]}
                 ko_p = {l: [(seq_len_p - 1, sp_p)]}
-                l_g_i = log_softmax_f64(forward_hooked(engine, seq_g, attn_knockout=ko_i)[0])[yi]
-                l_d_i = log_softmax_f64(forward_hooked(engine, seq_d, attn_knockout=ko_i)[0])[yi]
-                l_g_p = log_softmax_f64(forward_hooked(engine, seq_pg, attn_knockout=ko_p)[0])[yp]
-                l_d_p = log_softmax_f64(forward_hooked(engine, seq_pd, attn_knockout=ko_p)[0])[yp]
+                l_g_i = log_softmax_f64(forward_hooked(engine, bg_s[l], start_layer=l, end_layer=30, attn_knockout=ko_i)[0])[yi]
+                l_d_i = log_softmax_f64(forward_hooked(engine, bd_s[l], start_layer=l, end_layer=30, attn_knockout=ko_i)[0])[yi]
+                l_g_p = log_softmax_f64(forward_hooked(engine, bounds_pg[l], start_layer=l, end_layer=30, attn_knockout=ko_p)[0])[yp]
+                l_d_p = log_softmax_f64(forward_hooked(engine, bounds_pd[l], start_layer=l, end_layer=30, attn_knockout=ko_p)[0])[yp]
                 ko_seed[l].append(dsym_sub - symmetric_swap_contrast(l_g_i, l_d_i, l_g_p, l_d_p))
 
         sub_dsym_mean = float(np.mean(sub_dsym_items))
