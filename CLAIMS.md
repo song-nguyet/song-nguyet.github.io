@@ -51,6 +51,7 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C27** | CAUSAL-RELAY-04: `3×11` cross-family model-stitching phase diagram & 5-seed `L24/L28/L30` stitcher + OOT passive-voice probe | **H1–H4 ALL FAIL on prereg `S_L28`** (`d=+0.073`, `−no_snd=−2.525`, `OOT=+0.107`, `−S_L30=−0.712`; 16 ep overfit 64 items); zero-shot `S L24→D L28..L30` funnel jumps **`48%→71.9%`** bin (`6.25%/10.94%` at `α=0.75`); exploratory `S_L24` (`+0.967 nats`, OOT `61.7%`). *Erratum in `C28`: `d_k_rep` transpose bug affected learned `S_L24`/`S_L28` grads only; zero-shot & `S_L30` unaffected.* | `measured (internal)` | `bench/run_causal_relay04_stitching.py` |
 | **C28** | CAUSAL-RELAY-05: low-rank `LoRA-r8` (`11,778`p) KL-anchored stitcher at `L24` (fixed `ep=8`, `W_lex_v5` `3,955`w, exact `d_k_rep` fix) | **4/4 H1–H4 SUPPORTED (5/5 seeds, Holm *p*=0.0002):** **H1** `Δ_sym` **+0.927**; **H2** `−nosnd` **+4.092**; **H3** OOT passive **+0.811** (`73.3%` bin); **H4** `−full_ref` **+3.591** (`logP −5.39` vs `−8.98`, `+1.93` vs ZS); `L24_ce` (`β=0`) hits `24.1% T5 / +1.083`; `L28` peaks `8.4% T1`; **`L30` (0L) hits `74.7% bin / 25.0% T5 / +1.20 / OOT +1.35`**; trails `B0` (`48.4%/78.1%`) | `measured (internal)` | `bench/run_causal_relay05_l24_lowrank.py` |
 | **C29** | CAUSAL-RELAY-06: unsupervised residual alignment `W_ctx` (`128` neutral sentences, `1,424/204` pairs, `0` overlap) vs `W_lex_v5` (`E_Q→E_S`) | **Honest `R²` proxy trap — H1/H3/H4 FAIL, H2 PASS:** `W_ctx_ridge` hits **`R²=0.545→0.634`** (`cos_c=0.792`) yet **`H3` `−W_lex` = −0.983 nats (`0/5`!)** (`L30`: `−1.248 logP / −1.028 d_sym`); `W_ctx_orth` (`R²=0.314`) **doubles `d_sym`** (`+0.265` vs `+0.134`); fresh-seed `C28` replicates (`L30_wlex` `73.8% bin / 25.9% T5 / +1.178`); `W_ctx` leads `W_lex` on `context_anchor` (`+0.694`) | `measured (internal)` | `bench/run_causal_relay06_residual_stitch.py` |
+| **C30** | CAUSAL-RELAY-07: `Qwen2.5-0.5B` sender ceiling, `SparseProb_K` Pareto (`39,234` shared tokens) & `+1`p dual-basis hybrid (`W_lex_v5 + W_ctx_orth`) | **2/4 H1–H4 PASS (`5/5`):** **H1** `L30_hyb−wlex` `logP` **`+0.464 nats`** (beats `SparseProb K=64` `−5.253` vs `−5.293`, **`26.6% T5`**, **OOT `79.2%`**); **H2** `−nosnd` **`+4.410`**; **H3/H4** `Δ_sym` `−0.216/−0.190` **FAIL**; **`Qwen` ceiling `68.8% bin` (`ctx_anc −1.36`!)** — `L30_wlex` hits **`108%` (`74.4%`)**, `SparseProb K=5` (`24 B`) wins `T1` (`29.7%`) | `measured (internal)` | `bench/run_causal_relay07_dualbasis_and_ceiling.py` |
 
 ---
 
@@ -394,6 +395,28 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Evidence.** `bench/build_causal_relay06_neutral_corpus.py` · `bench/run_causal_relay06_residual_stitch.py` (pre-registered `8d77881`, `sig=3ed43d1c50cc151f`) · corpus `bench/splits/relay_neutral_align_v1.json` (canonical `884a52a97be06662bb435b9724ca2c59b45a555586ce97a45f4d9979c6fe8ab1`) · report `bench/causal_relay_06_report.json` (`d55b684f85acdb470e7346bdbb0f50c3e86e4993b150d7db86f0400092b88259`) · figure `assets/causal_relay_06_residual_stitch.png` (`4abc0bc3dd83f31c80a20ce5ff95b17d53ca2cbc708449ae0dfababd6f916b81`).
 
+## C30 — CAUSAL-RELAY-07: `Qwen2.5-0.5B` sender ceiling, dual-basis hybrid (`+1`p) & `SparseProb_K` Pareto frontier
+
+**Measured.** Pre-registered at [`a2da626`](https://github.com/song-nguyet/song-nguyet.github.io/commit/a2da626) (`sig=f73bdb8e0da0f158`, all 5 `DualBasisLoRA` gradient checks `1.1e-5 – 6.9e-5`), fixed `ep=8`, 5 fresh seeds `10101..10105`, Holm across 4 confirmatory tests, `39,234 / 49,152` exact byte-string shared tokens (`Qwen2.5-0.5B ↔ SmolLM2-135M`):
+
+- **`Qwen2.5-0.5B` own exact tied-`lm_head` sender ceiling (`5.57s`, reframes `C24–C29`):**
+  - `v2` (`64`): **`29.69% T1 / 43.75% T5 / 56.25% T16 / 79.69% T64 / 68.75% bin / logP −4.695 / d=+1.591`** (`role_binding` `100%`, `neg_pol` `0%/31.3%/75%`, `upd` `18.8%/43.8%/62.5%`, **`context_anchor` `0.0% T1 / 0.0% T5 / 37.5% bin / logP −9.885 / d=−1.364`**!).
+  - `oot` (`24`): **`33.33% T1 / 37.50% T5 / 70.83% T16 / 100.0% T64 / 79.17% bin / logP −3.659 / d=+1.101`** (**`role_binding` passive `0%/0%/50.0%/−0.007`**!).
+- **Confirmatory dual-basis hypotheses (`L30_hybrid_kl`: `11,779`p = `W_lex_v5 + W_ctx_orth + logit_gamma + LoRA-r8` vs `L30_wlex_kl`: `11,778`p) — 2/4 PASS, 2/4 FAIL honestly:**
+  - **H1 (`logP(L30_hyb) − logP(L30_wlex)`, thr `0.15`):** **`+0.4635 nats`** (`[+0.3197, +0.6073]`, 5/5, Holm *p* = `0.0094`) → **PASS** (`upd +0.897`, `ctx_anc +0.727`, `neg_pol +0.667`, `role −0.437`).
+  - **H2 (`logP(L30_hyb) − nosnd`, thr `0.50`):** **`+4.4101 nats`** (`[+4.3578, +4.4624]`, 5/5, Holm *p* = `0.0002`) → **PASS**.
+  - **H3 (`Δ_sym(L30_hyb) − Δ_sym(L30_wlex)`, thr `0.05`):** **`−0.2162 nats`** (`[−0.2459, −0.1866]`, `0/5`) → **FAIL** (`γ=0.4820` softens binary contrast `+0.993` vs `+1.209`).
+  - **H4 (`Δ_sym(L24_hyb) − Δ_sym(L24_wlex)`, thr `0.05`):** **`−0.1898 nats`** (`[−0.2196, −0.1601]`, `0/5`; OOT `Δ_sym` `+0.875` vs `+0.807`).
+- **Rate–accuracy Pareto summary (`64` held-out / `24` OOT):**
+  - `L30_hybrid_kl` (`76 B` NTP v0.4 / `1,792 B` BF16): **`logP −5.253`** (best continuous!), **`26.56% T5`** (`61%` of Qwen ceiling), `3.13% T1`, `66.88% bin`, **OOT `4.17% T1 / 8.33% T5 / 79.17% bin` (ties Qwen OOT ceiling!)**.
+  - `L30_wlex_kl`: **`74.38% bin` (`108%` of Qwen's `68.75%` ceiling!)**, `4.69% T1 / 24.69% T5 / −5.717 / +1.209`, OOT `70.83% / +1.351`.
+  - `SparseProb K=5` (`24 B`, `0` trained params, `0.5 p_S + 0.5 p_Q^(K)`): **`29.69% T1 / 37.50% T5 / 70.31% bin / logP −6.790 / d=+2.544`**. `K=64` (`260 B`): `29.69% / 32.81% / 71.88% / logP −5.293 / d=+1.983` (`L30_hybrid_kl` beats `K=64` on `logP`, `L30_wlex_kl` beats `K=64` on `bin`!).
+  - Naive `p_Q^(K)@E_S` (`L30`, `0` trained params): severe calibration failure (`logP −53.3` to `−57.1 nats`, inflated `d=+11.2–11.9` from logit spikes).
+
+**Not measured / limits.** Single base-model pair (`Qwen2.5-0.5B` → `SmolLM2-135M`); `SparseProb_K` requires sender vocab decoding + exact string intersection (byte estimates omit framing); sender ceiling/Pareto/learned `γ` are exploratory diagnostics. `runtime_seconds = 836.63`. Author-run, self-reported; external independent reproductions: **0**.
+
+**Evidence.** `bench/run_causal_relay07_dualbasis_and_ceiling.py` (pre-registered `a2da626`, `sig=f73bdb8e0da0f158`) · report `bench/causal_relay_07_report.json` (`c2a4eb37d7b8057c943ef0fab4d0523f1d98d19af03678adc2d01543f768f8f2`) · figure `assets/causal_relay_07_dualbasis_pareto.png` (`180f77033b65d1da04af5ca9b6ec0ab24ffec039138f55513184346668a09073`).
+
 ---
 
 ## Formal studios — layers VI–X
@@ -426,7 +449,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 ## What is not claimed
 
-- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C29) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
+- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C30) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
 - **No frontier-model result.** The largest model here is Qwen2.5-0.5B; the main model is SmolLM2-135M (135M parameters) and GPT-2 (124M).
 - **No general reasoning claim.** Tasks are small, synthetic, and often one token. “Relay” and “bridge” mean vector transport on these tasks, not general intelligence.
 - **No “zero text” absolutism.** The project studies latent exchange as an alternative channel; it does not claim text can or should be eliminated everywhere.
@@ -473,6 +496,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | 2026-12-23 | Added **C27** (`CAUSAL-RELAY-04`, pre-registered `934fe0b`, `3×11` cross-family model-stitching phase diagram + 5-seed `L24/L28/L30` stitcher + frozen `relay-oot-paraphrase-v1` passive-voice probe): **H1–H4 ALL FAIL on prereg `S_L28`** (`+0.073`, `−2.525`, `+0.107`, `−0.712`; 16 ep overfits 64 rows vs zero-shot `W_lex`); zero-shot `S L24→D L28..L30` funnel jumps **`48.4%→71.9%`** bin (`6.25%/10.94%` at `α=0.75`); exploratory **`S_L24` (6L)** hits **`+0.9665 nats` (5/5!)**, `neg_pol +2.597`, `role +0.810`, `upd +0.583`, **OOT passive `61.67%`**. External independent reproductions remain **0**. |
 | 2026-12-23 | Added **C28** (`CAUSAL-RELAY-05`, pre-registered `3525c47`, `sig=0fefe0794d4a1a05`, `W_lex_v5` `3,955`w, fixed `ep=8`, seeds `8101..8105`, `d_k_rep` transpose erratum fixed for `C27`): **4/4 H1–H4 SUPPORTED (5/5 seeds, Holm *p*=0.0002)** — **H1** `+0.9267 nats`, **H2** `−nosnd` `+4.0921`, **H3** OOT passive `+0.8115` (`73.33%` bin), **H4** `−full_ref` `+3.5909` (`logP −5.392` vs `−8.983`); `L24_ce` (`β=0`) hits `24.06% T5 / +1.083`; `L28` peaks `8.44% T1`; `L30` (0L) hits `74.69% bin / 25.00% T5 / +1.197 / OOT +1.351`; `C27` erratum disclosed (`jko-neuralese` clean). External independent reproductions remain **0**. |
 | 2026-12-23 | Added **C29** (`CAUSAL-RELAY-06`, pre-registered `8d77881`, `sig=3ed43d1c50cc151f`, `relay-neutral-align-v1` `1,424/204` pairs, `0` overlap, seeds `9101..9105`): **honest `R²` proxy trap** — `W_ctx_ridge` hits **`R²=0.545→0.634`** (`cos_c 0.792`) yet fails **H1** (`+0.134`), **H3** (`−W_lex = −0.983`, `0/5`), and **H4** (`+0.236`); only **H2** (`+2.815`) passes; `W_ctx_orth` (`R²=0.314`) doubles `Δ_sym` (`+0.265`); `W_ctx` beats `W_lex` on `context_anchor` (`+0.694` at `L30`); fresh-seed `C28` replication (`L30_wlex` `73.75% bin / 25.94% T5 / +1.178`). External independent reproductions remain **0**. |
+| 2026-12-23 | Added **C30** (`CAUSAL-RELAY-07`, pre-registered `a2da626`, `sig=f73bdb8e0da0f158`, seeds `10101..10105`): **2/4 H1–H4 PASS (`5/5`)** — **H1** `L30_hyb−wlex` `logP` `+0.4635` (Holm `p=0.0094`, best continuous `−5.253`, `26.56% T5`, OOT `79.17%`), **H2** `−nosnd` `+4.4101` (`p=0.0002`), **H3/H4** `Δ_sym` `−0.2162/−0.1898` **FAIL**; `Qwen` sender ceiling `68.75% bin` (`ctx_anc −1.364`, `L30_wlex` `74.38%` = `108%`!), `SparseProb K=5` (`24 B`) wins `T1` (`29.69%`), `K=64` (`260 B`) trails `L30_hyb` on `logP` (`−5.293`) & `L30_wlex` on `bin` (`71.88%`). External independent reproductions remain **0**. |
 
 ---
 
