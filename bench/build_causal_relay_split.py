@@ -58,7 +58,7 @@ PAST_TRAIN: List[Tuple[str, str]] = [
     ("bring", "brought"), ("begin", "began"), ("keep", "kept"), ("hold", "held"),
     ("stand", "stood"), ("hear", "heard"), ("meet", "met"), ("speak", "spoke"),
     ("send", "sent"), ("build", "built"), ("break", "broke"), ("grow", "grew"),
-    ("draw", "drew"), ("sell", "sold"), ("drink", "drank"), ("lose", "lost"),
+    ("draw", "drew"), ("sell", "sold"), ("choose", "chose"), ("lose", "lost"),
 ]
 PAST_HELDOUT: List[Tuple[str, str]] = [
     ("mean", "meant"), ("lead", "led"), ("sleep", "slept"), ("drive", "drove"),

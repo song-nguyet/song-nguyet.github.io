@@ -1,0 +1,1128 @@
+{
+  "schema": 1,
+  "split_id": "relay-causal-audit-v1",
+  "study_id": "CAUSAL-RELAY-01",
+  "frozen_on": "2026-12-23",
+  "frozen_before": "committed and hashed before any relay training or held-out evaluation",
+  "selection_method": "curated relation lists + exact bank key membership + single-token check only; zero model calls, embeddings, or accuracy feedback",
+  "relation_families": {
+    "opposite": {
+      "prefix": "Hot is to cold, and day is to night, so",
+      "bridge": " is to"
+    },
+    "past": {
+      "prefix": "Go is to went, and see is to saw, so",
+      "bridge": " is to"
+    },
+    "capital": {
+      "prefix": "Spain is to Madrid, and Italy is to Rome, so",
+      "bridge": " is to"
+    },
+    "category": {
+      "prefix": "Apple is to fruit, and carrot is to vegetable, so",
+      "bridge": " is to"
+    }
+  },
+  "quarantine_words": [
+    "apple",
+    "carrot",
+    "cold",
+    "day",
+    "fruit",
+    "go",
+    "hot",
+    "italy",
+    "madrid",
+    "night",
+    "rome",
+    "saw",
+    "see",
+    "spain",
+    "vegetable",
+    "went"
+  ],
+  "seeds": [
+    4101,
+    4102,
+    4103,
+    4104,
+    4105
+  ],
+  "rng_stream_ids": {
+    "bridge_init": 101,
+    "bg_pretrain_order": 102,
+    "relay_train_order": 103
+  },
+  "confirmatory_thresholds_nats": {
+    "H1": 0.2,
+    "H2": 0.25,
+    "H3": 0.1,
+    "H4": 0.05
+  },
+  "heldout_pairs": [
+    [
+      "H01",
+      "H02"
+    ],
+    [
+      "H03",
+      "H04"
+    ],
+    [
+      "H05",
+      "H06"
+    ],
+    [
+      "H07",
+      "H08"
+    ],
+    [
+      "H09",
+      "H10"
+    ],
+    [
+      "H11",
+      "H12"
+    ],
+    [
+      "H13",
+      "H14"
+    ],
+    [
+      "H15",
+      "H16"
+    ],
+    [
+      "H17",
+      "H18"
+    ],
+    [
+      "H19",
+      "H20"
+    ],
+    [
+      "H21",
+      "H22"
+    ],
+    [
+      "H23",
+      "H24"
+    ],
+    [
+      "H25",
+      "H26"
+    ],
+    [
+      "H27",
+      "H28"
+    ],
+    [
+      "H29",
+      "H30"
+    ],
+    [
+      "H31",
+      "H32"
+    ],
+    [
+      "H33",
+      "H34"
+    ],
+    [
+      "H35",
+      "H36"
+    ],
+    [
+      "H37",
+      "H38"
+    ],
+    [
+      "H39",
+      "H40"
+    ],
+    [
+      "H41",
+      "H42"
+    ],
+    [
+      "H43",
+      "H44"
+    ],
+    [
+      "H45",
+      "H46"
+    ],
+    [
+      "H47",
+      "H48"
+    ]
+  ],
+  "heldout_circuit_subset_ids": [
+    "H01",
+    "H02",
+    "H09",
+    "H10",
+    "H12",
+    "H18",
+    "H20",
+    "H24",
+    "H29",
+    "H31",
+    "H32",
+    "H36",
+    "H38",
+    "H39",
+    "H46",
+    "H47"
+  ],
+  "cross_family_exploratory_donors": {
+    "H01": "H25",
+    "H02": "H26",
+    "H03": "H27",
+    "H04": "H28",
+    "H05": "H29",
+    "H06": "H30",
+    "H07": "H31",
+    "H08": "H32",
+    "H09": "H33",
+    "H10": "H34",
+    "H11": "H35",
+    "H12": "H36",
+    "H13": "H25",
+    "H14": "H26",
+    "H15": "H27",
+    "H16": "H28",
+    "H17": "H29",
+    "H18": "H30",
+    "H19": "H31",
+    "H20": "H32",
+    "H21": "H33",
+    "H22": "H34",
+    "H23": "H35",
+    "H24": "H36",
+    "H25": "H37",
+    "H26": "H38",
+    "H27": "H39",
+    "H28": "H40",
+    "H29": "H41",
+    "H30": "H42",
+    "H31": "H37",
+    "H32": "H38",
+    "H33": "H39",
+    "H34": "H40",
+    "H35": "H41",
+    "H36": "H42",
+    "H37": "H43",
+    "H38": "H44",
+    "H39": "H45",
+    "H40": "H46",
+    "H41": "H47",
+    "H42": "H48",
+    "H43": "H01",
+    "H44": "H02",
+    "H45": "H03",
+    "H46": "H04",
+    "H47": "H05",
+    "H48": "H06"
+  },
+  "train_tasks": [
+    {
+      "id": "T01",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "fast",
+      "bridge": " is to",
+      "target": " slow"
+    },
+    {
+      "id": "T02",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "dark",
+      "bridge": " is to",
+      "target": " light"
+    },
+    {
+      "id": "T03",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "black",
+      "bridge": " is to",
+      "target": " white"
+    },
+    {
+      "id": "T04",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "true",
+      "bridge": " is to",
+      "target": " false"
+    },
+    {
+      "id": "T05",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "first",
+      "bridge": " is to",
+      "target": " last"
+    },
+    {
+      "id": "T06",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "early",
+      "bridge": " is to",
+      "target": " late"
+    },
+    {
+      "id": "T07",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "hard",
+      "bridge": " is to",
+      "target": " soft"
+    },
+    {
+      "id": "T08",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "love",
+      "bridge": " is to",
+      "target": " hate"
+    },
+    {
+      "id": "T09",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "push",
+      "bridge": " is to",
+      "target": " pull"
+    },
+    {
+      "id": "T10",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "small",
+      "bridge": " is to",
+      "target": " large"
+    },
+    {
+      "id": "T11",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "short",
+      "bridge": " is to",
+      "target": " long"
+    },
+    {
+      "id": "T12",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "strong",
+      "bridge": " is to",
+      "target": " weak"
+    },
+    {
+      "id": "T13",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "slow",
+      "bridge": " is to",
+      "target": " fast"
+    },
+    {
+      "id": "T14",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "light",
+      "bridge": " is to",
+      "target": " dark"
+    },
+    {
+      "id": "T15",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "white",
+      "bridge": " is to",
+      "target": " black"
+    },
+    {
+      "id": "T16",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "false",
+      "bridge": " is to",
+      "target": " true"
+    },
+    {
+      "id": "T17",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "last",
+      "bridge": " is to",
+      "target": " first"
+    },
+    {
+      "id": "T18",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "late",
+      "bridge": " is to",
+      "target": " early"
+    },
+    {
+      "id": "T19",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "soft",
+      "bridge": " is to",
+      "target": " hard"
+    },
+    {
+      "id": "T20",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "hate",
+      "bridge": " is to",
+      "target": " love"
+    },
+    {
+      "id": "T21",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "pull",
+      "bridge": " is to",
+      "target": " push"
+    },
+    {
+      "id": "T22",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "large",
+      "bridge": " is to",
+      "target": " small"
+    },
+    {
+      "id": "T23",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "long",
+      "bridge": " is to",
+      "target": " short"
+    },
+    {
+      "id": "T24",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "weak",
+      "bridge": " is to",
+      "target": " strong"
+    },
+    {
+      "id": "T25",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "make",
+      "bridge": " is to",
+      "target": " made"
+    },
+    {
+      "id": "T26",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "write",
+      "bridge": " is to",
+      "target": " wrote"
+    },
+    {
+      "id": "T27",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "take",
+      "bridge": " is to",
+      "target": " took"
+    },
+    {
+      "id": "T28",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "know",
+      "bridge": " is to",
+      "target": " knew"
+    },
+    {
+      "id": "T29",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "think",
+      "bridge": " is to",
+      "target": " thought"
+    },
+    {
+      "id": "T30",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "tell",
+      "bridge": " is to",
+      "target": " told"
+    },
+    {
+      "id": "T31",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "find",
+      "bridge": " is to",
+      "target": " found"
+    },
+    {
+      "id": "T32",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "feel",
+      "bridge": " is to",
+      "target": " felt"
+    },
+    {
+      "id": "T33",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "bring",
+      "bridge": " is to",
+      "target": " brought"
+    },
+    {
+      "id": "T34",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "begin",
+      "bridge": " is to",
+      "target": " began"
+    },
+    {
+      "id": "T35",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "keep",
+      "bridge": " is to",
+      "target": " kept"
+    },
+    {
+      "id": "T36",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "hold",
+      "bridge": " is to",
+      "target": " held"
+    },
+    {
+      "id": "T37",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "stand",
+      "bridge": " is to",
+      "target": " stood"
+    },
+    {
+      "id": "T38",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "hear",
+      "bridge": " is to",
+      "target": " heard"
+    },
+    {
+      "id": "T39",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "meet",
+      "bridge": " is to",
+      "target": " met"
+    },
+    {
+      "id": "T40",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "speak",
+      "bridge": " is to",
+      "target": " spoke"
+    },
+    {
+      "id": "T41",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "send",
+      "bridge": " is to",
+      "target": " sent"
+    },
+    {
+      "id": "T42",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "build",
+      "bridge": " is to",
+      "target": " built"
+    },
+    {
+      "id": "T43",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "break",
+      "bridge": " is to",
+      "target": " broke"
+    },
+    {
+      "id": "T44",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "grow",
+      "bridge": " is to",
+      "target": " grew"
+    },
+    {
+      "id": "T45",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "draw",
+      "bridge": " is to",
+      "target": " drew"
+    },
+    {
+      "id": "T46",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "sell",
+      "bridge": " is to",
+      "target": " sold"
+    },
+    {
+      "id": "T47",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "choose",
+      "bridge": " is to",
+      "target": " chose"
+    },
+    {
+      "id": "T48",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "lose",
+      "bridge": " is to",
+      "target": " lost"
+    },
+    {
+      "id": "T49",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "England",
+      "bridge": " is to",
+      "target": " London"
+    },
+    {
+      "id": "T50",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "China",
+      "bridge": " is to",
+      "target": " Beijing"
+    },
+    {
+      "id": "T51",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Japan",
+      "bridge": " is to",
+      "target": " Tokyo"
+    },
+    {
+      "id": "T52",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "India",
+      "bridge": " is to",
+      "target": " Delhi"
+    },
+    {
+      "id": "T53",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Canada",
+      "bridge": " is to",
+      "target": " Ottawa"
+    },
+    {
+      "id": "T54",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Egypt",
+      "bridge": " is to",
+      "target": " Cairo"
+    },
+    {
+      "id": "T55",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Ireland",
+      "bridge": " is to",
+      "target": " Dublin"
+    },
+    {
+      "id": "T56",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Australia",
+      "bridge": " is to",
+      "target": " Canberra"
+    },
+    {
+      "id": "T57",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Korea",
+      "bridge": " is to",
+      "target": " Seoul"
+    },
+    {
+      "id": "T58",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Israel",
+      "bridge": " is to",
+      "target": " Jerusalem"
+    },
+    {
+      "id": "T59",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "gold",
+      "bridge": " is to",
+      "target": " metal"
+    },
+    {
+      "id": "T60",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "bread",
+      "bridge": " is to",
+      "target": " food"
+    },
+    {
+      "id": "T61",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "house",
+      "bridge": " is to",
+      "target": " building"
+    },
+    {
+      "id": "T62",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "heart",
+      "bridge": " is to",
+      "target": " organ"
+    },
+    {
+      "id": "T63",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "rain",
+      "bridge": " is to",
+      "target": " weather"
+    },
+    {
+      "id": "T64",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "circle",
+      "bridge": " is to",
+      "target": " shape"
+    }
+  ],
+  "heldout_tasks": [
+    {
+      "id": "H01",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "north",
+      "bridge": " is to",
+      "target": " south"
+    },
+    {
+      "id": "H02",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "east",
+      "bridge": " is to",
+      "target": " west"
+    },
+    {
+      "id": "H03",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "summer",
+      "bridge": " is to",
+      "target": " winter"
+    },
+    {
+      "id": "H04",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "rich",
+      "bridge": " is to",
+      "target": " poor"
+    },
+    {
+      "id": "H05",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "input",
+      "bridge": " is to",
+      "target": " output"
+    },
+    {
+      "id": "H06",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "dead",
+      "bridge": " is to",
+      "target": " alive"
+    },
+    {
+      "id": "H07",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "full",
+      "bridge": " is to",
+      "target": " empty"
+    },
+    {
+      "id": "H08",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "wide",
+      "bridge": " is to",
+      "target": " narrow"
+    },
+    {
+      "id": "H09",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "thick",
+      "bridge": " is to",
+      "target": " thin"
+    },
+    {
+      "id": "H10",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "front",
+      "bridge": " is to",
+      "target": " back"
+    },
+    {
+      "id": "H11",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "inside",
+      "bridge": " is to",
+      "target": " outside"
+    },
+    {
+      "id": "H12",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "friend",
+      "bridge": " is to",
+      "target": " enemy"
+    },
+    {
+      "id": "H13",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "south",
+      "bridge": " is to",
+      "target": " north"
+    },
+    {
+      "id": "H14",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "west",
+      "bridge": " is to",
+      "target": " east"
+    },
+    {
+      "id": "H15",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "winter",
+      "bridge": " is to",
+      "target": " summer"
+    },
+    {
+      "id": "H16",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "poor",
+      "bridge": " is to",
+      "target": " rich"
+    },
+    {
+      "id": "H17",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "output",
+      "bridge": " is to",
+      "target": " input"
+    },
+    {
+      "id": "H18",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "alive",
+      "bridge": " is to",
+      "target": " dead"
+    },
+    {
+      "id": "H19",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "empty",
+      "bridge": " is to",
+      "target": " full"
+    },
+    {
+      "id": "H20",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "narrow",
+      "bridge": " is to",
+      "target": " wide"
+    },
+    {
+      "id": "H21",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "thin",
+      "bridge": " is to",
+      "target": " thick"
+    },
+    {
+      "id": "H22",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "back",
+      "bridge": " is to",
+      "target": " front"
+    },
+    {
+      "id": "H23",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "outside",
+      "bridge": " is to",
+      "target": " inside"
+    },
+    {
+      "id": "H24",
+      "family": "opposite",
+      "premise": "Hot is to cold, and day is to night, so",
+      "subject": "enemy",
+      "bridge": " is to",
+      "target": " friend"
+    },
+    {
+      "id": "H25",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "mean",
+      "bridge": " is to",
+      "target": " meant"
+    },
+    {
+      "id": "H26",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "lead",
+      "bridge": " is to",
+      "target": " led"
+    },
+    {
+      "id": "H27",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "sleep",
+      "bridge": " is to",
+      "target": " slept"
+    },
+    {
+      "id": "H28",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "drive",
+      "bridge": " is to",
+      "target": " drove"
+    },
+    {
+      "id": "H29",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "ride",
+      "bridge": " is to",
+      "target": " rode"
+    },
+    {
+      "id": "H30",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "throw",
+      "bridge": " is to",
+      "target": " threw"
+    },
+    {
+      "id": "H31",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "catch",
+      "bridge": " is to",
+      "target": " caught"
+    },
+    {
+      "id": "H32",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "teach",
+      "bridge": " is to",
+      "target": " taught"
+    },
+    {
+      "id": "H33",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "sing",
+      "bridge": " is to",
+      "target": " sang"
+    },
+    {
+      "id": "H34",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "swim",
+      "bridge": " is to",
+      "target": " swam"
+    },
+    {
+      "id": "H35",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "wear",
+      "bridge": " is to",
+      "target": " wore"
+    },
+    {
+      "id": "H36",
+      "family": "past",
+      "premise": "Go is to went, and see is to saw, so",
+      "subject": "forget",
+      "bridge": " is to",
+      "target": " forgot"
+    },
+    {
+      "id": "H37",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "France",
+      "bridge": " is to",
+      "target": " Paris"
+    },
+    {
+      "id": "H38",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Germany",
+      "bridge": " is to",
+      "target": " Berlin"
+    },
+    {
+      "id": "H39",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Russia",
+      "bridge": " is to",
+      "target": " Moscow"
+    },
+    {
+      "id": "H40",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Iran",
+      "bridge": " is to",
+      "target": " Tehran"
+    },
+    {
+      "id": "H41",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Iraq",
+      "bridge": " is to",
+      "target": " Baghdad"
+    },
+    {
+      "id": "H42",
+      "family": "capital",
+      "premise": "Spain is to Madrid, and Italy is to Rome, so",
+      "subject": "Syria",
+      "bridge": " is to",
+      "target": " Damascus"
+    },
+    {
+      "id": "H43",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "rose",
+      "bridge": " is to",
+      "target": " flower"
+    },
+    {
+      "id": "H44",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "chair",
+      "bridge": " is to",
+      "target": " furniture"
+    },
+    {
+      "id": "H45",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "train",
+      "bridge": " is to",
+      "target": " vehicle"
+    },
+    {
+      "id": "H46",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "horse",
+      "bridge": " is to",
+      "target": " animal"
+    },
+    {
+      "id": "H47",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "blue",
+      "bridge": " is to",
+      "target": " color"
+    },
+    {
+      "id": "H48",
+      "family": "category",
+      "premise": "Apple is to fruit, and carrot is to vegetable, so",
+      "subject": "milk",
+      "bridge": " is to",
+      "target": " drink"
+    }
+  ]
+}
