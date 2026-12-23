@@ -1,0 +1,300 @@
+{
+  "schema": "causal-relay-oot-split/1.0",
+  "split_id": "relay-oot-paraphrase-v1",
+  "study_id": "CAUSAL-RELAY-04",
+  "frozen_on": "2026-12-23",
+  "frozen_before": "any Qwen2.5-0.5B extraction, stitcher training, or OOT evaluation",
+  "count": 24,
+  "pairs": [
+    [
+      "ON00A",
+      "ON00B"
+    ],
+    [
+      "ON01A",
+      "ON01B"
+    ],
+    [
+      "ON02A",
+      "ON02B"
+    ],
+    [
+      "ON03A",
+      "ON03B"
+    ],
+    [
+      "OR00A",
+      "OR00B"
+    ],
+    [
+      "OR01A",
+      "OR01B"
+    ],
+    [
+      "OR02A",
+      "OR02B"
+    ],
+    [
+      "OR03A",
+      "OR03B"
+    ],
+    [
+      "OU00A",
+      "OU00B"
+    ],
+    [
+      "OU01A",
+      "OU01B"
+    ],
+    [
+      "OU02A",
+      "OU02B"
+    ],
+    [
+      "OU03A",
+      "OU03B"
+    ]
+  ],
+  "tasks": [
+    {
+      "id": "ON00A",
+      "family": "neg_polarity",
+      "oot_type": "paraphrase_intensifier",
+      "oracle_text": "Actually, the soup is truly good, so the soup is",
+      "receiver_prefix": "Based on the report",
+      "receiver_bridge": ", the soup is",
+      "target": "good",
+      "alt_target": "bad"
+    },
+    {
+      "id": "ON00B",
+      "family": "neg_polarity",
+      "oot_type": "contraction_negation",
+      "oracle_text": "Actually, the soup is not at all good, so the soup is",
+      "receiver_prefix": "Based on the report",
+      "receiver_bridge": ", the soup is",
+      "target": "bad",
+      "alt_target": "good"
+    },
+    {
+      "id": "ON01A",
+      "family": "neg_polarity",
+      "oot_type": "paraphrase_intensifier",
+      "oracle_text": "Actually, the soup is truly warm, so the soup is",
+      "receiver_prefix": "Based on the report",
+      "receiver_bridge": ", the soup is",
+      "target": "warm",
+      "alt_target": "cool"
+    },
+    {
+      "id": "ON01B",
+      "family": "neg_polarity",
+      "oot_type": "contraction_negation",
+      "oracle_text": "Actually, the soup is not at all warm, so the soup is",
+      "receiver_prefix": "Based on the report",
+      "receiver_bridge": ", the soup is",
+      "target": "cool",
+      "alt_target": "warm"
+    },
+    {
+      "id": "ON02A",
+      "family": "neg_polarity",
+      "oot_type": "paraphrase_intensifier",
+      "oracle_text": "Actually, the soup is truly strong, so the soup is",
+      "receiver_prefix": "Based on the report",
+      "receiver_bridge": ", the soup is",
+      "target": "strong",
+      "alt_target": "weak"
+    },
+    {
+      "id": "ON02B",
+      "family": "neg_polarity",
+      "oot_type": "contraction_negation",
+      "oracle_text": "Actually, the soup is not at all strong, so the soup is",
+      "receiver_prefix": "Based on the report",
+      "receiver_bridge": ", the soup is",
+      "target": "weak",
+      "alt_target": "strong"
+    },
+    {
+      "id": "ON03A",
+      "family": "neg_polarity",
+      "oot_type": "paraphrase_intensifier",
+      "oracle_text": "Actually, the soup is truly young, so the soup is",
+      "receiver_prefix": "Based on the report",
+      "receiver_bridge": ", the soup is",
+      "target": "young",
+      "alt_target": "old"
+    },
+    {
+      "id": "ON03B",
+      "family": "neg_polarity",
+      "oot_type": "contraction_negation",
+      "oracle_text": "Actually, the soup is not at all young, so the soup is",
+      "receiver_prefix": "Based on the report",
+      "receiver_bridge": ", the soup is",
+      "target": "old",
+      "alt_target": "young"
+    },
+    {
+      "id": "OR00A",
+      "family": "role_binding",
+      "oot_type": "passive_voice",
+      "oracle_text": "The watch was handed to Lucy by Jack. The current owner is",
+      "receiver_prefix": "About the watch",
+      "receiver_bridge": ", the owner is",
+      "target": "Lucy",
+      "alt_target": "Jack"
+    },
+    {
+      "id": "OR00B",
+      "family": "role_binding",
+      "oot_type": "passive_voice",
+      "oracle_text": "The watch was handed to Jack by Lucy. The current owner is",
+      "receiver_prefix": "About the watch",
+      "receiver_bridge": ", the owner is",
+      "target": "Jack",
+      "alt_target": "Lucy"
+    },
+    {
+      "id": "OR01A",
+      "family": "role_binding",
+      "oot_type": "passive_voice",
+      "oracle_text": "The letter was handed to Sara by Nick. The current owner is",
+      "receiver_prefix": "About the letter",
+      "receiver_bridge": ", the owner is",
+      "target": "Sara",
+      "alt_target": "Nick"
+    },
+    {
+      "id": "OR01B",
+      "family": "role_binding",
+      "oot_type": "passive_voice",
+      "oracle_text": "The letter was handed to Nick by Sara. The current owner is",
+      "receiver_prefix": "About the letter",
+      "receiver_bridge": ", the owner is",
+      "target": "Nick",
+      "alt_target": "Sara"
+    },
+    {
+      "id": "OR02A",
+      "family": "role_binding",
+      "oot_type": "passive_voice",
+      "oracle_text": "The ticket was handed to Lisa by Eric. The current owner is",
+      "receiver_prefix": "About the ticket",
+      "receiver_bridge": ", the owner is",
+      "target": "Lisa",
+      "alt_target": "Eric"
+    },
+    {
+      "id": "OR02B",
+      "family": "role_binding",
+      "oot_type": "passive_voice",
+      "oracle_text": "The ticket was handed to Eric by Lisa. The current owner is",
+      "receiver_prefix": "About the ticket",
+      "receiver_bridge": ", the owner is",
+      "target": "Eric",
+      "alt_target": "Lisa"
+    },
+    {
+      "id": "OR03A",
+      "family": "role_binding",
+      "oot_type": "passive_voice",
+      "oracle_text": "The badge was handed to Anna by Mike. The current owner is",
+      "receiver_prefix": "About the badge",
+      "receiver_bridge": ", the owner is",
+      "target": "Anna",
+      "alt_target": "Mike"
+    },
+    {
+      "id": "OR03B",
+      "family": "role_binding",
+      "oot_type": "passive_voice",
+      "oracle_text": "The badge was handed to Mike by Anna. The current owner is",
+      "receiver_prefix": "About the badge",
+      "receiver_bridge": ", the owner is",
+      "target": "Mike",
+      "alt_target": "Anna"
+    },
+    {
+      "id": "OU00A",
+      "family": "update_overwrite",
+      "oot_type": "temporal_paraphrase",
+      "oracle_text": "Initially the badge looked red, yet ultimately it looked blue. Right now it is",
+      "receiver_prefix": "Following the change",
+      "receiver_bridge": ", right now it is",
+      "target": "blue",
+      "alt_target": "red"
+    },
+    {
+      "id": "OU00B",
+      "family": "update_overwrite",
+      "oot_type": "temporal_paraphrase",
+      "oracle_text": "Initially the badge looked blue, yet ultimately it looked red. Right now it is",
+      "receiver_prefix": "Following the change",
+      "receiver_bridge": ", right now it is",
+      "target": "red",
+      "alt_target": "blue"
+    },
+    {
+      "id": "OU01A",
+      "family": "update_overwrite",
+      "oot_type": "temporal_paraphrase",
+      "oracle_text": "Initially the badge looked sharp, yet ultimately it looked dull. Right now it is",
+      "receiver_prefix": "Following the change",
+      "receiver_bridge": ", right now it is",
+      "target": "dull",
+      "alt_target": "sharp"
+    },
+    {
+      "id": "OU01B",
+      "family": "update_overwrite",
+      "oot_type": "temporal_paraphrase",
+      "oracle_text": "Initially the badge looked dull, yet ultimately it looked sharp. Right now it is",
+      "receiver_prefix": "Following the change",
+      "receiver_bridge": ", right now it is",
+      "target": "sharp",
+      "alt_target": "dull"
+    },
+    {
+      "id": "OU02A",
+      "family": "update_overwrite",
+      "oot_type": "temporal_paraphrase",
+      "oracle_text": "Initially the badge looked thick, yet ultimately it looked thin. Right now it is",
+      "receiver_prefix": "Following the change",
+      "receiver_bridge": ", right now it is",
+      "target": "thin",
+      "alt_target": "thick"
+    },
+    {
+      "id": "OU02B",
+      "family": "update_overwrite",
+      "oot_type": "temporal_paraphrase",
+      "oracle_text": "Initially the badge looked thin, yet ultimately it looked thick. Right now it is",
+      "receiver_prefix": "Following the change",
+      "receiver_bridge": ", right now it is",
+      "target": "thick",
+      "alt_target": "thin"
+    },
+    {
+      "id": "OU03A",
+      "family": "update_overwrite",
+      "oot_type": "temporal_paraphrase",
+      "oracle_text": "Initially the badge looked wide, yet ultimately it looked narrow. Right now it is",
+      "receiver_prefix": "Following the change",
+      "receiver_bridge": ", right now it is",
+      "target": "narrow",
+      "alt_target": "wide"
+    },
+    {
+      "id": "OU03B",
+      "family": "update_overwrite",
+      "oot_type": "temporal_paraphrase",
+      "oracle_text": "Initially the badge looked narrow, yet ultimately it looked wide. Right now it is",
+      "receiver_prefix": "Following the change",
+      "receiver_bridge": ", right now it is",
+      "target": "wide",
+      "alt_target": "narrow"
+    }
+  ]
+}
