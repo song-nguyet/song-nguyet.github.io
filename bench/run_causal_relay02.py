@@ -201,6 +201,43 @@ def eval_logits_stats(logits_list: Sequence[np.ndarray], target_ids: Sequence[in
     }
 
 
+def stratified_bootstrap_ci95_fams(
+    item_effects: Sequence[float],
+    item_families: Sequence[str],
+    effect_index: int,
+    n_resamples: int = 10_000,
+    seed_root: int = 20261224,
+) -> Dict[str, Any]:
+    eff = np.asarray(item_effects, dtype=np.float64)
+    groups = {
+        fam: eff[[i for i, f in enumerate(item_families) if f == fam]]
+        for fam in FAMILIES
+        if any(f == fam for f in item_families)
+    }
+    n_total = float(sum(len(v) for v in groups.values()))
+    if n_total != float(len(eff)):
+        raise ValueError(f"Family mismatch: matched {n_total} of {len(eff)} items")
+    rng = np.random.default_rng([int(seed_root), int(effect_index)])
+    totals = np.zeros(n_resamples, dtype=np.float64)
+    for start in range(0, n_resamples, 2000):
+        end = min(n_resamples, start + 2000)
+        b = end - start
+        acc = np.zeros(b, dtype=np.float64)
+        for vals in groups.values():
+            k = vals.shape[0]
+            picks = rng.integers(0, k, size=(b, k))
+            acc += vals[picks].sum(axis=1)
+        totals[start:end] = acc / n_total
+    lo, hi = np.percentile(totals, [2.5, 97.5])
+    return {
+        "mean": float(np.mean(eff)),
+        "low": float(lo),
+        "high": float(hi),
+        "resamples": int(n_resamples),
+        "seed": [int(seed_root), int(effect_index)],
+    }
+
+
 def make_sspj_basis(X_unit: np.ndarray, rank: int = 128) -> np.ndarray:
     # Center & take top-r SVD directions on leak-free background vectors (r <= min(n, d)).
     # If rows have zero variance (e.g. L0 static '.' across all prompts), use uncentered SVD
@@ -299,6 +336,8 @@ def train_and_eval_layer_seed(
                     grads_acc[k] += g_item[k] / float(len(b_ids))
             relay.step_adamw(grads_acc, lr=lr_ep)
         epoch_nll.append(round(float(np.mean(ep_losses)), 6))
+        if ep in (0, 3, 7):
+            print(f"    [seed {seed} L{layer:02d}] ep {ep + 1}/8 NLL={epoch_nll[-1]:.3f} ({time.perf_counter() - t0:.1f}s)", flush=True)
 
     def make_seq(it: dict, c: np.ndarray) -> np.ndarray:
         return np.concatenate([it["pfx_emb"], c[None, :], it["sfx_emb"]], axis=0)
@@ -668,9 +707,22 @@ def main() -> int:
 
         ts = time.perf_counter()
         print(f"[Stage 3-5/6] Seed {sd} ({sd_idx + 1}/5) training L24, L18, L0...", flush=True)
-        res_24 = train_and_eval_layer_seed(engine, tok, split, arrays, 24, sd, native_smol_norm, train_items, heldout_items, partner_map, run_ko_and_dual=True)
-        res_18 = train_and_eval_layer_seed(engine, tok, split, arrays, 18, sd, native_smol_norm, train_items, heldout_items, partner_map, run_ko_and_dual=False)
-        res_0 = train_and_eval_layer_seed(engine, tok, split, arrays, 0, sd, native_smol_norm, train_items, heldout_items, partner_map, run_ko_and_dual=False)
+
+        def run_or_load_layer(L: int, run_ko_and_dual: bool) -> Dict[str, Any]:
+            l_ckpt = args.seed_dir / f"seed_{sd}_L{L}.json" if args.seed_dir is not None else None
+            if l_ckpt is not None and l_ckpt.exists():
+                print(f"    [seed {sd} L{L:02d}] loaded from {l_ckpt.name}", flush=True)
+                return json.loads(l_ckpt.read_text(encoding="utf-8"))
+            res_l = train_and_eval_layer_seed(engine, tok, split, arrays, L, sd, native_smol_norm, train_items, heldout_items, partner_map, run_ko_and_dual=run_ko_and_dual)
+            if l_ckpt is not None:
+                tmp_l = l_ckpt.with_suffix(".json.tmp")
+                write_strict_json(tmp_l, res_l)
+                tmp_l.replace(l_ckpt)
+            return res_l
+
+        res_24 = run_or_load_layer(24, run_ko_and_dual=True)
+        res_18 = run_or_load_layer(18, run_ko_and_dual=False)
+        res_0 = run_or_load_layer(0, run_ko_and_dual=False)
         rec = {
             "schema": "causal-relay-02-seed-ckpt/1.0",
             "split_canonical_sha256": EXPECTED_SPLIT_SHA,
@@ -720,7 +772,7 @@ def main() -> int:
         s_means = [float(np.mean(row)) for row in mat]
         item_avg = np.mean(np.asarray(mat, dtype=np.float64), axis=0).tolist()
         sci = student_t_ci95(s_means)
-        bci = stratified_bootstrap_ci95(item_avg, item_fams, effect_index=e_idx, n_resamples=10_000)
+        bci = stratified_bootstrap_ci95_fams(item_avg, item_fams, effect_index=e_idx, n_resamples=10_000)
         fam_means = {f: round(float(np.mean([v for v, fm in zip(item_avg, item_fams) if fm == f])), 6) for f in FAMILIES}
         entry: Dict[str, Any] = {
             "seed_means": s_means,
