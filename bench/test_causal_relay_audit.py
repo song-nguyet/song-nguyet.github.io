@@ -2,9 +2,11 @@
 """Offline unit tests + cache-gated engine/hook manipulation checks for CAUSAL-RELAY-01."""
 from __future__ import annotations
 
+import copy
 import json
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -33,7 +35,73 @@ from causal_relay_stats import (  # noqa: E402
     student_t_ci95,
     symmetric_swap_contrast,
     validate_split_object,
+    verify_report_file,
+    verify_report_object,
+    write_strict_json,
 )
+
+
+def _minimal_valid_report() -> dict:
+    eff = {
+        "seed_means": [1.0, 1.0, 1.0, 1.0, 1.0],
+        "seed_t_ci95": {"mean": 1.0, "std": 0.0, "low": 1.0, "high": 1.0},
+        "item_bootstrap_ci95": {"mean": 1.0, "low": 1.0, "high": 1.0, "resamples": 10000, "seed": [20261224, 0]},
+        "positive_seeds": 5,
+        "threshold_nats": 0.2,
+        "criteria": {"threshold_met": True},
+    }
+    aggs = {
+        k: copy.deepcopy(eff)
+        for k in (
+            "H1_delta_sym", "H2_delta_null", "H3_drop_slot", "H3_spec_diff",
+            "H4_r_slot_29", "EXP_cross_family_sym",
+        )
+    }
+    rows31 = [
+        {"layer": i, "seed_t_ci95": {"mean": 0.0, "std": 0.0, "low": 0.0, "high": 0.0}, "item_bootstrap_ci95": {"low": 0.0, "high": 0.0}}
+        for i in range(31)
+    ]
+    rows30 = [copy.deepcopy(r) for r in rows31[:30]]
+    base = {"top1_pct": 10.0, "top5_pct": 20.0}
+    return {
+        "schema": "causal-relay-audit/1.0",
+        "study_id": "CAUSAL-RELAY-01",
+        "generated_at": "2026-12-23T00:00:00Z",
+        "runtime_seconds": 10.0,
+        "evidence_class": "internal_self_reported",
+        "protocol": {"seeds": [4101, 4102, 4103, 4104, 4105]},
+        "source_pins": {},
+        "environment": {},
+        "split": {"split_id": "relay-causal-audit-v1", "canonical_sha256": "0" * 64, "train_count": 64, "heldout_count": 48, "circuit_subset_count": 16},
+        "baselines": {
+            "B0_direct_0hop_oracle": dict(base),
+            "B1_raw_unaligned": dict(base),
+            "B2_orth_procrustes_64train": dict(base),
+            "B2_orth_procrustes_background": dict(base),
+            "B3_text_cot_relay_r384": dict(base),
+        },
+        "per_seed": [{"seed": s} for s in (4101, 4102, 4103, 4104, 4105)],
+        "aggregates": aggs,
+        "hypotheses": {h: {"supported": True, "failed_criteria": []} for h in ("H1", "H2", "H3", "H4")},
+        "manipulation_checks": {
+            "all_passed": True,
+            "tolerance": 1e-4,
+            "max_abs_logit_diff_no_hook_vs_stock": 0.0,
+            "r_slot_0_err": 0.0,
+            "r_slot_30_err": 0.0,
+            "r_final_0_err": 0.0,
+            "r_final_30_err": 0.0,
+            "max_abs_logit_diff_full_downstream_ko": 0.0,
+        },
+        "exploratory_profiles": {
+            "R_slot_layers_0_to_30": copy.deepcopy(rows31),
+            "R_final_layers_0_to_30": copy.deepcopy(rows31),
+            "single_layer_ko_drop_0_to_29": copy.deepcopy(rows30),
+        },
+        "limitations": ["test"],
+        "artifacts": {"command": "python3 bench/run_causal_relay_audit.py"},
+        "protocol_deviations": [],
+    }
 
 
 class TestCausalRelayPureFunctions(unittest.TestCase):
@@ -111,6 +179,47 @@ class TestCausalRelayPureFunctions(unittest.TestCase):
         self.assertEqual(select_circuit_subset_ids(split["heldout_tasks"], 20261222), split["heldout_circuit_subset_ids"])
 
 
+class TestStrictJsonAndReportVerifier(unittest.TestCase):
+    def test_write_strict_json_rejects_non_finite(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "bad.json"
+            with self.assertRaises(ValueError):
+                write_strict_json(p, {"x": float("nan")})
+            with self.assertRaises(ValueError):
+                write_strict_json(p, {"x": [1.0, float("inf")]})
+            self.assertFalse(p.exists())
+            sha = write_strict_json(p, {"x": 1.5, "s": "ok"})
+            self.assertEqual(len(sha), 64)
+            self.assertTrue(p.exists())
+
+    def test_report_verifier_rejects_missing_key_nan_bad_evidence_and_short_profiles(self) -> None:
+        good = _minimal_valid_report()
+        summary = verify_report_object(good)
+        self.assertTrue(summary["verified"])
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "report.json"
+            write_strict_json(p, good)
+            self.assertTrue(verify_report_file(p)["verified"])
+            with self.assertRaises(ValueError):
+                verify_report_object({k: v for k, v in good.items() if k != "artifacts"})
+            bad_ev = copy.deepcopy(good)
+            bad_ev["evidence_class"] = "external"
+            with self.assertRaises(ValueError):
+                verify_report_object(bad_ev)
+            bad_nan = copy.deepcopy(good)
+            bad_nan["runtime_seconds"] = float("nan")
+            with self.assertRaises(ValueError):
+                verify_report_object(bad_nan)
+            bad_prof = copy.deepcopy(good)
+            bad_prof["exploratory_profiles"]["R_slot_layers_0_to_30"].pop()
+            with self.assertRaises(ValueError):
+                verify_report_object(bad_prof)
+            bad_hyp = copy.deepcopy(good)
+            bad_hyp["hypotheses"]["H1"]["failed_criteria"] = ["threshold_met"]
+            with self.assertRaises(ValueError):
+                verify_report_object(bad_hyp)
+
+
 class TestCausalRelayHooksOnTrainPrompts(unittest.TestCase):
     def test_engine_hooks_and_identities(self) -> None:
         tmp = os.environ.get("TMPDIR", "")
@@ -126,6 +235,16 @@ class TestCausalRelayHooksOnTrainPrompts(unittest.TestCase):
         sp = json.loads((BENCH_DIR / "splits" / "relay_causal_audit_v1.json").read_text(encoding="utf-8"))
         checks = run_manipulation_checks_on_train(engine, tok, sp["train_tasks"][:2])
         self.assertTrue(checks["all_passed"], checks)
+
+
+class TestFrozenReportArtifacts(unittest.TestCase):
+    def test_report_verifier_on_committed_artifacts(self) -> None:
+        rep_path = BENCH_DIR / "causal_relay_audit_report.json"
+        if not rep_path.exists():
+            self.skipTest("report not generated yet")
+        summary = verify_report_file(rep_path, hub_root=HUB_ROOT)
+        self.assertTrue(summary["verified"])
+        self.assertEqual(summary["split_sha256"], "7296a9ec77ef74109407b5347fa620700feed0ada9d223fbe2b882274f2951c9")
 
 
 if __name__ == "__main__":

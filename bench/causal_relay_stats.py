@@ -102,10 +102,10 @@ def student_t_ci95(values: Sequence[float]) -> Dict[str, float]:
     sd = float(np.std(arr, ddof=1))
     half = T_CRIT_DF4 * sd / math.sqrt(5.0)
     return {
-        "mean": round(mean, 6),
-        "std": round(sd, 6),
-        "low": round(mean - half, 6),
-        "high": round(mean + half, 6),
+        "mean": mean,
+        "std": sd,
+        "low": mean - half,
+        "high": mean + half,
     }
 
 
@@ -141,9 +141,9 @@ def stratified_bootstrap_ci95(
         totals[start:end] = acc / n_total
     lo, hi = np.percentile(totals, [2.5, 97.5])
     return {
-        "mean": round(float(np.mean(eff)), 6),
-        "low": round(float(lo), 6),
-        "high": round(float(hi), 6),
+        "mean": float(np.mean(eff)),
+        "low": float(lo),
+        "high": float(hi),
         "resamples": int(n_resamples),
         "seed": [int(seed_root), int(effect_index)],
     }
@@ -170,10 +170,10 @@ def sign_flip_pvalue(
         hits += int(np.sum(stats >= abs_obs - 1e-12))
     p = (1.0 + hits) / float(n_draws + 1)
     return {
-        "s_obs": round(s_obs, 6),
+        "s_obs": s_obs,
         "extreme_draws": int(hits),
         "n_draws": int(n_draws),
-        "p_value": round(float(p), 6),
+        "p_value": float(p),
         "seed": [int(seed_root), int(hypothesis_index)],
     }
 
@@ -366,3 +366,176 @@ def validate_split_object(
         "opposite_heldout_undirected_pairs": 12,
         "lexical_leak_check": "PASS",
     }
+
+
+REQUIRED_REPORT_KEYS: Tuple[str, ...] = (
+    "schema",
+    "study_id",
+    "generated_at",
+    "runtime_seconds",
+    "evidence_class",
+    "protocol",
+    "source_pins",
+    "environment",
+    "split",
+    "baselines",
+    "per_seed",
+    "aggregates",
+    "hypotheses",
+    "manipulation_checks",
+    "exploratory_profiles",
+    "limitations",
+    "artifacts",
+    "protocol_deviations",
+)
+
+
+def verify_report_object(rep: Mapping[str, Any], hub_root: Path | None = None) -> Dict[str, Any]:
+    """Strict, fail-loud validation of a CAUSAL-RELAY-01 report object (finite JSON, schema, counts)."""
+    if not isinstance(rep, Mapping):
+        raise ValueError("Report must be a JSON object")
+    assert_all_finite(rep)
+    missing = [k for k in REQUIRED_REPORT_KEYS if k not in rep]
+    if missing:
+        raise ValueError(f"Report missing required top-level keys: {missing}")
+    if rep["schema"] != "causal-relay-audit/1.0":
+        raise ValueError(f"Unexpected schema: {rep['schema']!r}")
+    if rep["study_id"] != "CAUSAL-RELAY-01":
+        raise ValueError(f"Unexpected study_id: {rep['study_id']!r}")
+    if rep["evidence_class"] != "internal_self_reported":
+        raise ValueError(f"Unexpected evidence_class: {rep['evidence_class']!r}")
+    if not isinstance(rep["runtime_seconds"], (int, float)) or float(rep["runtime_seconds"]) <= 0.0:
+        raise ValueError("runtime_seconds must be positive")
+
+    split = rep["split"]
+    if split.get("split_id") != "relay-causal-audit-v1":
+        raise ValueError("Unexpected split_id in report")
+    sha = split.get("canonical_sha256", "")
+    if not (isinstance(sha, str) and len(sha) == 64):
+        raise ValueError("split.canonical_sha256 must be a 64-hex string")
+    if (split.get("train_count"), split.get("heldout_count"), split.get("circuit_subset_count")) != (64, 48, 16):
+        raise ValueError("Split counts in report must be 64/48/16")
+
+    baseline_keys = (
+        "B0_direct_0hop_oracle",
+        "B1_raw_unaligned",
+        "B2_orth_procrustes_64train",
+        "B2_orth_procrustes_background",
+        "B3_text_cot_relay_r384",
+    )
+    for bk in baseline_keys:
+        if bk not in rep["baselines"]:
+            raise ValueError(f"Missing baseline {bk}")
+        for metric in ("top1_pct", "top5_pct"):
+            val = rep["baselines"][bk].get(metric)
+            if not isinstance(val, (int, float)) or not (0.0 <= float(val) <= 100.0):
+                raise ValueError(f"Invalid baseline {bk}.{metric}: {val!r}")
+
+    if [int(x["seed"]) for x in rep["per_seed"]] != [4101, 4102, 4103, 4104, 4105]:
+        raise ValueError("per_seed must contain seeds 4101..4105 in order")
+
+    agg_keys = (
+        "H1_delta_sym",
+        "H2_delta_null",
+        "H3_drop_slot",
+        "H3_spec_diff",
+        "H4_r_slot_29",
+        "EXP_cross_family_sym",
+    )
+    for ak in agg_keys:
+        ag = rep["aggregates"].get(ak)
+        if not isinstance(ag, Mapping):
+            raise ValueError(f"Missing aggregate {ak}")
+        if len(ag.get("seed_means", [])) != 5:
+            raise ValueError(f"Aggregate {ak} must have 5 seed means")
+        for ci_key in ("seed_t_ci95", "item_bootstrap_ci95"):
+            ci = ag.get(ci_key, {})
+            if not all(k in ci for k in ("low", "high")):
+                raise ValueError(f"Aggregate {ak}.{ci_key} missing low/high")
+        if "threshold_nats" not in ag or "criteria" not in ag:
+            raise ValueError(f"Aggregate {ak} missing threshold_nats/criteria")
+
+    for hyp in ("H1", "H2", "H3", "H4"):
+        h = rep["hypotheses"].get(hyp)
+        if not isinstance(h, Mapping):
+            raise ValueError(f"Missing hypothesis {hyp}")
+        if not isinstance(h.get("supported"), bool):
+            raise ValueError(f"Hypothesis {hyp}.supported must be bool")
+        if not isinstance(h.get("failed_criteria"), list):
+            raise ValueError(f"Hypothesis {hyp}.failed_criteria must be list")
+        if bool(h["supported"]) != (len(h["failed_criteria"]) == 0):
+            raise ValueError(f"Hypothesis {hyp} supported/failed_criteria inconsistent")
+
+    manip = rep["manipulation_checks"]
+    if manip.get("all_passed") is not True:
+        raise ValueError("manipulation_checks.all_passed must be true")
+    tol = float(manip.get("tolerance", 0.0))
+    if tol <= 0.0 or tol > 1e-4:
+        raise ValueError("manipulation_checks.tolerance must be (0, 1e-4]")
+    for mk in (
+        "max_abs_logit_diff_no_hook_vs_stock",
+        "r_slot_0_err",
+        "r_slot_30_err",
+        "r_final_0_err",
+        "r_final_30_err",
+        "max_abs_logit_diff_full_downstream_ko",
+    ):
+        if float(manip.get(mk, float("inf"))) >= tol:
+            raise ValueError(f"Manipulation check {mk} failed tolerance")
+
+    prof = rep["exploratory_profiles"]
+    for key, n_layers in (("R_slot_layers_0_to_30", 31), ("R_final_layers_0_to_30", 31), ("single_layer_ko_drop_0_to_29", 30)):
+        rows = prof.get(key)
+        if not isinstance(rows, list) or len(rows) != n_layers:
+            raise ValueError(f"exploratory_profiles.{key} must have {n_layers} rows")
+        for i, row in enumerate(rows):
+            if int(row.get("layer", -1)) != i:
+                raise ValueError(f"exploratory_profiles.{key}[{i}] has wrong layer index")
+            for ci_key in ("seed_t_ci95", "item_bootstrap_ci95"):
+                ci = row.get(ci_key, {})
+                if not all(k in ci for k in ("low", "high")):
+                    raise ValueError(f"exploratory_profiles.{key}[{i}].{ci_key} missing low/high")
+
+    if not isinstance(rep["protocol_deviations"], list):
+        raise ValueError("protocol_deviations must be a list")
+
+    art_summary: Dict[str, Any] = {}
+    if hub_root is not None:
+        root = Path(hub_root)
+        sums_path = root / "bench" / "splits" / "SHA256SUMS"
+        sums_text = sums_path.read_text(encoding="utf-8")
+        if f"{sha}  relay_causal_audit_v1.json" not in sums_text:
+            raise ValueError("Report split SHA-256 does not match frozen SHA256SUMS entry")
+        artifacts = rep["artifacts"]
+        for path_key, sha_key in (("per_item_path", "per_item_sha256"), ("figure_path", "figure_sha256")):
+            rel = artifacts.get(path_key)
+            expected = artifacts.get(sha_key)
+            if not rel or not expected:
+                raise ValueError(f"Missing {path_key}/{sha_key} in artifacts")
+            p = root / rel
+            if not p.exists():
+                raise ValueError(f"Artifact missing: {rel}")
+            actual = file_sha256(p)
+            if actual != expected:
+                raise ValueError(f"Artifact SHA-256 mismatch for {rel}: {actual} != {expected}")
+            art_summary[sha_key] = expected
+        if not (root / rep["artifacts"].get("command", "").split()[-1]).exists():
+            raise ValueError("artifacts.command script path does not exist")
+
+    return {
+        "verified": True,
+        "study_id": rep["study_id"],
+        "split_sha256": sha,
+        "hypotheses": {h: {"supported": rep["hypotheses"][h]["supported"], "failed_criteria": rep["hypotheses"][h]["failed_criteria"]} for h in ("H1", "H2", "H3", "H4")},
+        "runtime_seconds": rep["runtime_seconds"],
+        "artifact_hashes": art_summary,
+    }
+
+
+def verify_report_file(path: Path, hub_root: Path | None = None) -> Dict[str, Any]:
+    def _reject_constant(value: str) -> None:
+        raise ValueError(f"Non-finite JSON constant not allowed: {value}")
+
+    text = Path(path).read_text(encoding="utf-8")
+    obj = json.loads(text, parse_constant=_reject_constant)
+    return verify_report_object(obj, hub_root=hub_root)

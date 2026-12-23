@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""CAUSAL-RELAY-01: Pre-registered causal audit and circuit map of the cross-family continuous relay.
+"""CAUSAL-RELAY-01: Causal audit and circuit map of the cross-family continuous relay.
 
-Strict compliance with `docs/superpowers/specs/2026-12-22-causal-relay-audit-design.md`.
+Implements the CAUSAL-RELAY-01 protocol (`docs/superpowers/specs/2026-12-22-causal-relay-audit-design.md`).
 - Static Qwen2.5-0.5B embedding sender ONLY (NO Qwen transformer layers run).
 - Reuses pinned `jko-neuralese` engine & relay modules without modifying them.
 - Verifies all pinned source/cache/split SHA-256 hashes before running.
 - Runs manipulation checks on training-split prompts before any held-out scoring.
+- Records protocol deviations discovered before training/held-out seeds (frozen split retained unchanged).
 - Saves strict finite JSON (`allow_nan=False`) reports + honest figure `assets/causal_relay_audit.png`.
 """
 from __future__ import annotations
@@ -50,6 +51,7 @@ from causal_relay_stats import (  # noqa: E402
     student_t_ci95,
     symmetric_swap_contrast,
     validate_split_object,
+    verify_report_file,
     write_strict_json,
 )
 from full_30layer_latent_cot_benchmark import (  # noqa: E402
@@ -71,12 +73,38 @@ EXPECTED_PIN_PREFIXES = {
     "full_30layer_latent_cot_benchmark.py": ("04aec3bd", "4abeed"),
     "train_qwen_to_smollm2_30layer_relay.py": ("d6110d15", "8ff48"),
     "train_smollm2_30layer_latent_cot.py": ("b8c27644", "2994e5"),
+    "train_cross_family_safetensors_bridge.py": ("3c32a93b", "a4b981"),
     "model.safetensors": ("80521b40", "55da1"),
+    "tokenizer.json": ("9ca9acdd", "88e47c"),
     "matched3_16384.json": ("824974ca", "f72e15"),
     "qwen25_05b_emb_16384.npy": ("c7800778", "88affc"),
     "smollm2_135m_emb_16384.npy": ("4796f4c8", "3611f"),
 }
 MAX_RUNTIME_SECONDS = 4 * 3600.0
+
+
+def protocol_deviations(canon_sha: str) -> List[Dict[str, str]]:
+    """Honest record of two literal design-pseudocode differences discovered in the frozen split.
+
+    The split file itself was committed (e4592c8) before any relay training or held-out scoring and is
+    intentionally left unchanged; these deviations are disclosed rather than hidden or retro-edited.
+    """
+    return [
+        {
+            "item": "held-out pairing / ID assignment",
+            "planned": "design §5.1: sort within family by (subject.casefold(), target.casefold()), greedy disjoint pairing, assign IDs in pair order",
+            "actual": "frozen split uses the curated list order (opposite forward directions then reverse, then past, capital, category) and adjacent-ID pairs; all 24 held-out pairs are within-family and word-disjoint",
+            "effect": "changes which held-out items are paired for H1/H4 and H3 symmetric contrasts and the ID order; per-family effects are reported; split was frozen and committed before training/evaluation",
+            "frozen_split_canonical_sha256": canon_sha,
+        },
+        {
+            "item": "circuit subset RNG call",
+            "planned": "design §5.1: selected = rng.permutation(family_ids)[:required_count] per family, ID-sorted selected group",
+            "actual": "frozen split was built with rng.choice(len(family_ids), size=required_count, replace=False) per family using default_rng(20261222), ID-sorted selected group",
+            "effect": "selects a different stratified 16-item subset than the literal permutation pseudocode; subset remains 8/4/2/2, within-family, ID-sorted and frozen in the committed split",
+            "frozen_split_canonical_sha256": canon_sha,
+        },
+    ]
 
 
 def log_softmax_f64(logits: np.ndarray) -> np.ndarray:
@@ -170,6 +198,8 @@ def run_manipulation_checks_on_train(
     """
     assert len(sample_tasks) >= 2
     t_a, t_b = sample_tasks[0], sample_tasks[1]
+    if t_a["premise"] != t_b["premise"] or t_a["bridge"] != t_b["bridge"]:
+        raise ValueError("manipulation-check prompt pair must share premise and bridge")
     pfx_ids = tok.encode(t_a["premise"])
     sfx_ids = tok.encode(t_a["bridge"])
     s_pos = len(pfx_ids)
@@ -257,6 +287,7 @@ def verify_source_and_cache_pins() -> Dict[str, Any]:
         "full_30layer_latent_cot_benchmark.py": JKO_PY / "full_30layer_latent_cot_benchmark.py",
         "train_qwen_to_smollm2_30layer_relay.py": JKO_PY / "train_qwen_to_smollm2_30layer_relay.py",
         "train_smollm2_30layer_latent_cot.py": JKO_PY / "train_smollm2_30layer_latent_cot.py",
+        "train_cross_family_safetensors_bridge.py": JKO_PY / "train_cross_family_safetensors_bridge.py",
         "model.safetensors": Path(ensure_cached("model.safetensors")),
         "tokenizer.json": Path(ensure_cached("tokenizer.json")),
         "matched3_16384.json": Path(BRIDGE_CACHE_DIR) / "matched3_16384.json",
@@ -587,7 +618,13 @@ def main() -> int:
     # ---------------------------------------------------------------- Stages 3-5: 5 seeds
     seeds: List[int] = list(split["seeds"])
     per_seed_reports: List[dict] = []
-    per_item_dump: Dict[str, Any] = {"split_id": split["split_id"], "seeds": {}}
+    per_item_dump: Dict[str, Any] = {
+        "schema": "causal-relay-audit-per-item/1.0",
+        "study_id": "CAUSAL-RELAY-01",
+        "split_id": split["split_id"],
+        "split_canonical_sha256": canon_sha,
+        "seeds": {},
+    }
 
     # Accumulators across seeds (48 items in canonical sorted ID order)
     item_ids = [it["id"] for it in heldout_items]
@@ -778,21 +815,28 @@ def main() -> int:
             gold_gt_donor += int(lp_gold[iid][yi] > lp_gold[iid][yp])
             g_rank = int(np.sum(lp_gold[iid] > lp_gold[iid][yi])) + 1
             d_rank = int(np.sum(lp_gold[iid] > lp_gold[iid][yp])) + 1
+            gold_rank_under_donor = int(np.sum(lp_donor[iid] > lp_donor[iid][yi])) + 1
+            r6 = lambda x: round(float(x), 6)  # noqa: E731
             per_item_rows.append({
-                "id": iid, "family": it["family"], "partner": pid,
-                "L_gold_yi": round(float(lp_gold[iid][yi]), 5),
-                "L_donor_yi": round(float(lp_donor[iid][yi]), 5),
-                "L_zero_yi": round(float(lp_zero[iid][yi]), 5),
-                "L_g1_yi": round(float(lp_g1[iid][yi]), 5),
-                "L_g2_yi": round(float(lp_g2[iid][yi]), 5),
-                "gold_rank": g_rank, "donor_rank": d_rank,
+                "id": iid, "family": it["family"], "partner": pid, "cross_donor": cid,
+                "target_id": int(yi), "partner_target_id": int(yp), "cross_target_id": int(yd),
+                "L_gold_yi": r6(lp_gold[iid][yi]), "L_gold_yp": r6(lp_gold[iid][yp]),
+                "L_donor_yi": r6(lp_donor[iid][yi]), "L_donor_yp": r6(lp_donor[iid][yp]),
+                "L_zero_yi": r6(lp_zero[iid][yi]),
+                "L_g1_yi": r6(lp_g1[iid][yi]), "L_g2_yi": r6(lp_g2[iid][yi]),
+                "L_gold_mslot_yi": r6(lp_gold_mslot[iid][yi]), "L_gold_mslot_yp": r6(lp_gold_mslot[iid][yp]),
+                "L_donor_mslot_yi": r6(lp_donor_mslot[iid][yi]), "L_donor_mslot_yp": r6(lp_donor_mslot[iid][yp]),
+                "L_gold_mctrl_yi": r6(lp_gold_mctrl[iid][yi]), "L_gold_mctrl_yp": r6(lp_gold_mctrl[iid][yp]),
+                "L_donor_mctrl_yi": r6(lp_donor_mctrl[iid][yi]), "L_donor_mctrl_yp": r6(lp_donor_mctrl[iid][yp]),
+                "L_h4_l29_yi": r6(h4_l29_lp[iid][yi]), "L_h4_l29_yp": r6(h4_l29_lp[iid][yp]),
+                "L_gold_cross_donor_yi": r6(lp_cross_donor[iid][yi]),
+                "L_gold_prompt_d_donor_yd": r6(lp_gold[cid][yd]),
+                "L_cross_prompt_d_with_ci_yd": r6(lp_cross_rev[iid][yd]),
+                "gold_rank": g_rank, "donor_rank": d_rank, "gold_rank_under_donor": gold_rank_under_donor,
                 "switched_top1": bool(top1_g != top1_d),
-                "delta_sym": round(d_sym, 5),
-                "delta_null": round(d_null, 5),
-                "drop_slot": round(dr_slot, 5),
-                "drop_ctrl": round(dr_ctrl, 5),
-                "r_slot_29": round(r29, 5),
-                "exp_cross_sym": round(d_cross, 5),
+                "delta_sym": r6(d_sym), "delta_null": r6(d_null),
+                "drop_slot": r6(dr_slot), "drop_ctrl": r6(dr_ctrl),
+                "spec_diff": r6(spec_diff), "r_slot_29": r6(r29), "exp_cross_sym": r6(d_cross),
             })
 
         # Condition accuracies
@@ -865,6 +909,21 @@ def main() -> int:
         sub_rslot_mat.append(rs_seed)
         sub_rfinal_mat.append(rf_seed)
         sub_ko_mat.append(ko_seed)
+        sub_profile_seed_means = {
+            "R_slot_layers_0_to_30": [round(float(np.mean(rs_seed[l])), 6) for l in range(31)],
+            "R_final_layers_0_to_30": [round(float(np.mean(rf_seed[l])), 6) for l in range(31)],
+            "single_layer_ko_drop_0_to_29": [round(float(np.mean(ko_seed[l])), 6) for l in range(30)],
+        }
+        compact_item_effects = [
+            {
+                "id": row["id"], "family": row["family"],
+                "delta_sym": row["delta_sym"], "delta_null": row["delta_null"],
+                "drop_slot": row["drop_slot"], "drop_ctrl": row["drop_ctrl"],
+                "spec_diff": row["spec_diff"], "r_slot_29": row["r_slot_29"],
+                "exp_cross_sym": row["exp_cross_sym"],
+            }
+            for row in per_item_rows
+        ]
 
         for k in primary_effects:
             seed_eff_means[k].append(float(np.mean(eff_seed[k])))
@@ -879,7 +938,18 @@ def main() -> int:
             "answer_switch_rate_pct": round(switches * 100.0 / len(heldout_items), 4),
             "gold_beats_donor_rank_pct": round(gold_gt_donor * 100.0 / len(heldout_items), 4),
             "effect_means": {k: round(float(np.mean(eff_seed[k])), 6) for k in primary_effects},
+            "intervention_metrics": {
+                "H3_drop_slot_mean": round(float(np.mean(eff_seed["H3_drop_slot"])), 6),
+                "H3_drop_ctrl_mean": round(float(np.mean(eff_seed["H3_drop_ctrl"])), 6),
+                "H3_spec_diff_mean": round(float(np.mean(eff_seed["H3_spec_diff"])), 6),
+                "H4_r_slot_29_mean": round(float(np.mean(eff_seed["H4_r_slot_29"])), 6),
+                "H1_delta_sym_mean": round(float(np.mean(eff_seed["H1_delta_sym"])), 6),
+                "H2_delta_null_mean": round(float(np.mean(eff_seed["H2_delta_null"])), 6),
+            },
+            "per_item_effects": compact_item_effects,
             "subset_delta_sym_mean": round(sub_dsym_mean, 6),
+            "subset_circuit_profile_means": sub_profile_seed_means,
+            "cross_family_exploratory_effect_mean": round(float(np.mean(eff_seed["EXP_cross_family_sym"])), 6),
             "seed_wall_seconds": round(time.perf_counter() - ts_sd, 2),
         })
         per_item_dump["seeds"][str(sd)] = per_item_rows
@@ -907,12 +977,13 @@ def main() -> int:
         b_ci = stratified_bootstrap_ci95(item_avg, item_fams, effect_index=effect_index_map[k], n_resamples=10_000)
         fam_means = {f: round(float(np.mean([v for v, fm in zip(item_avg, item_fams) if fm == f])), 6) for f in FAMILY_ORDER}
         entry: Dict[str, Any] = {
-            "seed_means": [round(float(x), 6) for x in s_means],
+            "seed_means": [float(x) for x in s_means],
             "seed_t_ci95": s_ci,
-            "item_mean": round(float(np.mean(item_avg)), 6),
+            "item_mean": float(np.mean(item_avg)),
             "item_bootstrap_ci95": b_ci,
             "per_family_means": fam_means,
             "positive_seeds": int(sum(1 for x in s_means if x > 0.0)),
+            "item_effect_index": int(effect_index_map[k]),
         }
         if k in hyp_index_map:
             sf = sign_flip_pvalue(item_avg, hypothesis_index=hyp_index_map[k], n_draws=20_000)
@@ -920,6 +991,9 @@ def main() -> int:
             raw_sf_ps[k] = sf["p_value"]
         elif k == "H3_spec_diff":
             entry["sign_flip_descriptive"] = sign_flip_pvalue(item_avg, hypothesis_index=10, n_draws=20_000)
+        elif k == "H3_drop_ctrl":
+            entry["exploratory_only"] = True
+            entry["description"] = "control-key attention knockout drop; used only inside H3 co-primary specificity difference"
         elif k == "EXP_cross_family_sym":
             entry["exploratory_only"] = True
         aggregates[k] = entry
@@ -927,28 +1001,57 @@ def main() -> int:
     holm_keys = ["H1_delta_sym", "H2_delta_null", "H3_drop_slot", "H4_r_slot_29"]
     holm_ps = holm_adjust([raw_sf_ps[k] for k in holm_keys])
     for k, hp in zip(holm_keys, holm_ps):
-        aggregates[k]["holm_p_value"] = round(hp, 6)
+        aggregates[k]["holm_p_value"] = float(hp)
 
     thr = split["confirmatory_thresholds_nats"]
     h1_dec = evaluate_decision_rule(seed_eff_means["H1_delta_sym"], aggregates["H1_delta_sym"]["seed_t_ci95"], aggregates["H1_delta_sym"]["item_bootstrap_ci95"], thr["H1"], aggregates["H1_delta_sym"]["holm_p_value"])
     h2_dec = evaluate_decision_rule(seed_eff_means["H2_delta_null"], aggregates["H2_delta_null"]["seed_t_ci95"], aggregates["H2_delta_null"]["item_bootstrap_ci95"], thr["H2"], aggregates["H2_delta_null"]["holm_p_value"])
     h3_prim = evaluate_decision_rule(seed_eff_means["H3_drop_slot"], aggregates["H3_drop_slot"]["seed_t_ci95"], aggregates["H3_drop_slot"]["item_bootstrap_ci95"], thr["H3"], aggregates["H3_drop_slot"]["holm_p_value"])
-    h3_spec_ok = (
-        aggregates["H3_spec_diff"]["seed_t_ci95"]["low"] > 0.0
-        and aggregates["H3_spec_diff"]["item_bootstrap_ci95"]["low"] > 0.0
-        and aggregates["H3_spec_diff"]["positive_seeds"] >= 4
-    )
+    h3_spec_checks = {
+        "seed_t_ci_low_gt_zero": bool(aggregates["H3_spec_diff"]["seed_t_ci95"]["low"] > 0.0),
+        "item_bootstrap_ci_low_gt_zero": bool(aggregates["H3_spec_diff"]["item_bootstrap_ci95"]["low"] > 0.0),
+        "at_least_4_of_5_seeds_positive": bool(aggregates["H3_spec_diff"]["positive_seeds"] >= 4),
+    }
+    h3_spec_ok = all(h3_spec_checks.values())
     h3_failed = list(h3_prim["failed_criteria"])
     if not h3_spec_ok:
         h3_failed.append("co_primary_slot_specificity_diff")
     h3_dec = {
         **h3_prim,
+        "threshold_nats": thr["H3"],
         "co_primary_specificity_ok": bool(h3_spec_ok),
+        "co_primary_specificity_checks": h3_spec_checks,
+        "co_primary_specificity_failed": [k for k, ok in h3_spec_checks.items() if not ok],
         "supported": bool(h3_prim["supported"] and h3_spec_ok),
         "failed_criteria": h3_failed,
     }
     h4_dec = evaluate_decision_rule(seed_eff_means["H4_r_slot_29"], aggregates["H4_r_slot_29"]["seed_t_ci95"], aggregates["H4_r_slot_29"]["item_bootstrap_ci95"], thr["H4"], aggregates["H4_r_slot_29"]["holm_p_value"])
+    h1_dec["threshold_nats"] = thr["H1"]
+    h2_dec["threshold_nats"] = thr["H2"]
+    h4_dec["threshold_nats"] = thr["H4"]
     hypotheses = {"H1": h1_dec, "H2": h2_dec, "H3": h3_dec, "H4": h4_dec}
+
+    # Attach pre-registered thresholds & criteria booleans to the effect aggregates.
+    for hkey, effect_key in (("H1", "H1_delta_sym"), ("H2", "H2_delta_null"), ("H3", "H3_drop_slot"), ("H4", "H4_r_slot_29")):
+        dec = hypotheses[hkey]
+        aggregates[effect_key].update({
+            "threshold_nats": float(dec["threshold_nats"]),
+            "criteria": dec["checks"],
+            "failed_criteria": dec["failed_criteria"],
+            "supported": dec["supported"],
+        })
+    aggregates["H3_drop_slot"]["co_primary_specificity_ok"] = bool(h3_spec_ok)
+    aggregates["H3_drop_slot"]["co_primary_specificity_checks"] = h3_spec_checks
+    aggregates["H3_spec_diff"].update({
+        "threshold_nats": 0.0,
+        "direction": "> 0",
+        "criteria": h3_spec_checks,
+        "failed_criteria": [k for k, ok in h3_spec_checks.items() if not ok],
+        "supported_as_co_primary_condition": bool(h3_spec_ok),
+        "co_primary_note": "H3 co-primary condition; not a fifth test in the Holm family and no p-value threshold",
+    })
+    aggregates["H3_drop_ctrl"].update({"threshold_nats": None, "criteria": None})
+    aggregates["EXP_cross_family_sym"].update({"threshold_nats": None, "criteria": None})
 
     # Exploratory circuit subset aggregation + Holm across layers within each curve
     sub_denom = float(np.mean(sub_dsym_seeds))
@@ -964,17 +1067,19 @@ def main() -> int:
             bci = stratified_bootstrap_ci95(item_avg, sub_fams, effect_index=base_eff_idx + l, n_resamples=10_000)
             sf = sign_flip_pvalue(item_avg, hypothesis_index=base_hyp_idx + l, n_draws=20_000)
             raw_ps.append(sf["p_value"])
-            norm_val = None if abs(sub_denom) < 1e-9 else round(sci["mean"] / sub_denom, 6)
-            rows.append({"layer": l, "seed_t_ci95": sci, "item_bootstrap_ci95": bci, "normalized_by_subset_delta_sym": norm_val, "raw_sign_flip_p": sf["p_value"]})
+            norm_val = None if abs(sub_denom) < 1e-9 else float(sci["mean"] / sub_denom)
+            rows.append({"layer": l, "seed_t_ci95": sci, "item_bootstrap_ci95": bci, "normalized_by_subset_delta_sym": norm_val, "raw_sign_flip_p": float(sf["p_value"])})
         hps = holm_adjust(raw_ps)
         for r, hp in zip(rows, hps):
-            r["exploratory_holm_p_across_layers"] = round(hp, 6)
+            r["exploratory_holm_p_across_layers"] = float(hp)
         return rows
 
     exploratory_profiles = {
         "subset_size": len(subset_ids),
         "subset_ids": subset_ids,
         "subset_delta_sym_seed_t_ci95": student_t_ci95(sub_dsym_seeds),
+        "bootstrap_effect_indices": {"R_slot_layers_0_to_30": "100+layer", "R_final_layers_0_to_30": "200+layer", "single_layer_ko_drop_0_to_29": "300+layer"},
+        "sign_flip_indices": {"R_slot_layers_0_to_30": "100+layer", "R_final_layers_0_to_30": "200+layer", "single_layer_ko_drop_0_to_29": "300+layer"},
         "note": "Exploratory layerwise profiles only; Holm-adjusted within each curve across layers. H4 (l=29 on all 48 items) is the only confirmatory layer test.",
         "R_slot_layers_0_to_30": agg_layer_curve(sub_rslot_mat, 100, 100),
         "R_final_layers_0_to_30": agg_layer_curve(sub_rfinal_mat, 200, 200),
@@ -1001,10 +1106,35 @@ def main() -> int:
             "spec_path": "docs/superpowers/specs/2026-12-22-causal-relay-audit-design.md",
             "seeds": seeds,
             "rng_stream_ids": split["rng_stream_ids"],
+            "rng_derivation": "stream rng = np.random.default_rng([seed, stream_id]); bridge init seed = SeedSequence([seed, 101]).generate_state(1, dtype=uint32)[0]",
             "thresholds_nats": thr,
             "decision_rule": "threshold met AND seed-t 95% CI > 0 AND stratified item bootstrap 95% CI > 0 AND >=4/5 seeds positive AND Holm-adjusted sign-flip p < 0.05 (plus H3 co-primary specificity diff CIs > 0 and >=4/5 seeds positive)",
             "bootstrap_resamples": 10000,
             "sign_flip_draws": 20000,
+            "analysis_indices": {
+                "bootstrap_item_effect_index": {
+                    "H1_delta_sym": 0, "H2_delta_null": 1, "H3_drop_slot": 2, "H3_drop_ctrl": 3,
+                    "H3_spec_diff": 4, "H4_r_slot_29": 5, "EXP_cross_family_sym": 6,
+                    "exploratory_R_slot_layers_0_to_30": "100 + layer (0..30)",
+                    "exploratory_R_final_layers_0_to_30": "200 + layer (0..30)",
+                    "exploratory_single_layer_ko_drop_0_to_29": "300 + layer (0..29)",
+                },
+                "sign_flip_hypothesis_index": {
+                    "H1": 0, "H2": 1, "H3": 2, "H4": 3,
+                    "H3_spec_diff_descriptive": 10,
+                    "exploratory_R_slot_layers_0_to_30": "100 + layer (0..30)",
+                    "exploratory_R_final_layers_0_to_30": "200 + layer (0..30)",
+                    "exploratory_single_layer_ko_drop_0_to_29": "300 + layer (0..29)",
+                },
+                "bootstrap_seed_root": 20261224,
+                "sign_flip_seed_root": 20261225,
+                "null_slot_seed_root": 20261222,
+                "circuit_subset_seed": 20261222,
+            },
+            "static_embedding_sender_only": True,
+            "baseline_evaluation": "seed-independent single pass on 48 held-out items after split freeze; reference only, not used for model selection",
+            "runtime_stop_rule_seconds": MAX_RUNTIME_SECONDS,
+            "target_runtime_minutes": [60, 120],
         },
         "source_pins": pins,
         "environment": {
@@ -1020,6 +1150,11 @@ def main() -> int:
             "canonical_sha256": canon_sha,
             "background_row_count": len(bg_rows),
             "native_smollm2_median_norm": round(native_smol_norm, 6),
+            "frozen_on": split.get("frozen_on"),
+            "frozen_before": split.get("frozen_before"),
+            "seeds": seeds,
+            "confirmatory_thresholds_nats": thr,
+            "rng_stream_ids": split["rng_stream_ids"],
             **split_summary,
         },
         "baselines": baselines,
@@ -1029,16 +1164,26 @@ def main() -> int:
         "hypotheses": hypotheses,
         "manipulation_checks": manip,
         "exploratory_profiles": exploratory_profiles,
+        "protocol_deviations": protocol_deviations(canon_sha),
+        "provenance_note": (
+            "One earlier invocation on 2026-12-23 was stopped during seed 4101 training before any seed completed "
+            "to correct report-schema omissions and add protocol-deviation records; it wrote no artifacts. "
+            "Its partial outputs were not used to change the frozen split, seeds, thresholds, hypotheses or intervention "
+            "definitions. This final run started from scratch."
+        ),
         "limitations": [
-            "Static Qwen2.5-0.5B token-embedding sender only; NO Qwen transformer forward pass or contextual hidden state is computed.",
-            "48 one-token held-out items across four hand-curated relation families with the same templates in train and held-out (lexical disjointness only, not unseen relation types).",
-            "One model pair (Qwen2.5-0.5B embeddings -> SmolLM2-135M), one Android ARM64 CPU machine, 5 seeds; synthetic tasks.",
-            "Attention knockout can be off-distribution; residual patching tests necessity/sufficiency for the probed path, not an exclusive or complete circuit.",
-            "One fixed within-family pairing; cross-family swap and layerwise curves are exploratory only.",
-            "Internal self-reported evidence; external independent reproductions: 0.",
+            "Static Qwen2.5-0.5B token-embedding sender only; NO Qwen transformer forward pass or contextual hidden state is computed. Results do not generalise to a contextual sender or free-form reasoning.",
+            "48 one-token held-out items across four hand-curated relation families; the same relation templates appear in train and held-out, so only lexical items are disjoint (held-out relation types are not tested). Family identity is confounded with the fixed prompt prefix; per-family effects are reported and within-family pairing cancels prefix/answer priors only partially.",
+            "One model pair (Qwen2.5-0.5B embeddings -> SmolLM2-135M), one Android ARM64 CPU machine, 5 seeds; wide seed CIs; synthetic tasks.",
+            "Hook interventions are causal only under their intervention definition; attention knockout can be off-distribution, and residual patching shows sufficiency/necessity for the tested path, not a complete circuit or exclusivity.",
+            "Pair matching is one fixed within-family matching; pair sensitivity is exploratory; item bootstrap is conditional on the frozen sample.",
+            "Internal self-reported evidence; external independent empirical reproductions, expert review and security audit remain 0. No new PDA/DOI/version claim is made by this study.",
+            "Platform-dependent numerics: logit/numerical tolerances are explicit; comparisons are metric-level, not checkpoint-byte identity.",
+            "Frozen-split protocol deviations are listed in protocol_deviations (held-out pair order/ID assignment and circuit-subset RNG call differ from the literal design pseudocode); the split was committed before any relay training or held-out evaluation and was kept unchanged.",
         ],
         "artifacts": {
             "command": "python3 bench/run_causal_relay_audit.py",
+            "report_path": "bench/causal_relay_audit_report.json",
             "per_item_path": "bench/causal_relay_audit_per_item.json",
             "per_item_sha256": per_item_sha,
             "figure_path": "assets/causal_relay_audit.png",
@@ -1049,6 +1194,7 @@ def main() -> int:
     report["artifacts"]["figure_sha256"] = render_audit_chart(report, fig_path)
     rep_path = BENCH_DIR / "causal_relay_audit_report.json"
     rep_sha = write_strict_json(rep_path, report)
+    verification = verify_report_file(rep_path, hub_root=HUB_ROOT)
 
     print(json.dumps({
         "done": True,
@@ -1056,6 +1202,7 @@ def main() -> int:
         "report_sha256": rep_sha,
         "per_item_sha256": per_item_sha,
         "figure_sha256": report["artifacts"]["figure_sha256"],
+        "verification": verification,
         "hypotheses": {k: {"supported": v["supported"], "mean": aggregates[mk]["seed_t_ci95"]["mean"], "failed": v["failed_criteria"]}
                        for k, mk in (("H1", "H1_delta_sym"), ("H2", "H2_delta_null"), ("H3", "H3_drop_slot"), ("H4", "H4_r_slot_29"))
                        for v in [hypotheses[k]]},
