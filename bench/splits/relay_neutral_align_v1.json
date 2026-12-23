@@ -1,0 +1,7806 @@
+{
+  "schema": "causal-relay-neutral-corpus/1.0",
+  "corpus_id": "relay-neutral-align-v1",
+  "frozen_on": "2026-12-23",
+  "frozen_before": "any Qwen2.5-0.5B or SmolLM2-135M extraction or CAUSAL-RELAY-06 evaluation",
+  "n_sentences": 128,
+  "n_fit_sentences": 112,
+  "n_val_sentences": 16,
+  "n_fit_aligned_pairs": 1424,
+  "n_val_aligned_pairs": 204,
+  "forbidden_words_checked": 80,
+  "sentences": [
+    {
+      "id": "N_AST_00",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Telescopes mounted on lofty mountain peaks avoid atmospheric distortion during observations.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_01",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Jupiter rotates faster than any other planet orbiting around our star.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_02",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Comets develop glowing tails whenever solar radiation heats their icy cores.",
+      "q_len": 13,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_03",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Astronomers measure stellar distances using tiny parallax shifts across Earth seasons.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_04",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Saturn displays an intricate ring system composed mostly of frozen water particles.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_05",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Neutron stars spin rapidly and emit regular beams of radio waves.",
+      "q_len": 13,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_06",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Solar flares release bursts of magnetic energy into interplanetary space.",
+      "q_len": 14,
+      "s_len": 12,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_07",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Lunar eclipses occur when Earth casts its shadow across the moon.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_08",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Spiral galaxies contain sweeping arms rich with gas and newborn stars.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_09",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Mercury experiences extreme swings between scorching daylight and freezing night.",
+      "q_len": 14,
+      "s_len": 12,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_10",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Meteor showers repeat annually as Earth crosses dusty trails remaining behind.",
+      "q_len": 12,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_11",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Observatories archive spectral measurements to classify stars by surface temperature.",
+      "q_len": 12,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_12",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Mars holds towering volcanic shields that dwarf similar landforms on Earth.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_13",
+      "domain": "astronomy",
+      "split": "fit",
+      "text": "Aurora lights shimmer near polar skies when charged particles strike oxygen.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_14",
+      "domain": "astronomy",
+      "split": "val",
+      "text": "Exoplanet surveys track subtle dips in brightness during planetary transits.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_AST_15",
+      "domain": "astronomy",
+      "split": "val",
+      "text": "Radio arrays combine scattered antennas to resolve faint cosmic sources clearly.",
+      "q_len": 12,
+      "s_len": 12,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_00",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Simmering tomatoes slowly with garlic deepens flavor without scorching the pan.",
+      "q_len": 17,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_01",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Fresh basil leaves should be torn gently just before serving pasta.",
+      "q_len": 12,
+      "s_len": 12,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_02",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Resting grilled steak allows savory juices to redistribute throughout every slice.",
+      "q_len": 13,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_03",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Toasting cumin seeds releases fragrant oils that enrich lentil stews nicely.",
+      "q_len": 17,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_04",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Whisking lemon juice steadily into olive oil creates an emulsified dressing.",
+      "q_len": 16,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_05",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Baking sourdough bread requires patience during fermentation and steamy oven heat.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_06",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Chopping onions uniformly ensures even browning across a heavy cast skillet.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_07",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Kneading dough develops elastic gluten strands that trap rising yeast bubbles.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_08",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Blanching asparagus briefly preserves bright color and crisp tender texture.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_09",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Roasting carrots at brisk temperature caramelizes natural sugars along every edge.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_10",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Folding whipped cream carefully keeps delicate mousses airy and light.",
+      "q_len": 14,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_11",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Reducing broth over gentle heat concentrates savory notes into glossy sauces.",
+      "q_len": 13,
+      "s_len": 12,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_12",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Soaking dried chickpeas overnight shortens simmering time the following afternoon.",
+      "q_len": 16,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_13",
+      "domain": "cooking",
+      "split": "fit",
+      "text": "Grating ginger finely spreads warmth evenly through stir fried rice noodles.",
+      "q_len": 13,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_14",
+      "domain": "cooking",
+      "split": "val",
+      "text": "Sifting flour before mixing prevents stubborn lumps in delicate sponge batter.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_COO_15",
+      "domain": "cooking",
+      "split": "val",
+      "text": "Salting eggplant slices draws out moisture before roasting them in olive oil.",
+      "q_len": 16,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_00",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Fjords carve dramatic steep cliffs along coastlines shaped by ancient glaciers.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_01",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Estuaries mingle salty ocean tides with freshwater currents from inland rivers.",
+      "q_len": 15,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_02",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Plateaus rise sharply above surrounding plains with remarkably level upper terrain.",
+      "q_len": 13,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_03",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Deltas accumulate fertile silt wherever sluggish waterways spread toward coastal seas.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_04",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Archipelagos consist of clustered islands linked by shallow underwater ridges.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_05",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Monsoon winds reverse direction seasonally and bring heavy rainfall across valleys.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_06",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Canyons deepen over millions of years as swift streams erode sandstone.",
+      "q_len": 16,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_07",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Tundra regions remain frozen beneath shallow moss throughout most of the year.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_08",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Savanna landscapes alternate between lush rainy months and dry grassy plains.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_09",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Isthmus strips connect larger landmasses while separating neighboring bodies of water.",
+      "q_len": 16,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_10",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Lagoon waters stay calm behind curving coral reefs and sandy barriers.",
+      "q_len": 14,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_11",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Steppe regions stretch across vast interior basins with sparse scattered trees.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_12",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Volcanic islands emerge along oceanic trenches where tectonic plates collide slowly.",
+      "q_len": 17,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_13",
+      "domain": "geography",
+      "split": "fit",
+      "text": "Watersheds direct fallen rain downhill through creeks feeding major river basins.",
+      "q_len": 17,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_14",
+      "domain": "geography",
+      "split": "val",
+      "text": "Atolls form circular coral rings enclosing calm sheltered turquoise lagoons.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_GEO_15",
+      "domain": "geography",
+      "split": "val",
+      "text": "Oasis springs sustain palms and settlements amid sprawling arid dune fields.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_00",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Conifers retain waxy needles throughout winter to curb unnecessary moisture loss.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_01",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Mangrove roots anchor muddy shorelines and shelter juvenile fish from predators.",
+      "q_len": 15,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_02",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Pollen grains travel on breezes or insects between flowering garden plants.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_03",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Lichens thrive on bare stone by pairing fungal threads with algae.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_04",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Bamboo shoots surge upward rapidly after spring rains soak forest soil.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_05",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Ferns reproduce through microscopic spores tucked beneath their feathery emerald fronds.",
+      "q_len": 19,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          18,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_06",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Cacti store scarce rainfall inside dense pleated stems lined with spines.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_07",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Maple trees scatter winged seeds that twirl gracefully toward mossy ground.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_08",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Seagrass meadows stabilize coastal sandbanks and filter murky bay water.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_09",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Mycorrhizal fungi trade soil minerals for sugars produced in leafy canopies.",
+      "q_len": 18,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_10",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Deciduous forests shed broad foliage each autumn to conserve winter energy.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_11",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Sunflowers track morning sunlight across open meadows during initial growth stages.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_12",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Moss carpets hold rainwater gently across damp boulders inside shaded ravines.",
+      "q_len": 17,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_13",
+      "domain": "botany",
+      "split": "fit",
+      "text": "Vines spiral around sturdy trunks while climbing upward toward forest light.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_14",
+      "domain": "botany",
+      "split": "val",
+      "text": "Orchids perch harmlessly on mossy branches aloft above humid jungle floors.",
+      "q_len": 17,
+      "s_len": 17,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "N_BOT_15",
+      "domain": "botany",
+      "split": "val",
+      "text": "Birch bark peels away in delicate papery strips along slender trunks.",
+      "q_len": 17,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_00",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Sanding pine boards along the grain avoids leaving ragged scratch marks.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_01",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Dovetail joints bind wooden drawer corners tightly without relying on screws.",
+      "q_len": 14,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_02",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Clamping glued panels evenly prevents subtle bowing while adhesives cure overnight.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_03",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Sharpening steel chisels on fine whetstones yields smooth effortless wood shavings.",
+      "q_len": 19,
+      "s_len": 19,
+      "aligned_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_04",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Measuring twice before cutting cedar rafters saves expensive lumber from waste.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_05",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Planing rough oak planks reveals swirling ribbons of amber natural grain.",
+      "q_len": 15,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_06",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Pilot holes keep brass hinges from splitting delicate hardwood cabinet trim.",
+      "q_len": 13,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_07",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Mortise slots accept matching tenons to brace sturdy dining table legs.",
+      "q_len": 15,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_08",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Wiping mineral spirits removes lingering dust before brushing transparent varnish coats.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_09",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Mitering corner moldings precisely produces crisp seamless joints around ceiling frames.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_10",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Sealing outdoor benches with tung oil protects timber against soaking rain.",
+      "q_len": 13,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_11",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Sawing plywood slowly with fine teeth limits splintering along cut edges.",
+      "q_len": 16,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_12",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Dowels reinforce bookshelf frames discreetly inside neat aligned drilled sockets.",
+      "q_len": 15,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_13",
+      "domain": "carpentry",
+      "split": "fit",
+      "text": "Levels verify that floating shelves rest horizontally against plastered brick walls.",
+      "q_len": 13,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_14",
+      "domain": "carpentry",
+      "split": "val",
+      "text": "Filing wooden edges softly removes jagged splinters around handmade chair arms.",
+      "q_len": 15,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_CAR_15",
+      "domain": "carpentry",
+      "split": "val",
+      "text": "Staining maple gently highlights contrasting figure patterns across curved guitar necks.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_00",
+      "domain": "music",
+      "split": "fit",
+      "text": "Cellos project resonant tones across concert halls through vibrating spruce tops.",
+      "q_len": 15,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_01",
+      "domain": "music",
+      "split": "fit",
+      "text": "Syncopated rhythms shift emphasis toward unexpected beats inside lively jazz tunes.",
+      "q_len": 14,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_02",
+      "domain": "music",
+      "split": "fit",
+      "text": "Flutes produce airy melodies when players split air streams across embouchures.",
+      "q_len": 15,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_03",
+      "domain": "music",
+      "split": "fit",
+      "text": "Harmonic overtones blend softly above plucked guitar strings to shape timbre.",
+      "q_len": 16,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_04",
+      "domain": "music",
+      "split": "fit",
+      "text": "Conductors guide orchestral tempo and balance through expressive baton gestures.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_05",
+      "domain": "music",
+      "split": "fit",
+      "text": "Arpeggios unfold chord notes sequentially across soaring piano passages during recitals.",
+      "q_len": 16,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_06",
+      "domain": "music",
+      "split": "fit",
+      "text": "Clarinet reeds vibrate rapidly inside wooden bores to create mellow pitches.",
+      "q_len": 17,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_07",
+      "domain": "music",
+      "split": "fit",
+      "text": "Counterpoint weaves independent melodic lines together with rhythmic grace and clarity.",
+      "q_len": 16,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_08",
+      "domain": "music",
+      "split": "fit",
+      "text": "Timpani drums alter pitch smoothly by adjusting membrane tension with pedals.",
+      "q_len": 14,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_09",
+      "domain": "music",
+      "split": "fit",
+      "text": "Choirs achieve radiant harmony by matching vowel shapes across vocal sections.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_10",
+      "domain": "music",
+      "split": "fit",
+      "text": "Violins require horsehair bows dusted lightly with rosin for steady grip.",
+      "q_len": 16,
+      "s_len": 17,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_11",
+      "domain": "music",
+      "split": "fit",
+      "text": "Crescendos build dramatic intensity gradually from whispered motifs to brass fanfares.",
+      "q_len": 18,
+      "s_len": 18,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_12",
+      "domain": "music",
+      "split": "fit",
+      "text": "Harps sound crystalline chords when fingers pluck taut vertical nylon strings.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_13",
+      "domain": "music",
+      "split": "fit",
+      "text": "Metronomes help practicing students maintain steady pulses through tricky tempo shifts.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_14",
+      "domain": "music",
+      "split": "val",
+      "text": "Oboes double as tuning anchors for ensembles before every evening performance.",
+      "q_len": 15,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_MUS_15",
+      "domain": "music",
+      "split": "val",
+      "text": "Cadences resolve harmonic tension neatly at the conclusion of classical phrases.",
+      "q_len": 13,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_00",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Cumulus clouds billow upward whenever sunlit asphalt heats rising air pockets.",
+      "q_len": 15,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_01",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Barometers drop noticeably before approaching coastal storms sweep inland from oceans.",
+      "q_len": 13,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_02",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Basalt columns fracture into neat hexagonal pillars while cooling lava contracts.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_03",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Limestone caves enlarge steadily as acidic groundwater dissolves pale carbonate rock.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_04",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Frost forms delicately along grass blades during calm crisp autumn mornings.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_05",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Hurricanes weaken promptly after crossing rugged shorelines away from tropical seas.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_06",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Quartz crystals resist weathering far longer than softer neighboring feldspar minerals.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_07",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Hailstones grow concentric icy layers while bouncing repeatedly inside thunderhead updrafts.",
+      "q_len": 18,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          17,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_08",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Granite forms deep underground when molten magma cools slowly over eons.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_09",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Trade winds steer moist tropical air steadily westward across equatorial oceans.",
+      "q_len": 14,
+      "s_len": 12,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_10",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Fog blankets harbor docks whenever chilled air hovers over warmer tides.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_11",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Slate splits cleanly into flat durable sheets suited for historic rooftops.",
+      "q_len": 14,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_12",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Lightning flashes heat slender air channels instantaneously causing rolling thunder echoes.",
+      "q_len": 14,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_13",
+      "domain": "weather",
+      "split": "fit",
+      "text": "Sandstone preserves rippled patterns carved by ancient waves along vanished shores.",
+      "q_len": 14,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_14",
+      "domain": "weather",
+      "split": "val",
+      "text": "Dew collects on parked windshields as humid evening temperatures fall below saturation.",
+      "q_len": 16,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_WEA_15",
+      "domain": "weather",
+      "split": "val",
+      "text": "Obsidian cools so swiftly from volcanic lava that crystals cannot grow.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_00",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Morning cyclists commute calmly beside leafy canals before downtown traffic intensifies.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_01",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Librarians catalog donated paperbacks neatly along wooden shelves overlooking sunny courtyards.",
+      "q_len": 17,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_02",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Commuters check departure boards quietly while trains glide past crowded platforms.",
+      "q_len": 14,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_03",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Bakers arrange crusty loaves behind glass counters as neighborhoods wake slowly.",
+      "q_len": 15,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_04",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Children fly colorful kites across breezy parks during crisp weekend afternoons.",
+      "q_len": 16,
+      "s_len": 16,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_05",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Painters rinse damp brushes beside ceramic jars filled with murky water.",
+      "q_len": 13,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_06",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Gardeners stack terracotta pots neatly inside sheds before winter storms arrive.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_07",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Mail carriers sort bundled envelopes carefully prior to walking suburban routes.",
+      "q_len": 12,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_08",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Students sketch architectural arches in spiral notebooks while touring historic plazas.",
+      "q_len": 15,
+      "s_len": 14,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_09",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Swimmers glide steadily between tiled pool lanes before sunrise warms pavement.",
+      "q_len": 14,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_10",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Rowers pull wooden oars in unison across misty lakeside training courses.",
+      "q_len": 17,
+      "s_len": 17,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_11",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Photographers adjust aperture rings patiently while waiting for golden evening rays.",
+      "q_len": 13,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_12",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Tailors stitch sturdy denim seams cleanly using brass needles and linen thread.",
+      "q_len": 14,
+      "s_len": 17,
+      "aligned_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_13",
+      "domain": "everyday",
+      "split": "fit",
+      "text": "Potters center wet clay smoothly on spinning wheels to shape teapots.",
+      "q_len": 16,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_14",
+      "domain": "everyday",
+      "split": "val",
+      "text": "Watchmakers inspect minuscule brass gears through magnifying lenses beneath bright lamps.",
+      "q_len": 16,
+      "s_len": 13,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "N_EVE_15",
+      "domain": "everyday",
+      "split": "val",
+      "text": "Hikers refill metal flasks at chilly mountain brooks along winding trails.",
+      "q_len": 15,
+      "s_len": 15,
+      "aligned_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ]
+    }
+  ]
+}
