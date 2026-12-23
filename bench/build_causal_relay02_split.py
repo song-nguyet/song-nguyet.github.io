@@ -126,8 +126,8 @@ def _make_split(tok: ExactBPETokenizer) -> dict:
                 "id": ida, "family": "neg_polarity", "split": split_tag, "pair_role": "pos",
                 "sender_prompt": f"Note: the weather is very {adj}.",
                 "content_anchor": adj,
-                "receiver_prefix": "After reading the note, the weather is",
-                "receiver_bridge": "",
+                "receiver_prefix": "After reading the note",
+                "receiver_bridge": ", the weather is",
                 "target": adj,
                 "alt_target": opp,
                 "oracle_text": f"The weather is very {adj}, so the weather is",
@@ -136,8 +136,8 @@ def _make_split(tok: ExactBPETokenizer) -> dict:
                 "id": idb, "family": "neg_polarity", "split": split_tag, "pair_role": "neg",
                 "sender_prompt": f"Note: the weather is not {adj}.",
                 "content_anchor": adj,
-                "receiver_prefix": "After reading the note, the weather is",
-                "receiver_bridge": "",
+                "receiver_prefix": "After reading the note",
+                "receiver_bridge": ", the weather is",
                 "target": opp,
                 "alt_target": adj,
                 "oracle_text": f"The weather is not {adj}, so the weather is",
@@ -157,11 +157,12 @@ def _make_split(tok: ExactBPETokenizer) -> dict:
                 "id": ida, "family": "role_binding", "split": split_tag, "pair_role": "fwd",
                 "sender_prompt": f"Event: {a} gave the {obj} to {b}.",
                 "content_anchor": obj,
-                "receiver_prefix": f"Regarding the {obj}, it now belongs to",
-                "receiver_bridge": "",
+                "receiver_prefix": f"Regarding the {obj}",
+                "receiver_bridge": ", it now belongs to",
                 "target": b,
                 "alt_target": a,
-                "dual_giver_prefix": f"Regarding the {obj}, the person who gave it was",
+                "dual_giver_prefix": f"Regarding the {obj}",
+                "dual_giver_bridge": ", the person who gave it was",
                 "dual_giver_target": a,
                 "oracle_text": f"{a} gave the {obj} to {b}. It now belongs to",
             })
@@ -169,11 +170,12 @@ def _make_split(tok: ExactBPETokenizer) -> dict:
                 "id": idb, "family": "role_binding", "split": split_tag, "pair_role": "rev",
                 "sender_prompt": f"Event: {b} gave the {obj} to {a}.",
                 "content_anchor": obj,
-                "receiver_prefix": f"Regarding the {obj}, it now belongs to",
-                "receiver_bridge": "",
+                "receiver_prefix": f"Regarding the {obj}",
+                "receiver_bridge": ", it now belongs to",
                 "target": a,
                 "alt_target": b,
-                "dual_giver_prefix": f"Regarding the {obj}, the person who gave it was",
+                "dual_giver_prefix": f"Regarding the {obj}",
+                "dual_giver_bridge": ", the person who gave it was",
                 "dual_giver_target": b,
                 "oracle_text": f"{b} gave the {obj} to {a}. It now belongs to",
             })
@@ -192,8 +194,8 @@ def _make_split(tok: ExactBPETokenizer) -> dict:
                 "id": ida, "family": "update_overwrite", "split": split_tag, "pair_role": "fwd",
                 "sender_prompt": f"Status: first it was {s1}, then it became {s2}.",
                 "content_anchor": s2,
-                "receiver_prefix": "In the end, it is",
-                "receiver_bridge": "",
+                "receiver_prefix": "After the update",
+                "receiver_bridge": ", in the end it is",
                 "target": s2,
                 "alt_target": s1,
                 "oracle_text": f"First it was {s1}, then it became {s2}. In the end, it is",
@@ -202,8 +204,8 @@ def _make_split(tok: ExactBPETokenizer) -> dict:
                 "id": idb, "family": "update_overwrite", "split": split_tag, "pair_role": "rev",
                 "sender_prompt": f"Status: first it was {s2}, then it became {s1}.",
                 "content_anchor": s1,
-                "receiver_prefix": "In the end, it is",
-                "receiver_bridge": "",
+                "receiver_prefix": "After the update",
+                "receiver_bridge": ", in the end it is",
                 "target": s1,
                 "alt_target": s2,
                 "oracle_text": f"First it was {s2}, then it became {s1}. In the end, it is",
@@ -223,8 +225,8 @@ def _make_split(tok: ExactBPETokenizer) -> dict:
                 "id": ida, "family": "context_anchor", "split": split_tag, "pair_role": "fwd",
                 "sender_prompt": f"Fact: the opposite of {w1}.",
                 "content_anchor": w1,
-                "receiver_prefix": "The opposite word is",
-                "receiver_bridge": "",
+                "receiver_prefix": "From the fact",
+                "receiver_bridge": ", the opposite word is",
                 "target": o1,
                 "alt_target": w1,
                 "oracle_text": f"The opposite of {w1} is",
@@ -233,8 +235,8 @@ def _make_split(tok: ExactBPETokenizer) -> dict:
                 "id": idb, "family": "context_anchor", "split": split_tag, "pair_role": "rev",
                 "sender_prompt": f"Fact: the opposite of {o1}.",
                 "content_anchor": o1,
-                "receiver_prefix": "The opposite word is",
-                "receiver_bridge": "",
+                "receiver_prefix": "From the fact",
+                "receiver_bridge": ", the opposite word is",
                 "target": w1,
                 "alt_target": o1,
                 "oracle_text": f"The opposite of {o1} is",
@@ -276,13 +278,13 @@ def _make_split(tok: ExactBPETokenizer) -> dict:
     for a, b in train_pairs + heldout_pairs:
         ta, tb = by_id[a], by_id[b]
         assert ta["receiver_prefix"] == tb["receiver_prefix"], (a, b)
-        assert ta["receiver_bridge"] == tb["receiver_bridge"], (a, b)
+        assert ta["receiver_bridge"] == tb["receiver_bridge"] and len(ta["receiver_bridge"]) > 0, (a, b)
         assert ta["sender_prompt"].endswith(".") and tb["sender_prompt"].endswith("."), (a, b)
         assert ta["target"] != tb["target"], (a, b)
 
     return {
         "schema": "causal-relay-audit-split/2.0",
-        "split_id": "relay-contextual-audit-v1",
+        "split_id": "relay-contextual-audit-v2",
         "study_id": "CAUSAL-RELAY-02",
         "frozen_on": "2026-12-23",
         "frozen_before": "any Qwen2.5-0.5B forward pass, relay training, or held-out evaluation",
@@ -316,7 +318,7 @@ def main() -> int:
     tok = ExactBPETokenizer(ensure_cached("tokenizer.json"))
     split = _make_split(tok)
     SPLITS_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = SPLITS_DIR / "relay_contextual_audit_v1.json"
+    out_path = SPLITS_DIR / "relay_contextual_audit_v2.json"
     sha = write_strict_json(out_path, split)
     canon_sha = canonical_json_sha256(split)
     sums_path = SPLITS_DIR / "SHA256SUMS"
