@@ -1188,58 +1188,59 @@ def cmd_run(cleanup_mmap: bool = False) -> int:
     for ls in SRC_LAYERS:
         mu_tr = sc[f"tr_L{ls}"].mean(0, keepdims=True)
         X_ho_by_s[ls] = unit_rows(sc[f"ho_L{ls}"] - mu_tr)
+    pd_cache_path = CACHE_DIR / "phase_diagram_cache.json"
     dst_norm_map = {ld: float(np.median([np.linalg.norm(b[ld][-1]) for b in tr_bnds])) for ld in DST_LAYERS}
-
-    # For speed, evaluate pairs (gold and donor) forward in order per dst layer (loading early layers only once!)
-    for ld in DST_LAYERS:
-        # Advance all 3*64*2 = 384 states from ld..24 layer-by-layer (streaming early layers cleanly)
-        states_all: List[np.ndarray] = []
-        keys_order: List[Tuple[int, int, str]] = []
-        for ls in SRC_LAYERS:
-            x_ho = X_ho_by_s[ls]
-            nd = np.float32(dst_norm_map[ld])
-            for i, it in enumerate(v2["heldout_tasks"]):
-                p_i = id_to_idx_ho[pm_ho[it["id"]]]
-                for role, vec in (("g", x_ho[i]), ("d", x_ho[p_i])):
-                    u = vec @ W_lex_rev
-                    u = u / (np.linalg.norm(u) + 1e-8)
-                    h = ho_bnds[i][ld].copy()
-                    h[-1] = np.float32(0.5) * h[-1] + np.float32(0.5) * nd * u.astype(np.float32)
-                    states_all.append(h)
-                    keys_order.append((ls, i, role))
-        for li in range(ld, 24):
-            lw = get_q_layer(li)
-            states_all = [
-                _layer_forward_single(
-                    h, lw, q_eng.cos_cache, q_eng.sin_cache,
-                    q_eng.num_heads, q_eng.num_kv_heads, q_eng.head_dim, q_eng.eps,
-                )
-                for h in states_all
-            ]
-            if li < 20:
-                q_layers_stream_cache.pop(li, None)
-        hn_all = np.stack([rmsnorm(h[-1:], q_eng.final_norm, q_eng.eps)[0] for h in states_all], axis=0).astype(np.float32)
-        lg_all = q_eng.lm_head_batch_logits(hn_all)
-        del states_all
-        # Score per src layer
-        for s_idx, ls in enumerate(SRC_LAYERS):
-            base = s_idx * len(v2["heldout_tasks"]) * 2
-            lps_g, lps_d = {}, {}
-            for i, it in enumerate(v2["heldout_tasks"]):
-                lps_g[it["id"]] = log_softmax_f64(lg_all[base + 2 * i])
-                lps_d[it["id"]] = log_softmax_f64(lg_all[base + 2 * i + 1])
-            bin_ok = sum(1 for it in v2["heldout_tasks"] if lps_g[it["id"]][it["target_id"]] > lps_g[it["id"]][it["alt_target_id"]])
-            ds_l = [
-                symmetric_swap_contrast(
-                    lps_g[it["id"]][it["target_id"]], lps_d[it["id"]][it["target_id"]],
-                    lps_g[pm_ho[it["id"]]][id_to_ho[pm_ho[it["id"]]]["target_id"]],
-                    lps_d[pm_ho[it["id"]]][id_to_ho[pm_ho[it["id"]]]["target_id"]],
-                )
-                for it in v2["heldout_tasks"]
-            ]
-            pd_bin[f"S{ls}_D{ld}"] = round(100.0 * bin_ok / len(v2["heldout_tasks"]), 2)
-            pd_dsym[f"S{ls}_D{ld}"] = round(float(np.mean(ds_l)), 4)
-        print(f"    D{ld:02d}: S18={pd_bin[f'S18_D{ld}']:.1f}% S24={pd_bin[f'S24_D{ld}']:.1f}% S30={pd_bin[f'S30_D{ld}']:.1f}%", flush=True)
+    if pd_cache_path.exists():
+        pdc = json.loads(pd_cache_path.read_text(encoding="utf-8"))
+        pd_bin, pd_dsym = pdc["pd_bin"], pdc["pd_dsym"]
+        print(f"    [ckpt] Loaded {pd_cache_path.name} (S30->D24={pd_bin['S30_D24']:.1f}%, S24->D22={pd_bin['S24_D22']:.1f}%)", flush=True)
+    else:
+        for ld in DST_LAYERS:
+            states_all: List[np.ndarray] = []
+            for ls in SRC_LAYERS:
+                x_ho = X_ho_by_s[ls]
+                nd = np.float32(dst_norm_map[ld])
+                for i, it in enumerate(v2["heldout_tasks"]):
+                    p_i = id_to_idx_ho[pm_ho[it["id"]]]
+                    for vec in (x_ho[i], x_ho[p_i]):
+                        u = vec @ W_lex_rev
+                        u = u / (np.linalg.norm(u) + 1e-8)
+                        h = ho_bnds[i][ld].copy()
+                        h[-1] = np.float32(0.5) * h[-1] + np.float32(0.5) * nd * u.astype(np.float32)
+                        states_all.append(h)
+            for li in range(ld, 24):
+                lw = get_q_layer(li)
+                states_all = [
+                    _layer_forward_single(
+                        h, lw, q_eng.cos_cache, q_eng.sin_cache,
+                        q_eng.num_heads, q_eng.num_kv_heads, q_eng.head_dim, q_eng.eps,
+                    )
+                    for h in states_all
+                ]
+                if li < 20:
+                    q_layers_stream_cache.pop(li, None)
+            hn_all = np.stack([rmsnorm(h[-1:], q_eng.final_norm, q_eng.eps)[0] for h in states_all], axis=0).astype(np.float32)
+            lg_all = q_eng.lm_head_batch_logits(hn_all)
+            del states_all
+            for s_idx, ls in enumerate(SRC_LAYERS):
+                base = s_idx * len(v2["heldout_tasks"]) * 2
+                lps_g, lps_d = {}, {}
+                for i, it in enumerate(v2["heldout_tasks"]):
+                    lps_g[it["id"]] = log_softmax_f64(lg_all[base + 2 * i])
+                    lps_d[it["id"]] = log_softmax_f64(lg_all[base + 2 * i + 1])
+                bin_ok = sum(1 for it in v2["heldout_tasks"] if lps_g[it["id"]][it["target_id"]] > lps_g[it["id"]][it["alt_target_id"]])
+                ds_l = [
+                    symmetric_swap_contrast(
+                        lps_g[it["id"]][it["target_id"]], lps_d[it["id"]][it["target_id"]],
+                        lps_g[pm_ho[it["id"]]][id_to_ho[pm_ho[it["id"]]]["target_id"]],
+                        lps_d[pm_ho[it["id"]]][id_to_ho[pm_ho[it["id"]]]["target_id"]],
+                    )
+                    for it in v2["heldout_tasks"]
+                ]
+                pd_bin[f"S{ls}_D{ld}"] = round(100.0 * bin_ok / len(v2["heldout_tasks"]), 2)
+                pd_dsym[f"S{ls}_D{ld}"] = round(float(np.mean(ds_l)), 4)
+            print(f"    D{ld:02d}: S18={pd_bin[f'S18_D{ld}']:.1f}% S24={pd_bin[f'S24_D{ld}']:.1f}% S30={pd_bin[f'S30_D{ld}']:.1f}%", flush=True)
+        write_strict_json(pd_cache_path, {"pd_bin": pd_bin, "pd_dsym": pd_dsym})
     q_layers_stream_cache.clear()
 
     # 3. Reverse SparseProb_K Pareto frontier (ho & oot)
@@ -1268,7 +1269,7 @@ def cmd_run(cleanup_mmap: bool = False) -> int:
     # 5. Train & evaluate 6 arms x 5 fresh seeds (checkpointed per arm/seed!)
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
     seed_results: Dict[str, List[Dict[str, Any]]] = {a[0]: [] for a in ARM_SPECS}
-    for arm_name, ld, kind, zero_s in ARM_SPECS:
+    for a_idx, (arm_name, ld, kind, zero_s) in enumerate(ARM_SPECS):
         t_arm = time.perf_counter()
         print(f"  [Arm {arm_name}] ld={ld} kind={kind} zero_s={zero_s}", flush=True)
         for sd in SEEDS:
@@ -1279,7 +1280,7 @@ def cmd_run(cleanup_mmap: bool = False) -> int:
                     seed_results[arm_name].append(ck["eval"])
                     print(f"    [ckpt] {arm_name} s={sd} logP={ck['eval']['ho']['mean_target_logp']:+.3f} d={float(np.mean(ck['eval']['ho']['delta_sym'])):+.3f}", flush=True)
                     continue
-            init_seed = derive_stream_seed(sd, "rev08_init", arm_name)
+            init_seed = derive_stream_seed(sd, 800 + a_idx)
             if kind == "hybrid":
                 net: Any = DualBasisLoRAStitcher(W_lex_rev, W_orth_rev, norm_dst=dst_norm_map[ld], seed=init_seed, rank=LORA_RANK, scale=LORA_SCALE)
             elif kind == "ridge":
@@ -1289,7 +1290,7 @@ def cmd_run(cleanup_mmap: bool = False) -> int:
             else:
                 net = LoRAStitcher(W_lex_rev, norm_dst=dst_norm_map[ld], seed=init_seed, rank=LORA_RANK, scale=LORA_SCALE)
 
-            rng = derive_stream_rng(sd, "rev08_order", arm_name)
+            rng = derive_stream_rng(sd, 820 + a_idx)
             n_tr = len(v2["train_tasks"])
             p0_all = priors_by_ld[ld]
             for ep in range(FIXED_EPOCHS):
@@ -1371,7 +1372,7 @@ def cmd_run(cleanup_mmap: bool = False) -> int:
         out = {
             "seed_means": [float(x) for x in sm],
             "seed_t_ci95": student_t_ci95(sm.tolist()),
-            "item_bootstrap_ci95": stratified_bootstrap_ci95_fams(im, fams_list, seed=(20261226, boot_tag), n_resamples=10000),
+            "item_bootstrap_ci95": stratified_bootstrap_ci95_fams(im, fams_list, boot_tag, n_resamples=10000, seed_root=20261224),
             "per_family_means": {
                 fn: round(float(np.mean(im[[i for i, f in enumerate(fams_list) if f == fn]])), 6)
                 for fn in f_names
@@ -1379,7 +1380,7 @@ def cmd_run(cleanup_mmap: bool = False) -> int:
             "positive_seeds": int(np.sum(sm > 0.0)),
         }
         if sf_tag is not None:
-            out["sign_flip"] = sign_flip_pvalue(im.tolist(), n_draws=20000, seed=(20261227, sf_tag))
+            out["sign_flip"] = sign_flip_pvalue(im.tolist(), sf_tag, n_draws=20000, seed_root=20261225)
         return out
 
     aggs: Dict[str, Any] = {
@@ -1434,10 +1435,10 @@ def cmd_run(cleanup_mmap: bool = False) -> int:
         aggs[hk]["holm_p_value"] = hp
         hyps[hid] = evaluate_decision_rule(
             seed_means=aggs[hk]["seed_means"],
-            seed_ci_low=aggs[hk]["seed_t_ci95"]["low"],
-            item_boot_ci_low=aggs[hk]["item_bootstrap_ci95"]["low"],
-            holm_p=hp,
+            seed_ci=aggs[hk]["seed_t_ci95"],
+            boot_ci=aggs[hk]["item_bootstrap_ci95"],
             threshold=THRESHOLDS[hid],
+            holm_p=hp,
         )
 
     rep: Dict[str, Any] = {
