@@ -1,0 +1,368 @@
+"""Pure-NumPy statistics, RNG derivation, split validation, and strict JSON helpers for CAUSAL-RELAY-01."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from pathlib import Path
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Sequence, Tuple
+
+import numpy as np
+
+T_CRIT_DF4 = 2.7764451051977987  # two-sided 95% Student-t critical value, df=4 (n=5 seeds)
+FAMILY_ORDER: Tuple[str, ...] = ("opposite", "past", "capital", "category")
+EXPECTED_TRAIN_COUNTS: Dict[str, int] = {"opposite": 24, "past": 24, "capital": 10, "category": 6}
+EXPECTED_HELDOUT_COUNTS: Dict[str, int] = {"opposite": 24, "past": 12, "capital": 6, "category": 6}
+EXPECTED_CIRCUIT_COUNTS: Dict[str, int] = {"opposite": 8, "past": 4, "capital": 2, "category": 2}
+QUARANTINE_WORDS = frozenset({
+    "hot", "cold", "day", "night",
+    "go", "went", "see", "saw",
+    "spain", "madrid", "italy", "rome",
+    "apple", "fruit", "carrot", "vegetable",
+})
+
+
+def canonical_json_bytes(obj: Any) -> bytes:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def canonical_json_sha256(obj: Any) -> str:
+    return hashlib.sha256(canonical_json_bytes(obj)).hexdigest()
+
+
+def file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def assert_all_finite(obj: Any, path: str = "$") -> None:
+    if isinstance(obj, float):
+        if not math.isfinite(obj):
+            raise ValueError(f"Non-finite float at {path}: {obj!r}")
+    elif isinstance(obj, (np.floating,)):
+        if not math.isfinite(float(obj)):
+            raise ValueError(f"Non-finite numpy float at {path}: {obj!r}")
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            assert_all_finite(v, f"{path}.{k}")
+    elif isinstance(obj, (list, tuple)):
+        for i, v in enumerate(obj):
+            assert_all_finite(v, f"{path}[{i}]")
+
+
+def write_strict_json(path: Path, obj: Any) -> str:
+    assert_all_finite(obj)
+    text = json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def derive_stream_seed(seed: int, stream_id: int) -> int:
+    return int(np.random.SeedSequence([int(seed), int(stream_id)]).generate_state(1, dtype=np.uint32)[0])
+
+
+def derive_stream_rng(seed: int, stream_id: int) -> np.random.Generator:
+    return np.random.default_rng([int(seed), int(stream_id)])
+
+
+def symmetric_swap_contrast(
+    l_i_yi_ci: float,
+    l_i_yi_cp: float,
+    l_p_yp_cp: float,
+    l_p_yp_ci: float,
+) -> float:
+    """Delta_i = 0.5 * ((L_i(y_i; c_i) - L_i(y_i; c_p)) + (L_p(y_p; c_p) - L_p(y_p; c_i)))."""
+    return 0.5 * ((float(l_i_yi_ci) - float(l_i_yi_cp)) + (float(l_p_yp_cp) - float(l_p_yp_ci)))
+
+
+def null_slot_contrast(l_gold: float, l_zero: float, l_g1: float, l_g2: float) -> float:
+    """Delta_null_i = L_i(y_i; c_i) - (L_i(y_i; 0) + L_i(y_i; g1) + L_i(y_i; g2)) / 3."""
+    return float(l_gold) - (float(l_zero) + float(l_g1) + float(l_g2)) / 3.0
+
+
+def residual_patch_recovery(
+    l_i_yi_patched: float,
+    l_i_yi_donor: float,
+    l_i_yp_donor: float,
+    l_i_yp_patched: float,
+) -> float:
+    """R_i(l) = 0.5 * ((L_i(y_i; M^l) - L_i(y_i; B_i)) + (L_i(y_p; B_i) - L_i(y_p; M^l)))."""
+    return 0.5 * ((float(l_i_yi_patched) - float(l_i_yi_donor)) + (float(l_i_yp_donor) - float(l_i_yp_patched)))
+
+
+def student_t_ci95(values: Sequence[float]) -> Dict[str, float]:
+    arr = np.asarray(values, dtype=np.float64)
+    if arr.size != 5:
+        raise ValueError(f"Expected 5 seed values for df=4 Student-t CI, got {arr.size}")
+    mean = float(np.mean(arr))
+    sd = float(np.std(arr, ddof=1))
+    half = T_CRIT_DF4 * sd / math.sqrt(5.0)
+    return {
+        "mean": round(mean, 6),
+        "std": round(sd, 6),
+        "low": round(mean - half, 6),
+        "high": round(mean + half, 6),
+    }
+
+
+def stratified_bootstrap_ci95(
+    item_effects: Sequence[float],
+    item_families: Sequence[str],
+    effect_index: int,
+    n_resamples: int = 10_000,
+    seed_root: int = 20261224,
+) -> Dict[str, float]:
+    """Stratified percentile bootstrap keeping fixed per-family sample counts."""
+    eff = np.asarray(item_effects, dtype=np.float64)
+    if len(eff) != len(item_families) or len(eff) == 0:
+        raise ValueError("item_effects and item_families must be non-empty and equal length")
+    groups: Dict[str, np.ndarray] = {}
+    for fam in FAMILY_ORDER:
+        idx = [i for i, f in enumerate(item_families) if f == fam]
+        if idx:
+            groups[fam] = eff[idx]
+    rng = np.random.default_rng([int(seed_root), int(effect_index)])
+    n_total = float(sum(len(v) for v in groups.values()))
+    totals = np.zeros(n_resamples, dtype=np.float64)
+    # Chunk to stay memory-light on Android CPU (~2 GiB available)
+    chunk_size = 2000
+    for start in range(0, n_resamples, chunk_size):
+        end = min(n_resamples, start + chunk_size)
+        b = end - start
+        acc = np.zeros(b, dtype=np.float64)
+        for vals in groups.values():
+            k = vals.shape[0]
+            picks = rng.integers(0, k, size=(b, k))
+            acc += vals[picks].sum(axis=1)
+        totals[start:end] = acc / n_total
+    lo, hi = np.percentile(totals, [2.5, 97.5])
+    return {
+        "mean": round(float(np.mean(eff)), 6),
+        "low": round(float(lo), 6),
+        "high": round(float(hi), 6),
+        "resamples": int(n_resamples),
+        "seed": [int(seed_root), int(effect_index)],
+    }
+
+
+def sign_flip_pvalue(
+    item_effects: Sequence[float],
+    hypothesis_index: int,
+    n_draws: int = 20_000,
+    seed_root: int = 20261225,
+) -> Dict[str, Any]:
+    """Two-sided randomization sign-flip p-value: p = (1 + #{|S_b| >= |S_obs|}) / (n_draws + 1)."""
+    d = np.asarray(item_effects, dtype=np.float64)
+    s_obs = float(np.sum(d))
+    abs_obs = abs(s_obs)
+    rng = np.random.default_rng([int(seed_root), int(hypothesis_index)])
+    hits = 0
+    chunk = 2000
+    for start in range(0, n_draws, chunk):
+        b = min(n_draws, start + chunk) - start
+        signs = np.where(rng.integers(0, 2, size=(b, d.shape[0])) == 1, 1.0, -1.0)
+        stats = np.abs(signs @ d)
+        # Tiny tolerance avoids floating-point tie misses when |S_b| == |S_obs|
+        hits += int(np.sum(stats >= abs_obs - 1e-12))
+    p = (1.0 + hits) / float(n_draws + 1)
+    return {
+        "s_obs": round(s_obs, 6),
+        "extreme_draws": int(hits),
+        "n_draws": int(n_draws),
+        "p_value": round(float(p), 6),
+        "seed": [int(seed_root), int(hypothesis_index)],
+    }
+
+
+def holm_adjust(p_values: Sequence[float]) -> List[float]:
+    """Standard Holm step-down adjusted p-values preserving original index order."""
+    m = len(p_values)
+    if m == 0:
+        return []
+    order = sorted(range(m), key=lambda i: float(p_values[i]))
+    adj = [0.0] * m
+    running_max = 0.0
+    for rank, orig_i in enumerate(order):
+        val = float(p_values[orig_i]) * float(m - rank)
+        running_max = max(running_max, val)
+        adj[orig_i] = min(1.0, running_max)
+    return adj
+
+
+def evaluate_decision_rule(
+    seed_means: Sequence[float],
+    seed_ci: Mapping[str, float],
+    boot_ci: Mapping[str, float],
+    threshold: float,
+    holm_p: float,
+) -> Dict[str, Any]:
+    mean_val = float(seed_ci["mean"])
+    pos_seeds = int(sum(1 for x in seed_means if float(x) > 0.0))
+    checks = {
+        "threshold_met": mean_val >= float(threshold),
+        "seed_t_ci_low_gt_zero": float(seed_ci["low"]) > 0.0,
+        "item_boot_ci_low_gt_zero": float(boot_ci["low"]) > 0.0,
+        "at_least_4_of_5_seeds_positive": pos_seeds >= 4,
+        "holm_p_lt_0_05": float(holm_p) < 0.05,
+    }
+    return {
+        "supported": all(checks.values()),
+        "positive_seeds": pos_seeds,
+        "checks": checks,
+        "failed_criteria": [k for k, ok in checks.items() if not ok],
+    }
+
+
+def build_within_family_pairs(heldout_tasks: Sequence[Mapping[str, Any]]) -> Dict[str, str]:
+    """Sort held-out items by ID within each family and pair adjacent items (0,1), (2,3), ..."""
+    partner: Dict[str, str] = {}
+    for fam in FAMILY_ORDER:
+        items = sorted([t for t in heldout_tasks if t["family"] == fam], key=lambda x: x["id"])
+        if len(items) % 2 != 0:
+            raise ValueError(f"Family {fam} has odd held-out count {len(items)}")
+        for i in range(0, len(items), 2):
+            a, b = items[i], items[i + 1]
+            words_a = {a["subject"].strip().lower(), a["target"].strip().lower()}
+            words_b = {b["subject"].strip().lower(), b["target"].strip().lower()}
+            if words_a & words_b:
+                raise ValueError(f"Pairmates {a['id']} and {b['id']} share words: {words_a & words_b}")
+            partner[a["id"]] = b["id"]
+            partner[b["id"]] = a["id"]
+    return partner
+
+
+def build_cross_family_donors(heldout_tasks: Sequence[Mapping[str, Any]]) -> Dict[str, str]:
+    """Cyclic mapping opposite -> past -> capital -> category -> opposite, rank r -> r mod n_next."""
+    by_fam = {
+        fam: sorted([t["id"] for t in heldout_tasks if t["family"] == fam])
+        for fam in FAMILY_ORDER
+    }
+    out: Dict[str, str] = {}
+    for idx, fam in enumerate(FAMILY_ORDER):
+        nxt_fam = FAMILY_ORDER[(idx + 1) % len(FAMILY_ORDER)]
+        nxt_ids = by_fam[nxt_fam]
+        for r, item_id in enumerate(by_fam[fam]):
+            out[item_id] = nxt_ids[r % len(nxt_ids)]
+    return out
+
+
+def select_circuit_subset_ids(heldout_tasks: Sequence[Mapping[str, Any]], seed: int = 20261222) -> List[str]:
+    """Exact pre-registered stratified subset selection (8/4/2/2) using default_rng(20261222)."""
+    rng = np.random.default_rng(int(seed))
+    selected: List[str] = []
+    for fam in FAMILY_ORDER:
+        ids = sorted([t["id"] for t in heldout_tasks if t["family"] == fam])
+        k = EXPECTED_CIRCUIT_COUNTS[fam]
+        chosen_idx = rng.choice(len(ids), size=k, replace=False)
+        group = sorted([ids[int(i)] for i in chosen_idx])
+        selected.extend(group)
+    return selected
+
+
+def validate_split_object(
+    split: Mapping[str, Any],
+    bank_words: set[str] | None = None,
+    encode_fn: Callable[[str], List[int]] | None = None,
+) -> Dict[str, Any]:
+    """Full split-integrity & lexical-quarantine validation per CAUSAL-RELAY-01 §5.1 & §5.6."""
+    assert split["split_id"] == "relay-causal-audit-v1"
+    assert split["study_id"] == "CAUSAL-RELAY-01"
+    train = split["train_tasks"]
+    heldout = split["heldout_tasks"]
+    assert len(train) == 64, f"Expected 64 train, got {len(train)}"
+    assert len(heldout) == 48, f"Expected 48 heldout, got {len(heldout)}"
+
+    train_fam_counts = {f: 0 for f in FAMILY_ORDER}
+    held_fam_counts = {f: 0 for f in FAMILY_ORDER}
+    word_owner: Dict[str, Tuple[str, str]] = {}  # word -> (split, family)
+    seen_triples = set()
+    opp_train_edges: set[Tuple[str, str]] = set()
+    opp_held_edges: set[Tuple[str, str]] = set()
+    all_queried: set[str] = set()
+
+    for split_name, tasks, fam_counts, opp_edges in (
+        ("train", train, train_fam_counts, opp_train_edges),
+        ("heldout", heldout, held_fam_counts, opp_held_edges),
+    ):
+        for t in tasks:
+            fam = t["family"]
+            fam_counts[fam] += 1
+            subj = t["subject"]
+            tgt = t["target"]
+            assert tgt.startswith(" "), f"{t['id']} target must start with leading space: {tgt!r}"
+            s_cf, t_cf = subj.strip().lower(), tgt.strip().lower()
+            assert s_cf != t_cf, f"{t['id']} identity item {subj}"
+            triple = (fam, subj, tgt)
+            assert triple not in seen_triples, f"Duplicate triple {triple}"
+            seen_triples.add(triple)
+            assert s_cf not in QUARANTINE_WORDS, f"{t['id']} subject in quarantine: {subj}"
+            assert t_cf not in QUARANTINE_WORDS, f"{t['id']} target in quarantine: {tgt}"
+            for w in (s_cf, t_cf):
+                all_queried.add(w)
+                if w in word_owner:
+                    prev_s, prev_f = word_owner[w]
+                    assert (prev_s, prev_f) == (split_name, fam), (
+                        f"Word {w!r} leaked across {(prev_s, prev_f)} vs {(split_name, fam)}"
+                    )
+                else:
+                    word_owner[w] = (split_name, fam)
+            if fam == "opposite":
+                opp_edges.add((s_cf, t_cf))
+            if bank_words is not None:
+                assert subj in bank_words, f"{t['id']} subject {subj!r} missing from exact bank keys"
+            if encode_fn is not None:
+                ps = encode_fn(" " + subj)
+                pt = encode_fn(tgt)
+                pp = encode_fn(t["premise"])
+                pb = encode_fn(t["bridge"])
+                pf = encode_fn(f"{t['premise']} {subj}{t['bridge']}")
+                assert len(ps) == 1, f"{t['id']} ' {subj}' tokenized to {ps}"
+                assert len(pt) == 1, f"{t['id']} {tgt!r} tokenized to {pt}"
+                assert pf == pp + ps + pb, f"{t['id']} full tokenization mismatch"
+
+    assert train_fam_counts == EXPECTED_TRAIN_COUNTS, train_fam_counts
+    assert held_fam_counts == EXPECTED_HELDOUT_COUNTS, held_fam_counts
+
+    # Opposite must be 12 undirected pairs x 2 directions in each split
+    for lbl, edges in (("train", opp_train_edges), ("heldout", opp_held_edges)):
+        undir = {tuple(sorted(e)) for e in edges}
+        assert len(undir) == 12, f"Expected 12 undirected opposite pairs in {lbl}, got {len(undir)}"
+        for a, b in undir:
+            assert (a, b) in edges and (b, a) in edges, f"Missing reverse edge for {(a, b)} in {lbl}"
+
+    # Verify stored heldout_pairs match exact canonical pairing and have disjoint words
+    expected_pairs = build_within_family_pairs(heldout)
+    stored_pairs = split["heldout_pairs"]
+    assert len(stored_pairs) == 24
+    pair_map: Dict[str, str] = {}
+    for a, b in stored_pairs:
+        pair_map[a] = b
+        pair_map[b] = a
+    assert pair_map == expected_pairs
+
+    # Verify stored circuit subset matches deterministic selection
+    expected_sub = select_circuit_subset_ids(heldout, seed=20261222)
+    assert split["heldout_circuit_subset_ids"] == expected_sub
+    id_to_fam = {t["id"]: t["family"] for t in heldout}
+    sub_counts = {f: 0 for f in FAMILY_ORDER}
+    for sid in expected_sub:
+        sub_counts[id_to_fam[sid]] += 1
+    assert sub_counts == EXPECTED_CIRCUIT_COUNTS, sub_counts
+
+    return {
+        "train_count": len(train),
+        "heldout_count": len(heldout),
+        "circuit_subset_count": len(expected_sub),
+        "train_family_counts": train_fam_counts,
+        "heldout_family_counts": held_fam_counts,
+        "circuit_family_counts": sub_counts,
+        "unique_queried_words_cf": len(all_queried),
+        "quarantine_words_count": len(QUARANTINE_WORDS),
+        "opposite_train_undirected_pairs": 12,
+        "opposite_heldout_undirected_pairs": 12,
+        "lexical_leak_check": "PASS",
+    }
