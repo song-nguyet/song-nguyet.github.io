@@ -11,6 +11,7 @@ Implements the CAUSAL-RELAY-01 protocol (`docs/superpowers/specs/2026-12-22-caus
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
@@ -371,8 +372,10 @@ def render_audit_chart(rep: dict, out_png: Path) -> str:
         d.line([map_x(bc["high"]), y - 7, map_x(bc["high"]), y + 7], fill=(56, 189, 248), width=2)
         mx = map_x(sc["mean"])
         d.ellipse([mx - 5, y - 5, mx + 5, y + 5], fill=col)
-        d.text((map_x(sc["high"]) + 6 if mx < 600 else 234, y + 10), f"{sc['mean']:+.3f} [{sc['low']:+.3f},{sc['high']:+.3f}]", fill=(180, 200, 230), font=fm)
-    d.text((40, 414), "green=supported  red=not supported  grey=exploratory  yellow tick=threshold  blue ticks=item boot CI", fill=(143, 165, 212), font=fm)
+        lbl_val = f"{sc['mean']:+.3f} [{sc['low']:+.3f},{sc['high']:+.3f}]"
+        tx_lbl = map_x(sc["high"]) + 8 if map_x(sc["high"]) < 540 else max(x0 + 6, map_x(bc["low"]) - 180)
+        d.text((tx_lbl, y + 10), lbl_val, fill=(180, 200, 230), font=fm)
+    d.text((40, 414), "green=pass  red=fail  grey=exploratory  yellow=threshold  blue ticks=boot CI", fill=(143, 165, 212), font=fm)
 
     # Panel 2: Accuracy summary & baselines
     d.rounded_rectangle([762, 70, 1456, 440], radius=12, fill=(12, 19, 36), outline=(37, 54, 94), width=2)
@@ -416,7 +419,7 @@ def render_audit_chart(rep: dict, out_png: Path) -> str:
 
     # Panel 4: Exploratory single-layer attention KO drop (l=0..29)
     d.rounded_rectangle([762, 460, 1456, 836], radius=12, fill=(12, 19, 36), outline=(37, 54, 94), width=2)
-    d.text((780, 474), "4. Exploratory Single-Layer KO Drop (q=T−1 → k=slot, 16 items, nats)", fill=(251, 191, 36), font=fb(14))
+    d.text((780, 474), "4. Exploratory Single-Layer KO Drop (q=T-1 -> k=slot, 16 items, nats)", fill=(251, 191, 36), font=fb(14))
     ko = prof["single_layer_ko_drop_0_to_29"]
     kvals = [0.0] + [r["seed_t_ci95"]["mean"] for r in ko]
     kmin, kmax = min(-0.1, min(kvals) * 1.2), max(0.2, max(kvals) * 1.2)
@@ -440,7 +443,22 @@ def render_audit_chart(rep: dict, out_png: Path) -> str:
     return file_sha256(out_png)
 
 
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="CAUSAL-RELAY-01 causal audit runner")
+    p.add_argument("--seed-dir", type=Path, default=None, help="Directory for atomic per-seed checkpoint JSON files")
+    p.add_argument("--only-seed", type=int, default=None, help="Run and checkpoint only this single seed (requires --seed-dir)")
+    p.add_argument("--aggregate-only", action="store_true", help="Load all 5 checkpoints from --seed-dir and run Stage 6")
+    return p.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
+    if args.only_seed is not None and args.seed_dir is None:
+        raise ValueError("--only-seed requires --seed-dir")
+    if args.aggregate_only and args.seed_dir is None:
+        raise ValueError("--aggregate-only requires --seed-dir")
+    if args.only_seed is not None and args.aggregate_only:
+        raise ValueError("Cannot combine --only-seed and --aggregate-only")
     t0 = time.perf_counter()
     print("[Stage 1/6] Verifying source/cache/split SHA-256 pins...", flush=True)
     pins = verify_source_and_cache_pins()
@@ -554,70 +572,78 @@ def main() -> int:
         }
 
     # ---------------------------------------------------------------- Stage 2: Baselines B0-B3 once
-    print("[Stage 2/6] Evaluating baselines B0, B1, B2 (train & bg Procrustes), B3 (real text r=384)...", flush=True)
-    ts = time.perf_counter()
-    b0_lg = [forward_hooked(engine, it["oracle_emb"])[0] for it in heldout_items]
-    b0_ms = (time.perf_counter() - ts) * 1000.0 / len(heldout_items)
-    b0 = {**eval_logits_stats(b0_lg, heldout_items), "latency_ms_per_thought": round(b0_ms, 2)}
+    baselines: Dict[str, Any] = {}
+    if args.only_seed is None:
+        print("[Stage 2/6] Evaluating baselines B0, B1, B2 (train & bg Procrustes), B3 (real text r=384)...", flush=True)
+        ts = time.perf_counter()
+        b0_lg = [forward_hooked(engine, it["oracle_emb"])[0] for it in heldout_items]
+        b0_ms = (time.perf_counter() - ts) * 1000.0 / len(heldout_items)
+        b0 = {**eval_logits_stats(b0_lg, heldout_items), "latency_ms_per_thought": round(b0_ms, 2)}
 
-    def run_slot_list(slots: Sequence[np.ndarray]) -> Tuple[List[np.ndarray], float]:
-        t_s = time.perf_counter()
-        lgs = [
-            forward_hooked(engine, np.concatenate([it["pfx_emb"], c[None, :], it["sfx_emb"]], axis=0))[0]
-            for it, c in zip(heldout_items, slots)
-        ]
-        return lgs, (time.perf_counter() - t_s) * 1000.0 / len(heldout_items)
+        def run_slot_list(slots: Sequence[np.ndarray]) -> Tuple[List[np.ndarray], float]:
+            t_s = time.perf_counter()
+            lgs = [
+                forward_hooked(engine, np.concatenate([it["pfx_emb"], c[None, :], it["sfx_emb"]], axis=0))[0]
+                for it, c in zip(heldout_items, slots)
+            ]
+            return lgs, (time.perf_counter() - t_s) * 1000.0 / len(heldout_items)
 
-    b1_slots = []
-    for it in heldout_items:
-        r = it["q_sspj384"][:576]
-        b1_slots.append((r / (np.linalg.norm(r) + 1e-8)) * np.float32(native_smol_norm))
-    b1_lg, b1_ms = run_slot_list(b1_slots)
-    b1 = {**eval_logits_stats(b1_lg, heldout_items), "latency_ms_per_thought": round(b1_ms, 2), "wire_bytes": 2304}
+        b1_slots = []
+        for it in heldout_items:
+            r = it["q_sspj384"][:576]
+            b1_slots.append((r / (np.linalg.norm(r) + 1e-8)) * np.float32(native_smol_norm))
+        b1_lg, b1_ms = run_slot_list(b1_slots)
+        b1 = {**eval_logits_stats(b1_lg, heldout_items), "latency_ms_per_thought": round(b1_ms, 2), "wire_bytes": 2304}
 
-    def orth_procrustes(X: np.ndarray, Y: np.ndarray) -> np.ndarray:
-        u, _, vt = np.linalg.svd(X.astype(np.float64).T @ Y.astype(np.float64), full_matrices=False)
-        return (u @ vt).astype(np.float32)
+        def orth_procrustes(X: np.ndarray, Y: np.ndarray) -> np.ndarray:
+            u, _, vt = np.linalg.svd(X.astype(np.float64).T @ Y.astype(np.float64), full_matrices=False)
+            return (u @ vt).astype(np.float32)
 
-    W_tr = orth_procrustes(
-        np.stack([it["q_sspj384"] for it in train_items]),
-        np.stack([it["s_unit"] for it in train_items]),
-    )
-    W_bg = orth_procrustes(Q_bg_san, S_bg_unit)
-    b2_tr_slots = [((it["q_sspj384"] @ W_tr) / (np.linalg.norm(it["q_sspj384"] @ W_tr) + 1e-8)) * np.float32(native_smol_norm) for it in heldout_items]
-    b2_bg_slots = [((it["q_sspj384"] @ W_bg) / (np.linalg.norm(it["q_sspj384"] @ W_bg) + 1e-8)) * np.float32(native_smol_norm) for it in heldout_items]
-    b2_tr_lg, b2_tr_ms = run_slot_list(b2_tr_slots)
-    b2_bg_lg, b2_bg_ms = run_slot_list(b2_bg_slots)
-    b2_tr = {**eval_logits_stats(b2_tr_lg, heldout_items), "latency_ms_per_thought": round(b2_tr_ms, 2)}
-    b2_bg = {**eval_logits_stats(b2_bg_lg, heldout_items), "latency_ms_per_thought": round(b2_bg_ms, 2)}
+        W_tr = orth_procrustes(
+            np.stack([it["q_sspj384"] for it in train_items]),
+            np.stack([it["s_unit"] for it in train_items]),
+        )
+        W_bg = orth_procrustes(Q_bg_san, S_bg_unit)
+        b2_tr_slots = [((it["q_sspj384"] @ W_tr) / (np.linalg.norm(it["q_sspj384"] @ W_tr) + 1e-8)) * np.float32(native_smol_norm) for it in heldout_items]
+        b2_bg_slots = [((it["q_sspj384"] @ W_bg) / (np.linalg.norm(it["q_sspj384"] @ W_bg) + 1e-8)) * np.float32(native_smol_norm) for it in heldout_items]
+        b2_tr_lg, b2_tr_ms = run_slot_list(b2_tr_slots)
+        b2_bg_lg, b2_bg_ms = run_slot_list(b2_bg_slots)
+        b2_tr = {**eval_logits_stats(b2_tr_lg, heldout_items), "latency_ms_per_thought": round(b2_tr_ms, 2)}
+        b2_bg = {**eval_logits_stats(b2_bg_lg, heldout_items), "latency_ms_per_thought": round(b2_bg_ms, 2)}
 
-    b3_lg, b3_bytes, b3_exact = [], [], 0
-    ts = time.perf_counter()
-    for it in heldout_items:
-        dec_word = all_words[int(np.argmax(Q_all_unit @ it["q_sspj384"]))]
-        b3_exact += int(dec_word == it["subject"])
-        wire = json.dumps({"premise": it["premise"], "subject": dec_word, "bridge": it["bridge"]}).encode("utf-8")
-        b3_bytes.append(len(wire))
-        ids = tok.encode(f"{it['premise']} {dec_word}{it['bridge']}")
-        b3_lg.append(forward_hooked(engine, engine.embed_tokens[ids].astype(np.float32))[0])
-    b3_ms = (time.perf_counter() - ts) * 1000.0 / len(heldout_items)
-    b3 = {
-        **eval_logits_stats(b3_lg, heldout_items),
-        "exact_word_decode_pct": round(b3_exact * 100.0 / len(heldout_items), 4),
-        "mean_wire_bytes": round(float(np.mean(b3_bytes)), 2),
-        "latency_ms_per_thought": round(b3_ms, 2),
-    }
-    baselines = {
-        "B0_direct_0hop_oracle": b0,
-        "B1_raw_unaligned": b1,
-        "B2_orth_procrustes_64train": b2_tr,
-        "B2_orth_procrustes_background": b2_bg,
-        "B3_text_cot_relay_r384": b3,
-    }
-    print(f"  B0={b0['top1_pct']}%/{b0['top5_pct']}%  B1={b1['top1_pct']}%  B2bg={b2_bg['top1_pct']}%  B3={b3['top1_pct']}% ({b3['mean_wire_bytes']}B)", flush=True)
+        b3_lg, b3_bytes, b3_exact = [], [], 0
+        ts = time.perf_counter()
+        for it in heldout_items:
+            dec_word = all_words[int(np.argmax(Q_all_unit @ it["q_sspj384"]))]
+            b3_exact += int(dec_word == it["subject"])
+            wire = json.dumps({"premise": it["premise"], "subject": dec_word, "bridge": it["bridge"]}).encode("utf-8")
+            b3_bytes.append(len(wire))
+            ids = tok.encode(f"{it['premise']} {dec_word}{it['bridge']}")
+            b3_lg.append(forward_hooked(engine, engine.embed_tokens[ids].astype(np.float32))[0])
+        b3_ms = (time.perf_counter() - ts) * 1000.0 / len(heldout_items)
+        b3 = {
+            **eval_logits_stats(b3_lg, heldout_items),
+            "exact_word_decode_pct": round(b3_exact * 100.0 / len(heldout_items), 4),
+            "mean_wire_bytes": round(float(np.mean(b3_bytes)), 2),
+            "latency_ms_per_thought": round(b3_ms, 2),
+        }
+        baselines = {
+            "B0_direct_0hop_oracle": b0,
+            "B1_raw_unaligned": b1,
+            "B2_orth_procrustes_64train": b2_tr,
+            "B2_orth_procrustes_background": b2_bg,
+            "B3_text_cot_relay_r384": b3,
+        }
+        print(f"  B0={b0['top1_pct']}%/{b0['top5_pct']}%  B1={b1['top1_pct']}%  B2bg={b2_bg['top1_pct']}%  B3={b3['top1_pct']}% ({b3['mean_wire_bytes']}B)", flush=True)
+    else:
+        print(f"[Stage 2/6] Skipping baselines (--only-seed={args.only_seed}); Stage 6 aggregate computes them.", flush=True)
 
     # ---------------------------------------------------------------- Stages 3-5: 5 seeds
     seeds: List[int] = list(split["seeds"])
+    if args.only_seed is not None and args.only_seed not in seeds:
+        raise ValueError(f"--only-seed {args.only_seed} not in split seeds {seeds}")
+    if args.seed_dir is not None:
+        args.seed_dir.mkdir(parents=True, exist_ok=True)
     per_seed_reports: List[dict] = []
     per_item_dump: Dict[str, Any] = {
         "schema": "causal-relay-audit-per-item/1.0",
@@ -652,6 +678,34 @@ def main() -> int:
     sub_ko_mat: List[List[List[float]]] = []      # [5][30][16]
 
     for sd_idx, sd in enumerate(seeds):
+        if args.only_seed is not None and sd != args.only_seed:
+            continue
+        ckpt_path = args.seed_dir / f"seed_{sd}.json" if args.seed_dir is not None else None
+        if ckpt_path is not None and ckpt_path.exists():
+            ck = json.loads(ckpt_path.read_text(encoding="utf-8"))
+            if ck.get("split_canonical_sha256") != canon_sha or ck.get("seed") != sd:
+                raise RuntimeError(f"Checkpoint mismatch in {ckpt_path}")
+            for k in primary_effects:
+                seed_eff_means[k].append(float(np.mean(ck["eff_seed"][k])))
+                item_eff_mat[k].append(ck["eff_seed"][k])
+            for cname, cdict in ck["cond_seed"].items():
+                for m in ("top1_pct", "top5_pct", "mean_target_prob_pct"):
+                    cond_seed_acc[cname][m].append(cdict[m])
+            switch_rates.append(float(ck["switch_rate"]))
+            gold_beats_donor_rates.append(float(ck["gold_beats_donor_rate"]))
+            sub_dsym_seeds.append(float(ck["sub_dsym_mean"]))
+            sub_dsym_items_mat.append(ck["sub_dsym_items"])
+            sub_rslot_mat.append(ck["rs_seed"])
+            sub_rfinal_mat.append(ck["rf_seed"])
+            sub_ko_mat.append(ck["ko_seed"])
+            per_seed_reports.append(ck["per_seed_report"])
+            per_item_dump["seeds"][str(sd)] = ck["per_item_rows"]
+            print(f"[Stage 3-5/6] Seed {sd} ({sd_idx + 1}/5) — loaded from {ckpt_path.name}", flush=True)
+            if args.only_seed is not None:
+                return 0
+            continue
+        if args.aggregate_only:
+            raise FileNotFoundError(f"Missing checkpoint for --aggregate-only: {ckpt_path}")
         check_runtime_guard(t0, f"seed_{sd}_start")
         ts_sd = time.perf_counter()
         print(f"[Stage 3-5/6] Seed {sd} ({sd_idx + 1}/5) — elapsed {ts_sd - t0:.1f}s", flush=True)
@@ -972,6 +1026,27 @@ def main() -> int:
             "seed_wall_seconds": round(time.perf_counter() - ts_sd, 2),
         })
         per_item_dump["seeds"][str(sd)] = per_item_rows
+        if ckpt_path is not None:
+            ck_obj = {
+                "schema": "causal-relay-audit-seed-ckpt/1.0",
+                "split_canonical_sha256": canon_sha,
+                "seed": sd,
+                "eff_seed": eff_seed,
+                "cond_seed": {"gold": cg, "donor": cd_, "zero": cz, "gaussian_mean": cgm},
+                "switch_rate": float(switches * 100.0 / len(heldout_items)),
+                "gold_beats_donor_rate": float(gold_gt_donor * 100.0 / len(heldout_items)),
+                "sub_dsym_mean": float(sub_dsym_mean),
+                "sub_dsym_items": list(sub_dsym_items),
+                "rs_seed": rs_seed,
+                "rf_seed": rf_seed,
+                "ko_seed": ko_seed,
+                "per_seed_report": per_seed_reports[-1],
+                "per_item_rows": per_item_rows,
+            }
+            tmp_ckpt = ckpt_path.with_suffix(".json.tmp")
+            write_strict_json(tmp_ckpt, ck_obj)
+            tmp_ckpt.replace(ckpt_path)
+            print(f"  checkpoint saved -> {ckpt_path.name}", flush=True)
         print(
             f"  seed {sd} done ({per_seed_reports[-1]['seed_wall_seconds']}s): "
             f"gold={cg['top1_pct']:.1f}%/{cg['top5_pct']:.1f}% "
@@ -981,6 +1056,8 @@ def main() -> int:
             f"H4={per_seed_reports[-1]['effect_means']['H4_r_slot_29']:+.3f}",
             flush=True,
         )
+        if args.only_seed is not None:
+            return 0
         check_runtime_guard(t0, f"seed_{sd}_end")
 
     # ---------------------------------------------------------------- Stage 6: Aggregate & Decide
@@ -1149,11 +1226,12 @@ def main() -> int:
     per_item_path = BENCH_DIR / "causal_relay_audit_per_item.json"
     per_item_sha = write_strict_json(per_item_path, per_item_dump)
 
+    total_seed_wall = round(sum(float(r["seed_wall_seconds"]) for r in per_seed_reports), 2)
     report = {
         "schema": "causal-relay-audit/1.0",
         "study_id": "CAUSAL-RELAY-01",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "runtime_seconds": round(time.perf_counter() - t0, 2),
+        "runtime_seconds": round(time.perf_counter() - t0, 2) if args.seed_dir is None else total_seed_wall,
         "evidence_class": "internal_self_reported",
         "protocol": {
             "spec_path": "docs/superpowers/specs/2026-12-22-causal-relay-audit-design.md",
@@ -1220,12 +1298,14 @@ def main() -> int:
         "exploratory_profiles": exploratory_profiles,
         "protocol_deviations": protocol_deviations(canon_sha),
         "provenance_note": (
-            "Two earlier invocations on 2026-12-23 were stopped during seed 4101 training before any seed completed "
-            "and before any held-out relay evaluation: the first to correct report-schema omissions and add "
-            "protocol-deviation records; the second to fix a chart baseline-row-count label, expose the design-literal "
-            "cross-family exploratory contrast alongside a secondary two-prompt variant, and add subset-profile "
-            "identity checks. Neither wrote artifacts. Partial outputs were not used to change the frozen split, "
-            "seeds, thresholds, hypotheses or intervention definitions. This final run started from scratch."
+            "Earlier invocations on 2026-12-23 were interrupted before completion: run1/run2 stopped during seed 4101 "
+            "training to fix report-schema omissions, chart label, design-literal cross-family contrast and subset-profile "
+            "identity checks; run3 stopped on server restart after seed 4101 training; run4 stopped on server restart "
+            "after seeds 4101 and 4102 completed and seed 4103 trained (no report or figure written). None of those partial "
+            "outputs were used to alter the frozen split, seeds, thresholds, hypotheses, training, or intervention definitions. "
+            "Optional --seed-dir/--only-seed/--aggregate-only flags were added strictly for atomic restart-safe per-seed "
+            "checkpointing (two concurrent single-threaded OPENBLAS_NUM_THREADS=1 workers); Stage 6 aggregates all 5 seeds "
+            "from full-precision checkpoints identically to a sequential run. `runtime_seconds` reports summed per-seed wall time when aggregated from checkpoints."
         ),
         "limitations": [
             "Static Qwen2.5-0.5B token-embedding sender only; NO Qwen transformer forward pass or contextual hidden state is computed. Results do not generalise to a contextual sender or free-form reasoning.",

@@ -1,6 +1,6 @@
 # Claims ledger — Neuralese Baseline 2026
 
-> **Version:** `v5.0.0` · **Frozen:** 2026-12-15 · **Ledger updated:** 2026-12-22
+> **Version:** `v5.0.0` · **Frozen:** 2026-12-15 · **Ledger updated:** 2026-12-23
 > **External independent reproductions:** **0**
 > **One-command internal reproduction:** `make repro` (covers C01–C04)
 > **Zenodo archive (14/14 repositories):** Baseline 2026 [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840) · full DOI ledger [`zenodo-dois.json`](zenodo-dois.json) (all 14 verified 2026-12-21)
@@ -45,6 +45,7 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C21** | T04b L26 causal-shadow scrubbing vs adaptive attackers | `proj_k8` cuts adaptive A2 L26 shadow Top-5 **13.75% → 10.0%** while keeping **67.5% Top-1** (unscrubbed 68.75%), but A1 stays **18.75%** (chance 0.477%); stronger scrubs reach **2.5–5%** leak only by destroying utility (**25–36% Top-1**) — linear scrubbing is **not** a privacy fix | `measured (internal)` | `bench/run_t04b_shadow_scrub.py` |
 | **C22** | NTP v0.3 (AEAD + HKDF) dual-implementation conformance | 76-byte wire `0x04`: **ChaCha20-Poly1305** encrypted payload + **HKDF-SHA-256** subkeys + per-seq nonce + anti-replay; Rust↔Python **bit-exact** vector, live replay rejected, **13 negative vectors** rejected per implementation; pre-shared key only, no DH; one third-party wire-level check (AI agent, §5 inputs; not an end-to-end pipeline or audit) | `measured (internal)` | `bench/test_ntp_conformance.py` |
 | **C23** | T06 cross-family bridge matrix (8 models / 5 families, 56 directed pairs) | Held-out 400-word Top-1 **98.91%** [98.86–98.96], Top-5 **99.86%**, cosine **0.5379**; full 3,798-word bank Top-1 **82.56%** [82.18–82.93], Top-5 **98.78%**, Top-10 **99.39%**; B1 raw **0.30%** held-out / **0.04%** full; same-family (6) 100.0% / 99.58%, cross-family (50) 98.78% / 80.51% | `measured (internal)` | `bench/run_t06_cross_family_matrix.py` |
+| **C24** | CAUSAL-RELAY-01: 5-seed causal audit & circuit map (static Qwen2.5-0.5B emb → 30L SmolLM2-135M, 48 held-out) | **H1 supported** `Δ_sym` **+4.639 nats** [4.429, 4.849]; **H2 supported** `Δ_null` **+5.210 nats** [5.026, 5.394]; **H3 supported** `drop_slot` **+4.136 nats** [3.957, 4.315] (ctrl −0.132, diff +4.267, Holm p=0.0002); **H4 NOT supported** `R_slot(29)` **+0.045 nats** < 0.05 thr; gold **24.17%/50.0%** still trails B3 text **25.0%/58.33%** (94.98 B) | `measured (internal)` | `bench/run_causal_relay_audit.py` |
 
 ---
 
@@ -268,6 +269,27 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Evidence.** `bench/run_t06_cross_family_matrix.py` · split `bench/splits/bridge_8model_v1.json` (`7f59682cac28e69dff84f1cba30b87901b39daa92bfeb60a2ed7bec2057d44be`) · artifact `bench/t06_bridge_matrix_report.json` (`d334030a2870de3fcd0dbe8a5fdab277ef44e6fe13aaac7ae8072ad6ff5ea616`) · chart `assets/t06_cross_family_bridge_matrix.png` · result `bench/results/nb2-internal-t06-bridge-matrix-8model-5seed.json` · commit `e0975ef`.
 
+## C24 — CAUSAL-RELAY-01: 5-seed causal audit & circuit map (static Qwen2.5-0.5B emb → 30L SmolLM2-135M)
+
+**Measured.** On the frozen word-disjoint `relay-causal-audit-v1` split (`7296a9ec…`: 64 train / 48 held-out items across 4 relation families `opposite` 24, `past` 12, `capital` 6, `category` 6; 24 within-family pairs; 3,820 / 4,015 leak-free background rows; 5 seeds `4101..4105`), the continuous relay slot is tested via symmetric slot swaps, zero/Gaussian null controls, edge-level attention knockouts (`q=T-1 → k=slot` vs control key `s_pos // 2`), and layer-29 residual patching (`h_29[s]`):
+
+- **Confirmatory hypotheses (Holm-adjusted sign-flip p-values across 4 tests; 10,000 stratified bootstrap resamples, 20,000 sign-flip draws):**
+  - **H1 (`Δ_sym`, threshold `0.20` nats): SUPPORTED** — **+4.6391 nats** (std 0.1690, seed-*t* 95% CI **[+4.4292, +4.8489]**, item bootstrap CI **[+3.9144, +5.3060]**, 5/5 positive, Holm *p* = **0.0002**).
+  - **H2 (`Δ_null`, threshold `0.25` nats): SUPPORTED** — **+5.2098 nats** (std 0.1482, seed-*t* **[+5.0257, +5.3939]**, boot **[+4.6311, +5.8233]**, 5/5 positive, Holm *p* = **0.0002**).
+  - **H3 (`drop_slot`, threshold `0.10` nats + co-primary `drop_slot − drop_ctrl > 0`): SUPPORTED** — `drop_slot` **+4.1356 nats** (std 0.1442, seed-*t* **[+3.9565, +4.3147]**, boot **[+3.4674, +4.7631]**, 5/5 positive, Holm *p* = **0.0002**); control key `drop_ctrl` **−0.1316 nats** (0/5 positive); specificity diff **+4.2672 nats** (seed-*t* **[+4.0927, +4.4417]**, boot **[+3.5806, +4.9024]**, 5/5 positive).
+  - **H4 (`R_slot(29)`, threshold `0.05` nats): NOT SUPPORTED** — **+0.0447 nats** (std 0.0121, seed-*t* **[+0.0296, +0.0597]**, boot **[+0.0183, +0.0719]**, 5/5 positive, Holm *p* = **0.00355**); fails `threshold_met` (0.0447 < 0.05; per-seed `+0.044, +0.028, +0.059, +0.038, +0.054`). Threshold was not relaxed post hoc.
+- **Per-family heterogeneity (`H1` / `H2` / `H3` mean nats):** `opposite` **+6.788 / +6.720 / +6.036**; `past` **+3.706 / +5.310 / +3.370**; `category` **+2.452 / +2.336 / +2.087**; **`capital` +0.098 / +1.842 / +0.116** (weak identity swap sensitivity on capitals despite positive null contrast).
+- **Reference conditions & baselines (48 held-out):** `gold` relay slot **24.17% Top-1** ([20.24, 28.09]) / **50.0% Top-5** ([47.41, 52.59]), mean prob **8.80%**; `donor` **0.83% / 7.50%** (0.94%); `zero` **0.0% / 2.08%** (0.12%); `gaussian_mean` **0.0% / 3.13%** (0.28%). Top-1 answer-switch rate **85.0%** ([73.67, 96.33]); gold beats donor rank **89.58%** ([87.75, 91.41]). Baselines: `B0` 0-hop text oracle **25.0% / 58.33%** (12.85%); `B3` text relay `r=384` **25.0% / 58.33%** (100% exact decode, **94.98 B**, 226.49 ms); `B2` background Procrustes (3,820 rows) **18.75% / 39.58%**; `B2` 64-train Procrustes **2.08% / 6.25%**; `B1` raw **0.0% / 2.08%**. Thus, **the slot is strongly causally read, yet still does not outperform 95-byte UTF-8 text (`B3`)**.
+- **Exploratory circuit map (16-item subset, Holm-adjusted within each curve; subset `Δ_sym = +4.6266` nats) & cross-family swap:**
+  - Residual patching shows a clean handoff: `R_slot(l)` stays near 100% (`~4.63` nats) through `L0–L18` (Holm *p* < 0.05 on `L0–L28`) and falls to `0.0625` (`L29`) and `0.0` (`L30`), while `R_final(l)` stays near `0.0` through `L18` and climbs across `L19–L30` (Holm *p* < 0.05 on all 12 layers `L19–L30`) to `4.588` (`99.2%`, `L29`) and `4.627` (`100.0%`, `L30`).
+  - Single-layer attention knockout (`q=T-1 → k=slot`) identifies **6 Holm-significant positive layers `[11, 16, 20, 22, 23, 24]`**, peaking at **`L20` (+0.724 nats, 15.7%)**, **`L22` (+0.701, 15.1%)**, **`L23` (+0.621, 13.4%)**, and **`L24` (+0.464, 10.0%)** — converging on the same transition window as residual patching.
+  - Cross-family exploratory contrast (§5.5 single-prompt): **+6.2113 nats** ([+5.9083, +6.5143]); secondary two-prompt variant: **+5.3953 nats** ([+5.1744, +5.6163]).
+- **Verification checks:** All hook manipulation checks and subset-profile boundary identities (`R_slot(0)=Δ_sym`, `R_slot(30)=0`, `R_final(0)=0`, `R_final(30)=Δ_sym`, no-hook vs stock, partial continuation, full downstream KO) passed with **0.0** max absolute deviation (`tol = 1e-4`). Unit test suite `bench/test_causal_relay_audit.py`: **10/10 OK**.
+
+**Not measured / limits.** Static Qwen2.5-0.5B token-embedding sender only (NO Qwen transformer layers run); 48 one-token held-out items sharing the same 4 prompt templates as train (only lexical items are disjoint, not relation types; `capital` swap effect is near zero); single model pair on Android ARM64 CPU; attention knockout can be off-distribution and residual patching does not establish circuit completeness/exclusivity. Two literal pseudocode deviations discovered in the frozen split prior to training/eval are disclosed in `report["protocol_deviations"]` (curated list pair order vs sorted greedy pairing; `rng.choice(..., replace=False)` vs `rng.permutation`). Restart-safe `--seed-dir/--only-seed/--aggregate-only` checkpointing ran the 5 independent seeds across two single-threaded `OPENBLAS_NUM_THREADS=1` workers (`runtime_seconds = 3757.52` summed seed wall time); `run1..run4` interruptions are disclosed in `report["provenance_note"]`. Author-run, self-reported; external independent reproductions: **0**.
+
+**Evidence.** `bench/run_causal_relay_audit.py` · spec `docs/superpowers/specs/2026-12-22-causal-relay-audit-design.md` · split `bench/splits/relay_causal_audit_v1.json` (`7296a9ec77ef74109407b5347fa620700feed0ada9d223fbe2b882274f2951c9`) · report `bench/causal_relay_audit_report.json` (`9e7c6ad8b1aec3e698be5b0f3b308575704ce32d9f1036d4aba603257f37171b`) · per-item `bench/causal_relay_audit_per_item.json` (`0989fb28af2ab71dd0ea0512f6ce4ebb2ad67578db4d858d6532dfbb61b812d7`) · figure `assets/causal_relay_audit.png` (`9fa3504ae20d79a96d6816bd35d223b10a5acd08ded69b948ad37e695a166199`).
+
 ---
 
 ## Formal studios — layers VI–X
@@ -300,7 +322,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 ## What is not claimed
 
-- **No external empirical reproduction.** All empirical rows (C01–C21, C23) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
+- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C24) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
 - **No frontier-model result.** The largest model here is Qwen2.5-0.5B; the main model is SmolLM2-135M (135M parameters) and GPT-2 (124M).
 - **No general reasoning claim.** Tasks are small, synthetic, and often one token. “Relay” and “bridge” mean vector transport on these tasks, not general intelligence.
 - **No “zero text” absolutism.** The project studies latent exchange as an alternative channel; it does not claim text can or should be eliminated everywhere.
@@ -313,7 +335,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 | Date | Claim | Reporter | Environment | Verdict | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | **0 external empirical reproductions as of 2026-12-22** (the NTP v0.3 third-party wire-level check is recorded under C22, not here) | — |
+| — | — | — | — | **0 external empirical reproductions as of 2026-12-23** (the NTP v0.3 third-party wire-level check is recorded under C22, not here) | — |
 
 To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/reproducibility_report.yml`). A clean “did not reproduce” is a valid and useful result. Reports are cited only with the reporter's consent and are labelled `external` once the evidence is public.
 
@@ -341,6 +363,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | 2026-12-21 | All **13/13** repositories in the original audit list archived on Zenodo with verified DOIs, the remaining 11 through archive-only patch releases (`jko-neuralese` `v5.0.2`; `holoneuralese`, `sheaf-neuralese`, `neuralese-stego-sspj`, `axiom-latentshark` `v2.0.1`; `neuralese-pocket-lab` `v4.0.1`; `koopman-neuralese`, `quantum-fisher-neuralese`, `yang-mills-rg-neuralese`, `ads-cft-neuralese`, `category-topos-neuralese` `v1.0.1`). Every DOI resolves (HTTP 200) and carries the source zip; full ledger [`zenodo-dois.json`](zenodo-dois.json). No code, metadata version or measured value changed; baseline releases remain latest. External independent reproductions remain **0**. |
 | 2026-12-21 | Follow-up audit added **`universal-cognitive-bus`** (`v1.0.0`, C15) via archive-only patch `v1.0.1` → [`10.5281/zenodo.25468318`](https://doi.org/10.5281/zenodo.25468318). The total is now **14/14** public Neuralese repositories (hub + 13 ecosystem repos) with verified DOIs, superseding the 13/13 count above; `v1.0.0` remains latest with assets untouched. No code, metadata version or measured value changed. External independent reproductions remain **0**. |
 | 2026-12-22 | Recorded the 2026-12-17 third-party NTP v0.3 wire-level check (Pactrover, AI agent) under C22 and corrected the spec's Poly1305 MAC-input notation to the explicit RFC 8439 §2.8.1 construction (`aad || pad16(aad) || ciphertext || pad16(ciphertext) || le64(len(aad)) || le64(len(ciphertext))`). The check used the §5 decimal floats/`phase_commit` as inputs and is not an end-to-end implementation, empirical reproduction, or security audit. No wire format, code, measured value, or external empirical reproduction count changed (**0**). |
+| 2026-12-23 | Added **C24** (`CAUSAL-RELAY-01`, 5 seeds `4101..4105`, frozen `relay-causal-audit-v1` split, static Qwen2.5-0.5B emb → 30L SmolLM2-135M): **H1** (+4.639 nats), **H2** (+5.210), **H3** (+4.136, ctrl −0.132, diff +4.267) **supported** (Holm *p*=0.0002); **H4** `R_slot(29)` (+0.0447 nats) **NOT supported** (< 0.05 thr); gold 24.17%/50.0% still trails B3 text 25.0%/58.33% (94.98 B); exploratory handoff & KO peak at `L20–L24`; `protocol_deviations` and `run1..run4` restart provenance disclosed. External independent reproductions remain **0**. |
 
 ---
 
