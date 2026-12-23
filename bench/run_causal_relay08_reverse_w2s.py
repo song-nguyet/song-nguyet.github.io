@@ -1008,7 +1008,10 @@ def render_chart_08(rep: dict, out_png: Path) -> str:
         d.line([mx(ci["low"]), y, mx(ci["high"]), y], fill=col, width=4)
         d.ellipse([mx(ci["mean"]) - 6, y - 6, mx(ci["mean"]) + 6, y + 6], fill=col)
         st = "PASS" if ok else "FAIL"
-        d.text((px0, y + 12), f"{ci['mean']:+.3f} [{ci['low']:+.2f}, {ci['high']:+.2f}] ({aggs[k]['positive_seeds']}/5) {st}", fill=col, font=fms)
+        txt = f"{ci['mean']:+.3f} [{ci['low']:+.2f}, {ci['high']:+.2f}] ({aggs[k]['positive_seeds']}/5) {st}"
+        tx = int(mx(thr)) + 10 if i == 1 else int(mx(ci["high"])) + 12
+        d.rectangle([tx - 3, y + 9, tx + len(txt) * 7, y + 24], fill=(12, 19, 36))
+        d.text((tx, y + 10), txt, fill=col, font=fms)
     d.text((42, 412), "Yellow tick = pre-registered threshold. Same thresholds as C28 (0.50/0.50/0.25) & C30 (0.15).", fill=(154, 174, 216), font=fms)
 
     # Panel 2: Reverse 3x8 zero-shot phase diagram (bin acc %)
@@ -1064,14 +1067,15 @@ def render_chart_08(rep: dict, out_png: Path) -> str:
     d.text((42, 748), "In-template delta_sym (nats):", fill=(154, 174, 216), font=fms)
     max_d = max(1.0, max(arms[ak]["delta_sym_mean"]["mean"] for ak, _ in arm_order) + 0.25)
     bw = 96
-    for i, (ak, albl) in enumerate(arm_order):
+    short_lbls = ("L24_wlex", "L24_hyb", "wctx_orth", "wctx_rdg", "L20_wlex", "nosnd")
+    for i, (ak, _albl) in enumerate(arm_order):
         val = arms[ak]["delta_sym_mean"]["mean"]
         x0 = 48 + i * 112
         bh = max(2, int((max(0.0, val) / max_d) * 78))
         col = (52, 211, 153) if val >= 0.50 else ((251, 191, 36) if val > 0.1 else (248, 113, 113))
         d.rectangle([x0, by0 + 82 - bh, x0 + bw, by0 + 82], fill=col)
         d.text((x0 + 18, by0 + 66 - bh), f"{val:+.2f}", fill=(240, 246, 255), font=fms)
-        d.text((x0 + 4, by0 + 88), albl[:10], fill=(170, 188, 224), font=fms)
+        d.text((x0 + 8, by0 + 88), short_lbls[i], fill=(170, 188, 224), font=fms)
 
     # Panel 4: Reverse SparseProb_K Pareto (bytes vs logP / bin)
     d.rounded_rectangle([780, 476, 1536, 892], radius=12, fill=(12, 19, 36), outline=(37, 54, 94), width=2)
@@ -1085,17 +1089,34 @@ def render_chart_08(rep: dict, out_png: Path) -> str:
     ly0, ly1 = min(pts_y) - 4.0, max(pts_y) + 4.0
     mxp = lambda v: px0 + (v - lx0) / (lx1 - lx0) * (px1 - px0)  # noqa: E731
     myp = lambda v: py1 - (v - ly0) / (ly1 - ly0) * (py1 - py0)  # noqa: E731
-    # Axis labels
-    d.text((px0 + 230, py1 + 14), "Mean target logP (higher / right is better)", fill=(154, 174, 216), font=fms)
-    d.text((792, py0 + 100), "Bin%", fill=(154, 174, 216), font=fms)
+    # Axis ticks
+    for tv in (-6.5, -5.5, -4.5, -3.5):
+        if lx0 <= tv <= lx1:
+            tx = mxp(tv)
+            d.line([tx, py1, tx, py1 + 5], fill=(110, 130, 170))
+            d.text((tx - 14, py1 + 6), f"{tv:.1f}", fill=(140, 160, 200), font=fms)
+    for tv in (65, 70, 75, 80, 85, 90):
+        if ly0 <= tv <= ly1:
+            ty = myp(tv)
+            d.line([px0 - 5, ty, px0, ty], fill=(110, 130, 170))
+            d.text((px0 - 34, ty - 6), f"{tv}%", fill=(140, 160, 200), font=fms)
+    d.text((px0 + 200, py1 + 22), "Mean target logP (higher / right is better)", fill=(154, 174, 216), font=fms)
+    d.text((786, py0 + 100), "Bin%", fill=(154, 174, 216), font=fms)
     # SparseProb line
     line_pts = [(mxp(sp[f"K{K}"]["mean_target_logp"]), myp(sp[f"K{K}"]["binary_pair_acc_pct"])) for K in K_GRID]
     for j in range(len(line_pts) - 1):
         d.line([line_pts[j], line_pts[j + 1]], fill=(96, 165, 250), width=3)
+    k_offs = {1: (-10, 9), 2: (-10, 9), 5: (-18, 9), 16: (8, -12), 64: (-12, 9)}
     for (x, y), K in zip(line_pts, K_GRID):
         d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(96, 165, 250))
-        d.text((x - 10, y + 8), f"K{K}", fill=(165, 200, 255), font=fms)
+        ox, oy = k_offs[K]
+        d.text((x + ox, y + oy), f"K{K}", fill=(165, 200, 255), font=fms)
     # Continuous arms
+    arm_offs = {
+        "L24_rev_wlex_kl": (9, 2),
+        "L24_rev_hybrid_kl": (9, -6),
+        "L20_rev_wlex_kl": (9, -12),
+    }
     for ak, lbl, col in (
         ("L24_rev_wlex_kl", "L24_wlex", (52, 211, 153)),
         ("L24_rev_hybrid_kl", "L24_hyb", (251, 191, 36)),
@@ -1103,10 +1124,11 @@ def render_chart_08(rep: dict, out_png: Path) -> str:
     ):
         xx = mxp(arms[ak]["mean_target_logp"]["mean"])
         yy = myp(arms[ak]["binary_pair_acc_pct"]["mean"])
+        ox, oy = arm_offs[ak]
         d.rectangle([xx - 6, yy - 6, xx + 6, yy + 6], fill=col)
-        d.text((xx + 9, yy - 8), lbl, fill=col, font=fms)
+        d.text((xx + ox, yy + oy), lbl, fill=col, font=fms)
     # Qwen B0 top-1 & SmolLM2 ceiling note
-    d.text((852, py1 + 38), f"Discrete SparseProb K=5 (24B): {sp['K5']['top1_pct']:.1f}% T1, {sp['K5']['top5_pct']:.1f}% T5 | Naive p_S^(K)@E_Q collapses logP to {rep['pareto_ho']['sparse_embed_stitch_L24']['K64']['mean_target_logp']:.1f}", fill=(154, 174, 216), font=fms)
+    d.text((852, py1 + 42), f"Discrete SparseProb K=5 (24B): {sp['K5']['top1_pct']:.1f}% T1, {sp['K5']['top5_pct']:.1f}% T5 | Naive p_S^(K)@E_Q collapses logP to {rep['pareto_ho']['sparse_embed_stitch_L24']['K64']['mean_target_logp']:.1f}", fill=(154, 174, 216), font=fms)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_png)

@@ -20,7 +20,7 @@ keywords:
   - protocol
 references:
   - type: generic
-    title: "Claims ledger (C01-C30)"
+    title: "Claims ledger (C01-C31)"
     url: "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md"
   - type: generic
     title: "NTP frame v0.3 specification"
