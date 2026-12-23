@@ -20,11 +20,14 @@ keywords:
   - protocol
 references:
   - type: generic
-    title: "Claims ledger (C01-C23)"
+    title: "Claims ledger (C01-C26)"
     url: "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md"
   - type: generic
     title: "NTP frame v0.3 specification"
     url: "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/NTP-v0.3.md"
+  - type: generic
+    title: "NTP frame v0.4 specification (X25519 + directional AEAD + epoch ratchet)"
+    url: "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/NTP-v0.4.md"
   - type: generic
     title: "Neuralese 2027 roadmap"
     url: "https://github.com/song-nguyet/song-nguyet.github.io/blob/main/ROADMAP.md"
