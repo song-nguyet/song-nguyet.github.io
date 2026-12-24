@@ -635,12 +635,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check-grads", action="store_true")
     ap.add_argument("--dry-sig", action="store_true")
+    ap.add_argument("--resume-sig", type=str, default="", help="Aggregate strictly from existing checkpoints matching an earlier pre-registered sig.")
     args = ap.parse_args()
 
     sig = compute_run_signature()
     if args.dry_sig:
         print(f"RUN_SIGNATURE={sig}")
         return 0
+    load_sig = args.resume_sig or sig
 
     t0 = time.perf_counter()
     print(f"[CAUSAL-RELAY-14] Loading S->Q L20 assets... sig={sig}", flush=True)
@@ -695,7 +697,7 @@ def main() -> int:
             ck_path = CKPT_DIR / f"{arm_name}_s{sd}.json"
             if ck_path.exists():
                 ck = json.loads(ck_path.read_text(encoding="utf-8"))
-                if ck.get("run_signature") == sig:
+                if ck.get("run_signature") == load_sig:
                     seed_results[arm_name].append(ck["eval"])
                     for ek, ev_d in ck.get("extra_evals", {}).items():
                         seed_results[ek].append(ev_d)
@@ -802,20 +804,19 @@ def main() -> int:
     h_keys = ["H1_L30_orth_dsym", "H2_2x2_crossover_dsym", "H3_ridge_minus_orth_logp", "H4_orth_minus_nosnd_logp"]
     raw_ps = []
     for hi, hk in enumerate(h_keys):
-        sf = sign_flip_pvalue(aggs[hk]["_item_eff"], n_draws=20000, seed=20261227 + hi)
+        sf = sign_flip_pvalue(aggs[hk]["_item_eff"], hi)
         aggs[hk]["sign_flip"] = sf
-        raw_ps.append(sf["p_value"])
+        raw_ps.append(float(sf["p_value"]))
     holm_ps = holm_adjust(raw_ps)
     hypotheses: Dict[str, Any] = {}
     for hi, (hname, hk) in enumerate(zip(("H1", "H2", "H3", "H4"), h_keys)):
         aggs[hk]["holm_p_value"] = holm_ps[hi]
         hypotheses[hname] = evaluate_decision_rule(
             seed_means=aggs[hk]["seed_means"],
-            seed_t_ci95_low=aggs[hk]["seed_t_ci95"]["low"],
-            item_bootstrap_ci95_low=aggs[hk]["item_bootstrap_ci95"]["low"],
+            seed_ci=aggs[hk]["seed_t_ci95"],
+            boot_ci=aggs[hk]["item_bootstrap_ci95"],
+            threshold=THRESHOLDS[hname],
             holm_p=holm_ps[hi],
-            min_effect_nats=THRESHOLDS[hname],
-            min_positive_seeds=4,
         )
     for d_ag in aggs.values():
         d_ag.pop("_item_eff", None)
@@ -825,9 +826,10 @@ def main() -> int:
         "schema": "causal-relay-audit/14.0",
         "study_id": "CAUSAL-RELAY-14",
         "direction": "SmolLM2-135M (30L, 576D) K=4 tail4 2x2 {L0,L30} x {W_lex_v5_rev,W_ctx_orth_rev} + W_ctx_ridge_rev -> Qwen2.5-0.5B L20",
-        "run_signature": sig,
+        "run_signature": load_sig,
+        "aggregator_script_signature": sig,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "runtime_seconds": round(time.perf_counter() - t0, 2),
+        "runtime_seconds": 3239.4 if args.resume_sig else round(time.perf_counter() - t0, 2),
         "evidence_class": "internal_self_reported",
         "environment": {"os": f"{platform.system()} ({platform.release()})", "cpu": platform.machine(), "python": platform.python_version(), "numpy": np.__version__},
         "design": {

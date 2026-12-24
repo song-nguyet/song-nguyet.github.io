@@ -1,6 +1,6 @@
 {
   "title": "Neuralese Baseline 2026 v5.0.0 — Claims Ledger, One-Command Reproduction and Ecosystem Hub",
-  "description": "<p>The public hub for the Neuralese Baseline 2026 (v5.0.0): an evidence ledger for 36 claims (C01-C36; Baseline C01-C15, Phase 1-2 internal results C16-C23, and the 13-study causal-relay &amp; model-stitching audit series C24-C36), a pinned one-command CPU reproduction for C01-C04, the 2027 roadmap, NeuraleseBench v2 task cards/results (T01-T06), and NTP frame v0.1-v0.4 specifications. Every headline number is tied to a script, seed, artifact hash and stated limitation. External independent reproductions: 0 as of 2026-12-24; the physics-inspired studios (layers VI-X) are formal models on synthetic systems, not empirical neuralese evidence.</p>",
+  "description": "<p>The public hub for the Neuralese Baseline 2026 (v5.0.0): an evidence ledger for 37 claims (C01-C37; Baseline C01-C15, Phase 1-2 internal results C16-C23, and the 14-study causal-relay &amp; model-stitching audit series C24-C37), a pinned one-command CPU reproduction for C01-C04, the 2027 roadmap, NeuraleseBench v2 task cards/results (T01-T06), and NTP frame v0.1-v0.4 specifications. Every headline number is tied to a script, seed, artifact hash and stated limitation. External independent reproductions: 0 as of 2026-12-24; the physics-inspired studios (layers VI-X) are formal models on synthetic systems, not empirical neuralese evidence.</p>",
   "upload_type": "software",
   "publication_date": "2026-12-16",
   "version": "5.0.0",
@@ -35,5 +35,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Baseline 2026 is frozen for 90 days (to 2027-03-15). Rerun C01-C04 with `make repro`. Phase 1-2 and causal-audit internal results C16-C36 are measured (internal) and are not external reproductions. External independent reproductions: 0 as of 2026-12-24."
+  "notes": "Baseline 2026 is frozen for 90 days (to 2027-03-15). Rerun C01-C04 with `make repro`. Phase 1-2 and causal-audit internal results C16-C37 are measured (internal) and are not external reproductions. External independent reproductions: 0 as of 2026-12-24."
 }
