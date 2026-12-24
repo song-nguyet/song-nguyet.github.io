@@ -376,6 +376,8 @@ def main() -> int:
     s_tok = ExactBPETokenizer(ensure_cached("tokenizer.json"))
     oot = json.loads((SPLITS_DIR / "relay_oot_paraphrase_v1.json").read_text(encoding="utf-8"))
     assert canonical_json_sha256(oot) == EXPECTED_OOT_SHA
+    for t in v2["heldout_tasks"]:
+        t["alt_id"] = int(s_tok.encode(" " + t["alt_target"])[0])
     for t in oot["tasks"]:
         t["target_id"] = int(s_tok.encode(" " + t["target"])[0])
         t["alt_id"] = int(s_tok.encode(" " + t["alt_target"])[0])
