@@ -1,6 +1,6 @@
 # Claims ledger — Neuralese Baseline 2026
 
-> **Version:** `v5.0.0` · **Frozen:** 2026-12-15 · **Ledger updated:** 2026-12-23
+> **Version:** `v5.0.0` · **Frozen:** 2026-12-15 · **Ledger updated:** 2026-12-24
 > **External independent reproductions:** **0**
 > **One-command internal reproduction:** `make repro` (covers C01–C04)
 > **Zenodo archive (14/14 repositories):** Baseline 2026 [`10.5281/zenodo.25434840`](https://doi.org/10.5281/zenodo.25434840) · full DOI ledger [`zenodo-dois.json`](zenodo-dois.json) (all 14 verified 2026-12-21)
@@ -55,6 +55,7 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C31** | CAUSAL-RELAY-08: weak-to-strong reverse relay (`30L SmolLM2-135M → 24L Qwen2.5-0.5B`, `3.7×` larger receiver) | **3/4 H1–H4 PASS (`5/5`, Holm *p*=0.0002):** **H1** `Δ_sym` **`+0.985`**, **H2** `−nosnd` **`+5.819`**, **H3** OOT **`+0.684`**; **H4** `hyb−wlex logP` `−0.052` **FAIL** (yet `bin` **`+6.56` pts** `67.5→74.1%`!); `S30→D24` hits **`71.9%`** (`S24→D22` **`73.4%`**); `R²` proxy trap replicates (`ridge +0.183` vs `orth +0.425` vs `wlex +0.985`); **`L20` (4L Qwen2) hits `9.7% T1` (`14.1%` peak) / `30.3% T5` / `−5.07`**; `SparseProb K=5` beats `Qwen B0` (`34.4/73.4%` vs `29.7/43.8%`) | `measured (internal)` | `bench/run_causal_relay08_reverse_w2s.py` |
 | **C32** | CAUSAL-RELAY-09: true blind `"."` rescue test (`LoRA-r8` + `W_lex_v5` vs `W_ctx_orth/ridge`, `L24` vs `L30`, no answer cue) | **2/4 H1–H4 PASS (topic-routing illusion):** **H1** `Δ_sym` **`+0.005`** (`p=0.9535`, **FAIL**), **H4** `orth−wlex` `−0.058` (**FAIL**); **H2** `−nosnd` **`+3.614`**, **H3** `−L0 '.'` **`+1.617`** (**PASS** `5/5`, `p=0.0002`; `L30` `17.8% T5 / 49.4% sw` yet `bin 49.1%`!); `neg_pol` **`+0.678`** (`100%` linear probe!) & `role +0.267` canceled by `upd −0.249` / `ctx_anc −0.676`; 3-for-3 `R²` trap (`ridge−orth = −0.140 logP`, `0/5`) | `measured (internal)` | `bench/run_causal_relay09_blind_rescue.py` |
 | **C33** | CAUSAL-RELAY-10: `S→Q` blind `2×2` factorial (`{L24, L30} × {last '.', mean_pool}`, `SmolLM2 → Qwen2.5 L24`) | **2/4 H1–H4 PASS (lexical-echo inversion):** **H1** `last_L30` **`−0.356`** (`0/5`, **FAIL**), **H3** `mean−last L24` `−0.288` (`0/5`, **FAIL**); **H2** `−L0 '.'` **`+3.258`**, **H4** `last_L24−L30` **`+0.364`** (**PASS** `5/5`, `p=0.0002`!); `last_L24` gets `neg +0.514 / role +0.776 / upd +0.598` vs `ctx_anc −1.855`; `mean_L12` probe **`84.4%`** (`100% neg/anc`) vs `mean_L30` **`−0.657`** | `measured (internal)` | `bench/run_causal_relay10_blind_2x2.py` |
+| **C34** | CAUSAL-RELAY-11: `Q→S L24` multi-slot blind prefix stitching (sink pinned at pos `0`), `L0` & `shuffle` controls, plain-text blind ceilings | **1/4 H1–H4 PASS (`H3`/`H4` `5/5`, `p<0.05`, missed `0.15` thr):** **H2** `−nosnd` **`+1.820`** (**PASS** `5/5`, `p=0.0002`); **H1** `full−K1` `−0.024` (**FAIL**), **H3** `L24−L0` **`+0.141`** (`5/5`, `p=0.0325`, **FAIL**), **H4** `intact−shuf` **`+0.129`** (`5/5`, `p=0.0006`, **FAIL**); `K=4` hits **`54.7%` bin / `+0.124`** vs `SmolLM2` blind text ceiling `51.6% / −0.305` (`ctx_anc −2.293`); `full_orth` `+0.813 logP` over `wlex` | `measured (internal)` | `bench/run_causal_relay11_blind_prefix.py` |
 
 ---
 
@@ -478,6 +479,24 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 ---
 
+## C34 — CAUSAL-RELAY-11: multi-slot blind prefix stitching, attention-sink pinning & plain-text blind ceilings
+
+**Measured.** Pre-registered at [`52c9da3`](https://github.com/song-nguyet/song-nguyet.github.io/commit/52c9da3) (`sig=12531934424a91ff`, 10/10 steepest-direction gradient checks `9.4e-5`–`3.1e-3`, 0 new model downloads; full `Qwen2.5-0.5B` blind `sender_prompt` token sequences `L0/L12/L18/L24` cached via `bench/extract_causal_relay11_prefix.py`). Splices `K` prefix slots right after `SmolLM2-135M`'s `19,422`-norm position-0 attention sink (`54×` non-sink median `359.8` at `L24`; `165×` at `L12`), trained with shared `PrefixLoRAStitcher` (`11,778`p, `KL β=0.50`, fixed `ep=8`, 5 fresh seeds `14101..14105`):
+
+- **Confirmatory hypotheses — 1/4 PASS, 3/4 FAIL honestly (thresholds NOT relaxed):**
+  - **H1 (`Δ_sym(full_L24 − K=1 '.')`, thr `0.20`):** **`−0.0244 nats`** (`[−0.0781, +0.0292]`, `1/5`, Holm *p* = `0.6782`) → **FAIL** (`full` `logP −7.888`, `T1 0.94%`, `T5 3.13%`, `bin 50.63%`, `Δ_sym +0.041` trails `K=1` `−7.058`, `2.50%`, `7.81%`, `51.88%`, `+0.065`; improves only `ctx_anc +0.263`).
+  - **H2 (`logP(full_L24 − nosnd)`, thr `0.50`):** **`+1.8197 nats`** (`[+1.4730, +2.1663]`, **5/5**, Holm *p* = `0.0002`) → **PASS** (`nosnd logP −9.707`).
+  - **H3 (`Δ_sym(full_L24 − full_L0)`, thr `0.15`):** **`+0.1413 nats`** (`[+0.0902, +0.1924]`, boot `[+0.0594, +0.2227]`, **5/5**, Holm *p* = `0.0325`) → **FAIL** (4/5 criteria pass; missed `0.15` threshold by **`0.0087 nats`**! Static `L0` scores `−0.101`, `0/5`).
+  - **H4 (`Δ_sym(intact − shuffled L24)`, thr `0.15`):** **`+0.1289 nats`** (`[+0.0743, +0.1835]`, boot `[+0.0711, +0.1888]`, **5/5**, Holm *p* = `0.0006`) → **FAIL** (4/5 criteria pass; missed `0.15` threshold by **`0.0211 nats`**! Shuffling flips `L24` to `−0.088`, whereas `L0 − L0_shuf = −0.021`, `1/5`).
+- **Key diagnostic discoveries (exploratory):**
+  - **Plain-text blind ceilings:** `SmolLM2-135M` (`49,152w`) hits `25.00% / 56.25% / 51.56% bin / −3.520 logP / Δ_sym −0.3052` (`3-fam +0.3572`; **`ctx_anc 12.5% bin / −2.293 nats`**!); `Qwen2.5-0.5B` (`39,234w`) hits `35.94% / 60.94% / 62.50% bin / −2.959 logP / Δ_sym +0.6493` (`role 100% / +2.340`, `ctx_anc 43.75% / −0.085`).
+  - **Bandwidth & map winners:** **`K=4` (`7,168 B` FP16)** hits **`54.69% bin` (`5/5`), `+0.1237 nats`** (`+0.1841` 3-fam; `neg_pol +0.809`), beating `K=1` (`1,792 B`), `full` (`14,336 B` median), and `SmolLM2`'s blind text ceiling (`51.56% / −0.305`). **`full_orth`** (`W_ctx_orth` scaled to `W_lex` output radius) beats `full_wlex` on **`logP` (`−7.075` vs `−7.888`, `+0.813`)**, `T5` (`4.38%`), `bin` (`51.56%`), `role` (`+0.143`), `upd` (`+0.245`), and `3-fam` (`+0.136`). `L18` collapses (`50.0% / −0.001`; `Qwen L18` `pos0` sink `1,643` vs `75.6` at `L24`); `nodot` (`+0.049`) slightly exceeds intact (`0/5`).
+  - **`v2` probe-null audit:** `mean_L0` static embeddings score **`87.5%` on `context_anchor`** and `100.0%` on `neg_polarity` (lexical valence/markedness alignment); `Qwen last_L24` (`68.75%`) barely clears the 200-draw pair-label sign-flip null (`null95 = 65.62%`), while `last_L12` (`84.38%` vs `null95 71.88%`) genuinely clears it.
+
+**Not measured / limits.** Single model pair (`Qwen2.5-0.5B` → `SmolLM2-135M L24`), 64 in-template blind minimal pairs, white-box residual access; `K=4`, `orth`, `L18`, `nodot`, `L0_shuf`, `4×3` zero-shot grid, ceilings, and probe-null audit are exploratory. `runtime_seconds = 2212.14`. C34 is not evidence for a new Decalogy layer. Author-run, self-reported; external independent reproductions: **0**.
+
+**Evidence.** `bench/run_causal_relay11_blind_prefix.py` & `bench/extract_causal_relay11_prefix.py` (pre-registered `52c9da3`, `sig=12531934424a91ff`) · report `bench/causal_relay_11_report.json` (`336ea06c534fd47a73f1fba22654cb0dae6e507e302db783ef1f752b819598d6`) · figure `assets/causal_relay_11_blind_prefix.png` (`7b7b15b9db5c9aa30f0aabe5d037131b966ac729289351b9c91513cdc0705e1e`).
+
 ## Formal studios — layers VI–X
 
 These five repos are **formal/mathematical studios on synthetic systems**. They are part of the Decalogy, but they are **not empirical neuralese evidence** and should not be cited as such. Their telemetry is reproducible with each repo's Rust/Python checks.
@@ -508,7 +527,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 ## What is not claimed
 
-- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C33) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
+- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C34) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
 - **No frontier-model result.** The largest model here is Qwen2.5-0.5B; the main model is SmolLM2-135M (135M parameters) and GPT-2 (124M).
 - **No general reasoning claim.** Tasks are small, synthetic, and often one token. “Relay” and “bridge” mean vector transport on these tasks, not general intelligence.
 - **No “zero text” absolutism.** The project studies latent exchange as an alternative channel; it does not claim text can or should be eliminated everywhere.
@@ -559,6 +578,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | 2026-12-23 | Added **C31** (`CAUSAL-RELAY-08`, pre-registered `afe4f26` / `618e509`, `sig=bae25b3be6187e64`, seeds `11101..11105`, weak-to-strong reverse `30L SmolLM2-135M → 24L Qwen2.5-0.5B`): **3/4 H1–H4 PASS (`5/5`, Holm `p=0.0002`)** — **H1** `+0.9854` (`ctx_anc +1.457`), **H2** `+5.8188`, **H3** OOT `+0.6839`; **H4** `hyb−wlex logP` `−0.0522` **FAIL** (yet `bin +6.56` pts `67.5→74.1%`!); `S30→D24` `71.9%` (`S24→D22` `73.4%`); `R²` trap replicates (`ridge +0.183` vs `orth +0.425` vs `wlex +0.985`); `L20` (4L Qwen2) hits **`9.69% T1` (`14.1%` peak) / `30.31% T5` / `−5.072`**; reverse `SparseProb K=5` (`24 B`) beats `Qwen B0` (`34.4/73.4%` vs `29.7/43.8%`). External independent reproductions remain **0**. |
 | 2026-12-24 | Added **C32** (`CAUSAL-RELAY-09`, pre-registered `b5fee78`, `sig=d52a331088a0c06c`, seeds `12101..12105`, true blind `"."` rescue test): **2/4 PASS, 2/4 FAIL (topic-routing illusion)** — **H1** `+0.0051` (`p=0.9535`, **FAIL**), **H4** `orth−wlex` `−0.0581` (**FAIL**); **H2** `−nosnd` `+3.6138`, **H3** `−L0 '.'` `+1.6173` (**PASS**, `p=0.0002`; `L30 17.8% T5 / 49.4% sw` yet `bin 49.1%`); `neg_pol +0.678` (`100%` linear probe) & `role +0.267` canceled by `upd −0.249` / `ctx_anc −0.676`; 3-for-3 `R²` trap (`ridge−orth = −0.1400 logP`, `0/5`). External independent reproductions remain **0**. |
 | 2026-12-24 | Added **C33** (`CAUSAL-RELAY-10`, pre-registered `88d3c0c`, `sig=2ba31e1b7fbed787`, seeds `13101..13105`, `S→Q` blind `2×2` `{L24,L30}×{last '.', mean_pool}`): **2/4 PASS, 2/4 FAIL (lexical-echo inversion)** — **H1** `last_L30 −0.3562` (`0/5`, **FAIL**), **H3** `mean−last L24 −0.2882` (**FAIL**); **H2** `−L0 '.' +3.2583`, **H4** `last_L24−L30 +0.3644` (**PASS** `5/5`, `p=0.0002`!); `last_L24` hits `neg +0.514 / role +0.776 / upd +0.598` vs `ctx_anc −1.855`; `mean_L12` probe **`84.38%`** (`100% neg/anc`) vs `mean_L30 −0.657`. External independent reproductions remain **0**. |
+| 2026-12-24 | Added **C34** (`CAUSAL-RELAY-11`, pre-registered `52c9da3`, `sig=12531934424a91ff`, seeds `14101..14105`, `Q→S L24` multi-slot blind prefix with `19,422`-norm `h_rx[0]` sink pinned): **1/4 PASS, 3/4 FAIL honestly** — **H2** `−nosnd +1.8197` (**PASS** `5/5`, `p=0.0002`), **H1** `full−K1 −0.0244` (**FAIL**), **H3** `L24−L0 +0.1413` (`5/5`, `p=0.0325`, **FAIL** — missed `0.15` by `0.0087`), **H4** `intact−shuf +0.1289` (`5/5`, `p=0.0006`, **FAIL** — missed `0.15` by `0.0211`); `K=4` hits **`54.69%` bin / `+0.124`** vs `SmolLM2` blind text ceiling `51.56% / −0.305` (`ctx_anc −2.293`); `full_orth` `+0.813 logP` over `wlex`; `v2` probe-null audit discloses `mean_L0 ctx_anc 87.5%` & `last_L24 68.75%` vs `null95 65.62%`. External independent reproductions remain **0**. |
 
 ---
 
