@@ -211,6 +211,12 @@ Still pending before Phase 0 can close: **Zenodo archive/DOI** — **2 of 13 rep
 - **Owner decision: no forks will be deleted.** All 40 forks remain; no `delete_repo` permission is requested and fork cleanup is no longer a pending Phase 0 item. The destructive fork-deletion instructions were removed from [PHASE0.md](PHASE0.md) §4.
 - Remaining pending items are unchanged: PyPI trusted publisher, profile bio/pins, second physical phone run and APK reinstall, external independent reproductions **0** and external expert review **0**. The Phase 0 exit criterion “all repos archived with DOIs” remains met (14/14).
 
+### Phase 0 status update — 2026-12-24
+
+- **Post-freeze research completed (2026-12-23): C24–C31 (`CAUSAL-RELAY-01..08`)** are committed in [`CLAIMS.md`](CLAIMS.md) with scripts, frozen splits, strict-JSON reports, figures, seeds, 95% CIs and limits, including honest negative or partial results (C25 H1–H3 not supported; C27 H1–H4 all fail on pre-registered `S_L28` with `d_k_rep` erratum disclosed and fixed in C28; C29 `R²` proxy trap; C30/C31 partial passes). Baseline 2026 remains frozen at `v5.0.0`; no Decalogy v6 layer or repo is created. All C24–C31 rows are **author-run, self-reported**; external independent empirical reproductions remain **0**.
+- **Remaining Phase 0 blockers are unchanged as of 2026-12-24:** **PyPI** trusted publisher for `neuralese-sdk` (JSON API checked: HTTP **404**); profile bio (`user` scope) and repository pins (GitHub UI); second physical phone run and APK v4.0.0 reinstall (`adb devices` shows no device); external independent empirical reproductions **0**, external expert review **0**, security audit **0**. All 40 forks remain; fork deletion stays waived by owner decision.
+- **Phase 0 is not complete** and no exit criterion above is upgraded by this note.
+
 ---
 
 *Review cadence: progress note at the start of each month; this document is revised only at phase boundaries or when a gate is passed. Feedback: open an issue or discussion on [song-nguyet.github.io](https://github.com/song-nguyet/song-nguyet.github.io).*

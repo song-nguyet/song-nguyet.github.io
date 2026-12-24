@@ -1,14 +1,14 @@
 # Phase 0 close-out runbook — Neuralese Baseline 2026
 
 > Deadline: **2026-12-31**. Baseline frozen **2026-12-15** (`v5.0.0`).
-> Status as of **2026-12-22**: **all 14 public Neuralese repositories are archived on Zenodo with verified DOIs** (14/14 = hub + 13 ecosystem repositories, including `universal-cognitive-bus`; every DOI resolves and the record carries the GitHub source zip). The 12 late repos were archived through archive-only patch releases that keep their baseline releases marked latest. **Owner decision 2026-12-22: no forks will be deleted; fork removal is waived (see §4).** Remaining Phase 0 items need owner credentials/UI or external people. Nothing below is silently assumed complete.
+> Status as of **2026-12-24**: **all 14 public Neuralese repositories are archived on Zenodo with verified DOIs** (14/14 = hub + 13 ecosystem repositories, including `universal-cognitive-bus`; every DOI resolves and the record carries the GitHub source zip). The 12 late repos were archived through archive-only patch releases that keep their baseline releases marked latest. **Owner decision 2026-12-22: no forks will be deleted; fork removal is waived (see §4).** Post-freeze research **C24–C31** (CAUSAL-RELAY-01..08, committed 2026-12-23 with strict-JSON reports, figures and limits in `CLAIMS.md`) is recorded without changing Baseline 2026 `v5.0.0`; external independent reproductions remain **0**. Remaining Phase 0 items need owner credentials/UI or external people. Nothing below is silently assumed complete.
 
 ## Exit criteria status
 
 | Criterion (ROADMAP §3 Phase 0) | State | Evidence |
 | :--- | :--- | :--- |
 | Freeze `v5.0.0` as Baseline 2026 for 90 days | **Met** | Frozen 2026-12-15; hub release `v5.0.0` + docs patch `v5.0.1` (baseline remains `v5.0.0`). |
-| `CLAIMS.md` public, every headline tied to script/seed/artifact/limit | **Met** | `CLAIMS.md` C01–C23; external ledger empty (**0**). |
+| `CLAIMS.md` public, every headline tied to script/seed/artifact/limit | **Met** | `CLAIMS.md` C01–C31 (with post-freeze negative results and limits disclosed); external ledger empty (**0**). |
 | Three headline results reproduce from one command on a clean machine | **Met internally** | `make repro` green in GitHub Actions; the published CPU container (`ghcr.io/song-nguyet/neuralese-repro`, `linux/amd64`) passed all three runs in Repro Container run 50710755624 on 2026-12-21; **0 external independent reproductions**. |
 | Plain-language release note (EN + VI) | **Met** | `MEASURED.md`, `MEASURED.vi.md`, SVG chart. |
 | Hygiene files merged; metadata on hub + ecosystem repos | **Met** | Licenses, community files, `.zenodo.json`, `codemeta.json`, `CITATION.cff`; all 14 public Neuralese repositories (hub + 13 ecosystem repos) have a published release and matching metadata; the follow-up audit on 2026-12-21 added `universal-cognitive-bus`. |
