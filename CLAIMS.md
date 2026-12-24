@@ -54,6 +54,7 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C30** | CAUSAL-RELAY-07: `Qwen2.5-0.5B` sender ceiling, `SparseProb_K` Pareto (`39,234` shared tokens) & `+1`p dual-basis hybrid (`W_lex_v5 + W_ctx_orth`) | **2/4 H1–H4 PASS (`5/5`):** **H1** `L30_hyb−wlex` `logP` **`+0.464 nats`** (beats `SparseProb K=64` `−5.253` vs `−5.293`, **`26.6% T5`**, **OOT `79.2%`**); **H2** `−nosnd` **`+4.410`**; **H3/H4** `Δ_sym` `−0.216/−0.190` **FAIL**; **`Qwen` ceiling `68.8% bin` (`ctx_anc −1.36`!)** — `L30_wlex` hits **`108%` (`74.4%`)**, `SparseProb K=5` (`24 B`) wins `T1` (`29.7%`) | `measured (internal)` | `bench/run_causal_relay07_dualbasis_and_ceiling.py` |
 | **C31** | CAUSAL-RELAY-08: weak-to-strong reverse relay (`30L SmolLM2-135M → 24L Qwen2.5-0.5B`, `3.7×` larger receiver) | **3/4 H1–H4 PASS (`5/5`, Holm *p*=0.0002):** **H1** `Δ_sym` **`+0.985`**, **H2** `−nosnd` **`+5.819`**, **H3** OOT **`+0.684`**; **H4** `hyb−wlex logP` `−0.052` **FAIL** (yet `bin` **`+6.56` pts** `67.5→74.1%`!); `S30→D24` hits **`71.9%`** (`S24→D22` **`73.4%`**); `R²` proxy trap replicates (`ridge +0.183` vs `orth +0.425` vs `wlex +0.985`); **`L20` (4L Qwen2) hits `9.7% T1` (`14.1%` peak) / `30.3% T5` / `−5.07`**; `SparseProb K=5` beats `Qwen B0` (`34.4/73.4%` vs `29.7/43.8%`) | `measured (internal)` | `bench/run_causal_relay08_reverse_w2s.py` |
 | **C32** | CAUSAL-RELAY-09: true blind `"."` rescue test (`LoRA-r8` + `W_lex_v5` vs `W_ctx_orth/ridge`, `L24` vs `L30`, no answer cue) | **2/4 H1–H4 PASS (topic-routing illusion):** **H1** `Δ_sym` **`+0.005`** (`p=0.9535`, **FAIL**), **H4** `orth−wlex` `−0.058` (**FAIL**); **H2** `−nosnd` **`+3.614`**, **H3** `−L0 '.'` **`+1.617`** (**PASS** `5/5`, `p=0.0002`; `L30` `17.8% T5 / 49.4% sw` yet `bin 49.1%`!); `neg_pol` **`+0.678`** (`100%` linear probe!) & `role +0.267` canceled by `upd −0.249` / `ctx_anc −0.676`; 3-for-3 `R²` trap (`ridge−orth = −0.140 logP`, `0/5`) | `measured (internal)` | `bench/run_causal_relay09_blind_rescue.py` |
+| **C33** | CAUSAL-RELAY-10: `S→Q` blind `2×2` factorial (`{L24, L30} × {last '.', mean_pool}`, `SmolLM2 → Qwen2.5 L24`) | **2/4 H1–H4 PASS (lexical-echo inversion):** **H1** `last_L30` **`−0.356`** (`0/5`, **FAIL**), **H3** `mean−last L24` `−0.288` (`0/5`, **FAIL**); **H2** `−L0 '.'` **`+3.258`**, **H4** `last_L24−L30` **`+0.364`** (**PASS** `5/5`, `p=0.0002`!); `last_L24` gets `neg +0.514 / role +0.776 / upd +0.598` vs `ctx_anc −1.855`; `mean_L12` probe **`84.4%`** (`100% neg/anc`) vs `mean_L30` **`−0.657`** | `measured (internal)` | `bench/run_causal_relay10_blind_2x2.py` |
 
 ---
 
@@ -457,6 +458,24 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Evidence.** `bench/run_causal_relay09_blind_rescue.py` (pre-registered `b5fee78`, `sig=d52a331088a0c06c`) · report `bench/causal_relay_09_report.json` (`44c38b742a1b0e43bb93056e9d81ddc84422a17cfd535ba7d210b86971fdfaef`) · figure `assets/causal_relay_09_blind_rescue.png` (`07701607db87eb9c54cbd54f4c5dfe46d3b1fd7b7e7b91a232c3e6f20d4db0cf`).
 
+## C33 — CAUSAL-RELAY-10: `S→Q` blind `2×2` factorial & lexical-echo inversion
+
+**Measured.** Pre-registered at [`88d3c0c`](https://github.com/song-nguyet/song-nguyet.github.io/commit/88d3c0c) (`sig=2ba31e1b7fbed787`, 0 new downloads, 0 new Qwen forward passes; reuses `qwen_recv_bounds.npz` from `C31` and `W_lex_v5_rev` `3,955` rows). Tests `{L24, L30} × {last '.', mean_pool}` from `SmolLM2-135M` blind `sender_prompt` into `Qwen2.5-0.5B L24` (`11,778`p `LoRA-r8`, fixed `ep=8`, 5 fresh seeds `13101..13105`, `L0 '.'` max pair diff `0.000000`):
+
+- **Confirmatory hypotheses — 2/4 PASS, 2/4 FAIL honestly:**
+  - **H1 (`Δ_sym(last_L30)`, thr `0.20`):** **`−0.3562 nats`** (`[−0.3848, −0.3275]`, `0/5`, Holm *p* = `0.0230`) → **FAIL** (significantly inverted! `bin = 45.00%`, `logP −5.935`, `T5 16.25%`, `sw 35.0%`).
+  - **H2 (`logP(last_L30) − static L0 '.'`, thr `0.20`):** **`+3.2583 nats`** (`[+3.1744, +3.3423]`, 5/5, Holm *p* = `0.0002`; `+5.1046` vs zero-sender `nosnd`!) → **PASS** (strongest topic-routing illusion in the series).
+  - **H3 (`Δ_sym(mean_L24) − last_L24`, thr `0.15`):** **`−0.2882 nats`** (`[−0.3275, −0.2489]`, `0/5`, Holm *p* = `0.1031`) → **FAIL**.
+  - **H4 (`Δ_sym(last_L24) − last_L30`, thr `0.05`):** **`+0.3644 nats`** (`[+0.3114, +0.4174]`, **5/5**, Holm *p* = `0.0002`) → **PASS** (`neg +0.096`, `role +0.762`, `upd +0.470`, `ctx_anc +0.130` — causally confirms `C31`'s `S24 > S30` peak!).
+- **Mechanistic smoking gun (lexical-echo inversion vs `84.4%` probe):**
+  - `last_L24` achieves **3/4 families strongly positive** on true blind `"."` (`neg_polarity +0.514`, `role_binding +0.776`, `update_overwrite +0.598`; mean `+0.629 nats`), dragged down to `+0.008` (`53.13%` bin) **solely by `context_anchor` (`−1.855`)**.
+  - `mean_L24` fixes `context_anchor` (`−1.855 → −0.167`, **`+1.688 nats`**) yet collapses `role` (`−0.843`), `neg` (`−0.063`), and `upd` (`−0.047`); `mean_L30` drops to **`−0.657 nats`** (`−0.934` zero-shot!) due to surface **lexical-echo inversion** through `W_lex`.
+  - Leak-free Ridge delta-probe inside `SmolLM2` blind states peaks at **`mean_L12`: `84.38%`** (`neg_pol: 100.0%`, `ctx_anc: 100.0%`, `upd: 87.5%`, `role: 50.0%`) and `mean_L18`: `81.25%` (`last_L18` / `mean_L24`: `78.12%`), falling to `59.38%` (`last_L30`) and `65.62%` (`mean_L30`).
+
+**Not measured / limits.** Single reversed base-model pair (`SmolLM2-135M` → `Qwen2.5-0.5B L24`), 64 in-template blind minimal pairs; probes, anisotropy audit, zero-shot checks, `mean_L30`, and `nosnd` contrast are exploratory. `runtime_seconds = 897.76`. Author-run, self-reported; external independent reproductions: **0**.
+
+**Evidence.** `bench/run_causal_relay10_blind_2x2.py` (pre-registered `88d3c0c`, `sig=2ba31e1b7fbed787`) · report `bench/causal_relay_10_report.json` (`24268536b3773103c556060b9a9b9f5b99e1a27be0e3d62039e5d194378b1b15`) · figure `assets/causal_relay_10_blind_2x2.png` (`1da7d8a705084a382a674b9d42f56cd01d550c017af8a152aa9812b1a0730ea9`).
+
 ---
 
 ## Formal studios — layers VI–X
@@ -489,7 +508,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 ## What is not claimed
 
-- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C32) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
+- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C33) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
 - **No frontier-model result.** The largest model here is Qwen2.5-0.5B; the main model is SmolLM2-135M (135M parameters) and GPT-2 (124M).
 - **No general reasoning claim.** Tasks are small, synthetic, and often one token. “Relay” and “bridge” mean vector transport on these tasks, not general intelligence.
 - **No “zero text” absolutism.** The project studies latent exchange as an alternative channel; it does not claim text can or should be eliminated everywhere.
@@ -539,6 +558,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | 2026-12-23 | Added **C30** (`CAUSAL-RELAY-07`, pre-registered `a2da626`, `sig=f73bdb8e0da0f158`, seeds `10101..10105`): **2/4 H1–H4 PASS (`5/5`)** — **H1** `L30_hyb−wlex` `logP` `+0.4635` (Holm `p=0.0094`, best continuous `−5.253`, `26.56% T5`, OOT `79.17%`), **H2** `−nosnd` `+4.4101` (`p=0.0002`), **H3/H4** `Δ_sym` `−0.2162/−0.1898` **FAIL**; `Qwen` sender ceiling `68.75% bin` (`ctx_anc −1.364`, `L30_wlex` `74.38%` = `108%`!), `SparseProb K=5` (`24 B`) wins `T1` (`29.69%`), `K=64` (`260 B`) trails `L30_hyb` on `logP` (`−5.293`) & `L30_wlex` on `bin` (`71.88%`). External independent reproductions remain **0**. |
 | 2026-12-23 | Added **C31** (`CAUSAL-RELAY-08`, pre-registered `afe4f26` / `618e509`, `sig=bae25b3be6187e64`, seeds `11101..11105`, weak-to-strong reverse `30L SmolLM2-135M → 24L Qwen2.5-0.5B`): **3/4 H1–H4 PASS (`5/5`, Holm `p=0.0002`)** — **H1** `+0.9854` (`ctx_anc +1.457`), **H2** `+5.8188`, **H3** OOT `+0.6839`; **H4** `hyb−wlex logP` `−0.0522` **FAIL** (yet `bin +6.56` pts `67.5→74.1%`!); `S30→D24` `71.9%` (`S24→D22` `73.4%`); `R²` trap replicates (`ridge +0.183` vs `orth +0.425` vs `wlex +0.985`); `L20` (4L Qwen2) hits **`9.69% T1` (`14.1%` peak) / `30.31% T5` / `−5.072`**; reverse `SparseProb K=5` (`24 B`) beats `Qwen B0` (`34.4/73.4%` vs `29.7/43.8%`). External independent reproductions remain **0**. |
 | 2026-12-24 | Added **C32** (`CAUSAL-RELAY-09`, pre-registered `b5fee78`, `sig=d52a331088a0c06c`, seeds `12101..12105`, true blind `"."` rescue test): **2/4 PASS, 2/4 FAIL (topic-routing illusion)** — **H1** `+0.0051` (`p=0.9535`, **FAIL**), **H4** `orth−wlex` `−0.0581` (**FAIL**); **H2** `−nosnd` `+3.6138`, **H3** `−L0 '.'` `+1.6173` (**PASS**, `p=0.0002`; `L30 17.8% T5 / 49.4% sw` yet `bin 49.1%`); `neg_pol +0.678` (`100%` linear probe) & `role +0.267` canceled by `upd −0.249` / `ctx_anc −0.676`; 3-for-3 `R²` trap (`ridge−orth = −0.1400 logP`, `0/5`). External independent reproductions remain **0**. |
+| 2026-12-24 | Added **C33** (`CAUSAL-RELAY-10`, pre-registered `88d3c0c`, `sig=2ba31e1b7fbed787`, seeds `13101..13105`, `S→Q` blind `2×2` `{L24,L30}×{last '.', mean_pool}`): **2/4 PASS, 2/4 FAIL (lexical-echo inversion)** — **H1** `last_L30 −0.3562` (`0/5`, **FAIL**), **H3** `mean−last L24 −0.2882` (**FAIL**); **H2** `−L0 '.' +3.2583`, **H4** `last_L24−L30 +0.3644` (**PASS** `5/5`, `p=0.0002`!); `last_L24` hits `neg +0.514 / role +0.776 / upd +0.598` vs `ctx_anc −1.855`; `mean_L12` probe **`84.38%`** (`100% neg/anc`) vs `mean_L30 −0.657`. External independent reproductions remain **0**. |
 
 ---
 
