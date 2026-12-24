@@ -92,7 +92,7 @@ with commits (`emrg` ahead 1, `google-ultra` ahead 19). All 40 remain.
 
 ## 6. External independent reproductions
 
-Still **0**. The public call is [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2); the one-command harness is [`REPRO.md`](REPRO.md). Do not mark a claim as externally reproduced until a third party runs it and the result is recorded in the external ledger in `CLAIMS.md`.
+Still **0**. The public call is [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2); the one-command harness is [`REPRO.md`](REPRO.md). The call was refreshed on 2026-12-24 to cover C16–C31 (including the post-freeze C24–C31 causal-relay rows) and NTP v0.4; external reproductions remain **0**. Do not mark a claim as externally reproduced until a third party runs it and the result is recorded in the external ledger in `CLAIMS.md`.
 
 ## Close-out rule
 
