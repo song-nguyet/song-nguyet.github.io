@@ -57,6 +57,7 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C33** | CAUSAL-RELAY-10: `S→Q` blind `2×2` factorial (`{L24, L30} × {last '.', mean_pool}`, `SmolLM2 → Qwen2.5 L24`) | **2/4 H1–H4 PASS (lexical-echo inversion):** **H1** `last_L30` **`−0.356`** (`0/5`, **FAIL**), **H3** `mean−last L24` `−0.288` (`0/5`, **FAIL**); **H2** `−L0 '.'` **`+3.258`**, **H4** `last_L24−L30` **`+0.364`** (**PASS** `5/5`, `p=0.0002`!); `last_L24` gets `neg +0.514 / role +0.776 / upd +0.598` vs `ctx_anc −1.855`; `mean_L12` probe **`84.4%`** (`100% neg/anc`) vs `mean_L30` **`−0.657`** | `measured (internal)` | `bench/run_causal_relay10_blind_2x2.py` |
 | **C34** | CAUSAL-RELAY-11: `Q→S L24` multi-slot blind prefix stitching (sink pinned at pos `0`), `L0` & `shuffle` controls, plain-text blind ceilings | **1/4 H1–H4 PASS (`H3`/`H4` `5/5`, `p<0.05`, missed `0.15` thr):** **H2** `−nosnd` **`+1.820`** (**PASS** `5/5`, `p=0.0002`); **H1** `full−K1` `−0.024` (**FAIL**), **H3** `L24−L0` **`+0.141`** (`5/5`, `p=0.0325`, **FAIL**), **H4** `intact−shuf` **`+0.129`** (`5/5`, `p=0.0006`, **FAIL**); `K=4` hits **`54.7%` bin / `+0.124`** vs `SmolLM2` blind text ceiling `51.6% / −0.305` (`ctx_anc −2.293`); `full_orth` `+0.813 logP` over `wlex` | `measured (internal)` | `bench/run_causal_relay11_blind_prefix.py` |
 | **C35** | CAUSAL-RELAY-12: `Q→S` `K=4` recency window (`tail4=[-5:-1]` vs `even4`), dual-basis (`W_lex_v5 + W_ctx_orth`), `D18` depth & double dissociation | **1/4 H1–H4 PASS (exploratory double dissociation):** **H2** `−nosnd` **`+3.023`** (**PASS** `5/5`, `p=0.0002`); **H1** `tail_dual` `+0.166` (`5/5`, `p=0.151`, **FAIL**), **H3** `tail_wlex−L0` **`−0.291`** (`0/5`, **FAIL**), **H4** `tail−even` `−0.061` (**FAIL**); **matched `tail4 orth`** **`+0.357 / 56.2% bin / −6.81 logP`** (`role +0.955, upd +0.689`, **`+0.773 logP`** over `wlex`!), **matched `tail4 L0+W_lex`** **`+0.344 / 57.8% bin`** (`shuf −0.247`, `5/5`) vs mismatched `L24+W_lex` `+0.053` | `measured (internal)` | `bench/run_causal_relay12_k4_dualbasis.py` |
+| **C36** | CAUSAL-RELAY-13: confirmatory `2×2` matched-space double dissociation (`{L0,L24}×{W_lex,W_ctx_orth}`) & 4th `R²` proxy-trap test (`W_ctx_ridge`) at `K=4` `tail4` | **3/4 H1–H4 PASS (`5/5`, Holm `p≤0.0048`) + `R²` trap reversal:** **H1** `L24_orth` **`+0.334`** (`57.8%` bin, **PASS**), **H2** `2×2` crossover **`+0.334`** (`L0_orth 0.000`!, **PASS**), **H4** `−nosnd` **`+2.791`** (**PASS**); **H3** `orth−ridge logP` **`−0.507`** (`0/5`, **FAIL** — `ridge` hits **`−6.36 logP / +0.351 / role +1.250`**!) | `measured (internal)` | `bench/run_causal_relay13_double_dissociation.py` |
 
 ---
 
@@ -518,6 +519,28 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Evidence.** `bench/run_causal_relay12_k4_dualbasis.py` (pre-registered `66160c3`, `sig=680260ca193a9c09`) · report `bench/causal_relay_12_report.json` (`d8ce64aa49733a59ab7556d09d22f76433011afbdf3f7bd2397cff73d1d7e158`) · figure `assets/causal_relay_12_k4_dualbasis.png` (`8814e92fea14dba3e0256c5a749df4f40f28cf53fa6388690b0c79a643e82730`).
 
+---
+
+## C36 — CAUSAL-RELAY-13: confirmatory `2×2` matched-space double dissociation & `K=4` `W_ctx_ridge` reversal
+
+**Measured.** Pre-registered at [`3e10d92`](https://github.com/song-nguyet/song-nguyet.github.io/commit/3e10d92) (`sig=c9f1b6ce516f2cb5`, 10/10 steepest-direction gradient checks `1e-6`–`6.4e-4`, 0 new downloads or Qwen passes; reuses `qwen_blind_prefix.npz` & `w_ctx_maps.npz`). Tests all 4 cells of `{L0, L24} × {W_lex_v5, W_ctx_orth}` plus `W_ctx_ridge` (`R²=0.634`) and `nosnd` at blind `K=4` `tail4 = [-5:-1]` (`7,168 B` FP16, `11,778`p, fixed `ep=8`, 5 fresh seeds `16101..16105`):
+
+- **Confirmatory hypotheses — 3/4 PASS, 1/4 dramatic reversal (`5/5` seeds, Holm `p ≤ 0.0048`):**
+  - **H1 (`Δ_sym(L24_orth) > 0.20`, zero dictionary):** **`+0.3338 nats`** (`[+0.2676, +0.3999]`, boot `[+0.2088, +0.4688]`, **5/5**, Holm *p* = `0.0017`, **`57.81%` bin / `60.9%` peak**, `logP −6.871`, `sw 52.5%`) → **PASS** (exact replication of `C35`'s `+0.357`).
+  - **H2 (`2×2` crossover `0.5*[(L24_orth−L24_wlex)+(L0_wlex−L0_orth)] > 0.15`):** **`+0.3342 nats`** (`[+0.2772, +0.3913]`, boot `[+0.2356, +0.4376]`, **5/5**, Holm *p* = `0.0048`) → **PASS**.
+  - **H3 (`logP(L24_orth − L24_ridge) > 0.15`, 4th `R²` proxy-trap test):** **`−0.5066 nats`** (`[−0.6034, −0.4099]`, boot `[−0.6833, −0.3314]`, `0/5`, Holm *p* = `0.0002`) → **FAIL (DRAMATICALLY REVERSED!)**.
+  - **H4 (`logP(L24_orth − L24_nosnd) > 0.50`):** **`+2.7906 nats`** (`[+2.7427, +2.8385]`, **5/5**, Holm *p* = `0.0002`) → **PASS** (`nosnd logP −9.660`).
+- **Complete `X`-shaped `2×2` & `W_ctx_ridge` reversal (exploratory details):**
+  - `L0_wlex` (matched static emb): **`+0.3721 nats`** (`54.69%` bin, `T1 1.56% / T5 6.88%`, `−7.34`, `3-fam +0.795`, `shuf` drop **`+0.1734` `5/5`**).
+  - `L0_orth` (mismatched): **`+0.0002 nats`** (`50.0%` bin, `−8.20`, `sw 0.0%`).
+  - `L24_wlex` (mismatched): **`+0.0372 nats`** (`53.13%` bin, `−7.48`, `orth−wlex = +0.2965 d_sym / +0.6077 logP`, `5/5`).
+  - `L24_orth` (matched residual, 0 dict): **`+0.3338 nats`** (**`57.81%` bin**, `role +0.937, upd +0.724, neg +0.093, ctx_anc −0.419`, `shuf` drop **`+0.0449` `5/5`**).
+  - **`L24_ridge` (`R²=0.634`, 0 dict):** **`logP −6.364`** (best blind multi-slot `logP` yet, **`+0.507` over `orth` `5/5`!**), `T5 5.94%`, `bin 54.38%`, **`Δ_sym +0.3511`** (`role +1.250, upd +0.851, neg −0.007, ctx_anc −0.689`, `shuf` drop `+0.0002`). Refutes any universal rule that `W_ctx_orth` always beats `W_ctx_ridge`: `orth` won 3/3 at `K=1` (`C29, C31, C32`), whereas `ridge` wins calibration at `K=4` blind `tail4`.
+
+**Not measured / limits.** Single model pair (`Qwen2.5-0.5B` → `SmolLM2-135M L24`), 64 in-template blind pairs, white-box residual access; `runtime_seconds = 1822.41` (resumed from 1/30 checkpoints after server restart). `C36` is not evidence for a new Decalogy layer. Author-run, self-reported; external independent reproductions: **0**.
+
+**Evidence.** `bench/run_causal_relay13_double_dissociation.py` (pre-registered `3e10d92`, `sig=c9f1b6ce516f2cb5`) · report `bench/causal_relay_13_report.json` (`fff1033ef448b4996367d86f6c37a933b601a42fef5e6cbb5b10d03daa122399`) · figure `assets/causal_relay_13_double_dissociation.png` (`25c53805f7b7bcabf46cb0c96fabc6fa776a88e960bb2ddec0a65391e48d1c69`).
+
 ## Formal studios — layers VI–X
 
 These five repos are **formal/mathematical studios on synthetic systems**. They are part of the Decalogy, but they are **not empirical neuralese evidence** and should not be cited as such. Their telemetry is reproducible with each repo's Rust/Python checks.
@@ -548,7 +571,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 ## What is not claimed
 
-- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C35) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
+- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C36) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
 - **No frontier-model result.** The largest model here is Qwen2.5-0.5B; the main model is SmolLM2-135M (135M parameters) and GPT-2 (124M).
 - **No general reasoning claim.** Tasks are small, synthetic, and often one token. “Relay” and “bridge” mean vector transport on these tasks, not general intelligence.
 - **No “zero text” absolutism.** The project studies latent exchange as an alternative channel; it does not claim text can or should be eliminated everywhere.
@@ -601,6 +624,7 @@ To add a row, open a **Reproduction report** issue (`.github/ISSUE_TEMPLATE/repr
 | 2026-12-24 | Added **C33** (`CAUSAL-RELAY-10`, pre-registered `88d3c0c`, `sig=2ba31e1b7fbed787`, seeds `13101..13105`, `S→Q` blind `2×2` `{L24,L30}×{last '.', mean_pool}`): **2/4 PASS, 2/4 FAIL (lexical-echo inversion)** — **H1** `last_L30 −0.3562` (`0/5`, **FAIL**), **H3** `mean−last L24 −0.2882` (**FAIL**); **H2** `−L0 '.' +3.2583`, **H4** `last_L24−L30 +0.3644` (**PASS** `5/5`, `p=0.0002`!); `last_L24` hits `neg +0.514 / role +0.776 / upd +0.598` vs `ctx_anc −1.855`; `mean_L12` probe **`84.38%`** (`100% neg/anc`) vs `mean_L30 −0.657`. External independent reproductions remain **0**. |
 | 2026-12-24 | Added **C34** (`CAUSAL-RELAY-11`, pre-registered `52c9da3`, `sig=12531934424a91ff`, seeds `14101..14105`, `Q→S L24` multi-slot blind prefix with `19,422`-norm `h_rx[0]` sink pinned): **1/4 PASS, 3/4 FAIL honestly** — **H2** `−nosnd +1.8197` (**PASS** `5/5`, `p=0.0002`), **H1** `full−K1 −0.0244` (**FAIL**), **H3** `L24−L0 +0.1413` (`5/5`, `p=0.0325`, **FAIL** — missed `0.15` by `0.0087`), **H4** `intact−shuf +0.1289` (`5/5`, `p=0.0006`, **FAIL** — missed `0.15` by `0.0211`); `K=4` hits **`54.69%` bin / `+0.124`** vs `SmolLM2` blind text ceiling `51.56% / −0.305` (`ctx_anc −2.293`); `full_orth` `+0.813 logP` over `wlex`; `v2` probe-null audit discloses `mean_L0 ctx_anc 87.5%` & `last_L24 68.75%` vs `null95 65.62%`. External independent reproductions remain **0**. |
 | 2026-12-24 | Added **C35** (`CAUSAL-RELAY-12`, pre-registered `66160c3`, `sig=680260ca193a9c09`, seeds `15101..15105`, `Q→S` `K=4` `tail4=[-5:-1]` vs `even4`, dual-basis `11,779`p): **1/4 PASS, 3/4 FAIL honestly** — **H2** `−nosnd +3.0225` (**PASS** `5/5`, `p=0.0002`), **H1** `tail_dual +0.1662` (`5/5`, `p=0.151`, **FAIL**), **H3** `tail_wlex−L0 −0.2907` (`0/5`, **FAIL**), **H4** `tail−even −0.0609` (**FAIL**; replicates `even4` `+0.114 / 55.9%`). **Exploratory double dissociation:** matched `tail4 orth` (**zero dict**) hits **`+0.3567 / 56.25% bin / −6.815 logP`** (`role +0.955, upd +0.689`, **`+0.773 logP`** vs `wlex`, reversing `C29`!) and matched `tail4 L0+W_lex` hits **`+0.3441 / 57.81% bin`** (`shuf −0.247`, `5/5`), vs mismatched `L24+W_lex` `+0.053`; `D18` trails `D24` (`−0.098`). External independent reproductions remain **0**. |
+| 2026-12-24 | Added **C36** (`CAUSAL-RELAY-13`, pre-registered `3e10d92`, `sig=c9f1b6ce516f2cb5`, seeds `16101..16105`, `Q→S K=4 tail4` `2×2` `{L0,L24}×{W_lex,W_ctx_orth}` + `W_ctx_ridge`): **3/4 PASS (`5/5`, Holm `p≤0.0048`) + `R²` trap reversal** — **H1** `L24_orth +0.3338` (`57.81%` bin, **PASS**), **H2** `2×2` crossover **`+0.3342`** (`L0_orth +0.0002`, **PASS**), **H4** `−nosnd +2.7906` (**PASS**); **H3** `orth−ridge logP −0.5066` (`0/5`, **FAIL** — `ridge` hits **`−6.364 logP / +0.3511 / role +1.250`**!). External independent reproductions remain **0**. |
 
 ---
 
