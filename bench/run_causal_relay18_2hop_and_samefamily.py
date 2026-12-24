@@ -509,7 +509,7 @@ def main() -> int:
 
     n_tr = len(v2["train_tasks"])
     tr_tids = [t["target_id"] for t in v2["train_tasks"]]
-    for nm, mode, zs in ARM_SPECS:
+    for a_idx, (nm, mode, zs) in enumerate(ARM_SPECS):
         t_arm = time.perf_counter()
         Wb = get_w_base(mode, cr15)
         X_tr, X_ho, X_oot = X_tr_by_arm[nm], X_ho_by_arm[nm], X_oot_by_arm[nm]
@@ -527,9 +527,9 @@ def main() -> int:
                         oot_res[ek].append(evd)
                     print(f"    s={sd}: [CACHED] v2 d={np.mean(ck['v2']['delta_sym']):+.3f} OOT d={np.mean(ck['oot']['delta_sym']):+.3f}", flush=True)
                     continue
-            net = PrefixLoRAStitcher(Wb, dst_norm_20, seed=derive_stream_seed(f"cr18:{nm}:init:{sd}"))
+            net = PrefixLoRAStitcher(Wb, dst_norm_20, seed=derive_stream_seed(sd, 8100 + a_idx * 10))
             if not zs:
-                rng_tr = derive_stream_rng(f"cr18:{nm}:train:{sd}")
+                rng_tr = derive_stream_rng(sd, 8200 + a_idx * 10)
                 total_steps = FIXED_EPOCHS * ((n_tr + BATCH_SIZE - 1) // BATCH_SIZE)
                 step_i = 0
                 for _ep in range(FIXED_EPOCHS):
