@@ -202,7 +202,7 @@ def render_chart_15(rep: dict, out_png: Path) -> str:
     ladder[1] = (f"S18 ridge (R2={mid_m['S18_to_Q24']['ridge_val_r2_centered']:.2f})",) + ladder[1][1:]
     ladder[2] = (f"S24 orth (R2={mid_m['S24_to_Q24']['orth_val_r2_centered']:.2f})",) + ladder[2][1:]
     ladder[3] = (f"S24 ridge (R2={mid_m['S24_to_Q24']['ridge_val_r2_centered']:.2f})",) + ladder[3][1:]
-    dmin, dmax = -0.1, max(0.75, max(x[1] for x in ladder) + 0.15)
+    dmin, dmax = -0.1, 1.55
     bx0, bx1 = 1004, 1495
     mbx = lambda v: bx0 + (v - dmin) / (dmax - dmin) * (bx1 - bx0)  # noqa: E731
     d.line([mbx(0.0), 120, mbx(0.0), 400], fill=(100, 120, 160), width=1)
@@ -211,7 +211,11 @@ def render_chart_15(rep: dict, out_png: Path) -> str:
         d.text((798, y + 2), lbl, fill=(224, 232, 248), font=fms)
         x0, x1 = min(mbx(0.0), mbx(dv)), max(mbx(0.0), mbx(dv))
         d.rectangle([x0, y, max(x1, x0 + 2), y + 20], fill=col)
-        d.text((min(x1 + 6, 1345), y + 2), f"{dv:+.3f} | {bv:.1f}% | {lv:.2f}", fill=col, font=fms)
+        lbl_txt = f"{dv:+.3f} | {bv:.1f}% | {lv:.2f}"
+        if x1 + 6 + len(lbl_txt) * 6.8 <= 1524:
+            d.text((x1 + 6, y + 2), lbl_txt, fill=col, font=fms)
+        else:
+            d.text((x0 + 8, y + 2), lbl_txt, fill=(8, 12, 24), font=fms)
     d.text((798, 418), "*C37 L30 ref & Qwen2.5 plain-text blind ceiling shown for context.", fill=(154, 174, 216), font=fms)
 
     # Panel 3: All arms table
