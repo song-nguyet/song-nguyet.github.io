@@ -380,8 +380,11 @@ def render_chart_09(rep: dict, out_png: Path) -> str:
             bx = cx - 2 * bw - 4 + si * (bw + 3)
             y0, y1 = min(myp(0.0), myp(val)), max(myp(0.0), myp(val))
             d.rectangle([bx, y0, bx + bw, max(y0 + 2, y1)], fill=scol)
-            ty = y0 - 14 if val >= 0 else y1 + 3
-            d.text((bx - 2, ty), f"{val:+.2f}", fill=scol, font=fms)
+            if abs(val) < 0.14 and si in (1, 2):
+                ty = (y0 - (26 if si == 2 else 14)) if val >= 0 else (y1 + (15 if si == 2 else 3))
+            else:
+                ty = y0 - 14 if val >= 0 else y1 + 3
+            d.text((bx - 4, ty), f"{val:+.2f}", fill=scol, font=fms)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_png)
