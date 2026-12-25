@@ -30,6 +30,32 @@ body:
         - C15 — 13-repo cognitive bus (K=3 multi-slot)
         - C13 — Pocket Lab APK demo
         - C14 — hub site, film, PDFs demo
+        - C16 — 5-seed T01 relay vs B3 Text-CoT baseline
+        - C17 — 5-seed T02 1/2/3-hop scaling & Orthogonal Procrustes
+        - C18 — adaptive red-team (SSPJ & L26 shadow) + NTP v0.1 conformance
+        - C19 — 5-seed T05 superposition relay, Logit Lens & NTP v0.2
+        - C20 — 5-seed T05b K=2 multi-slot relay & Tuned Lens
+        - C21 — T04b L26 causal-shadow scrubbing vs adaptive attackers
+        - C22 — NTP v0.3 (ChaCha20-Poly1305 AEAD + HKDF) conformance
+        - C23 — T06 cross-family bridge matrix (8 models, 5 families)
+        - C24 — CAUSAL-RELAY-01 static causal audit & circuit map
+        - C25 — CAUSAL-RELAY-02 contextual-sender audit (Q→S)
+        - C26 — CAUSAL-RELAY-03 answer-cue contextual relay (K=1 vs K=2)
+        - C27 — CAUSAL-RELAY-04 cross-family model stitching & OOT passive probe
+        - C28 — CAUSAL-RELAY-05 low-rank LoRA-r8 L24 stitcher
+        - C29 — CAUSAL-RELAY-06 unsupervised W_ctx vs W_lex_v5
+        - C30 — CAUSAL-RELAY-07 Qwen ceiling, dual-basis & SparseProb_K Pareto
+        - C31 — CAUSAL-RELAY-08 weak-to-strong reverse relay (S→Q)
+        - C32 — CAUSAL-RELAY-09 true blind '.' rescue test
+        - C33 — CAUSAL-RELAY-10 S→Q blind 2×2 factorial
+        - C34 — CAUSAL-RELAY-11 multi-slot blind prefix stitching
+        - C35 — CAUSAL-RELAY-12 K=4 recency window & dual-basis stitcher
+        - C36 — CAUSAL-RELAY-13 confirmatory 2×2 double dissociation & Ridge
+        - C37 — CAUSAL-RELAY-14 reverse W2S 2×2 double dissociation (S→Q L20)
+        - C38 — CAUSAL-RELAY-15 peak mid-layer W2S blind K=4 (S18/S24→Q L20)
+        - C39 — CAUSAL-RELAY-16 symmetric Q→S mid-layer blind K=4 (Q12/Q18→S L24)
+        - C40 — CAUSAL-RELAY-17 blind OOT generalization & copy-head audit
+        - C41 — CAUSAL-RELAY-18 same-family Q12→Q20 ceiling & 2-hop round-trip
         - Other / not listed
     validations:
       required: true

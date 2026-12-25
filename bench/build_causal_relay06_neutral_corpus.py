@@ -15,6 +15,7 @@ Enforces:
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -22,7 +23,18 @@ from typing import List, Set, Tuple
 
 HUB_ROOT = Path(__file__).resolve().parent.parent
 SPLITS_DIR = HUB_ROOT / "bench" / "splits"
-JKO_PY = Path("/data/user/0/ai.antigem/files/home/projects/jko-neuralese/python")
+
+def _sibling_repo(env_var: str, name: str, url: str) -> Path:
+    raw = os.environ.get(env_var)
+    repo = Path(raw).expanduser().resolve() if raw else Path(__file__).resolve().parents[2] / name
+    if not repo.is_dir():
+        raise FileNotFoundError(
+            f"Missing sibling repo '{name}' at {repo}. "
+            f"Clone {url} or set {env_var}=/path/to/{name}."
+        )
+    return repo
+
+JKO_PY = _sibling_repo("NEURALESE_JKO_DIR", "jko-neuralese", "https://github.com/song-nguyet/jko-neuralese.git") / "python"
 BENCH_DIR = HUB_ROOT / "bench"
 for p in (BENCH_DIR, JKO_PY):
     if str(p) not in sys.path:

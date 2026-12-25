@@ -43,8 +43,18 @@ SPLITS_DIR = BENCH_DIR / "splits"
 RESULTS_DIR = BENCH_DIR / "results"
 ASSETS_DIR = HUB_ROOT / "assets"
 
-JKO_PY = Path("/data/user/0/ai.antigem/files/home/projects/jko-neuralese/python")
-UCB_PY = Path("/data/user/0/ai.antigem/files/home/projects/universal-cognitive-bus/python")
+def _sibling_repo(env_var: str, name: str, url: str) -> Path:
+    raw = os.environ.get(env_var)
+    repo = Path(raw).expanduser().resolve() if raw else Path(__file__).resolve().parents[2] / name
+    if not repo.is_dir():
+        raise FileNotFoundError(
+            f"Missing sibling repo '{name}' at {repo}. "
+            f"Clone {url} or set {env_var}=/path/to/{name}."
+        )
+    return repo
+
+JKO_PY = _sibling_repo("NEURALESE_JKO_DIR", "jko-neuralese", "https://github.com/song-nguyet/jko-neuralese.git") / "python"
+UCB_PY = _sibling_repo("NEURALESE_UCB_DIR", "universal-cognitive-bus", "https://github.com/song-nguyet/universal-cognitive-bus.git") / "python"
 for p in (JKO_PY, UCB_PY):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))

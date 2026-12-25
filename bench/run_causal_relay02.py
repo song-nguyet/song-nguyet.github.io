@@ -23,6 +23,7 @@ import os
 import platform
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Sequence, Tuple
@@ -34,7 +35,18 @@ HUB_ROOT = Path(__file__).resolve().parent.parent
 BENCH_DIR = HUB_ROOT / "bench"
 SPLITS_DIR = BENCH_DIR / "splits"
 ASSETS_DIR = HUB_ROOT / "assets"
-JKO_REPO = Path("/data/user/0/ai.antigem/files/home/projects/jko-neuralese")
+
+def _sibling_repo(env_var: str, name: str, url: str) -> Path:
+    raw = os.environ.get(env_var)
+    repo = Path(raw).expanduser().resolve() if raw else Path(__file__).resolve().parents[2] / name
+    if not repo.is_dir():
+        raise FileNotFoundError(
+            f"Missing sibling repo '{name}' at {repo}. "
+            f"Clone {url} or set {env_var}=/path/to/{name}."
+        )
+    return repo
+
+JKO_REPO = _sibling_repo("NEURALESE_JKO_DIR", "jko-neuralese", "https://github.com/song-nguyet/jko-neuralese.git")
 JKO_PY = JKO_REPO / "python"
 for p in (BENCH_DIR, JKO_PY):
     if str(p) not in sys.path:
@@ -71,7 +83,7 @@ EXPECTED_QWEN_SHAS = {
     "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
     "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
 }
-TMP_ROOT = Path(os.environ.get("TMPDIR", "/data/user/0/ai.antigem/files/usr/tmp"))
+TMP_ROOT = Path(os.environ.get("TMPDIR") or tempfile.gettempdir())
 QWEN_DIR = TMP_ROOT / "qwen25_05b_safetensors_cache"
 CTX_CACHE_DIR = TMP_ROOT / "causal_relay_02_cache"
 CTX_CACHE_NPZ = CTX_CACHE_DIR / "qwen_ctx_cache.npz"

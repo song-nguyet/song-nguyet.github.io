@@ -34,7 +34,7 @@ The project is deliberately small. Most claims below are about **small pretraine
 | **C10** | Sheaf 3-LLM cycle holonomy | Normalized cycle holonomy **0.8924**; surgical cut → 64 global sections, frustration 0 | `measured (internal)` | manual |
 | **C11** | AXIOM-SHARK proofs, RMT, crosscoder | **5/5** dependent-type theorems in its own kernel; RMT z **320.875 → 1.244**; covert circuits suppressed **100%** | `formal model` | manual |
 | **C12** | Neuralese SDK 10-layer audit | All 10 layers certified in **3.5 ms**; MCP / HTTP / NTP/2 self-tests pass | `measured (internal)` | manual |
-| **C13** | Pocket Lab v4.0.0 APK | Signed offline Android demo; installs and runs | `demo` | manual |
+| **C13** | Pocket Lab v4.0.2 APK | Signed Android demo (declares `INTERNET` for local probes only; uninstall-first upgrade) | `demo` | manual |
 | **C14** | Hub site, film, PDFs | Communication artifacts | `demo` | n/a |
 | **C15** | 13-repo cognitive bus (K=3 multi-slot) | **31.25% Top-1 / 68.75% Top-5** on 16 unseen tasks (oracle text 68.75/87.5); split privacy **100% → 0%** direct slot inversion, **68.75%** Top-1 retained | `measured (internal)` | manual |
 | **C16** | 5-seed T01 relay + real B3 Text-CoT baseline | 5-seed relay Top-1 **33.33% (95% CI 20.66–46.01%)**, Top-5 **78.33% (72.67–84.0%)**; real **B3 Text-CoT wins at r=384 (58.33% / 100%, ~97 B)** and drops to **25.0% / 50.0%** at severe r=48 | `measured (internal)` | `bench/run_phase2_scaling_and_redteam.py` |
@@ -167,13 +167,13 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Evidence.** `neuralese-sdk` `artifacts/sdk_telemetry.json` (`7c52442abe198bfc…`) · seed `20261215`.
 
-## C13 — Pocket Lab v4.0.0 APK
+## C13 — Pocket Lab v4.0.2 APK
 
-**Demo.** A signed Android APK (`Neuralese_Pocket_Lab_v4.0.0.apk`, **637,776 bytes**, SHA-256 `e095aad4734accacbed80c1ecede66a6efed76ac4520aa3112d194f9c68eec01`) is built in CI and bundles the offline WebView-based demo of the cognitive bus plus the pure-JS offline `NTP` frame inspector v0.1–v0.3 (`assets/ntp_inspector.js`, 9 crypto test vectors). A lightweight check finds **no `INTERNET` permission string** in the manifest and **no `http(s)://` URLs** in `classes.dex`. The 2026-12-16 build was manually installed and run on a device; the 2026-12-20 rebuild is CI-built and archive-inspected but was **not** reinstalled on a physical device.
+**Demo.** A signed Android APK (release `v4.0.2`, asset `Neuralese_Pocket_Lab_v4.0.0.apk`, **640,844 bytes**, SHA-256 `f68affad5955f9719fd3f2d6e4c1f5ef2ffb3e762d52f774bfa2b2a0cf5b1af9`) is built in CI from commit `57dc123` and bundles the offline WebView-based demo of the cognitive bus plus the pure-JS offline `NTP` frame inspector v0.1–v0.4 (`assets/ntp_inspector.js`, **15 crypto test vectors**, pure-JS offline **`X25519`**). `app/src/main/AndroidManifest.xml:5` declares `android.permission.INTERNET` (with `android:usesCleartextTraffic="true"`) solely for user-triggered localhost Ollama (`127.0.0.1:11434`) and LAN proxy (`:17890`) probes; zero external `http(s)://` URLs are found in `classes.dex`. *(Correction: earlier versions of this row erroneously stated there was no `INTERNET` permission string in the manifest.)* In the `v4.0.2` release build (`57dc123`), `assets/index.html` still displays `v4.0.0` in its `<title>` and `<h1>` header (updated in later commit `02d0f15`). Releases `v4.0.1` and `v4.0.2` used different ephemeral CI signing keys, so an uninstall-first upgrade is required. The earlier 2026-12-16 `v4.0.0` build was manually installed and run on a device; the `v4.0.0` 2026-12-20 rebuild and `v4.0.2` CI build are not recorded as reinstalled on a physical device by this ledger.
 
-**Not measured / limits.** “60 FPS” in the README is a UI claim, **not measured in an artifact** by this ledger. No full network audit, no Play Store review, no security audit of the WebView bridge. Treat it as a demo, not a hardened app.
+**Not measured / limits.** “60 FPS” in the README is a UI claim, **not measured in an artifact** by this ledger. No full network audit, no Play Store review, no security audit of the WebView bridge. Note that `INTERNET` + `usesCleartextTraffic="true"` is present in the manifest, even though all coded probes target user-triggered localhost/LAN endpoints and zero external `http(s)://` URLs appear in `classes.dex`. Treat it as a demo, not a hardened app.
 
-**Evidence.** GitHub release `v4.0.0` · APK hash above · 19 files, 2,101,526 bytes uncompressed. The 2026-12-16 build (`630,331` bytes, SHA-256 `a8c1e602bb1d5dfea3cfeec9ba7f6e617be6e9189f41caa71d5439929b79b708`, 18 files, 2,082,401 bytes uncompressed) was replaced in place at the same release asset on 2026-12-20.
+**Evidence.** GitHub release `v4.0.2` (source commit `57dc123`, `versionCode 402`, `versionName "4.0.2"`) · APK SHA-256 above (`640,844` bytes). Prior archived `v4.0.0` builds: 2026-12-20 rebuild (`637,776` bytes, SHA-256 `e095aad4734accacbed80c1ecede66a6efed76ac4520aa3112d194f9c68eec01`, 19 files, 2,101,526 bytes uncompressed, 9 crypto vectors), which replaced the 2026-12-16 build (`630,331` bytes, SHA-256 `a8c1e602bb1d5dfea3cfeec9ba7f6e617be6e9189f41caa71d5439929b79b708`, 18 files, 2,082,401 bytes uncompressed) in place.
 
 ## C14 — Hub site, film, PDFs
 
