@@ -12,6 +12,8 @@
 
 **Điều đó nghĩa là gì trên thực tế:** một người lạ cài `pip install neuralese-sdk`, chạy một lệnh, tải lại đúng những con số trong bài báo, và có thể tự nộp một mô hình/relay mới lên leaderboard. Một đối tác có thể viết implementation NTP thứ hai mà không cần đọc mã nguồn của ta.
 
+The repo-by-repo research matrix, evidence gates, C35 follow-up, and 2027 sequence are specified in [RESEARCH_PROGRAM_2027.md](RESEARCH_PROGRAM_2027.md). Use the [preregistration template](bench/PREREGISTRATION_TEMPLATE.md) for every confirmatory study.
+
 ---
 
 ## 1. Baseline `v5.0.0` — what exists, what is missing
