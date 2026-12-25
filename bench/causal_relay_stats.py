@@ -552,3 +552,260 @@ def verify_report_file(path: Path, hub_root: Path | None = None) -> Dict[str, An
     text = Path(path).read_text(encoding="utf-8")
     obj = json.loads(text, parse_constant=_reject_constant)
     return verify_report_object(obj, hub_root=hub_root)
+
+
+def collapse_symmetric_pairs(
+    vals: Sequence[float],
+    pair_ids: Sequence[Any],
+    tol: float = 1e-9,
+) -> List[float]:
+    """Collapse symmetric-pair item metrics to one value per pair after verifying pairmates match."""
+    if len(vals) != len(pair_ids) or len(vals) == 0:
+        raise ValueError("vals and pair_ids must be non-empty and equal length")
+    if not math.isfinite(tol) or tol < 0.0:
+        raise ValueError(f"tol must be finite and non-negative, got {tol!r}")
+
+    grouped: Dict[Any, List[float]] = {}
+    for raw_v, pid in zip(vals, pair_ids):
+        v = float(raw_v)
+        if not math.isfinite(v):
+            raise ValueError(f"Non-finite value for pair_id {pid!r}: {raw_v!r}")
+        grouped.setdefault(pid, []).append(v)
+
+    collapsed: List[float] = []
+    for pid, members in grouped.items():
+        if len(members) != 2:
+            raise ValueError(f"Expected 2 members for symmetric pair {pid!r}, got {len(members)}")
+        v0, v1 = members[0], members[1]
+        diff = abs(v0 - v1)
+        if diff > tol:
+            raise ValueError(
+                f"Symmetric pair {pid!r} members mismatch: {v0!r} vs {v1!r} "
+                f"(|diff|={diff:.3e} > tol={tol:.3e})"
+            )
+        collapsed.append(0.5 * (v0 + v1))
+    return collapsed
+
+
+def exact_sign_flip_pvalue(
+    vals: Sequence[float],
+    alternative: str = "two-sided",
+) -> Dict[str, Any]:
+    """Exact 2^n enumeration paired sign-flip p-value for n <= 16 (no +1 pseudocount)."""
+    if alternative not in ("two-sided", "greater", "less"):
+        raise ValueError(f"Unsupported alternative {alternative!r}; expected 'two-sided', 'greater', or 'less'")
+    d = np.asarray(vals, dtype=np.float64)
+    if d.ndim != 1 or d.size == 0:
+        raise ValueError("vals must be a non-empty 1D sequence")
+    if not np.all(np.isfinite(d)):
+        raise ValueError("vals must contain only finite numbers")
+    n = int(d.shape[0])
+    if n > 16:
+        raise ValueError(
+            f"exact_sign_flip_pvalue supports n <= 16 (got n={n}); use sign_flip_pvalue for larger n"
+        )
+
+    s_obs = float(np.sum(d))
+    abs_obs = abs(s_obs)
+    tol = 1e-12 * float(np.sum(np.abs(d)))
+    n_total = 1 << n
+    bit_idx = np.arange(n, dtype=np.uint32)
+    hits = 0
+    chunk = 4096
+    for start in range(0, n_total, chunk):
+        end = min(n_total, start + chunk)
+        masks = np.arange(start, end, dtype=np.uint32)[:, None]
+        signs = np.where(((masks >> bit_idx) & 1) == 1, 1.0, -1.0)
+        stats = signs @ d
+        if alternative == "two-sided":
+            hits += int(np.sum(np.abs(stats) >= abs_obs - tol))
+        elif alternative == "greater":
+            hits += int(np.sum(stats >= s_obs - tol))
+        else:
+            hits += int(np.sum(stats <= s_obs + tol))
+
+    return {
+        "method": "exact_sign_flip",
+        "alternative": alternative,
+        "n": n,
+        "s_obs": s_obs,
+        "extreme_draws": int(hits),
+        "n_draws": int(n_total),
+        "p_value": float(hits / float(n_total)),
+    }
+
+
+def _mc_sign_flip_pvalue(
+    vals: Sequence[float],
+    alternative: str,
+    hypothesis_index: int,
+    n_draws: int,
+    seed_root: int,
+) -> Dict[str, Any]:
+    """Monte Carlo sign-flip p-value with +1 pseudocount supporting directional alternatives."""
+    if alternative == "two-sided":
+        res = sign_flip_pvalue(vals, hypothesis_index=hypothesis_index, n_draws=n_draws, seed_root=seed_root)
+        return {
+            "method": "mc_sign_flip",
+            "alternative": "two-sided",
+            "n": int(len(vals)),
+            **res,
+        }
+    d = np.asarray(vals, dtype=np.float64)
+    s_obs = float(np.sum(d))
+    tol = 1e-12 * float(np.sum(np.abs(d)))
+    rng = np.random.default_rng([int(seed_root), int(hypothesis_index)])
+    hits = 0
+    chunk = 2000
+    for start in range(0, n_draws, chunk):
+        b = min(n_draws, start + chunk) - start
+        signs = np.where(rng.integers(0, 2, size=(b, d.shape[0])) == 1, 1.0, -1.0)
+        stats = signs @ d
+        if alternative == "greater":
+            hits += int(np.sum(stats >= s_obs - tol))
+        else:
+            hits += int(np.sum(stats <= s_obs + tol))
+    p = (1.0 + hits) / float(n_draws + 1)
+    return {
+        "method": "mc_sign_flip",
+        "alternative": alternative,
+        "n": int(d.shape[0]),
+        "s_obs": s_obs,
+        "extreme_draws": int(hits),
+        "n_draws": int(n_draws),
+        "p_value": float(p),
+        "seed": [int(seed_root), int(hypothesis_index)],
+    }
+
+
+def _stratified_bootstrap_ci95_any_families(
+    values: Sequence[float],
+    families: Sequence[Any],
+    effect_index: int,
+    n_resamples: int,
+    seed_root: int,
+) -> Dict[str, Any]:
+    """Stratified percentile bootstrap CI95 supporting arbitrary family labels."""
+    eff = np.asarray(values, dtype=np.float64)
+    if len(eff) != len(families) or len(eff) == 0:
+        raise ValueError("values and families must be non-empty and equal length")
+    if set(families).issubset(FAMILY_ORDER):
+        return stratified_bootstrap_ci95(
+            eff,
+            families,
+            effect_index=effect_index,
+            n_resamples=n_resamples,
+            seed_root=seed_root,
+        )
+    fam_order = sorted(set(families), key=lambda x: str(x))
+    groups = {
+        fam: eff[[i for i, f in enumerate(families) if f == fam]]
+        for fam in fam_order
+    }
+    rng = np.random.default_rng([int(seed_root), int(effect_index)])
+    n_total = float(sum(len(v) for v in groups.values()))
+    totals = np.zeros(n_resamples, dtype=np.float64)
+    chunk_size = 2000
+    for start in range(0, n_resamples, chunk_size):
+        end = min(n_resamples, start + chunk_size)
+        b = end - start
+        acc = np.zeros(b, dtype=np.float64)
+        for vals_g in groups.values():
+            k = vals_g.shape[0]
+            picks = rng.integers(0, k, size=(b, k))
+            acc += vals_g[picks].sum(axis=1)
+        totals[start:end] = acc / n_total
+    lo, hi = np.percentile(totals, [2.5, 97.5])
+    return {
+        "mean": float(np.mean(eff)),
+        "low": float(lo),
+        "high": float(hi),
+        "resamples": int(n_resamples),
+        "seed": [int(seed_root), int(effect_index)],
+    }
+
+
+def pair_level_summary(
+    vals: Sequence[float],
+    pair_ids: Sequence[Any],
+    fams: Sequence[Any] | None = None,
+    alternative: str = "greater",
+    effect_index: int = 0,
+    n_draws: int = 20_000,
+    n_resamples: int = 10_000,
+    seed_root_boot: int = 20261224,
+    seed_root_perm: int = 20261225,
+    tol: float = 1e-9,
+) -> Dict[str, Any]:
+    """Collapse symmetric pairs, run exact (n<=16) or MC sign-flip test, optional stratified pair bootstrap, and directional check."""
+    if alternative not in ("two-sided", "greater", "less"):
+        raise ValueError(f"Unsupported alternative {alternative!r}; expected 'two-sided', 'greater', or 'less'")
+    if n_draws <= 0:
+        raise ValueError(f"n_draws must be positive, got {n_draws!r}")
+    if n_resamples <= 0:
+        raise ValueError(f"n_resamples must be positive, got {n_resamples!r}")
+    pair_vals = collapse_symmetric_pairs(vals, pair_ids, tol=tol)
+    pair_fams: List[Any] | None = None
+    if fams is not None:
+        if len(fams) != len(vals):
+            raise ValueError("fams must have the same length as vals")
+        fam_by_pair: Dict[Any, Any] = {}
+        pair_fams = []
+        for pid, fam in zip(pair_ids, fams):
+            if pid in fam_by_pair:
+                if fam_by_pair[pid] != fam:
+                    raise ValueError(
+                        f"Symmetric pair {pid!r} spans multiple families: {fam_by_pair[pid]!r} vs {fam!r}"
+                    )
+            else:
+                fam_by_pair[pid] = fam
+                pair_fams.append(fam)
+
+    arr = np.asarray(pair_vals, dtype=np.float64)
+    n_pairs = int(arr.shape[0])
+    mean_val = float(np.mean(arr))
+    s_obs = float(np.sum(arr))
+
+    if n_pairs <= 16:
+        sf = exact_sign_flip_pvalue(pair_vals, alternative=alternative)
+    else:
+        sf = _mc_sign_flip_pvalue(
+            pair_vals,
+            alternative=alternative,
+            hypothesis_index=effect_index,
+            n_draws=n_draws,
+            seed_root=seed_root_perm,
+        )
+
+    boot_ci = (
+        _stratified_bootstrap_ci95_any_families(
+            pair_vals,
+            pair_fams,
+            effect_index=effect_index,
+            n_resamples=n_resamples,
+            seed_root=seed_root_boot,
+        )
+        if pair_fams is not None
+        else None
+    )
+    direction_ok = (
+        mean_val > 0.0
+        if alternative == "greater"
+        else mean_val < 0.0
+        if alternative == "less"
+        else mean_val != 0.0
+    )
+    return {
+        "n_items": len(vals),
+        "n_pairs": n_pairs,
+        "pair_values": pair_vals,
+        "mean": mean_val,
+        "s_obs": s_obs,
+        "alternative": alternative,
+        "direction_positive": mean_val > 0.0,
+        "direction_negative": mean_val < 0.0,
+        "direction_matches_alternative": bool(direction_ok),
+        "sign_flip": sf,
+        "p_value": float(sf["p_value"]),
+        "pair_bootstrap_ci95": boot_ci,
+    }

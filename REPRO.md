@@ -2,7 +2,7 @@
 
 This page explains the **one-command internal reproduction** for the three headline JKO v5.0.0 results. It is deliberately narrow: it proves that the released CPU scripts still produce the released metrics from pinned inputs on a clean machine. It does **not** turn a claim into an independent reproduction.
 
-> **External independent reproductions: 0** (as of 2026-12-24). See [CLAIMS.md](CLAIMS.md) and the public call in [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2).
+> **External independent reproductions: 0** (as of 2026-12-25). See [CLAIMS.md](CLAIMS.md) and the public call in [Issue #2](https://github.com/song-nguyet/song-nguyet.github.io/issues/2).
 
 ## Fastest 60-second check (no HF download, no Rust)
 
@@ -159,6 +159,10 @@ We are openly asking for outside reruns and challenges: **[Issue #2](https://git
 3. write an independent NTP v0.3 or NTP v0.4 decoder from [`NTP-v0.3.md`](NTP-v0.3.md) or [`NTP-v0.4.md`](NTP-v0.4.md) alone (v0.3 has one AI-agent wire-level check and no end-to-end decoder; v0.4 has 0 external checks — vectors and ask in [Issue #1](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)).
 
 > **Sibling repository paths (`bench/` scripts only):** If sibling repos are not adjacent to this checkout, set `NEURALESE_SDK_DIR`, `NEURALESE_JKO_DIR`, and/or `NEURALESE_UCB_DIR` to the paths for `neuralese-sdk`, `jko-neuralese`, and `universal-cognitive-bus` respectively. `make repro` (C01–C04) does **not** need these variables.
+>
+> **Portability commit `db35c7d` `run_signature` shift:** Because `compute_run_signature()` hashes `file_sha256(Path(__file__))`, the `_sibling_repo()` portability refactor in commit `db35c7d` (zero algorithmic/math change) shifted signatures relative to the pre-registration commits:
+> - **`C41` / `CAUSAL-RELAY-18`:** `a2818780d083c461` (`f539426` / `8ce1255`, reported in `bench/causal_relay_18_report.json`) → `9ff778cf9862a82d` (`db35c7d`). Later chart font-fallback + write-JSON-before-chart hardening updated `run_causal_relay18_2hop_and_samefamily.py` SHA-256 to `e96c5e82…`. Check out `f539426` to match the reported signature.
+> - **`C42` / `CAUSAL-RELAY-19`** (pre-registered `059a5f4`, completed in `6c89937`): `63fd306b036de603` (`059a5f4`) → `2ccbea9e308abb7c` (`HEAD`). Resume/run `CR-19` from `059a5f4` or pass `--resume-sig 63fd306b036de603`.
 
 A clean “did not reproduce” is a valid row in the external ledger; every current row is author-run, and there is no payment — only public credit.
 

@@ -1,0 +1,95 @@
+# C43 (CAUSAL-RELAY-20) Preregistration Draft v0.1
+
+> **ID note (2026-12-25):** Renumbered from draft `C41 / CAUSAL-RELAY-18` to **`C43 / CAUSAL-RELAY-20`** to resolve the collision with shipped `C41 / CAUSAL-RELAY-18` (commit `8ce1255`) and pre-registered `C42 / CAUSAL-RELAY-19` (commit `059a5f4`).
+
+**Status:** design draft only. This is not frozen or registered. C38–C41 (CAUSAL-RELAY-15 through -18) are recorded in the claim ledger, and C42 (CAUSAL-RELAY-19) is pre-registered at `059a5f4`. C39 (CAUSAL-RELAY-16) was preregistered in commit `86c22cef853808e035b87f379959ebe23dfc5f42` (recorded source digest `b6056ffc7733aad0`). C39 has now completed its preregistered 5-seed matrix and is summarized in the claim ledger and report; the author-run result has 0 external independent reproductions. C40 / CAUSAL-RELAY-17 has completed its 20 arm-seed relay run, and C41 / CAUSAL-RELAY-18 has completed its 20 arm-seed same-family and 2-hop zero-text run (correcting C40's copy-head attribution). A small C43 development-only task pool now exists (`bench/dev/`, retained under pre-renumbering `v0.1` filenames; see [`dev/README.md`](dev/README.md)), but no C43 model forward pass or confirmatory evaluation has run and no confirmatory items have been generated. Final model revisions, split hashes, practical-effect threshold, and sample size must be frozen after a separate development pilot and before the confirmatory set is evaluated.
+
+## C38–C42 evidence carried forward
+
+C38/CAUSAL-RELAY-15 is already in the claim ledger. Its author-run, preregistered 5-seed study reports H1 S18_orth +1.0417 nats, H2 S24_orth +1.0193 nats, and H4 sender-versus-no-sender +4.7479 nats supported; H3 S18 ridge-minus-orthogonal log probability −0.6127 nats was not supported. It used the existing 64-pair in-template split and Qwen2.5/SmolLM2 only. Treat these results as source hypotheses; they do not satisfy C43's new-family or matched repeated-K1 requirements. See the [C38 ledger entry](../CLAIMS.md#c38) and [report](causal_relay_15_report.json).
+
+## C39 completed-study boundary
+
+C39 / CAUSAL-RELAY-16 was preregistered at main commit `86c22cef853808e035b87f379959ebe23dfc5f42` with run signature `b6056ffc7733aad0`. The full 5-seed matrix completed in 1,143 seconds on Android 13 (aarch64, Python 3.14.10, NumPy 2.5.5); all 20 gradient checks passed. H1 `Q12_orth` was +1.3805 nats (5/5; Holm p=0.00075), H2 `Q18_orth` +1.3825 (5/5; p=0.00075), and H4 sender-vs-no-sender +5.0357 (5/5; p=0.00020). H3 `Q12_orth−Q12_ridge` was −0.3159 (0/5; p=0.00535), reversing the expected direction. The study reuses the 64-pair in-template split (`9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0`) and neutral corpus SHA-256 `884a52a97be06662bb435b9724ca2c59b45a555586ce97a45f4d9979c6fe8ab1` (1,424 fit / 204 validation pairs). See the [C39 report](causal_relay_16_report.json) and archived [maps, seed outputs, and manifest](causal_relay_16_artifacts/manifest.json). Evidence remains internal/self-reported with 0 external independent reproductions. C39 does not establish new-family generalization or the matched repeated-K1 contrast proposed for C43.
+
+## C40 completed-study and protocol boundary
+
+C40 / CAUSAL-RELAY-17 completed 20 arm-seed outputs on 24 passive/paraphrase OOT items. H1 `Q12_ridge` OOT `Δ_sym` was +0.8593 nats (5/5, Holm p=0.0102); H2 `Q18_orth` +0.6015 (5/5, p=0.0312); H3 `Q12_ridge−Q12_orth` on the existing v2 split +0.2622 (4/5, p=0.0312); H4 OOT sender-vs-no-sender +3.8981 (5/5, p=0.00020). The report labels evidence `internal_self_reported`; independent reproductions are 0. The OOT test covers three existing task families, and role-binding family means are near zero/negative in the selected arms. See the [C40 protocol audit](../C40_PROTOCOL_AUDIT_2026-12-24.md) and [report](causal_relay_17_report.json).
+
+Protocol timing: OOT prefix extraction and plain-text ceiling metrics were generated at 20:59:25 local, before the registration commit at 21:00:26. Commit `aeb21c9` amended the source at 21:01:34 before relay training. The current report signature is `1119174095fcec31`; the first commit message named `bac2b42157734eb9`. Treat C40 as a registered relay analysis with a disclosed pre-registration preprocessing exposure, not a fully blind confirmatory test. C40 does not satisfy C43's new-family or repeated-K1 requirements.
+
+## C41 shipped and C42 pre-registered boundary
+
+C41 / CAUSAL-RELAY-18 (commit `8ce1255`, `sig=a2818780d083c461`; post-`db35c7d` `HEAD` yields `9ff778cf9862a82d` due to `_sibling_repo()`) completed 20 arm-seed outputs comparing same-family `Q12→Q20`, a 2-hop zero-text round-trip `Q12→6L SmolLM2[L18..L23]→Q20`, and a rank-576 linear bottleneck on the existing `v2` and `OOT` splits (H1/H2/H4 pass, H3 reversed; pair-level `n=32` Holm `p=0.0182 / 0.0202 / 0.0202 / 0.00004`). It also overturned C40's single-cause `SmolLM2` copy-head attribution (`Qwen2.5` plain text `0.0%` `ALT` T1 vs `Q12_same_Q20` `100.0%` `ALT>TGT` / `+3.9557` `ΔlogP`, subject to `v2_train`'s `62.5%` `TGT_last` confound). C42 / CAUSAL-RELAY-19 was pre-registered at `059a5f4` (`sig=63fd306b036de603`; post-`db35c7d` `HEAD` yields `2ccbea9e308abb7c`) to test causal depth restoration `Q12→Q{12,16,20}`. Both C41 and C42 reuse Qwen2.5/SmolLM2 and existing `v2`/`OOT` splits; neither satisfies C43's new-family, new-architecture, or matched repeated-K1 requirements.
+
+## A. Identity and scope
+
+- Study ID: C43 / CAUSAL-RELAY-20 (renumbered from draft C41 / CAUSAL-RELAY-18).
+- Repository: jko-neuralese, indexed by song-nguyet.github.io.
+- Study type: development pilot followed by a separately frozen confirmatory study.
+- Intended scope: utility of multi-slot latent communication on held-out task families and model pairs.
+- Explicit non-claims: privacy, security, general reasoning, or superiority outside the tested tasks, models, and resource budgets.
+- Owner/reviewer: repository maintainer; assign an independent reviewer before freezing the final registration.
+
+## B. Question and hypotheses
+
+**Question:** under equal payload bytes and receiver compute, do four distinct slots improve task utility over four repeated copies of a single K=1 slot?
+
+**Primary H1:** at the fixed endpoint, the mean paired symmetric swap contrast for K=4 distinct slots exceeds the four-repeated-K1 control by the practical-effect threshold selected from the development pilot. A planning value is +0.15 nats. The final value and rationale must be timestamped before the confirmatory set is revealed.
+
+**Secondary controls:** K=4 versus no sender; K=4 versus one K=1 slot; K=4 versus matched text; slot-order shuffle; random slots. These are secondary and receive multiplicity correction. A positive K=4-versus-one-K1 result alone does not support the primary claim because it does not match bytes or receiver positions.
+
+**Null interpretation:** if K=4 does not exceed repeated K1, there is no evidence that distinct extra slots carry useful information beyond duplication at the tested budgets. A failure to meet the practical threshold is not rescued by a small p-value.
+
+## C. Data and split
+
+- The first development-only pool contains four prototypes: three-list set intersection, injective assignment from exclusion constraints, four-input Boolean circuits, and weighted two-route choice. The 80-pair / 160-prompt pool, generator, and independent answer-key audit are indexed in [the C43 task-family audit](../C43_TASK_FAMILY_AUDIT_2026-12-25.md) and `bench/dev/` (retained under pre-renumbering `v0.1` filenames; see [`dev/README.md`](dev/README.md), including the 4 duplicate `sender_prompt` pairs in `development_train` to be fixed in `v0.2`). It passed semantic answer-key checks, but it is too small for power or generalization claims. Because its families and prompts are exposed, C43 confirmatory data must use at least four newly designed and sequestered task families, not these four mechanics or pilot variants. Repeat the full C01–C42 family and near-duplicate audit before freeze.
+- Confirmatory families and exact item count: set by the pilot-based power calculation; minimum four held-out families and at least three model-pair strata.
+- Split: family-, relation-template-, and lexical-realization-disjoint train/dev/test partitions. Keep the final items and labels sequestered until source, models, analysis code, and hashes are frozen.
+- Exclusion: do not reuse any C01–C42 evaluated item, sender prefix, receiver output, hidden-state cache, or held-out-fitted alignment as confirmatory material.
+- Contamination checks: exact and near-duplicate scans against public repo data, prompt templates, and model-visible examples; publish the scan method and false-match review.
+- No confirmatory evaluation until the split JSON, generator commit, canonical SHA-256, and reveal procedure are recorded.
+
+## D. Models and systems
+
+- Require at least three directed model-pair strata, including a reverse-direction stratum. At least one stratum must use a model family not previously used in a full-forward causal relay. This requirement does not mean “absent from every C01–C42 artifact”: C23/T06 included Pythia-160M-deduped embedding rows but explicitly did not run transformer forward passes. C38–C42 use Qwen2.5 and SmolLM2; C40 adds OOT forms in one direction, not a new model family or multiple model-pair strata. If Pythia is selected, C43 can test the first Pythia causal-forward relay in this project, while noting its earlier embedding-only use in C23.
+- Exploratory candidate: EleutherAI/pythia-70m as a sender into an existing receiver. Its model card reports GPT-NeoX, 6 layers, 512 hidden dimensions, 8 attention heads, and 70,426,624 total parameters; the card labels it Apache 2.0 and intended for interpretability research. The current Hugging Face file page lists a 166 MB model.safetensors and 2.11 MB tokenizer.json. These public main-branch details are not frozen pins; the final pilot must record a full revision and SHA-256 for config, weights, and tokenizer. See the [model/runtime feasibility audit](../C43_FEASIBILITY_AUDIT_2026-12-24.md).
+- Current local full-model caches contain Qwen2.5-0.5B and SmolLM2-135M. A Pythia tokenizer file is present, but no Pythia weights. The custom NumPy sender engine and reference-parity utility now exist in jko-neuralese/python; they have only passed syntax compilation and have not been run against model weights. PyTorch, Transformers, and Safetensors are absent in this Android environment, so no reference-parity result exists.
+- Before any C43 development pilot: acquire only a fully pinned checkpoint, run the parity utility in a reference environment with recorded dependency versions, and benchmark wall time, peak memory, and repeatability on the target device. Stop if the hidden-state or logit tolerances fail. A candidate pairing is Qwen2.5→SmolLM2, SmolLM2→Qwen2.5, and Pythia-70M→SmolLM2, with exact layers and revisions still unselected.
+- Freeze receiver sequence layout and slot splice locations before testing. Record device, operating system, Python/NumPy versions, BLAS configuration, thread counts, power mode, thermal state, and cache hashes.
+- Use at least five training seeds unless the pilot power analysis justifies a larger count. Seeds are not the unit for generalization.
+
+## E. Controls and matched resources
+
+1. K=4 distinct latent slots.
+2. Four copies of the same K=1 slot at the same four receiver positions; primary control.
+3. One K=1 slot; diagnostic bandwidth comparison.
+4. Matched text message under the same receiver-call budget.
+5. No sender.
+6. Random-slot and slot-order-shuffle controls.
+
+For the primary contrast, match transmitted bytes, slot count, receiver positions, receiver calls, precision, and training-data access. Report measured bytes, latency, compute, peak memory, and energy rather than assuming that a nominally equal tensor size means equal system cost.
+
+## F. Outcomes
+
+- Primary metric: paired symmetric swap contrast at the fixed endpoint, implemented by a source-hashed analysis function.
+- Primary estimate: hierarchical mean difference, K=4 distinct minus repeated K1, reported in nats.
+- Primary success criteria: the lower bound of the prespecified hierarchical 95% confidence interval is above zero and the point estimate reaches the frozen practical-effect threshold.
+- Secondary metrics: exact match, binary pair accuracy, target log probability, Top-k accuracy, calibration, family-level and pair-level effects, bytes, latency, memory, and energy.
+- Privacy/security metrics: none; C43 is a utility study.
+
+## G. Sample size and analysis
+
+- Run a development-only pilot on families and model revisions excluded from the confirmatory test.
+- Estimate variance at task, family, and model-pair levels. Choose the final sample size for at least 90% power at two-sided alpha 0.05 for the frozen minimum effect; publish the calculation before test access.
+- Use unique swap pairs (do not double-count symmetric-swap pair members) with paired family-stratified hierarchical bootstrap intervals and a paired permutation/sign-flip test. State the resampling unit and RNG seeds in the frozen analysis.
+- Apply Holm correction across secondary confirmatory contrasts (with explicit directional checks alongside two-sided tests). Clearly label all depth sweeps, map selection, and unregistered subgroup analyses exploratory.
+- Record every failed run, retry, convergence failure, and deviation. Do not replace a failed seed without a rule frozen in advance.
+
+## H. Reproducibility and artifacts
+
+Before confirmatory evaluation, freeze a one-command runner, source commit, model/data manifests and hashes, environment lock, split hash, result schema, analysis code, and clean-room instructions. Archive per-seed results, aggregate JSON, figure, task generator, contamination report, and deviations. Request an independent rerun after the author-run result is sealed.
+
+## I. Freeze gate
+
+This draft becomes a preregistration only after the causal-forward architecture requirement is met, the GPT-NeoX reference-parity and resource checks pass, task-family validation is complete (including `100%` unique normalized `sender_prompt` checks in `v0.2`), split hashes and model/tokenizer file hashes are frozen, the final threshold and power calculation are justified, and the analysis code hash and reveal procedure are recorded. If any item is unresolved, keep the study labelled pilot/design draft and do not expose the confirmatory results.

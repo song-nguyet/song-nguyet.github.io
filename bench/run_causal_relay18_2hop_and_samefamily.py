@@ -291,13 +291,41 @@ def compute_run_signature() -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
 
+def _load_font(size: int, bold: bool = False) -> ImageFont.ImageFont:
+    candidates = (
+        (
+            "/system/fonts/DroidSans-Bold.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        )
+        if bold
+        else (
+            "/system/fonts/DroidSansMono.ttf",
+            "/system/fonts/DroidSans.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        )
+    )
+    for path in candidates:
+        try:
+            return ImageFont.truetype(path, size)
+        except OSError:
+            continue
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
 def render_chart_18(rep: dict, out_png: Path) -> str:
     W, H = 1560, 920
     img = Image.new("RGB", (W, H), (6, 10, 20))
     d = ImageDraw.Draw(img)
-    fb = lambda s: ImageFont.truetype("/system/fonts/DroidSans-Bold.ttf", s)  # noqa: E731
-    fm = ImageFont.truetype("/system/fonts/DroidSansMono.ttf", 12)
-    fms = ImageFont.truetype("/system/fonts/DroidSansMono.ttf", 11)
+    fb = lambda s: _load_font(s, bold=True)  # noqa: E731
+    fm = _load_font(12, bold=False)
+    fms = _load_font(11, bold=False)
 
     d.text((28, 14), "CAUSAL-RELAY-18 -- SAME-FAMILY Q12->Q20 CEILING & TRUE 2-HOP ZERO-TEXT ROUND-TRIP (Q12->6L SmolLM2->Q20)", fill=(238, 244, 255), font=fb(16))
     d.text((28, 42), "K=4 tail4 (0 text, 0 dict) | Qwen2.5 L20 (1,738 sink pinned) | 5 seeds 21101..21105 | ep=8 | External repro: 0", fill=(143, 165, 212), font=fm)
@@ -710,9 +738,13 @@ def main() -> int:
         "hypotheses": hypotheses,
         "figure_path": "assets/causal_relay_18_2hop_and_samefamily.png",
     }
-    rep["figure_sha256"] = render_chart_18(rep, out_png)
     out_json = BENCH_DIR / "causal_relay_18_report.json"
     write_strict_json(out_json, rep)
+    try:
+        rep["figure_sha256"] = render_chart_18(rep, out_png)
+        write_strict_json(out_json, rep)
+    except Exception as exc:
+        print(f"[CR18] WARNING: render_chart_18 failed ({type(exc).__name__}: {exc}); keeping report JSON at {out_json}", flush=True)
 
     print("\n=== CAUSAL-RELAY-18 SUMMARY ===", flush=True)
     for hn, hk in zip(("H1", "H2", "H3", "H4"), h_keys):
@@ -722,7 +754,8 @@ def main() -> int:
         st = "PASS" if hypotheses[hn]["supported"] else "FAIL"
         print(f"  {hn} ({hk}): {ci['mean']:+.4f} t=[{ci['low']:+.4f}, {ci['high']:+.4f}] boot=[{bi['low']:+.4f}, {bi['high']:+.4f}] pos={ag['positive_seeds']}/5 Holm_p={ag['holm_p_value']:.4f} -> {st}", flush=True)
     print(f"  Copy-head audit={rep['ctx_anc_copy_head_audit']}", flush=True)
-    print(f"  Saved {out_json} & {out_png} ({rep['figure_sha256'][:16]}...) in {rep['runtime_seconds']:.1f}s", flush=True)
+    fig_status = f"{rep['figure_sha256'][:16]}..." if rep.get("figure_sha256") else "SKIPPED"
+    print(f"  Saved {out_json} & {out_png} ({fig_status}) in {rep['runtime_seconds']:.1f}s", flush=True)
     return 0
 
 

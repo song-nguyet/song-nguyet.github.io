@@ -31,7 +31,7 @@ H3 is an in-template v2 comparison with fresh seeds, not an OOT contrast. All fo
 
 For OOT `Q12_ridge`, family mean `Δ_sym` was `neg_polarity +0.348`, `role_binding +0.003`, and `update_overwrite +2.227`. For `Q18_orth`, it was `+0.287`, `−0.537`, and `+2.055`. The aggregate result therefore hides weak role-binding transfer.
 
-On 16 `context_anchor` items, plain-text SmolLM2 ranked the literal alternative above the target 87.5% of the time and placed that alternative Top-1 62.5% of the time. The Q12 ridge relay reduced alternative Top-1 to 21.25%, while the alternative still outranked the target on 83.75% of items; this is a partial reduction in copy bias, not its removal.
+On 16 `context_anchor` items, plain-text SmolLM2 ranked the literal alternative above the target 87.5% of the time and placed that alternative Top-1 62.5% of the time. The Q12 ridge relay reduced alternative Top-1 to 21.25%, while the alternative still outranked the target on 83.75% of items; this is a partial reduction in copy bias, not its removal. **Subsequent self-correction (`C41` / `CAUSAL-RELAY-18`):** `Qwen2.5-0.5B` plain text shows `0.0%` `ALT` Top-1 (`+0.0849` `ΔlogP`), yet splicing `Qwen2.5`'s own `L12 tail4` into `Q20` spikes to `100.0%` `ALT>TGT` (`50.0%` `ALT` Top-1, `+3.9557` `ΔlogP`), overturning attribution to `SmolLM2-135M` alone and pointing to late-layer splice recency/copy-head bias (see [`CLAIMS.md`](CLAIMS.md) `C41` and [`notes/021-same-family-ceiling-2hop-and-recency-bias.md`](notes/021-same-family-ceiling-2hop-and-recency-bias.md), with the `v2_train` `62.5%` `TGT_last` confound disclosed).
 
 ## Artifacts
 
@@ -43,4 +43,4 @@ On 16 `context_anchor` items, plain-text SmolLM2 ranked the literal alternative 
 
 ## Interpretation and next step
 
-The study supports relay utility for the tested paraphrase/passive items under its internal decision rule. It does not show transfer to unseen task families, new model families, or all OOT relation types. Seek an independent rerun with the same frozen inputs and analysis. C41 should use fully sequestered new families and multiple model-pair strata; preserve C40's pre-registration timing deviation in every citation.
+The study supports relay utility for the tested paraphrase/passive items under its internal decision rule. It does not show transfer to unseen task families, new model families, or all OOT relation types. Seek an independent rerun with the same frozen inputs and analysis. **`C43` (`CAUSAL-RELAY-20`, renumbered from draft `C41`)** should use fully sequestered new families and multiple model-pair strata; preserve C40's pre-registration timing deviation (and `C41`/`CAUSAL-RELAY-18`'s copy-head attribution update) in every citation.

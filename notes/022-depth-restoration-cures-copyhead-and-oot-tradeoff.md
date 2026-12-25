@@ -6,12 +6,14 @@ Pre-registered at [`059a5f4`](https://github.com/song-nguyet/song-nguyet.github.
 
 ![CAUSAL-RELAY-19](../assets/causal_relay_19_depth_restoration.png)
 
-## 1. Pre-registered confirmatory results (**`3/4` PASS, `5/5` all, Holm `p ≤ 0.00045`**)
+## 1. Pre-registered confirmatory results (**`3/4` PASS, `5/5` all; pair-level exact `2^8` / `n=32` Holm `p ≤ 0.02004`**)
 
-- **H1 (`ctx_anc Δ_sym L12 − L20 > 1.50`, `n=16`): PASS** — **`+4.7788 nats`** (`t [+4.2152, +5.3424]`, `boot [+4.3245, +5.3201]`, **`5/5`**, Holm **`p=0.0002`**).
-- **H2 (`neg_pol Δ_sym L12 − L20 > 0.50`, `n=16`): FAIL** — **`+0.4243 nats`** (`t [+0.2986, +0.5500]`, `boot [+0.3208, +0.5369]`, **`5/5`**, Holm `p=0.0002`) — missed the pre-registered `0.50` threshold by `0.0757 nats`; **never relaxed**.
-- **H3 (`v2 logP L12 − L20 > 0.30`, `n=64`): PASS** — **`+0.8103 nats`** (`t [+0.6966, +0.9240]`, `boot [+0.5712, +1.0478]`, **`5/5`**, Holm **`p=0.00045`**).
-- **H4 (`v2 logP L12 − nosnd_L12 > 1.00`, `n=64`): PASS** — **`+8.6000 nats`** (`t [+8.5172, +8.6827]`, `boot [+8.0864, +9.0989]`, **`5/5`**, Holm **`p=0.0002`**; `nosnd_L12 −10.8785`).
+- **H1 (`ctx_anc Δ_sym L12 − L20 > 1.50`, `n=16` items / `8` pairs): PASS** — **`+4.7788 nats`** (`t [+4.2152, +5.3424]`, `boot [+4.3245, +5.3201]`, **`5/5`**, item Holm `p=0.0002`; pair-level exact `2^8`: `8/8` pairs positive, two-sided `p=0.00781`, greater `0.00391`, Holm `0.02004`).
+- **H2 (`neg_pol Δ_sym L12 − L20 > 0.50`, `n=16` items / `8` pairs): FAIL** — **`+0.4243 nats`** (`t [+0.2986, +0.5500]`, `boot [+0.3208, +0.5369]`, **`5/5`**, item Holm `p=0.0002`; pair-level exact `2^8`: `8/8` pairs positive, two-sided `p=0.00781`, Holm `0.02004`) — missed the pre-registered `0.50` threshold by `0.0757 nats`; **never relaxed**.
+- **H3 (`v2 logP L12 − L20 > 0.30`, `n=64` items / `32` pairs): PASS** — **`+0.8103 nats`** (`t [+0.6966, +0.9240]`, `boot [+0.5712, +1.0478]`, **`5/5`**, item Holm `p=0.00045`; pair-level `n=32` MC 100k: `21/32` pairs positive, two-sided `p=0.00668`, greater `0.00352`, Holm `0.02004`).
+- **H4 (`v2 logP L12 − nosnd_L12 > 1.00`, `n=64` items / `32` pairs): PASS** — **`+8.6000 nats`** (`t [+8.5172, +8.6827]`, `boot [+8.0864, +9.0989]`, **`5/5`**, item Holm `p=0.0002`; pair-level `n=32` MC 100k: `32/32`, `p=0.00001`, Holm `0.00004`; `nosnd_L12 −10.8785`).
+
+*(Note: `delta_sym` is identically duplicated across symmetric swap-pair members (`max |M[a]−M[b]| = 0.000e+00`), so the pair-level tests above avoid double-counting `8` pairs as `n=16` or `32` pairs as `n=64`. All three PASS verdicts remain significant at `α = 0.05`.)*
 
 ## 2. Monotonic copy-head phase transition (`HA00..HA07`, `n=16`, `151,936w`)
 
@@ -43,6 +45,6 @@ Even with **zero training parameters** (`raw_L*`, un-centered raw `Q12` spliced 
 | `nosnd_L12` | `0.00% / 0.00%` | `50.00%` | `−9.7996` | `0.0000` | `0.00%` | `0.0000` | `0.0000` | `0.0000` |
 
 - `EXP_OOT_L12_minus_L20_dsym`: **`−0.4856 nats`** (`t [−0.7421, −0.2291]`, `boot [−0.8585, −0.0637]`, **`0/5`**!) — while **`OOT neg_polarity` climbs monotonically (`−0.1122 → +0.0576 → +0.3236`, `+0.4358` at `L12−L20`)**!
-- **Interpretation:** Restoring `L12..L19` causally eliminates the skip-layer copy-head bias (`ALT>TGT` `100% → 26.25%`, `ctx_anc` `−3.860 → +0.919`, `v2 bin` `62.5% → 82.19%`) and lifts negation polarity monotonically on both `v2` and `OOT`. Yet backpropagating `14,338` LoRA parameters through **12** unskipped Transformer layers on only `64` training sentences **overfits `v2` template syntax**, collapsing `OOT` generation (`45.0%/75.8%/−2.93` at `L16` → **`3.3%/10.8%/−5.94`** at `L12`). `L16` (`8L`) offers the sharpest in-distribution/OOT balance (`87.8% v2 T5 / −1.97 v2 logP / 45.0% OOT T1 / 75.8% OOT T5 / −2.93 OOT logP`), motivating **regularized `L12`** and **cross-family `SmolLM2 L12 → Qwen2.5 L12`** tests next.
+- **Interpretation:** Restoring `L12..L19` causally eliminates the skip-layer copy-head bias (`ALT>TGT` `100% → 26.25%`, `ctx_anc` `−3.860 → +0.919`, `v2 bin` `62.5% → 82.19%`) and lifts negation polarity monotonically on both `v2` and `OOT`. Yet backpropagating `14,338` LoRA parameters through **12** unskipped Transformer layers on only `64` training sentences **overfits `v2` template syntax**, collapsing `OOT` generation (`45.0%/75.8%/−2.93` at `L16` → **`3.3%/10.8%/−5.94`** at `L12`). `L16` (`8L`) offers the sharpest in-distribution/OOT *calibration* balance (`87.8% v2 T5 / −1.97 v2 logP / 45.0% OOT T1 / 75.8% OOT T5 / −2.93 OOT logP`), though its `OOT Δ_sym` is only `+0.0563` (`54.17% bin`, vs `L20 +0.9698 / 66.67%` and `L12 +0.4842 / 51.67%`) — do not read `L16` calibration gains as stronger symmetric swap discrimination. This motivates **regularized `L12`** and **cross-family `SmolLM2 L12 → Qwen2.5 L12`** tests next.
 
 *Provenance:* pre-registered `059a5f4` (plus path-only `_sibling_repo` refactor in `db35c7d`; `sig=63fd306b036de603`, `runtime_seconds=1074.0`, resumed cleanly from `7/20` atomic checkpoints after server restart using `--resume-sig 63fd306b036de603`). Full ledger: [`CLAIMS.md`](../CLAIMS.md) (`C42`), [`REPRO.md`](../REPRO.md). External independent reproductions remain **0**.

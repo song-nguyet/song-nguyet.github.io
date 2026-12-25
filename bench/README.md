@@ -82,7 +82,7 @@ Self-reported rows are shown with a label. A row becomes `external` only when th
 - No comparing numbers from different split hashes or different budgets.
 - No headline number without a claims-ledger row in the hub.
 
-## Current status (2026-12-24)
+## Current status (2026-12-25)
 
 - Task cards: 6 (`T01`–`T06`). T04b and T05b are variant rows of T04/T05 and carry their exact protocol in the result `submission.notes`.
 - Result schema: `neuralese-bench-result/2.0` (`validate_result.py` passes on all **8** internal JSON rows).
