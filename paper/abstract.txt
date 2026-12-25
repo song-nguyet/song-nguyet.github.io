@@ -6,7 +6,7 @@ hypothesis mixture to a different model family through a continuous latent
 channel, without decoding to text? We study this question on small open models --
 Qwen2.5-0.5B, GPT-2 and SmolLM2-135M for relay and reasoning, and eight
 open-weight embedding tables from five families for cross-family geometry -- and
-on small, fully specified tasks with a pre-registered claims ledger (C01-C41),
+on small, fully specified tasks with a pre-registered claims ledger (C01-C44),
 frozen splits and five-seed 95% confidence intervals. A 30-layer relay lifts
 one-token concept accuracy from 8.33% to 33.33% Top-1 (78.33% Top-5) on 12
 held-out tasks, against a 58.33% Top-1 text baseline at rank 384. A 3-model
@@ -29,7 +29,7 @@ slots (KL 1.08 bits, Dual-Top-5 32.5%) narrows but does not close the gap. On th
 Layer-26 split-inference shadow, linear scrubbing reduces a stronger adaptive
 attacker from 13.75% to 10.0% Top-5 only by lowering utility Top-1 from 68.75%
 to 67.5%, while a weaker attacker stays at 18.75% against 0.477% chance; it is
-not a privacy guarantee. In eighteen post-freeze causal-relay studies (C24-C41)
+not a privacy guarantee. In twenty-one post-freeze causal-relay studies (C24-C44)
 between Qwen2.5-0.5B and SmolLM2-135M, we map honest blind failures,
 matched-space double dissociations, mid-layer breakthroughs (up to 19.69% Top-1 /
 46.88% Top-5 / -4.294 logP without dictionary), blind out-of-template transfer
@@ -37,6 +37,13 @@ matched-space double dissociations, mid-layer breakthroughs (up to 19.69% Top-1 
 Q12->Q20 ceiling (+3.2577 nats) plus zero-text 2-hop round-trip (+1.7392 nats,
 53.4% retention; reversed vs linear bottleneck) that overturns C40's single-cause
 SmolLM2 copy-head attribution in favor of late-layer splice recency bias (C41).
+Restoring Qwen2.5 depth L20->L16->L12 monotonically cures copy-head bias
+(ALT>TGT 100%->26.3%, ctx_anc +4.779, v2 bin 82.2%) with an L12 OOT trade-off
+(C42; C43 confirms ep2/cal2 collapse while disclosing a kl_beta=2.0 CE sign-inversion
+bug in run 540d07a, patched in f59c6cf). Cross-family depth restoration
+SmolLM2-135M L{12,18}->Qwen2.5-0.5B L12 (zero-dict W_orth, 4.6 KB FP16) passes
+4/4 (Holm p<=0.00055) and sets an all-time weak-to-strong blind record
+(S18->Q12: 26.6% T1, 46.3% T5, 80.0% bin, -4.01 logP, +2.32 d_sym, ALT>TGT 31.3%, C44).
 A 76-byte NTP v0.3 frame adds RFC 8439 ChaCha20-Poly1305 AEAD payload encryption
 and RFC 5869 HKDF-SHA-256 subkeys under a pre-shared key only; NTP v0.4 adds
 ephemeral X25519 forward secrecy, directional AEAD, and epoch ratcheting (still
