@@ -6,23 +6,27 @@ from 3.3% T1 / 10.8% T5 / -5.94 logP?
 Follow-up to CAUSAL-RELAY-19 (C42):
   - At Qwen2.5 L12 (12L, skip 0), C42 cured copy-head bias (ALT>TGT 100.0% -> 26.25%,
     ctx_anc -3.860 -> +0.919, v2 bin 62.5% -> 82.2%, OOT neg_pol -0.112 -> +0.324),
-    yet 14,338p x ep=8 (kl_beta=0.50, wd=0.05, lr=0.05->0.005) overfit 64 v2 rows and
+    yet 14,338p x ep=8 (kl_beta=0.50, wd=0.05, lr=0.006->0.001) overfit 64 v2 rows and
     collapsed unseen OOT generation to 3.33% T1 / 10.83% T5 / -5.940 logP.
   - Here, sender AND receiver are FIXED at `Qwen2.5 L12 K=4 tail4 (I_896) -> Qwen2.5 L12`
     (zero new HF downloads, zero new extractions). Only regularization/capacity varies:
-      * `L12_base` (14,338p, ep=8, kl_beta=0.50, wd=0.05, lr=0.05->0.005) -- exact C42 control
+      * `L12_base` (14,338p, ep=8, kl_beta=0.50, wd=0.05, lr=0.006->0.001) -- exact C42 control
         (also snapshots free `L12_base_ep2` and `L12_base_ep4` inside the same loop!)
-      * `L12_kl2`  (14,338p, ep=8, kl_beta=2.00, wd=0.20, lr=0.02->0.002) -- strong KL + WD + gentler LR
+      * `L12_kl2`  (14,338p, ep=8, kl_beta=0.85, wd=0.20, lr=0.004->0.0005) -- strong KL + WD + gentler LR
+        (FIXED 2026-12-25: prior commit 540d07a sig=f6ae738958d3accd mistakenly set kl_beta=2.00 inside
+         convex blend `(1-kl_beta)*CE + kl_beta*KL`, inverting CE to `-1.0*CE + 2.0*KL`, and used
+         lr=0.02->0.002 which was 3.3x/2.0x higher than L12_base. Do NOT reuse sig=f6ae738958d3accd ckpts.)
         (also snapshots free `L12_kl2_ep4`!)
-      * `L12_cal2` (2p: gate g + log_s only, LoRA A/B frozen at 0, ep=8, kl_beta=0.50, lr=0.05->0.005)
+      * `L12_cal2` (2p: gate g + log_s only, LoRA A/B frozen at 0, ep=8, kl_beta=0.50, lr=0.006->0.001)
       * `nosnd_L12` (zero-sender control, 0 training steps)
 
-Pre-registered confirmatory hypotheses (5 fresh seeds `23101..23105`, Holm-adjusted sign-flip
-`p < 0.05`, 10k stratified bootstrap, >=4/5 positive seeds):
-  - H1 (L12_kl2 rescues OOT logP, n=24):        `logP_OOT(L12_kl2) - logP_OOT(L12_base) > 1.50 nats`
-  - H2 (L12_kl2 rescues OOT d_sym, n=24):       `d_sym_OOT(L12_kl2) - d_sym_OOT(L12_base) > 0.25 nats`
-  - H3 (L12_kl2 keeps ctx_anc cured, n=16):     `d_sym_anc(L12_kl2) > 0.20 nats`
-  - H4 (2-param L12_cal2 rescues OOT logP, n=24): `logP_OOT(L12_cal2) - logP_OOT(L12_base) > 1.50 nats`
+Pre-registered confirmatory hypotheses (5 fresh seeds `23101..23105`, Holm-adjusted pair-level
+exact/MC sign-flip `p < 0.05`, 10k stratified bootstrap, >=4/5 positive seeds; legacy item-level
+stats also emitted for reference):
+  - H1 (L12_kl2 rescues OOT logP, n=24 items / 12 pairs):     `logP_OOT(L12_kl2) - logP_OOT(L12_base) > 1.50 nats`
+  - H2 (L12_kl2 rescues OOT d_sym, n=24 items / 12 pairs):    `d_sym_OOT(L12_kl2) - d_sym_OOT(L12_base) > 0.25 nats`
+  - H3 (L12_kl2 keeps ctx_anc cured, n=16 items / 8 pairs):   `d_sym_anc(L12_kl2) > 0.20 nats`
+  - H4 (2-param L12_cal2 rescues OOT logP, n=24 / 12 pairs):  `logP_OOT(L12_cal2) - logP_OOT(L12_base) > 1.50 nats`
 """
 from __future__ import annotations
 
@@ -69,6 +73,7 @@ from causal_relay_stats import (  # noqa: E402
     evaluate_decision_rule,
     file_sha256,
     holm_adjust,
+    pair_level_summary,
     sign_flip_pvalue,
     student_t_ci95,
     write_strict_json,
@@ -98,6 +103,8 @@ from run_causal_relay08_reverse_w2s import (  # noqa: E402
     load_qwen_emb_f32_mmap,
 )
 from run_causal_relay11_blind_prefix import (  # noqa: E402
+    GATE_CLAMP,
+    LOG_S_CLAMP,
     PREFIX_CACHE_NPZ,
     PrefixLoRAStitcher,
     load_prefix_seqs,
@@ -107,12 +114,12 @@ from run_causal_relay14_sq_double_dissoc import (  # noqa: E402
     forward_qwen_prefix_batch_lps,
     partial_fwd_bwd_qwen_prefix_batch_kl,
 )
+from run_causal_relay18_2hop_and_samefamily import _load_font  # noqa: E402
 from run_causal_relay19_depth_restoration import (  # noqa: E402
     CR18_NPZ,
     CR17_OOT_NPZ,
     eval_at_layer,
     prep_q12_features,
-    verify_arm_grads_at_layer,
 )
 
 CKPT_DIR = TMP_ROOT / "causal_relay_20_ckpt"
@@ -121,9 +128,12 @@ SEEDS = [23101, 23102, 23103, 23104, 23105]
 THRESHOLDS = {"H1": 1.50, "H2": 0.25, "H3": 0.20, "H4": 1.50}
 
 # (arm_name, kl_beta, wd, lr_start, lr_end, freeze_lora, snap_epochs)
+# NOTE: partial_fwd_bwd_qwen_prefix_batch_kl uses convex blend (1 - kl_beta)*CE + kl_beta*KL,
+# so kl_beta MUST lie in [0.0, 1.0]. L12_kl2 uses 0.85 (0.15*CE + 0.85*KL) and gentler LR
+# (0.004 -> 0.0005 vs L12_base 0.006 -> 0.001).
 ARM_CONFIGS: List[Dict[str, Any]] = [
     {"name": "L12_base", "kl_beta": KL_BETA, "wd": LORA_WD, "lr_start": LORA_LR_START, "lr_end": LORA_LR_END, "freeze_lora": False, "n_params": 14338, "snap_epochs": [2, 4]},
-    {"name": "L12_kl2", "kl_beta": 2.00, "wd": 0.20, "lr_start": 0.02, "lr_end": 0.002, "freeze_lora": False, "n_params": 14338, "snap_epochs": [4]},
+    {"name": "L12_kl2", "kl_beta": 0.85, "wd": 0.20, "lr_start": 0.004, "lr_end": 0.0005, "freeze_lora": False, "n_params": 14338, "snap_epochs": [4]},
     {"name": "L12_cal2", "kl_beta": KL_BETA, "wd": 0.0, "lr_start": LORA_LR_START, "lr_end": LORA_LR_END, "freeze_lora": True, "n_params": 2, "snap_epochs": []},
 ]
 ALL_EVAL_KEYS = ["L12_base", "L12_base_ep2", "L12_base_ep4", "L12_kl2", "L12_kl2_ep4", "L12_cal2", "nosnd_L12"]
@@ -147,9 +157,9 @@ def render_chart_20(rep: dict, out_png: Path) -> str:
     W, H = 1560, 920
     img = Image.new("RGB", (W, H), (6, 10, 20))
     d = ImageDraw.Draw(img)
-    fb = lambda s: ImageFont.truetype("/system/fonts/DroidSans-Bold.ttf", s)  # noqa: E731
-    fm = ImageFont.truetype("/system/fonts/DroidSansMono.ttf", 12)
-    fms = ImageFont.truetype("/system/fonts/DroidSansMono.ttf", 11)
+    fb = lambda s: _load_font(s, bold=True)  # noqa: E731
+    fm = _load_font(12, bold=False)
+    fms = _load_font(11, bold=False)
 
     d.text((28, 14), "CAUSAL-RELAY-20 -- REGULARIZED L12: KEEPING COPY-HEAD CURE WHILE RESCUING OOT GENERATION", fill=(238, 244, 255), font=fb(16))
     d.text((28, 42), "Fixed: Qwen2.5 L12 K=4 tail4 (I_896) -> Qwen2.5 L12 (12L, skip 0) | 5 seeds 23101..23105 | ep=8 (+free ep2/ep4 snaps) | External repro: 0", fill=(143, 165, 212), font=fm)
@@ -440,6 +450,11 @@ def main() -> int:
     for a_idx, cfg in enumerate(ARM_CONFIGS):
         nm = cfg["name"]
         kl_b = float(cfg["kl_beta"])
+        if not (0.0 <= kl_b <= 1.0):
+            raise ValueError(
+                f"Arm {nm!r} has kl_beta={kl_b}; partial_fwd_bwd_qwen_prefix_batch_kl "
+                "uses convex blend (1 - kl_beta)*CE + kl_beta*KL and requires kl_beta in [0, 1]."
+            )
         wd_a = float(cfg["wd"])
         lr0, lr1 = float(cfg["lr_start"]), float(cfg["lr_end"])
         freeze_lora = bool(cfg["freeze_lora"])
@@ -503,6 +518,8 @@ def main() -> int:
                             net.m[k] = b1 * net.m[k] + (1.0 - b1) * gr
                             net.v[k] = b2 * net.v[k] + (1.0 - b2) * (gr * gr)
                             p_arr -= np.float32(lr_t) * (net.m[k] / (np.sqrt(net.v[k]) + np.float32(eps)))
+                        net.g[0] = np.float32(np.clip(net.g[0], -GATE_CLAMP, GATE_CLAMP))
+                        net.log_s[0] = np.float32(np.clip(net.log_s[0], -LOG_S_CLAMP, LOG_S_CLAMP))
                     else:
                         net.step_adamw(acc_g, lr, wd_a)
 
@@ -603,6 +620,26 @@ def main() -> int:
         aggs[f"EXP_v2_{ak}_dsym"] = mat_agg(vm_ds[ak], ho_fams, FAMILIES, 20 + hi_o)
         aggs[f"EXP_oot_{ak}_dsym"] = mat_agg(om_ds[ak], oot_fams, OOT_FAMILIES, 40 + hi_o)
 
+    ho_pair_ids = [tuple(sorted((t["id"], pm_ho[t["id"]]))) for t in v2["heldout_tasks"]]
+    oot_pair_ids = [tuple(sorted((t["id"], pm_oot[t["id"]]))) for t in oot["tasks"]]
+    anc_pair_ids = [ho_pair_ids[i] for i in anc_idx]
+
+    def _pair_avg(vals: Sequence[float], pids: Sequence[Any], fams: Sequence[Any]) -> Tuple[List[float], List[Any], List[Any]]:
+        buckets: Dict[Any, List[float]] = {}
+        fam_map: Dict[Any, Any] = {}
+        for v, pid, fm in zip(vals, pids, fams):
+            buckets.setdefault(pid, []).append(float(v))
+            fam_map[pid] = fm
+        upids = list(buckets.keys())
+        return [float(np.mean(buckets[p])) for p in upids], upids, [fam_map[p] for p in upids]
+
+    pair_specs = {
+        "H1_oot_kl2_minus_base_logp": (False, oot_pair_ids, oot_fams),
+        "H2_oot_kl2_minus_base_dsym": (True, oot_pair_ids, oot_fams),
+        "H3_v2_kl2_ctx_anc_dsym": (True, anc_pair_ids, anc_fams),
+        "H4_oot_cal2_minus_base_logp": (False, oot_pair_ids, oot_fams),
+    }
+
     h_keys = [
         "H1_oot_kl2_minus_base_logp",
         "H2_oot_kl2_minus_base_dsym",
@@ -610,20 +647,32 @@ def main() -> int:
         "H4_oot_cal2_minus_base_logp",
     ]
     raw_ps = []
+    pair_raw_ps = []
     for hi, hk in enumerate(h_keys):
-        sf = sign_flip_pvalue(aggs[hk]["_item_eff"], hi)
+        item_eff = aggs[hk]["_item_eff"]
+        sf = sign_flip_pvalue(item_eff, hi)
         aggs[hk]["sign_flip"] = sf
         raw_ps.append(float(sf["p_value"]))
+        is_sym, pids, pfams = pair_specs[hk]
+        if is_sym:
+            pl = pair_level_summary(item_eff, pids, fams=pfams, alternative="greater", effect_index=hi)
+        else:
+            pvals, upids, upfams = _pair_avg(item_eff, pids, pfams)
+            pl = pair_level_summary(pvals, upids, fams=upfams, alternative="greater", effect_index=hi)
+        aggs[hk]["pair_level"] = pl
+        pair_raw_ps.append(float(pl["p_value"]))
     holm_ps = holm_adjust(raw_ps)
+    pair_holm_ps = holm_adjust(pair_raw_ps)
     hypotheses: Dict[str, Any] = {}
     for hi, (hname, hk) in enumerate(zip(("H1", "H2", "H3", "H4"), h_keys)):
         aggs[hk]["holm_p_value"] = holm_ps[hi]
+        aggs[hk]["pair_level_holm_p_value"] = pair_holm_ps[hi]
         hypotheses[hname] = evaluate_decision_rule(
             seed_means=aggs[hk]["seed_means"],
             seed_ci=aggs[hk]["seed_t_ci95"],
-            boot_ci=aggs[hk]["item_bootstrap_ci95"],
+            boot_ci=aggs[hk]["pair_level"]["pair_bootstrap_ci95"],
             threshold=THRESHOLDS[hname],
-            holm_p=holm_ps[hi],
+            holm_p=pair_holm_ps[hi],
         )
     for d_ag in aggs.values():
         d_ag.pop("_item_eff", None)
@@ -660,10 +709,15 @@ def main() -> int:
         "hypotheses": hypotheses,
         "figure_path": "assets/causal_relay_20_reg_l12.png",
     }
-    fig_sha = render_chart_20(rep, out_png)
-    rep["figure_sha256"] = fig_sha
     out_json = BENCH_DIR / "causal_relay_20_report.json"
     write_strict_json(out_json, rep)
+    fig_sha: str | None = None
+    try:
+        fig_sha = render_chart_20(rep, out_png)
+        rep["figure_sha256"] = fig_sha
+        write_strict_json(out_json, rep)
+    except Exception as exc:  # pragma: no cover - defensive fallback
+        print(f"[CR20] WARNING: chart rendering failed ({exc}); report JSON already saved.", flush=True)
 
     print(f"\n[CR20] DONE in {rep['runtime_seconds']:.1f}s -> {out_json}", flush=True)
     for hname, hk in zip(("H1", "H2", "H3", "H4"), h_keys):
@@ -672,7 +726,7 @@ def main() -> int:
         h = hypotheses[hname]
         print(
             f"  {hname} ({hk}): {ci['mean']:+.4f} t=[{ci['low']:+.4f},{ci['high']:+.4f}] "
-            f"({a['positive_seeds']}/5, Holm p={a['holm_p_value']:.5f}) -> {'PASS' if h['supported'] else 'FAIL'} {h['failed_criteria']}",
+            f"({a['positive_seeds']}/5, pair Holm p={a['pair_level_holm_p_value']:.5f}, legacy item Holm p={a['holm_p_value']:.5f}) -> {'PASS' if h['supported'] else 'FAIL'} {h['failed_criteria']}",
             flush=True,
         )
     print(f"  figure_sha256={fig_sha}", flush=True)
