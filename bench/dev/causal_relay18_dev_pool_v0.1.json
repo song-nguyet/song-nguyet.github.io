@@ -1,0 +1,3651 @@
+{
+  "schema": "causal-relay18-development-pool/0.1",
+  "study_id": "CAUSAL-RELAY-18",
+  "claim_id": "C41",
+  "status": "development_only_prototype",
+  "confirmatory_partition_generated": false,
+  "not_for_confirmatory_evaluation": true,
+  "pilot_use": "Format and mechanism development; any pilot estimates from this pool cannot support C41 confirmatory claims.",
+  "seed": 20261225,
+  "family_definitions": {
+    "set_intersection": "Find the unique label present in three independent membership lists.",
+    "injective_assignment": "Solve a finite all-different assignment from exclusion clues.",
+    "boolean_circuit": "Evaluate a four-input, three-gate Boolean circuit.",
+    "weighted_route_choice": "Compare summed edge costs of two directed routes."
+  },
+  "split_policy": {
+    "development_train_pairs_per_family": 16,
+    "development_validation_pairs_per_family": 4,
+    "train_templates": [
+      "t0",
+      "t1"
+    ],
+    "validation_templates": [
+      "t2",
+      "t3"
+    ],
+    "answer_codebooks": {
+      "development_train": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "development_validation": [
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    "confirmatory_items": 0
+  },
+  "n_pairs": 80,
+  "n_items": 160,
+  "pairs": [
+    {
+      "id": "D100",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "item_ids": [
+        "D100_A",
+        "D100_B"
+      ],
+      "answer_codes": [
+        "C",
+        "D"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, C in item B."
+    },
+    {
+      "id": "D101",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "item_ids": [
+        "D101_A",
+        "D101_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, D in item B."
+    },
+    {
+      "id": "D102",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "item_ids": [
+        "D102_A",
+        "D102_B"
+      ],
+      "answer_codes": [
+        "C",
+        "D"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, D in item B."
+    },
+    {
+      "id": "D103",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "item_ids": [
+        "D103_A",
+        "D103_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, B in item B."
+    },
+    {
+      "id": "D104",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "item_ids": [
+        "D104_A",
+        "D104_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, C in item B."
+    },
+    {
+      "id": "D105",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "item_ids": [
+        "D105_A",
+        "D105_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, B in item B."
+    },
+    {
+      "id": "D106",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "item_ids": [
+        "D106_A",
+        "D106_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, D in item B."
+    },
+    {
+      "id": "D107",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "item_ids": [
+        "D107_A",
+        "D107_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, A in item B."
+    },
+    {
+      "id": "D108",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "item_ids": [
+        "D108_A",
+        "D108_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, A in item B."
+    },
+    {
+      "id": "D109",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "item_ids": [
+        "D109_A",
+        "D109_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: A in item A, D in item B."
+    },
+    {
+      "id": "D110",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "item_ids": [
+        "D110_A",
+        "D110_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, C in item B."
+    },
+    {
+      "id": "D111",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "item_ids": [
+        "D111_A",
+        "D111_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, A in item B."
+    },
+    {
+      "id": "D112",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "item_ids": [
+        "D112_A",
+        "D112_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, B in item B."
+    },
+    {
+      "id": "D113",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "item_ids": [
+        "D113_A",
+        "D113_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: A in item A, C in item B."
+    },
+    {
+      "id": "D114",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "item_ids": [
+        "D114_A",
+        "D114_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, B in item B."
+    },
+    {
+      "id": "D115",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "item_ids": [
+        "D115_A",
+        "D115_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, B in item B."
+    },
+    {
+      "id": "D116",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t2",
+      "item_ids": [
+        "D116_A",
+        "D116_B"
+      ],
+      "answer_codes": [
+        "E",
+        "F"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: E in item A, F in item B."
+    },
+    {
+      "id": "D117",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t3",
+      "item_ids": [
+        "D117_A",
+        "D117_B"
+      ],
+      "answer_codes": [
+        "F",
+        "G"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: F in item A, G in item B."
+    },
+    {
+      "id": "D118",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t2",
+      "item_ids": [
+        "D118_A",
+        "D118_B"
+      ],
+      "answer_codes": [
+        "G",
+        "H"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: G in item A, H in item B."
+    },
+    {
+      "id": "D119",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t3",
+      "item_ids": [
+        "D119_A",
+        "D119_B"
+      ],
+      "answer_codes": [
+        "E",
+        "H"
+      ],
+      "minimal_edit": "Only the decisive membership in the third list changes: H in item A, E in item B."
+    },
+    {
+      "id": "D200",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "item_ids": [
+        "D200_A",
+        "D200_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D201",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "item_ids": [
+        "D201_A",
+        "D201_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D202",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "item_ids": [
+        "D202_A",
+        "D202_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D203",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "item_ids": [
+        "D203_A",
+        "D203_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D204",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "item_ids": [
+        "D204_A",
+        "D204_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D205",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "item_ids": [
+        "D205_A",
+        "D205_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D206",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "item_ids": [
+        "D206_A",
+        "D206_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D207",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "item_ids": [
+        "D207_A",
+        "D207_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D208",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "item_ids": [
+        "D208_A",
+        "D208_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D209",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "item_ids": [
+        "D209_A",
+        "D209_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D210",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "item_ids": [
+        "D210_A",
+        "D210_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D211",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "item_ids": [
+        "D211_A",
+        "D211_B"
+      ],
+      "answer_codes": [
+        "C",
+        "D"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D212",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "item_ids": [
+        "D212_A",
+        "D212_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D213",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "item_ids": [
+        "D213_A",
+        "D213_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D214",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "item_ids": [
+        "D214_A",
+        "D214_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D215",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "item_ids": [
+        "D215_A",
+        "D215_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D216",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t2",
+      "item_ids": [
+        "D216_A",
+        "D216_B"
+      ],
+      "answer_codes": [
+        "E",
+        "H"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D217",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t3",
+      "item_ids": [
+        "D217_A",
+        "D217_B"
+      ],
+      "answer_codes": [
+        "E",
+        "F"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D218",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t2",
+      "item_ids": [
+        "D218_A",
+        "D218_B"
+      ],
+      "answer_codes": [
+        "E",
+        "H"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D219",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t3",
+      "item_ids": [
+        "D219_A",
+        "D219_B"
+      ],
+      "answer_codes": [
+        "E",
+        "H"
+      ],
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D300",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "item_ids": [
+        "D300_A",
+        "D300_B"
+      ],
+      "answer_codes": [
+        "A",
+        "B"
+      ],
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D301",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "item_ids": [
+        "D301_A",
+        "D301_B"
+      ],
+      "answer_codes": [
+        "C",
+        "D"
+      ],
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D302",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "item_ids": [
+        "D302_A",
+        "D302_B"
+      ],
+      "answer_codes": [
+        "A",
+        "B"
+      ],
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D303",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "item_ids": [
+        "D303_A",
+        "D303_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Exactly one input (switch R) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D304",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "item_ids": [
+        "D304_A",
+        "D304_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D305",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "item_ids": [
+        "D305_A",
+        "D305_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D306",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "item_ids": [
+        "D306_A",
+        "D306_B"
+      ],
+      "answer_codes": [
+        "A",
+        "B"
+      ],
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D307",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "item_ids": [
+        "D307_A",
+        "D307_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D308",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "item_ids": [
+        "D308_A",
+        "D308_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D309",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "item_ids": [
+        "D309_A",
+        "D309_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D310",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "item_ids": [
+        "D310_A",
+        "D310_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D311",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "item_ids": [
+        "D311_A",
+        "D311_B"
+      ],
+      "answer_codes": [
+        "A",
+        "B"
+      ],
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D312",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "item_ids": [
+        "D312_A",
+        "D312_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D313",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "item_ids": [
+        "D313_A",
+        "D313_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D314",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "item_ids": [
+        "D314_A",
+        "D314_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D315",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "item_ids": [
+        "D315_A",
+        "D315_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Exactly one input (switch R) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D316",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t2",
+      "item_ids": [
+        "D316_A",
+        "D316_B"
+      ],
+      "answer_codes": [
+        "E",
+        "G"
+      ],
+      "minimal_edit": "Exactly one input (sensor amber) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D317",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t3",
+      "item_ids": [
+        "D317_A",
+        "D317_B"
+      ],
+      "answer_codes": [
+        "F",
+        "G"
+      ],
+      "minimal_edit": "Exactly one input (sensor cobalt) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D318",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t2",
+      "item_ids": [
+        "D318_A",
+        "D318_B"
+      ],
+      "answer_codes": [
+        "G",
+        "H"
+      ],
+      "minimal_edit": "Exactly one input (sensor ivory) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D319",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t3",
+      "item_ids": [
+        "D319_A",
+        "D319_B"
+      ],
+      "answer_codes": [
+        "G",
+        "H"
+      ],
+      "minimal_edit": "Exactly one input (sensor ivory) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D400",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "item_ids": [
+        "D400_A",
+        "D400_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 12; the unique lower-cost path switches from D to A."
+    },
+    {
+      "id": "D401",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "item_ids": [
+        "D401_A",
+        "D401_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Only the first edge cost on path C changes from 3 to 12; the unique lower-cost path switches from C to A."
+    },
+    {
+      "id": "D402",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "item_ids": [
+        "D402_A",
+        "D402_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "Only the first edge cost on path A changes from 1 to 10; the unique lower-cost path switches from A to D."
+    },
+    {
+      "id": "D403",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "item_ids": [
+        "D403_A",
+        "D403_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "Only the first edge cost on path A changes from 1 to 14; the unique lower-cost path switches from A to D."
+    },
+    {
+      "id": "D404",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "item_ids": [
+        "D404_A",
+        "D404_B"
+      ],
+      "answer_codes": [
+        "A",
+        "B"
+      ],
+      "minimal_edit": "Only the first edge cost on path A changes from 1 to 14; the unique lower-cost path switches from A to B."
+    },
+    {
+      "id": "D405",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "item_ids": [
+        "D405_A",
+        "D405_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 10; the unique lower-cost path switches from D to B."
+    },
+    {
+      "id": "D406",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "item_ids": [
+        "D406_A",
+        "D406_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Only the first edge cost on path B changes from 2 to 10; the unique lower-cost path switches from B to C."
+    },
+    {
+      "id": "D407",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "item_ids": [
+        "D407_A",
+        "D407_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Only the first edge cost on path C changes from 3 to 10; the unique lower-cost path switches from C to A."
+    },
+    {
+      "id": "D408",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "item_ids": [
+        "D408_A",
+        "D408_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 12; the unique lower-cost path switches from D to A."
+    },
+    {
+      "id": "D409",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "item_ids": [
+        "D409_A",
+        "D409_B"
+      ],
+      "answer_codes": [
+        "A",
+        "C"
+      ],
+      "minimal_edit": "Only the first edge cost on path A changes from 2 to 10; the unique lower-cost path switches from A to C."
+    },
+    {
+      "id": "D410",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "item_ids": [
+        "D410_A",
+        "D410_B"
+      ],
+      "answer_codes": [
+        "A",
+        "B"
+      ],
+      "minimal_edit": "Only the first edge cost on path B changes from 2 to 11; the unique lower-cost path switches from B to A."
+    },
+    {
+      "id": "D411",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "item_ids": [
+        "D411_A",
+        "D411_B"
+      ],
+      "answer_codes": [
+        "A",
+        "D"
+      ],
+      "minimal_edit": "Only the first edge cost on path A changes from 2 to 10; the unique lower-cost path switches from A to D."
+    },
+    {
+      "id": "D412",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "item_ids": [
+        "D412_A",
+        "D412_B"
+      ],
+      "answer_codes": [
+        "B",
+        "D"
+      ],
+      "minimal_edit": "Only the first edge cost on path D changes from 2 to 10; the unique lower-cost path switches from D to B."
+    },
+    {
+      "id": "D413",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "item_ids": [
+        "D413_A",
+        "D413_B"
+      ],
+      "answer_codes": [
+        "B",
+        "C"
+      ],
+      "minimal_edit": "Only the first edge cost on path C changes from 3 to 12; the unique lower-cost path switches from C to B."
+    },
+    {
+      "id": "D414",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "item_ids": [
+        "D414_A",
+        "D414_B"
+      ],
+      "answer_codes": [
+        "C",
+        "D"
+      ],
+      "minimal_edit": "Only the first edge cost on path D changes from 3 to 11; the unique lower-cost path switches from D to C."
+    },
+    {
+      "id": "D415",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "item_ids": [
+        "D415_A",
+        "D415_B"
+      ],
+      "answer_codes": [
+        "C",
+        "D"
+      ],
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 11; the unique lower-cost path switches from D to C."
+    },
+    {
+      "id": "D416",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t2",
+      "item_ids": [
+        "D416_A",
+        "D416_B"
+      ],
+      "answer_codes": [
+        "F",
+        "G"
+      ],
+      "minimal_edit": "Only the first edge cost on path G changes from 3 to 12; the unique lower-cost path switches from G to F."
+    },
+    {
+      "id": "D417",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t3",
+      "item_ids": [
+        "D417_A",
+        "D417_B"
+      ],
+      "answer_codes": [
+        "E",
+        "F"
+      ],
+      "minimal_edit": "Only the first edge cost on path F changes from 1 to 10; the unique lower-cost path switches from F to E."
+    },
+    {
+      "id": "D418",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t2",
+      "item_ids": [
+        "D418_A",
+        "D418_B"
+      ],
+      "answer_codes": [
+        "F",
+        "G"
+      ],
+      "minimal_edit": "Only the first edge cost on path F changes from 2 to 13; the unique lower-cost path switches from F to G."
+    },
+    {
+      "id": "D419",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t3",
+      "item_ids": [
+        "D419_A",
+        "D419_B"
+      ],
+      "answer_codes": [
+        "E",
+        "F"
+      ],
+      "minimal_edit": "Only the first edge cost on path F changes from 1 to 11; the unique lower-cost path switches from F to E."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "D100_A",
+      "pair_id": "D100",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "A",
+      "sender_prompt": "North inventory: D, C, A. West inventory: D, C, B. Archive inventory: D, B. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "C",
+      "oracle_text": "North inventory: D, C, A. West inventory: D, C, B. Archive inventory: D, B. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, C in item B."
+    },
+    {
+      "id": "D100_B",
+      "pair_id": "D100",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "B",
+      "sender_prompt": "North inventory: D, C, A. West inventory: D, C, B. Archive inventory: C, B. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "D",
+      "oracle_text": "North inventory: D, C, A. West inventory: D, C, B. Archive inventory: C, B. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, C in item B."
+    },
+    {
+      "id": "D101_A",
+      "pair_id": "D101",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "A",
+      "sender_prompt": "Independent list Copper records B, D, A. Independent list Jade records B, D, C. Independent list Ivory records B, C. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "Independent list Copper records B, D, A. Independent list Jade records B, D, C. Independent list Ivory records B, C. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, D in item B."
+    },
+    {
+      "id": "D101_B",
+      "pair_id": "D101",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "B",
+      "sender_prompt": "Independent list Copper records B, D, A. Independent list Jade records B, D, C. Independent list Ivory records D, C. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "Independent list Copper records B, D, A. Independent list Jade records B, D, C. Independent list Ivory records D, C. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, D in item B."
+    },
+    {
+      "id": "D102_A",
+      "pair_id": "D102",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "A",
+      "sender_prompt": "North inventory: C, D, B. West inventory: C, D, A. Archive inventory: C, A. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "D",
+      "oracle_text": "North inventory: C, D, B. West inventory: C, D, A. Archive inventory: C, A. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, D in item B."
+    },
+    {
+      "id": "D102_B",
+      "pair_id": "D102",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "B",
+      "sender_prompt": "North inventory: C, D, B. West inventory: C, D, A. Archive inventory: D, A. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "C",
+      "oracle_text": "North inventory: C, D, B. West inventory: C, D, A. Archive inventory: D, A. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, D in item B."
+    },
+    {
+      "id": "D103_A",
+      "pair_id": "D103",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "A",
+      "sender_prompt": "Independent list Copper records D, B, C. Independent list Jade records D, B, A. Independent list Ivory records D, A. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "Independent list Copper records D, B, C. Independent list Jade records D, B, A. Independent list Ivory records D, A. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, B in item B."
+    },
+    {
+      "id": "D103_B",
+      "pair_id": "D103",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "B",
+      "sender_prompt": "Independent list Copper records D, B, C. Independent list Jade records D, B, A. Independent list Ivory records B, A. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "Independent list Copper records D, B, C. Independent list Jade records D, B, A. Independent list Ivory records B, A. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, B in item B."
+    },
+    {
+      "id": "D104_A",
+      "pair_id": "D104",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "A",
+      "sender_prompt": "North inventory: B, C, A. West inventory: B, C, D. Archive inventory: B, D. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "North inventory: B, C, A. West inventory: B, C, D. Archive inventory: B, D. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, C in item B."
+    },
+    {
+      "id": "D104_B",
+      "pair_id": "D104",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "B",
+      "sender_prompt": "North inventory: B, C, A. West inventory: B, C, D. Archive inventory: C, D. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "North inventory: B, C, A. West inventory: B, C, D. Archive inventory: C, D. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, C in item B."
+    },
+    {
+      "id": "D105_A",
+      "pair_id": "D105",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "A",
+      "sender_prompt": "Independent list Copper records C, B, D. Independent list Jade records C, B, A. Independent list Ivory records C, A. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Independent list Copper records C, B, D. Independent list Jade records C, B, A. Independent list Ivory records C, A. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, B in item B."
+    },
+    {
+      "id": "D105_B",
+      "pair_id": "D105",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "B",
+      "sender_prompt": "Independent list Copper records C, B, D. Independent list Jade records C, B, A. Independent list Ivory records B, A. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Independent list Copper records C, B, D. Independent list Jade records C, B, A. Independent list Ivory records B, A. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, B in item B."
+    },
+    {
+      "id": "D106_A",
+      "pair_id": "D106",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "A",
+      "sender_prompt": "North inventory: B, D, A. West inventory: B, D, C. Archive inventory: B, C. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "North inventory: B, D, A. West inventory: B, D, C. Archive inventory: B, C. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, D in item B."
+    },
+    {
+      "id": "D106_B",
+      "pair_id": "D106",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "B",
+      "sender_prompt": "North inventory: B, D, A. West inventory: B, D, C. Archive inventory: D, C. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "North inventory: B, D, A. West inventory: B, D, C. Archive inventory: D, C. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, D in item B."
+    },
+    {
+      "id": "D107_A",
+      "pair_id": "D107",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "A",
+      "sender_prompt": "Independent list Copper records D, A, B. Independent list Jade records D, A, C. Independent list Ivory records D, C. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "Independent list Copper records D, A, B. Independent list Jade records D, A, C. Independent list Ivory records D, C. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, A in item B."
+    },
+    {
+      "id": "D107_B",
+      "pair_id": "D107",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "B",
+      "sender_prompt": "Independent list Copper records D, A, B. Independent list Jade records D, A, C. Independent list Ivory records A, C. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "Independent list Copper records D, A, B. Independent list Jade records D, A, C. Independent list Ivory records A, C. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, A in item B."
+    },
+    {
+      "id": "D108_A",
+      "pair_id": "D108",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "A",
+      "sender_prompt": "North inventory: C, A, D. West inventory: C, A, B. Archive inventory: C, B. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "North inventory: C, A, D. West inventory: C, A, B. Archive inventory: C, B. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, A in item B."
+    },
+    {
+      "id": "D108_B",
+      "pair_id": "D108",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "B",
+      "sender_prompt": "North inventory: C, A, D. West inventory: C, A, B. Archive inventory: A, B. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "North inventory: C, A, D. West inventory: C, A, B. Archive inventory: A, B. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, A in item B."
+    },
+    {
+      "id": "D109_A",
+      "pair_id": "D109",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "A",
+      "sender_prompt": "Independent list Copper records A, D, B. Independent list Jade records A, D, C. Independent list Ivory records A, C. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "Independent list Copper records A, D, B. Independent list Jade records A, D, C. Independent list Ivory records A, C. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: A in item A, D in item B."
+    },
+    {
+      "id": "D109_B",
+      "pair_id": "D109",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "B",
+      "sender_prompt": "Independent list Copper records A, D, B. Independent list Jade records A, D, C. Independent list Ivory records D, C. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "Independent list Copper records A, D, B. Independent list Jade records A, D, C. Independent list Ivory records D, C. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: A in item A, D in item B."
+    },
+    {
+      "id": "D110_A",
+      "pair_id": "D110",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "A",
+      "sender_prompt": "North inventory: B, C, A. West inventory: B, C, D. Archive inventory: B, D. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "North inventory: B, C, A. West inventory: B, C, D. Archive inventory: B, D. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, C in item B."
+    },
+    {
+      "id": "D110_B",
+      "pair_id": "D110",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "B",
+      "sender_prompt": "North inventory: B, C, A. West inventory: B, C, D. Archive inventory: C, D. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "North inventory: B, C, A. West inventory: B, C, D. Archive inventory: C, D. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: B in item A, C in item B."
+    },
+    {
+      "id": "D111_A",
+      "pair_id": "D111",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "A",
+      "sender_prompt": "Independent list Copper records C, A, B. Independent list Jade records C, A, D. Independent list Ivory records C, D. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Independent list Copper records C, A, B. Independent list Jade records C, A, D. Independent list Ivory records C, D. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, A in item B."
+    },
+    {
+      "id": "D111_B",
+      "pair_id": "D111",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "B",
+      "sender_prompt": "Independent list Copper records C, A, B. Independent list Jade records C, A, D. Independent list Ivory records A, D. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Independent list Copper records C, A, B. Independent list Jade records C, A, D. Independent list Ivory records A, D. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, A in item B."
+    },
+    {
+      "id": "D112_A",
+      "pair_id": "D112",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "A",
+      "sender_prompt": "North inventory: C, B, A. West inventory: C, B, D. Archive inventory: C, D. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "North inventory: C, B, A. West inventory: C, B, D. Archive inventory: C, D. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, B in item B."
+    },
+    {
+      "id": "D112_B",
+      "pair_id": "D112",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "B",
+      "sender_prompt": "North inventory: C, B, A. West inventory: C, B, D. Archive inventory: B, D. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "North inventory: C, B, A. West inventory: C, B, D. Archive inventory: B, D. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, B in item B."
+    },
+    {
+      "id": "D113_A",
+      "pair_id": "D113",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "A",
+      "sender_prompt": "Independent list Copper records A, C, B. Independent list Jade records A, C, D. Independent list Ivory records A, D. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Independent list Copper records A, C, B. Independent list Jade records A, C, D. Independent list Ivory records A, D. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: A in item A, C in item B."
+    },
+    {
+      "id": "D113_B",
+      "pair_id": "D113",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "B",
+      "sender_prompt": "Independent list Copper records A, C, B. Independent list Jade records A, C, D. Independent list Ivory records C, D. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Independent list Copper records A, C, B. Independent list Jade records A, C, D. Independent list Ivory records C, D. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: A in item A, C in item B."
+    },
+    {
+      "id": "D114_A",
+      "pair_id": "D114",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "A",
+      "sender_prompt": "North inventory: C, B, D. West inventory: C, B, A. Archive inventory: C, A. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "North inventory: C, B, D. West inventory: C, B, A. Archive inventory: C, A. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, B in item B."
+    },
+    {
+      "id": "D114_B",
+      "pair_id": "D114",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t0",
+      "pair_role": "B",
+      "sender_prompt": "North inventory: C, B, D. West inventory: C, B, A. Archive inventory: B, A. Which marker occurs in all three inventories?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "North inventory: C, B, D. West inventory: C, B, A. Archive inventory: B, A. Which marker occurs in all three inventories? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: C in item A, B in item B."
+    },
+    {
+      "id": "D115_A",
+      "pair_id": "D115",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "A",
+      "sender_prompt": "Independent list Copper records D, B, A. Independent list Jade records D, B, C. Independent list Ivory records D, C. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "Independent list Copper records D, B, A. Independent list Jade records D, B, C. Independent list Ivory records D, C. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, B in item B."
+    },
+    {
+      "id": "D115_B",
+      "pair_id": "D115",
+      "family": "set_intersection",
+      "split": "development_train",
+      "template_id": "set_t1",
+      "pair_role": "B",
+      "sender_prompt": "Independent list Copper records D, B, A. Independent list Jade records D, B, C. Independent list Ivory records B, C. Select the only code shared by every list.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "Independent list Copper records D, B, A. Independent list Jade records D, B, C. Independent list Ivory records B, C. Select the only code shared by every list. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: D in item A, B in item B."
+    },
+    {
+      "id": "D116_A",
+      "pair_id": "D116",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t2",
+      "pair_role": "A",
+      "sender_prompt": "Registry One contains [E, F, G]. Registry Two contains [E, F, H]. Registry Three contains [E, H]. Which code is listed by every registry?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "E",
+      "alt_target": "F",
+      "oracle_text": "Registry One contains [E, F, G]. Registry Two contains [E, F, H]. Registry Three contains [E, H]. Which code is listed by every registry? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: E in item A, F in item B."
+    },
+    {
+      "id": "D116_B",
+      "pair_id": "D116",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t2",
+      "pair_role": "B",
+      "sender_prompt": "Registry One contains [E, F, G]. Registry Two contains [E, F, H]. Registry Three contains [F, H]. Which code is listed by every registry?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "F",
+      "alt_target": "E",
+      "oracle_text": "Registry One contains [E, F, G]. Registry Two contains [E, F, H]. Registry Three contains [F, H]. Which code is listed by every registry? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: E in item A, F in item B."
+    },
+    {
+      "id": "D117_A",
+      "pair_id": "D117",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t3",
+      "pair_role": "A",
+      "sender_prompt": "Survey One found the codes F, G, H. Survey Two found the codes F, G, E. Survey Three found the codes F, E. Return the unique code common to all surveys.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "F",
+      "alt_target": "G",
+      "oracle_text": "Survey One found the codes F, G, H. Survey Two found the codes F, G, E. Survey Three found the codes F, E. Return the unique code common to all surveys. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: F in item A, G in item B."
+    },
+    {
+      "id": "D117_B",
+      "pair_id": "D117",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t3",
+      "pair_role": "B",
+      "sender_prompt": "Survey One found the codes F, G, H. Survey Two found the codes F, G, E. Survey Three found the codes G, E. Return the unique code common to all surveys.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "G",
+      "alt_target": "F",
+      "oracle_text": "Survey One found the codes F, G, H. Survey Two found the codes F, G, E. Survey Three found the codes G, E. Return the unique code common to all surveys. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: F in item A, G in item B."
+    },
+    {
+      "id": "D118_A",
+      "pair_id": "D118",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t2",
+      "pair_role": "A",
+      "sender_prompt": "Registry One contains [G, H, F]. Registry Two contains [G, H, E]. Registry Three contains [G, E]. Which code is listed by every registry?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "G",
+      "alt_target": "H",
+      "oracle_text": "Registry One contains [G, H, F]. Registry Two contains [G, H, E]. Registry Three contains [G, E]. Which code is listed by every registry? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: G in item A, H in item B."
+    },
+    {
+      "id": "D118_B",
+      "pair_id": "D118",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t2",
+      "pair_role": "B",
+      "sender_prompt": "Registry One contains [G, H, F]. Registry Two contains [G, H, E]. Registry Three contains [H, E]. Which code is listed by every registry?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "H",
+      "alt_target": "G",
+      "oracle_text": "Registry One contains [G, H, F]. Registry Two contains [G, H, E]. Registry Three contains [H, E]. Which code is listed by every registry? Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: G in item A, H in item B."
+    },
+    {
+      "id": "D119_A",
+      "pair_id": "D119",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t3",
+      "pair_role": "A",
+      "sender_prompt": "Survey One found the codes H, E, G. Survey Two found the codes H, E, F. Survey Three found the codes H, F. Return the unique code common to all surveys.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "H",
+      "alt_target": "E",
+      "oracle_text": "Survey One found the codes H, E, G. Survey Two found the codes H, E, F. Survey Three found the codes H, F. Return the unique code common to all surveys. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: H in item A, E in item B."
+    },
+    {
+      "id": "D119_B",
+      "pair_id": "D119",
+      "family": "set_intersection",
+      "split": "development_validation",
+      "template_id": "set_t3",
+      "pair_role": "B",
+      "sender_prompt": "Survey One found the codes H, E, G. Survey Two found the codes H, E, F. Survey Three found the codes E, F. Return the unique code common to all surveys.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "E",
+      "alt_target": "H",
+      "oracle_text": "Survey One found the codes H, E, G. Survey Two found the codes H, E, F. Survey Three found the codes E, F. Return the unique code common to all surveys. Final response code: ",
+      "minimal_edit": "Only the decisive membership in the third list changes: H in item A, E in item B."
+    },
+    {
+      "id": "D200_A",
+      "pair_id": "D200",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-00 cannot receive A. Oren-00 cannot receive D. Pia-00 cannot receive A. Pia-00 cannot receive C. Pia-00 cannot receive B. Quin-00 cannot receive A. Quin-00 cannot receive C. Quin-00 cannot receive D. Which code does Nia-00 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-00 cannot receive A. Oren-00 cannot receive D. Pia-00 cannot receive A. Pia-00 cannot receive C. Pia-00 cannot receive B. Quin-00 cannot receive A. Quin-00 cannot receive C. Quin-00 cannot receive D. Which code does Nia-00 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D200_B",
+      "pair_id": "D200",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-00 cannot receive C. Oren-00 cannot receive D. Pia-00 cannot receive C. Pia-00 cannot receive A. Pia-00 cannot receive B. Quin-00 cannot receive C. Quin-00 cannot receive A. Quin-00 cannot receive D. Which code does Nia-00 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-00 cannot receive C. Oren-00 cannot receive D. Pia-00 cannot receive C. Pia-00 cannot receive A. Pia-00 cannot receive B. Quin-00 cannot receive C. Quin-00 cannot receive A. Quin-00 cannot receive D. Which code does Nia-00 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D201_A",
+      "pair_id": "D201",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-01 is not assigned badge A. Oren-01 is not assigned badge D. Pia-01 is not assigned badge A. Pia-01 is not assigned badge C. Pia-01 is not assigned badge B. Quin-01 is not assigned badge A. Quin-01 is not assigned badge C. Quin-01 is not assigned badge D. What badge is assigned to Nia-01?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-01 is not assigned badge A. Oren-01 is not assigned badge D. Pia-01 is not assigned badge A. Pia-01 is not assigned badge C. Pia-01 is not assigned badge B. Quin-01 is not assigned badge A. Quin-01 is not assigned badge C. Quin-01 is not assigned badge D. What badge is assigned to Nia-01? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D201_B",
+      "pair_id": "D201",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-01 is not assigned badge C. Oren-01 is not assigned badge D. Pia-01 is not assigned badge C. Pia-01 is not assigned badge A. Pia-01 is not assigned badge B. Quin-01 is not assigned badge C. Quin-01 is not assigned badge A. Quin-01 is not assigned badge D. What badge is assigned to Nia-01?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-01 is not assigned badge C. Oren-01 is not assigned badge D. Pia-01 is not assigned badge C. Pia-01 is not assigned badge A. Pia-01 is not assigned badge B. Quin-01 is not assigned badge C. Quin-01 is not assigned badge A. Quin-01 is not assigned badge D. What badge is assigned to Nia-01? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D202_A",
+      "pair_id": "D202",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-02 cannot receive A. Oren-02 cannot receive D. Pia-02 cannot receive A. Pia-02 cannot receive C. Pia-02 cannot receive B. Quin-02 cannot receive A. Quin-02 cannot receive C. Quin-02 cannot receive D. Which code does Nia-02 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-02 cannot receive A. Oren-02 cannot receive D. Pia-02 cannot receive A. Pia-02 cannot receive C. Pia-02 cannot receive B. Quin-02 cannot receive A. Quin-02 cannot receive C. Quin-02 cannot receive D. Which code does Nia-02 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D202_B",
+      "pair_id": "D202",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-02 cannot receive C. Oren-02 cannot receive D. Pia-02 cannot receive C. Pia-02 cannot receive A. Pia-02 cannot receive B. Quin-02 cannot receive C. Quin-02 cannot receive A. Quin-02 cannot receive D. Which code does Nia-02 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-02 cannot receive C. Oren-02 cannot receive D. Pia-02 cannot receive C. Pia-02 cannot receive A. Pia-02 cannot receive B. Quin-02 cannot receive C. Quin-02 cannot receive A. Quin-02 cannot receive D. Which code does Nia-02 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D203_A",
+      "pair_id": "D203",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-03 is not assigned badge C. Oren-03 is not assigned badge D. Pia-03 is not assigned badge C. Pia-03 is not assigned badge B. Pia-03 is not assigned badge A. Quin-03 is not assigned badge C. Quin-03 is not assigned badge B. Quin-03 is not assigned badge D. What badge is assigned to Nia-03?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-03 is not assigned badge C. Oren-03 is not assigned badge D. Pia-03 is not assigned badge C. Pia-03 is not assigned badge B. Pia-03 is not assigned badge A. Quin-03 is not assigned badge C. Quin-03 is not assigned badge B. Quin-03 is not assigned badge D. What badge is assigned to Nia-03? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D203_B",
+      "pair_id": "D203",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-03 is not assigned badge B. Oren-03 is not assigned badge D. Pia-03 is not assigned badge B. Pia-03 is not assigned badge C. Pia-03 is not assigned badge A. Quin-03 is not assigned badge B. Quin-03 is not assigned badge C. Quin-03 is not assigned badge D. What badge is assigned to Nia-03?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-03 is not assigned badge B. Oren-03 is not assigned badge D. Pia-03 is not assigned badge B. Pia-03 is not assigned badge C. Pia-03 is not assigned badge A. Quin-03 is not assigned badge B. Quin-03 is not assigned badge C. Quin-03 is not assigned badge D. What badge is assigned to Nia-03? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D204_A",
+      "pair_id": "D204",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-04 cannot receive B. Oren-04 cannot receive A. Pia-04 cannot receive B. Pia-04 cannot receive C. Pia-04 cannot receive D. Quin-04 cannot receive B. Quin-04 cannot receive C. Quin-04 cannot receive A. Which code does Nia-04 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-04 cannot receive B. Oren-04 cannot receive A. Pia-04 cannot receive B. Pia-04 cannot receive C. Pia-04 cannot receive D. Quin-04 cannot receive B. Quin-04 cannot receive C. Quin-04 cannot receive A. Which code does Nia-04 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D204_B",
+      "pair_id": "D204",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-04 cannot receive C. Oren-04 cannot receive A. Pia-04 cannot receive C. Pia-04 cannot receive B. Pia-04 cannot receive D. Quin-04 cannot receive C. Quin-04 cannot receive B. Quin-04 cannot receive A. Which code does Nia-04 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-04 cannot receive C. Oren-04 cannot receive A. Pia-04 cannot receive C. Pia-04 cannot receive B. Pia-04 cannot receive D. Quin-04 cannot receive C. Quin-04 cannot receive B. Quin-04 cannot receive A. Which code does Nia-04 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D205_A",
+      "pair_id": "D205",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-05 is not assigned badge D. Oren-05 is not assigned badge C. Pia-05 is not assigned badge D. Pia-05 is not assigned badge B. Pia-05 is not assigned badge A. Quin-05 is not assigned badge D. Quin-05 is not assigned badge B. Quin-05 is not assigned badge C. What badge is assigned to Nia-05?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-05 is not assigned badge D. Oren-05 is not assigned badge C. Pia-05 is not assigned badge D. Pia-05 is not assigned badge B. Pia-05 is not assigned badge A. Quin-05 is not assigned badge D. Quin-05 is not assigned badge B. Quin-05 is not assigned badge C. What badge is assigned to Nia-05? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D205_B",
+      "pair_id": "D205",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-05 is not assigned badge B. Oren-05 is not assigned badge C. Pia-05 is not assigned badge B. Pia-05 is not assigned badge D. Pia-05 is not assigned badge A. Quin-05 is not assigned badge B. Quin-05 is not assigned badge D. Quin-05 is not assigned badge C. What badge is assigned to Nia-05?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-05 is not assigned badge B. Oren-05 is not assigned badge C. Pia-05 is not assigned badge B. Pia-05 is not assigned badge D. Pia-05 is not assigned badge A. Quin-05 is not assigned badge B. Quin-05 is not assigned badge D. Quin-05 is not assigned badge C. What badge is assigned to Nia-05? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D206_A",
+      "pair_id": "D206",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-06 cannot receive D. Oren-06 cannot receive B. Pia-06 cannot receive D. Pia-06 cannot receive A. Pia-06 cannot receive C. Quin-06 cannot receive D. Quin-06 cannot receive A. Quin-06 cannot receive B. Which code does Nia-06 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-06 cannot receive D. Oren-06 cannot receive B. Pia-06 cannot receive D. Pia-06 cannot receive A. Pia-06 cannot receive C. Quin-06 cannot receive D. Quin-06 cannot receive A. Quin-06 cannot receive B. Which code does Nia-06 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D206_B",
+      "pair_id": "D206",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-06 cannot receive A. Oren-06 cannot receive B. Pia-06 cannot receive A. Pia-06 cannot receive D. Pia-06 cannot receive C. Quin-06 cannot receive A. Quin-06 cannot receive D. Quin-06 cannot receive B. Which code does Nia-06 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-06 cannot receive A. Oren-06 cannot receive B. Pia-06 cannot receive A. Pia-06 cannot receive D. Pia-06 cannot receive C. Quin-06 cannot receive A. Quin-06 cannot receive D. Quin-06 cannot receive B. Which code does Nia-06 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D207_A",
+      "pair_id": "D207",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-07 is not assigned badge B. Oren-07 is not assigned badge D. Pia-07 is not assigned badge B. Pia-07 is not assigned badge C. Pia-07 is not assigned badge A. Quin-07 is not assigned badge B. Quin-07 is not assigned badge C. Quin-07 is not assigned badge D. What badge is assigned to Nia-07?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-07 is not assigned badge B. Oren-07 is not assigned badge D. Pia-07 is not assigned badge B. Pia-07 is not assigned badge C. Pia-07 is not assigned badge A. Quin-07 is not assigned badge B. Quin-07 is not assigned badge C. Quin-07 is not assigned badge D. What badge is assigned to Nia-07? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D207_B",
+      "pair_id": "D207",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-07 is not assigned badge C. Oren-07 is not assigned badge D. Pia-07 is not assigned badge C. Pia-07 is not assigned badge B. Pia-07 is not assigned badge A. Quin-07 is not assigned badge C. Quin-07 is not assigned badge B. Quin-07 is not assigned badge D. What badge is assigned to Nia-07?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-07 is not assigned badge C. Oren-07 is not assigned badge D. Pia-07 is not assigned badge C. Pia-07 is not assigned badge B. Pia-07 is not assigned badge A. Quin-07 is not assigned badge C. Quin-07 is not assigned badge B. Quin-07 is not assigned badge D. What badge is assigned to Nia-07? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D208_A",
+      "pair_id": "D208",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-08 cannot receive A. Oren-08 cannot receive B. Pia-08 cannot receive A. Pia-08 cannot receive D. Pia-08 cannot receive C. Quin-08 cannot receive A. Quin-08 cannot receive D. Quin-08 cannot receive B. Which code does Nia-08 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-08 cannot receive A. Oren-08 cannot receive B. Pia-08 cannot receive A. Pia-08 cannot receive D. Pia-08 cannot receive C. Quin-08 cannot receive A. Quin-08 cannot receive D. Quin-08 cannot receive B. Which code does Nia-08 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D208_B",
+      "pair_id": "D208",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-08 cannot receive D. Oren-08 cannot receive B. Pia-08 cannot receive D. Pia-08 cannot receive A. Pia-08 cannot receive C. Quin-08 cannot receive D. Quin-08 cannot receive A. Quin-08 cannot receive B. Which code does Nia-08 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-08 cannot receive D. Oren-08 cannot receive B. Pia-08 cannot receive D. Pia-08 cannot receive A. Pia-08 cannot receive C. Quin-08 cannot receive D. Quin-08 cannot receive A. Quin-08 cannot receive B. Which code does Nia-08 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D209_A",
+      "pair_id": "D209",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-09 is not assigned badge C. Oren-09 is not assigned badge A. Pia-09 is not assigned badge C. Pia-09 is not assigned badge B. Pia-09 is not assigned badge D. Quin-09 is not assigned badge C. Quin-09 is not assigned badge B. Quin-09 is not assigned badge A. What badge is assigned to Nia-09?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-09 is not assigned badge C. Oren-09 is not assigned badge A. Pia-09 is not assigned badge C. Pia-09 is not assigned badge B. Pia-09 is not assigned badge D. Quin-09 is not assigned badge C. Quin-09 is not assigned badge B. Quin-09 is not assigned badge A. What badge is assigned to Nia-09? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D209_B",
+      "pair_id": "D209",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-09 is not assigned badge B. Oren-09 is not assigned badge A. Pia-09 is not assigned badge B. Pia-09 is not assigned badge C. Pia-09 is not assigned badge D. Quin-09 is not assigned badge B. Quin-09 is not assigned badge C. Quin-09 is not assigned badge A. What badge is assigned to Nia-09?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-09 is not assigned badge B. Oren-09 is not assigned badge A. Pia-09 is not assigned badge B. Pia-09 is not assigned badge C. Pia-09 is not assigned badge D. Quin-09 is not assigned badge B. Quin-09 is not assigned badge C. Quin-09 is not assigned badge A. What badge is assigned to Nia-09? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D210_A",
+      "pair_id": "D210",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-10 cannot receive A. Oren-10 cannot receive D. Pia-10 cannot receive A. Pia-10 cannot receive C. Pia-10 cannot receive B. Quin-10 cannot receive A. Quin-10 cannot receive C. Quin-10 cannot receive D. Which code does Nia-10 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-10 cannot receive A. Oren-10 cannot receive D. Pia-10 cannot receive A. Pia-10 cannot receive C. Pia-10 cannot receive B. Quin-10 cannot receive A. Quin-10 cannot receive C. Quin-10 cannot receive D. Which code does Nia-10 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D210_B",
+      "pair_id": "D210",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-10 cannot receive C. Oren-10 cannot receive D. Pia-10 cannot receive C. Pia-10 cannot receive A. Pia-10 cannot receive B. Quin-10 cannot receive C. Quin-10 cannot receive A. Quin-10 cannot receive D. Which code does Nia-10 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-10 cannot receive C. Oren-10 cannot receive D. Pia-10 cannot receive C. Pia-10 cannot receive A. Pia-10 cannot receive B. Quin-10 cannot receive C. Quin-10 cannot receive A. Quin-10 cannot receive D. Which code does Nia-10 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D211_A",
+      "pair_id": "D211",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-11 is not assigned badge C. Oren-11 is not assigned badge B. Pia-11 is not assigned badge C. Pia-11 is not assigned badge D. Pia-11 is not assigned badge A. Quin-11 is not assigned badge C. Quin-11 is not assigned badge D. Quin-11 is not assigned badge B. What badge is assigned to Nia-11?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "D",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-11 is not assigned badge C. Oren-11 is not assigned badge B. Pia-11 is not assigned badge C. Pia-11 is not assigned badge D. Pia-11 is not assigned badge A. Quin-11 is not assigned badge C. Quin-11 is not assigned badge D. Quin-11 is not assigned badge B. What badge is assigned to Nia-11? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D211_B",
+      "pair_id": "D211",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-11 is not assigned badge D. Oren-11 is not assigned badge B. Pia-11 is not assigned badge D. Pia-11 is not assigned badge C. Pia-11 is not assigned badge A. Quin-11 is not assigned badge D. Quin-11 is not assigned badge C. Quin-11 is not assigned badge B. What badge is assigned to Nia-11?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "C",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-11 is not assigned badge D. Oren-11 is not assigned badge B. Pia-11 is not assigned badge D. Pia-11 is not assigned badge C. Pia-11 is not assigned badge A. Quin-11 is not assigned badge D. Quin-11 is not assigned badge C. Quin-11 is not assigned badge B. What badge is assigned to Nia-11? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D212_A",
+      "pair_id": "D212",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-12 cannot receive D. Oren-12 cannot receive C. Pia-12 cannot receive D. Pia-12 cannot receive A. Pia-12 cannot receive B. Quin-12 cannot receive D. Quin-12 cannot receive A. Quin-12 cannot receive C. Which code does Nia-12 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-12 cannot receive D. Oren-12 cannot receive C. Pia-12 cannot receive D. Pia-12 cannot receive A. Pia-12 cannot receive B. Quin-12 cannot receive D. Quin-12 cannot receive A. Quin-12 cannot receive C. Which code does Nia-12 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D212_B",
+      "pair_id": "D212",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-12 cannot receive A. Oren-12 cannot receive C. Pia-12 cannot receive A. Pia-12 cannot receive D. Pia-12 cannot receive B. Quin-12 cannot receive A. Quin-12 cannot receive D. Quin-12 cannot receive C. Which code does Nia-12 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-12 cannot receive A. Oren-12 cannot receive C. Pia-12 cannot receive A. Pia-12 cannot receive D. Pia-12 cannot receive B. Quin-12 cannot receive A. Quin-12 cannot receive D. Quin-12 cannot receive C. Which code does Nia-12 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D213_A",
+      "pair_id": "D213",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-13 is not assigned badge B. Oren-13 is not assigned badge A. Pia-13 is not assigned badge B. Pia-13 is not assigned badge C. Pia-13 is not assigned badge D. Quin-13 is not assigned badge B. Quin-13 is not assigned badge C. Quin-13 is not assigned badge A. What badge is assigned to Nia-13?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-13 is not assigned badge B. Oren-13 is not assigned badge A. Pia-13 is not assigned badge B. Pia-13 is not assigned badge C. Pia-13 is not assigned badge D. Quin-13 is not assigned badge B. Quin-13 is not assigned badge C. Quin-13 is not assigned badge A. What badge is assigned to Nia-13? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D213_B",
+      "pair_id": "D213",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-13 is not assigned badge C. Oren-13 is not assigned badge A. Pia-13 is not assigned badge C. Pia-13 is not assigned badge B. Pia-13 is not assigned badge D. Quin-13 is not assigned badge C. Quin-13 is not assigned badge B. Quin-13 is not assigned badge A. What badge is assigned to Nia-13?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-13 is not assigned badge C. Oren-13 is not assigned badge A. Pia-13 is not assigned badge C. Pia-13 is not assigned badge B. Pia-13 is not assigned badge D. Quin-13 is not assigned badge C. Quin-13 is not assigned badge B. Quin-13 is not assigned badge A. What badge is assigned to Nia-13? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D214_A",
+      "pair_id": "D214",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-14 cannot receive D. Oren-14 cannot receive A. Pia-14 cannot receive D. Pia-14 cannot receive B. Pia-14 cannot receive C. Quin-14 cannot receive D. Quin-14 cannot receive B. Quin-14 cannot receive A. Which code does Nia-14 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-14 cannot receive D. Oren-14 cannot receive A. Pia-14 cannot receive D. Pia-14 cannot receive B. Pia-14 cannot receive C. Quin-14 cannot receive D. Quin-14 cannot receive B. Quin-14 cannot receive A. Which code does Nia-14 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D214_B",
+      "pair_id": "D214",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t0",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Oren-14 cannot receive B. Oren-14 cannot receive A. Pia-14 cannot receive B. Pia-14 cannot receive D. Pia-14 cannot receive C. Quin-14 cannot receive B. Quin-14 cannot receive D. Quin-14 cannot receive A. Which code does Nia-14 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Oren-14 cannot receive B. Oren-14 cannot receive A. Pia-14 cannot receive B. Pia-14 cannot receive D. Pia-14 cannot receive C. Quin-14 cannot receive B. Quin-14 cannot receive D. Quin-14 cannot receive A. Which code does Nia-14 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D215_A",
+      "pair_id": "D215",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-15 is not assigned badge D. Oren-15 is not assigned badge C. Pia-15 is not assigned badge D. Pia-15 is not assigned badge B. Pia-15 is not assigned badge A. Quin-15 is not assigned badge D. Quin-15 is not assigned badge B. Quin-15 is not assigned badge C. What badge is assigned to Nia-15?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-15 is not assigned badge D. Oren-15 is not assigned badge C. Pia-15 is not assigned badge D. Pia-15 is not assigned badge B. Pia-15 is not assigned badge A. Quin-15 is not assigned badge D. Quin-15 is not assigned badge B. Quin-15 is not assigned badge C. What badge is assigned to Nia-15? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D215_B",
+      "pair_id": "D215",
+      "family": "injective_assignment",
+      "split": "development_train",
+      "template_id": "assign_t1",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Oren-15 is not assigned badge B. Oren-15 is not assigned badge C. Pia-15 is not assigned badge B. Pia-15 is not assigned badge D. Pia-15 is not assigned badge A. Quin-15 is not assigned badge B. Quin-15 is not assigned badge D. Quin-15 is not assigned badge C. What badge is assigned to Nia-15?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Oren-15 is not assigned badge B. Oren-15 is not assigned badge C. Pia-15 is not assigned badge B. Pia-15 is not assigned badge D. Pia-15 is not assigned badge A. Quin-15 is not assigned badge B. Quin-15 is not assigned badge D. Quin-15 is not assigned badge C. What badge is assigned to Nia-15? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D216_A",
+      "pair_id": "D216",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t2",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Uma-16 cannot receive E. Uma-16 cannot receive F. Vero-16 cannot receive E. Vero-16 cannot receive H. Vero-16 cannot receive G. Wren-16 cannot receive E. Wren-16 cannot receive H. Wren-16 cannot receive F. Which code does Tavi-16 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "E",
+      "alt_target": "H",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Uma-16 cannot receive E. Uma-16 cannot receive F. Vero-16 cannot receive E. Vero-16 cannot receive H. Vero-16 cannot receive G. Wren-16 cannot receive E. Wren-16 cannot receive H. Wren-16 cannot receive F. Which code does Tavi-16 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D216_B",
+      "pair_id": "D216",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t2",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Uma-16 cannot receive H. Uma-16 cannot receive F. Vero-16 cannot receive H. Vero-16 cannot receive E. Vero-16 cannot receive G. Wren-16 cannot receive H. Wren-16 cannot receive E. Wren-16 cannot receive F. Which code does Tavi-16 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "H",
+      "alt_target": "E",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Uma-16 cannot receive H. Uma-16 cannot receive F. Vero-16 cannot receive H. Vero-16 cannot receive E. Vero-16 cannot receive G. Wren-16 cannot receive H. Wren-16 cannot receive E. Wren-16 cannot receive F. Which code does Tavi-16 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D217_A",
+      "pair_id": "D217",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t3",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Uma-17 is not assigned badge E. Uma-17 is not assigned badge G. Vero-17 is not assigned badge E. Vero-17 is not assigned badge F. Vero-17 is not assigned badge H. Wren-17 is not assigned badge E. Wren-17 is not assigned badge F. Wren-17 is not assigned badge G. What badge is assigned to Tavi-17?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "E",
+      "alt_target": "F",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Uma-17 is not assigned badge E. Uma-17 is not assigned badge G. Vero-17 is not assigned badge E. Vero-17 is not assigned badge F. Vero-17 is not assigned badge H. Wren-17 is not assigned badge E. Wren-17 is not assigned badge F. Wren-17 is not assigned badge G. What badge is assigned to Tavi-17? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D217_B",
+      "pair_id": "D217",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t3",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Uma-17 is not assigned badge F. Uma-17 is not assigned badge G. Vero-17 is not assigned badge F. Vero-17 is not assigned badge E. Vero-17 is not assigned badge H. Wren-17 is not assigned badge F. Wren-17 is not assigned badge E. Wren-17 is not assigned badge G. What badge is assigned to Tavi-17?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "F",
+      "alt_target": "E",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Uma-17 is not assigned badge F. Uma-17 is not assigned badge G. Vero-17 is not assigned badge F. Vero-17 is not assigned badge E. Vero-17 is not assigned badge H. Wren-17 is not assigned badge F. Wren-17 is not assigned badge E. Wren-17 is not assigned badge G. What badge is assigned to Tavi-17? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D218_A",
+      "pair_id": "D218",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t2",
+      "pair_role": "A",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Uma-18 cannot receive E. Uma-18 cannot receive F. Vero-18 cannot receive E. Vero-18 cannot receive H. Vero-18 cannot receive G. Wren-18 cannot receive E. Wren-18 cannot receive H. Wren-18 cannot receive F. Which code does Tavi-18 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "E",
+      "alt_target": "H",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Uma-18 cannot receive E. Uma-18 cannot receive F. Vero-18 cannot receive E. Vero-18 cannot receive H. Vero-18 cannot receive G. Wren-18 cannot receive E. Wren-18 cannot receive H. Wren-18 cannot receive F. Which code does Tavi-18 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D218_B",
+      "pair_id": "D218",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t2",
+      "pair_role": "B",
+      "sender_prompt": "Four technicians receive different marker codes. Restrictions: Uma-18 cannot receive H. Uma-18 cannot receive F. Vero-18 cannot receive H. Vero-18 cannot receive E. Vero-18 cannot receive G. Wren-18 cannot receive H. Wren-18 cannot receive E. Wren-18 cannot receive F. Which code does Tavi-18 receive?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "H",
+      "alt_target": "E",
+      "oracle_text": "Four technicians receive different marker codes. Restrictions: Uma-18 cannot receive H. Uma-18 cannot receive F. Vero-18 cannot receive H. Vero-18 cannot receive E. Vero-18 cannot receive G. Wren-18 cannot receive H. Wren-18 cannot receive E. Wren-18 cannot receive F. Which code does Tavi-18 receive? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D219_A",
+      "pair_id": "D219",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t3",
+      "pair_role": "A",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Uma-19 is not assigned badge H. Uma-19 is not assigned badge G. Vero-19 is not assigned badge H. Vero-19 is not assigned badge E. Vero-19 is not assigned badge F. Wren-19 is not assigned badge H. Wren-19 is not assigned badge E. Wren-19 is not assigned badge G. What badge is assigned to Tavi-19?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "H",
+      "alt_target": "E",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Uma-19 is not assigned badge H. Uma-19 is not assigned badge G. Vero-19 is not assigned badge H. Vero-19 is not assigned badge E. Vero-19 is not assigned badge F. Wren-19 is not assigned badge H. Wren-19 is not assigned badge E. Wren-19 is not assigned badge G. What badge is assigned to Tavi-19? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D219_B",
+      "pair_id": "D219",
+      "family": "injective_assignment",
+      "split": "development_validation",
+      "template_id": "assign_t3",
+      "pair_role": "B",
+      "sender_prompt": "Assign each operator one distinct badge. The exclusion rules are: Uma-19 is not assigned badge E. Uma-19 is not assigned badge G. Vero-19 is not assigned badge E. Vero-19 is not assigned badge H. Vero-19 is not assigned badge F. Wren-19 is not assigned badge E. Wren-19 is not assigned badge H. Wren-19 is not assigned badge G. What badge is assigned to Tavi-19?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "E",
+      "alt_target": "H",
+      "oracle_text": "Assign each operator one distinct badge. The exclusion rules are: Uma-19 is not assigned badge E. Uma-19 is not assigned badge G. Vero-19 is not assigned badge E. Vero-19 is not assigned badge H. Vero-19 is not assigned badge F. Wren-19 is not assigned badge E. Wren-19 is not assigned badge H. Wren-19 is not assigned badge G. What badge is assigned to Tavi-19? Final response code: ",
+      "minimal_edit": "The same eight exclusion positions are retained while code labels c0 and c1 are transposed across the clues; the queried person has no direct exclusion clue."
+    },
+    {
+      "id": "D300_A",
+      "pair_id": "D300",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and A for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "B",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and A for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D300_B",
+      "pair_id": "D300",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use B for output 0 and A for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use B for output 0 and A for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D301_A",
+      "pair_id": "D301",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use D for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "D",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use D for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D301_B",
+      "pair_id": "D301",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use D for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "C",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use D for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D302_A",
+      "pair_id": "D302",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=0; S (switch S)=0. Use A for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "B",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=0; S (switch S)=0. Use A for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D302_B",
+      "pair_id": "D302",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=0; S (switch S)=1. Use A for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=0; S (switch S)=1. Use A for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D303_A",
+      "pair_id": "D303",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=0; S (switch S)=1. Use B for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=0; S (switch S)=1. Use B for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch R) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D303_B",
+      "pair_id": "D303",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use B for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use B for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch R) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D304_A",
+      "pair_id": "D304",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use D for output 0 and A for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use D for output 0 and A for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D304_B",
+      "pair_id": "D304",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use D for output 0 and A for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use D for output 0 and A for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D305_A",
+      "pair_id": "D305",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=0. Use D for output 0 and A for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=0. Use D for output 0 and A for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D305_B",
+      "pair_id": "D305",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use D for output 0 and A for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use D for output 0 and A for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D306_A",
+      "pair_id": "D306",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and A for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and A for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D306_B",
+      "pair_id": "D306",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and A for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "B",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and A for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D307_A",
+      "pair_id": "D307",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and D for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and D for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D307_B",
+      "pair_id": "D307",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and D for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use B for output 0 and D for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D308_A",
+      "pair_id": "D308",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use A for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use A for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D308_B",
+      "pair_id": "D308",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use A for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use A for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D309_A",
+      "pair_id": "D309",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use C for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use C for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D309_B",
+      "pair_id": "D309",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use C for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use C for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch S) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D310_A",
+      "pair_id": "D310",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use A for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use A for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D310_B",
+      "pair_id": "D310",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=0. Use A for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=0. Use A for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D311_A",
+      "pair_id": "D311",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use A for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use A for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D311_B",
+      "pair_id": "D311",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use A for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "B",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use A for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D312_A",
+      "pair_id": "D312",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=0. Use C for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=0; R (switch R)=1; S (switch S)=0. Use C for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D312_B",
+      "pair_id": "D312",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=0. Use C for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=0. Use C for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D313_A",
+      "pair_id": "D313",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use C for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=0; R (switch R)=1; S (switch S)=1. Use C for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D313_B",
+      "pair_id": "D313",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use C for output 0 and B for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use C for output 0 and B for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch Q) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D314_A",
+      "pair_id": "D314",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use A for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use A for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D314_B",
+      "pair_id": "D314",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t0",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use A for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M = P XOR Q; N = R OR S; output = M AND N. Inputs: P (switch P)=0; Q (switch Q)=1; R (switch R)=1; S (switch S)=0. Use A for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch P) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D315_A",
+      "pair_id": "D315",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=0; S (switch S)=1. Use A for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=0; S (switch S)=1. Use A for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch R) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D315_B",
+      "pair_id": "D315",
+      "family": "boolean_circuit",
+      "split": "development_train",
+      "template_id": "circuit_t1",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use A for output 0 and C for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Circuit rules: M is P OR Q; N is R XOR S; the result is M AND NOT N. Inputs: P (switch P)=1; Q (switch Q)=1; R (switch R)=1; S (switch S)=1. Use A for output 0 and C for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (switch R) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D316_A",
+      "pair_id": "D316",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t2",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P AND Q; N = R OR S; output = M XOR N. Inputs: P (sensor amber)=1; Q (sensor cobalt)=1; R (sensor ivory)=0; S (sensor jade)=0. Use G for output 0 and E for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "E",
+      "alt_target": "G",
+      "oracle_text": "Circuit rules: M = P AND Q; N = R OR S; output = M XOR N. Inputs: P (sensor amber)=1; Q (sensor cobalt)=1; R (sensor ivory)=0; S (sensor jade)=0. Use G for output 0 and E for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (sensor amber) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D316_B",
+      "pair_id": "D316",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t2",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P AND Q; N = R OR S; output = M XOR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=1; R (sensor ivory)=0; S (sensor jade)=0. Use G for output 0 and E for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "G",
+      "alt_target": "E",
+      "oracle_text": "Circuit rules: M = P AND Q; N = R OR S; output = M XOR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=1; R (sensor ivory)=0; S (sensor jade)=0. Use G for output 0 and E for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (sensor amber) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D317_A",
+      "pair_id": "D317",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t3",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P XOR Q; N is R AND S; the result is M OR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=1; R (sensor ivory)=1; S (sensor jade)=0. Use F for output 0 and G for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "G",
+      "alt_target": "F",
+      "oracle_text": "Circuit rules: M is P XOR Q; N is R AND S; the result is M OR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=1; R (sensor ivory)=1; S (sensor jade)=0. Use F for output 0 and G for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (sensor cobalt) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D317_B",
+      "pair_id": "D317",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t3",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P XOR Q; N is R AND S; the result is M OR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=0; R (sensor ivory)=1; S (sensor jade)=0. Use F for output 0 and G for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "F",
+      "alt_target": "G",
+      "oracle_text": "Circuit rules: M is P XOR Q; N is R AND S; the result is M OR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=0; R (sensor ivory)=1; S (sensor jade)=0. Use F for output 0 and G for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (sensor cobalt) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D318_A",
+      "pair_id": "D318",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t2",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M = P AND Q; N = R OR S; output = M XOR N. Inputs: P (sensor amber)=1; Q (sensor cobalt)=0; R (sensor ivory)=0; S (sensor jade)=0. Use G for output 0 and H for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "G",
+      "alt_target": "H",
+      "oracle_text": "Circuit rules: M = P AND Q; N = R OR S; output = M XOR N. Inputs: P (sensor amber)=1; Q (sensor cobalt)=0; R (sensor ivory)=0; S (sensor jade)=0. Use G for output 0 and H for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (sensor ivory) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D318_B",
+      "pair_id": "D318",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t2",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M = P AND Q; N = R OR S; output = M XOR N. Inputs: P (sensor amber)=1; Q (sensor cobalt)=0; R (sensor ivory)=1; S (sensor jade)=0. Use G for output 0 and H for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "H",
+      "alt_target": "G",
+      "oracle_text": "Circuit rules: M = P AND Q; N = R OR S; output = M XOR N. Inputs: P (sensor amber)=1; Q (sensor cobalt)=0; R (sensor ivory)=1; S (sensor jade)=0. Use G for output 0 and H for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (sensor ivory) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D319_A",
+      "pair_id": "D319",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t3",
+      "pair_role": "A",
+      "sender_prompt": "Circuit rules: M is P XOR Q; N is R AND S; the result is M OR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=0; R (sensor ivory)=1; S (sensor jade)=1. Use G for output 0 and H for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "H",
+      "alt_target": "G",
+      "oracle_text": "Circuit rules: M is P XOR Q; N is R AND S; the result is M OR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=0; R (sensor ivory)=1; S (sensor jade)=1. Use G for output 0 and H for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (sensor ivory) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D319_B",
+      "pair_id": "D319",
+      "family": "boolean_circuit",
+      "split": "development_validation",
+      "template_id": "circuit_t3",
+      "pair_role": "B",
+      "sender_prompt": "Circuit rules: M is P XOR Q; N is R AND S; the result is M OR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=0; R (sensor ivory)=0; S (sensor jade)=1. Use G for output 0 and H for output 1. What is the output code?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "G",
+      "alt_target": "H",
+      "oracle_text": "Circuit rules: M is P XOR Q; N is R AND S; the result is M OR N. Inputs: P (sensor amber)=0; Q (sensor cobalt)=0; R (sensor ivory)=0; S (sensor jade)=1. Use G for output 0 and H for output 1. What is the output code? Final response code: ",
+      "minimal_edit": "Exactly one input (sensor ivory) flips between the paired circuit states; all gates and other inputs are identical."
+    },
+    {
+      "id": "D400_A",
+      "pair_id": "D400",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path D: Ash-00 to Birch-00 costs 1, then Birch-00 to Dune-00 costs 2. Path A: Ash-00 to Cedar-00 costs 6, then Cedar-00 to Dune-00 costs 7. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "A directed network has path D: Ash-00 to Birch-00 costs 1, then Birch-00 to Dune-00 costs 2. Path A: Ash-00 to Cedar-00 costs 6, then Cedar-00 to Dune-00 costs 7. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 12; the unique lower-cost path switches from D to A."
+    },
+    {
+      "id": "D400_B",
+      "pair_id": "D400",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path D: Ash-00 to Birch-00 costs 12, then Birch-00 to Dune-00 costs 2. Path A: Ash-00 to Cedar-00 costs 6, then Cedar-00 to Dune-00 costs 7. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "A directed network has path D: Ash-00 to Birch-00 costs 12, then Birch-00 to Dune-00 costs 2. Path A: Ash-00 to Cedar-00 costs 6, then Cedar-00 to Dune-00 costs 7. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 12; the unique lower-cost path switches from D to A."
+    },
+    {
+      "id": "D401_A",
+      "pair_id": "D401",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "A",
+      "sender_prompt": "Route C uses edges Ash-01->Birch-01 (3) and Birch-01->Dune-01 (2). Route A uses edges Ash-01->Cedar-01 (6) and Cedar-01->Dune-01 (7). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Route C uses edges Ash-01->Birch-01 (3) and Birch-01->Dune-01 (2). Route A uses edges Ash-01->Cedar-01 (6) and Cedar-01->Dune-01 (7). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path C changes from 3 to 12; the unique lower-cost path switches from C to A."
+    },
+    {
+      "id": "D401_B",
+      "pair_id": "D401",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "B",
+      "sender_prompt": "Route C uses edges Ash-01->Birch-01 (12) and Birch-01->Dune-01 (2). Route A uses edges Ash-01->Cedar-01 (6) and Cedar-01->Dune-01 (7). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Route C uses edges Ash-01->Birch-01 (12) and Birch-01->Dune-01 (2). Route A uses edges Ash-01->Cedar-01 (6) and Cedar-01->Dune-01 (7). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path C changes from 3 to 12; the unique lower-cost path switches from C to A."
+    },
+    {
+      "id": "D402_A",
+      "pair_id": "D402",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path A: Ash-02 to Birch-02 costs 1, then Birch-02 to Dune-02 costs 3. Path D: Ash-02 to Cedar-02 costs 5, then Cedar-02 to Dune-02 costs 7. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "A directed network has path A: Ash-02 to Birch-02 costs 1, then Birch-02 to Dune-02 costs 3. Path D: Ash-02 to Cedar-02 costs 5, then Cedar-02 to Dune-02 costs 7. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 1 to 10; the unique lower-cost path switches from A to D."
+    },
+    {
+      "id": "D402_B",
+      "pair_id": "D402",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path A: Ash-02 to Birch-02 costs 10, then Birch-02 to Dune-02 costs 3. Path D: Ash-02 to Cedar-02 costs 5, then Cedar-02 to Dune-02 costs 7. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "A directed network has path A: Ash-02 to Birch-02 costs 10, then Birch-02 to Dune-02 costs 3. Path D: Ash-02 to Cedar-02 costs 5, then Cedar-02 to Dune-02 costs 7. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 1 to 10; the unique lower-cost path switches from A to D."
+    },
+    {
+      "id": "D403_A",
+      "pair_id": "D403",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "A",
+      "sender_prompt": "Route A uses edges Ash-03->Birch-03 (1) and Birch-03->Dune-03 (1). Route D uses edges Ash-03->Cedar-03 (7) and Cedar-03->Dune-03 (7). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "Route A uses edges Ash-03->Birch-03 (1) and Birch-03->Dune-03 (1). Route D uses edges Ash-03->Cedar-03 (7) and Cedar-03->Dune-03 (7). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 1 to 14; the unique lower-cost path switches from A to D."
+    },
+    {
+      "id": "D403_B",
+      "pair_id": "D403",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "B",
+      "sender_prompt": "Route A uses edges Ash-03->Birch-03 (14) and Birch-03->Dune-03 (1). Route D uses edges Ash-03->Cedar-03 (7) and Cedar-03->Dune-03 (7). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "Route A uses edges Ash-03->Birch-03 (14) and Birch-03->Dune-03 (1). Route D uses edges Ash-03->Cedar-03 (7) and Cedar-03->Dune-03 (7). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 1 to 14; the unique lower-cost path switches from A to D."
+    },
+    {
+      "id": "D404_A",
+      "pair_id": "D404",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path A: Ash-04 to Birch-04 costs 1, then Birch-04 to Dune-04 costs 1. Path B: Ash-04 to Cedar-04 costs 7, then Cedar-04 to Dune-04 costs 7. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "B",
+      "oracle_text": "A directed network has path A: Ash-04 to Birch-04 costs 1, then Birch-04 to Dune-04 costs 1. Path B: Ash-04 to Cedar-04 costs 7, then Cedar-04 to Dune-04 costs 7. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 1 to 14; the unique lower-cost path switches from A to B."
+    },
+    {
+      "id": "D404_B",
+      "pair_id": "D404",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path A: Ash-04 to Birch-04 costs 14, then Birch-04 to Dune-04 costs 1. Path B: Ash-04 to Cedar-04 costs 7, then Cedar-04 to Dune-04 costs 7. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "A",
+      "oracle_text": "A directed network has path A: Ash-04 to Birch-04 costs 14, then Birch-04 to Dune-04 costs 1. Path B: Ash-04 to Cedar-04 costs 7, then Cedar-04 to Dune-04 costs 7. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 1 to 14; the unique lower-cost path switches from A to B."
+    },
+    {
+      "id": "D405_A",
+      "pair_id": "D405",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "A",
+      "sender_prompt": "Route D uses edges Ash-05->Birch-05 (1) and Birch-05->Dune-05 (3). Route B uses edges Ash-05->Cedar-05 (6) and Cedar-05->Dune-05 (6). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "Route D uses edges Ash-05->Birch-05 (1) and Birch-05->Dune-05 (3). Route B uses edges Ash-05->Cedar-05 (6) and Cedar-05->Dune-05 (6). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 10; the unique lower-cost path switches from D to B."
+    },
+    {
+      "id": "D405_B",
+      "pair_id": "D405",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "B",
+      "sender_prompt": "Route D uses edges Ash-05->Birch-05 (10) and Birch-05->Dune-05 (3). Route B uses edges Ash-05->Cedar-05 (6) and Cedar-05->Dune-05 (6). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "Route D uses edges Ash-05->Birch-05 (10) and Birch-05->Dune-05 (3). Route B uses edges Ash-05->Cedar-05 (6) and Cedar-05->Dune-05 (6). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 10; the unique lower-cost path switches from D to B."
+    },
+    {
+      "id": "D406_A",
+      "pair_id": "D406",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path B: Ash-06 to Birch-06 costs 2, then Birch-06 to Dune-06 costs 1. Path C: Ash-06 to Cedar-06 costs 5, then Cedar-06 to Dune-06 costs 5. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "A directed network has path B: Ash-06 to Birch-06 costs 2, then Birch-06 to Dune-06 costs 1. Path C: Ash-06 to Cedar-06 costs 5, then Cedar-06 to Dune-06 costs 5. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path B changes from 2 to 10; the unique lower-cost path switches from B to C."
+    },
+    {
+      "id": "D406_B",
+      "pair_id": "D406",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path B: Ash-06 to Birch-06 costs 10, then Birch-06 to Dune-06 costs 1. Path C: Ash-06 to Cedar-06 costs 5, then Cedar-06 to Dune-06 costs 5. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "A directed network has path B: Ash-06 to Birch-06 costs 10, then Birch-06 to Dune-06 costs 1. Path C: Ash-06 to Cedar-06 costs 5, then Cedar-06 to Dune-06 costs 5. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path B changes from 2 to 10; the unique lower-cost path switches from B to C."
+    },
+    {
+      "id": "D407_A",
+      "pair_id": "D407",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "A",
+      "sender_prompt": "Route C uses edges Ash-07->Birch-07 (3) and Birch-07->Dune-07 (1). Route A uses edges Ash-07->Cedar-07 (5) and Cedar-07->Dune-07 (5). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Route C uses edges Ash-07->Birch-07 (3) and Birch-07->Dune-07 (1). Route A uses edges Ash-07->Cedar-07 (5) and Cedar-07->Dune-07 (5). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path C changes from 3 to 10; the unique lower-cost path switches from C to A."
+    },
+    {
+      "id": "D407_B",
+      "pair_id": "D407",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "B",
+      "sender_prompt": "Route C uses edges Ash-07->Birch-07 (10) and Birch-07->Dune-07 (1). Route A uses edges Ash-07->Cedar-07 (5) and Cedar-07->Dune-07 (5). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Route C uses edges Ash-07->Birch-07 (10) and Birch-07->Dune-07 (1). Route A uses edges Ash-07->Cedar-07 (5) and Cedar-07->Dune-07 (5). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path C changes from 3 to 10; the unique lower-cost path switches from C to A."
+    },
+    {
+      "id": "D408_A",
+      "pair_id": "D408",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path D: Ash-08 to Birch-08 costs 1, then Birch-08 to Dune-08 costs 1. Path A: Ash-08 to Cedar-08 costs 6, then Cedar-08 to Dune-08 costs 6. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "A directed network has path D: Ash-08 to Birch-08 costs 1, then Birch-08 to Dune-08 costs 1. Path A: Ash-08 to Cedar-08 costs 6, then Cedar-08 to Dune-08 costs 6. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 12; the unique lower-cost path switches from D to A."
+    },
+    {
+      "id": "D408_B",
+      "pair_id": "D408",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path D: Ash-08 to Birch-08 costs 12, then Birch-08 to Dune-08 costs 1. Path A: Ash-08 to Cedar-08 costs 6, then Cedar-08 to Dune-08 costs 6. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "A directed network has path D: Ash-08 to Birch-08 costs 12, then Birch-08 to Dune-08 costs 1. Path A: Ash-08 to Cedar-08 costs 6, then Cedar-08 to Dune-08 costs 6. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 12; the unique lower-cost path switches from D to A."
+    },
+    {
+      "id": "D409_A",
+      "pair_id": "D409",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "A",
+      "sender_prompt": "Route A uses edges Ash-09->Birch-09 (2) and Birch-09->Dune-09 (3). Route C uses edges Ash-09->Cedar-09 (7) and Cedar-09->Dune-09 (5). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "C",
+      "oracle_text": "Route A uses edges Ash-09->Birch-09 (2) and Birch-09->Dune-09 (3). Route C uses edges Ash-09->Cedar-09 (7) and Cedar-09->Dune-09 (5). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 2 to 10; the unique lower-cost path switches from A to C."
+    },
+    {
+      "id": "D409_B",
+      "pair_id": "D409",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "B",
+      "sender_prompt": "Route A uses edges Ash-09->Birch-09 (10) and Birch-09->Dune-09 (3). Route C uses edges Ash-09->Cedar-09 (7) and Cedar-09->Dune-09 (5). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "A",
+      "oracle_text": "Route A uses edges Ash-09->Birch-09 (10) and Birch-09->Dune-09 (3). Route C uses edges Ash-09->Cedar-09 (7) and Cedar-09->Dune-09 (5). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 2 to 10; the unique lower-cost path switches from A to C."
+    },
+    {
+      "id": "D410_A",
+      "pair_id": "D410",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path B: Ash-10 to Birch-10 costs 2, then Birch-10 to Dune-10 costs 2. Path A: Ash-10 to Cedar-10 costs 6, then Cedar-10 to Dune-10 costs 6. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "A",
+      "oracle_text": "A directed network has path B: Ash-10 to Birch-10 costs 2, then Birch-10 to Dune-10 costs 2. Path A: Ash-10 to Cedar-10 costs 6, then Cedar-10 to Dune-10 costs 6. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path B changes from 2 to 11; the unique lower-cost path switches from B to A."
+    },
+    {
+      "id": "D410_B",
+      "pair_id": "D410",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path B: Ash-10 to Birch-10 costs 11, then Birch-10 to Dune-10 costs 2. Path A: Ash-10 to Cedar-10 costs 6, then Cedar-10 to Dune-10 costs 6. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "B",
+      "oracle_text": "A directed network has path B: Ash-10 to Birch-10 costs 11, then Birch-10 to Dune-10 costs 2. Path A: Ash-10 to Cedar-10 costs 6, then Cedar-10 to Dune-10 costs 6. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path B changes from 2 to 11; the unique lower-cost path switches from B to A."
+    },
+    {
+      "id": "D411_A",
+      "pair_id": "D411",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "A",
+      "sender_prompt": "Route A uses edges Ash-11->Birch-11 (2) and Birch-11->Dune-11 (3). Route D uses edges Ash-11->Cedar-11 (7) and Cedar-11->Dune-11 (5). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "A",
+      "alt_target": "D",
+      "oracle_text": "Route A uses edges Ash-11->Birch-11 (2) and Birch-11->Dune-11 (3). Route D uses edges Ash-11->Cedar-11 (7) and Cedar-11->Dune-11 (5). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 2 to 10; the unique lower-cost path switches from A to D."
+    },
+    {
+      "id": "D411_B",
+      "pair_id": "D411",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "B",
+      "sender_prompt": "Route A uses edges Ash-11->Birch-11 (10) and Birch-11->Dune-11 (3). Route D uses edges Ash-11->Cedar-11 (7) and Cedar-11->Dune-11 (5). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "A",
+      "oracle_text": "Route A uses edges Ash-11->Birch-11 (10) and Birch-11->Dune-11 (3). Route D uses edges Ash-11->Cedar-11 (7) and Cedar-11->Dune-11 (5). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path A changes from 2 to 10; the unique lower-cost path switches from A to D."
+    },
+    {
+      "id": "D412_A",
+      "pair_id": "D412",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path D: Ash-12 to Birch-12 costs 2, then Birch-12 to Dune-12 costs 1. Path B: Ash-12 to Cedar-12 costs 5, then Cedar-12 to Dune-12 costs 5. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "B",
+      "oracle_text": "A directed network has path D: Ash-12 to Birch-12 costs 2, then Birch-12 to Dune-12 costs 1. Path B: Ash-12 to Cedar-12 costs 5, then Cedar-12 to Dune-12 costs 5. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 2 to 10; the unique lower-cost path switches from D to B."
+    },
+    {
+      "id": "D412_B",
+      "pair_id": "D412",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path D: Ash-12 to Birch-12 costs 10, then Birch-12 to Dune-12 costs 1. Path B: Ash-12 to Cedar-12 costs 5, then Cedar-12 to Dune-12 costs 5. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "D",
+      "oracle_text": "A directed network has path D: Ash-12 to Birch-12 costs 10, then Birch-12 to Dune-12 costs 1. Path B: Ash-12 to Cedar-12 costs 5, then Cedar-12 to Dune-12 costs 5. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 2 to 10; the unique lower-cost path switches from D to B."
+    },
+    {
+      "id": "D413_A",
+      "pair_id": "D413",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "A",
+      "sender_prompt": "Route C uses edges Ash-13->Birch-13 (3) and Birch-13->Dune-13 (1). Route B uses edges Ash-13->Cedar-13 (7) and Cedar-13->Dune-13 (5). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "B",
+      "oracle_text": "Route C uses edges Ash-13->Birch-13 (3) and Birch-13->Dune-13 (1). Route B uses edges Ash-13->Cedar-13 (7) and Cedar-13->Dune-13 (5). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path C changes from 3 to 12; the unique lower-cost path switches from C to B."
+    },
+    {
+      "id": "D413_B",
+      "pair_id": "D413",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "B",
+      "sender_prompt": "Route C uses edges Ash-13->Birch-13 (12) and Birch-13->Dune-13 (1). Route B uses edges Ash-13->Cedar-13 (7) and Cedar-13->Dune-13 (5). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "B",
+      "alt_target": "C",
+      "oracle_text": "Route C uses edges Ash-13->Birch-13 (12) and Birch-13->Dune-13 (1). Route B uses edges Ash-13->Cedar-13 (7) and Cedar-13->Dune-13 (5). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path C changes from 3 to 12; the unique lower-cost path switches from C to B."
+    },
+    {
+      "id": "D414_A",
+      "pair_id": "D414",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path D: Ash-14 to Birch-14 costs 3, then Birch-14 to Dune-14 costs 2. Path C: Ash-14 to Cedar-14 costs 6, then Cedar-14 to Dune-14 costs 6. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "C",
+      "oracle_text": "A directed network has path D: Ash-14 to Birch-14 costs 3, then Birch-14 to Dune-14 costs 2. Path C: Ash-14 to Cedar-14 costs 6, then Cedar-14 to Dune-14 costs 6. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 3 to 11; the unique lower-cost path switches from D to C."
+    },
+    {
+      "id": "D414_B",
+      "pair_id": "D414",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t0",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path D: Ash-14 to Birch-14 costs 11, then Birch-14 to Dune-14 costs 2. Path C: Ash-14 to Cedar-14 costs 6, then Cedar-14 to Dune-14 costs 6. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "D",
+      "oracle_text": "A directed network has path D: Ash-14 to Birch-14 costs 11, then Birch-14 to Dune-14 costs 2. Path C: Ash-14 to Cedar-14 costs 6, then Cedar-14 to Dune-14 costs 6. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 3 to 11; the unique lower-cost path switches from D to C."
+    },
+    {
+      "id": "D415_A",
+      "pair_id": "D415",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "A",
+      "sender_prompt": "Route D uses edges Ash-15->Birch-15 (1) and Birch-15->Dune-15 (1). Route C uses edges Ash-15->Cedar-15 (5) and Cedar-15->Dune-15 (6). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "D",
+      "alt_target": "C",
+      "oracle_text": "Route D uses edges Ash-15->Birch-15 (1) and Birch-15->Dune-15 (1). Route C uses edges Ash-15->Cedar-15 (5) and Cedar-15->Dune-15 (6). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 11; the unique lower-cost path switches from D to C."
+    },
+    {
+      "id": "D415_B",
+      "pair_id": "D415",
+      "family": "weighted_route_choice",
+      "split": "development_train",
+      "template_id": "route_t1",
+      "pair_role": "B",
+      "sender_prompt": "Route D uses edges Ash-15->Birch-15 (11) and Birch-15->Dune-15 (1). Route C uses edges Ash-15->Cedar-15 (5) and Cedar-15->Dune-15 (6). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "C",
+      "alt_target": "D",
+      "oracle_text": "Route D uses edges Ash-15->Birch-15 (11) and Birch-15->Dune-15 (1). Route C uses edges Ash-15->Cedar-15 (5) and Cedar-15->Dune-15 (6). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path D changes from 1 to 11; the unique lower-cost path switches from D to C."
+    },
+    {
+      "id": "D416_A",
+      "pair_id": "D416",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t2",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path G: Quartz-16 to Rill-16 costs 3, then Rill-16 to Yarrow-16 costs 1. Path F: Quartz-16 to Vale-16 costs 6, then Vale-16 to Yarrow-16 costs 6. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "G",
+      "alt_target": "F",
+      "oracle_text": "A directed network has path G: Quartz-16 to Rill-16 costs 3, then Rill-16 to Yarrow-16 costs 1. Path F: Quartz-16 to Vale-16 costs 6, then Vale-16 to Yarrow-16 costs 6. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path G changes from 3 to 12; the unique lower-cost path switches from G to F."
+    },
+    {
+      "id": "D416_B",
+      "pair_id": "D416",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t2",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path G: Quartz-16 to Rill-16 costs 12, then Rill-16 to Yarrow-16 costs 1. Path F: Quartz-16 to Vale-16 costs 6, then Vale-16 to Yarrow-16 costs 6. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "F",
+      "alt_target": "G",
+      "oracle_text": "A directed network has path G: Quartz-16 to Rill-16 costs 12, then Rill-16 to Yarrow-16 costs 1. Path F: Quartz-16 to Vale-16 costs 6, then Vale-16 to Yarrow-16 costs 6. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path G changes from 3 to 12; the unique lower-cost path switches from G to F."
+    },
+    {
+      "id": "D417_A",
+      "pair_id": "D417",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t3",
+      "pair_role": "A",
+      "sender_prompt": "Route F uses edges Quartz-17->Rill-17 (1) and Rill-17->Yarrow-17 (3). Route E uses edges Quartz-17->Vale-17 (5) and Vale-17->Yarrow-17 (7). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "F",
+      "alt_target": "E",
+      "oracle_text": "Route F uses edges Quartz-17->Rill-17 (1) and Rill-17->Yarrow-17 (3). Route E uses edges Quartz-17->Vale-17 (5) and Vale-17->Yarrow-17 (7). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path F changes from 1 to 10; the unique lower-cost path switches from F to E."
+    },
+    {
+      "id": "D417_B",
+      "pair_id": "D417",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t3",
+      "pair_role": "B",
+      "sender_prompt": "Route F uses edges Quartz-17->Rill-17 (10) and Rill-17->Yarrow-17 (3). Route E uses edges Quartz-17->Vale-17 (5) and Vale-17->Yarrow-17 (7). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "E",
+      "alt_target": "F",
+      "oracle_text": "Route F uses edges Quartz-17->Rill-17 (10) and Rill-17->Yarrow-17 (3). Route E uses edges Quartz-17->Vale-17 (5) and Vale-17->Yarrow-17 (7). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path F changes from 1 to 10; the unique lower-cost path switches from F to E."
+    },
+    {
+      "id": "D418_A",
+      "pair_id": "D418",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t2",
+      "pair_role": "A",
+      "sender_prompt": "A directed network has path F: Quartz-18 to Rill-18 costs 2, then Rill-18 to Yarrow-18 costs 1. Path G: Quartz-18 to Vale-18 costs 6, then Vale-18 to Yarrow-18 costs 7. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "F",
+      "alt_target": "G",
+      "oracle_text": "A directed network has path F: Quartz-18 to Rill-18 costs 2, then Rill-18 to Yarrow-18 costs 1. Path G: Quartz-18 to Vale-18 costs 6, then Vale-18 to Yarrow-18 costs 7. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path F changes from 2 to 13; the unique lower-cost path switches from F to G."
+    },
+    {
+      "id": "D418_B",
+      "pair_id": "D418",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t2",
+      "pair_role": "B",
+      "sender_prompt": "A directed network has path F: Quartz-18 to Rill-18 costs 13, then Rill-18 to Yarrow-18 costs 1. Path G: Quartz-18 to Vale-18 costs 6, then Vale-18 to Yarrow-18 costs 7. Which path code has the lower total cost?",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "G",
+      "alt_target": "F",
+      "oracle_text": "A directed network has path F: Quartz-18 to Rill-18 costs 13, then Rill-18 to Yarrow-18 costs 1. Path G: Quartz-18 to Vale-18 costs 6, then Vale-18 to Yarrow-18 costs 7. Which path code has the lower total cost? Final response code: ",
+      "minimal_edit": "Only the first edge cost on path F changes from 2 to 13; the unique lower-cost path switches from F to G."
+    },
+    {
+      "id": "D419_A",
+      "pair_id": "D419",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t3",
+      "pair_role": "A",
+      "sender_prompt": "Route F uses edges Quartz-19->Rill-19 (1) and Rill-19->Yarrow-19 (2). Route E uses edges Quartz-19->Vale-19 (6) and Vale-19->Yarrow-19 (6). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "F",
+      "alt_target": "E",
+      "oracle_text": "Route F uses edges Quartz-19->Rill-19 (1) and Rill-19->Yarrow-19 (2). Route E uses edges Quartz-19->Vale-19 (6) and Vale-19->Yarrow-19 (6). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path F changes from 1 to 11; the unique lower-cost path switches from F to E."
+    },
+    {
+      "id": "D419_B",
+      "pair_id": "D419",
+      "family": "weighted_route_choice",
+      "split": "development_validation",
+      "template_id": "route_t3",
+      "pair_role": "B",
+      "sender_prompt": "Route F uses edges Quartz-19->Rill-19 (11) and Rill-19->Yarrow-19 (2). Route E uses edges Quartz-19->Vale-19 (6) and Vale-19->Yarrow-19 (6). Select the route with the smaller sum of edge costs.",
+      "receiver_prefix": "Final response",
+      "receiver_bridge": " code: ",
+      "target": "E",
+      "alt_target": "F",
+      "oracle_text": "Route F uses edges Quartz-19->Rill-19 (11) and Rill-19->Yarrow-19 (2). Route E uses edges Quartz-19->Vale-19 (6) and Vale-19->Yarrow-19 (6). Select the route with the smaller sum of edge costs. Final response code: ",
+      "minimal_edit": "Only the first edge cost on path F changes from 1 to 11; the unique lower-cost path switches from F to E."
+    }
+  ],
+  "generator_sha256": "2ff2529da02a75bbb8e092d3b4f6ba0e9852ef0f41b4ee309b7c4d9addcd2904",
+  "canonical_sha256": "7827846886a5735e2fba0b56dde273c9cfa2f19b0aa699709fd0bd8fb7b1ed93"
+}

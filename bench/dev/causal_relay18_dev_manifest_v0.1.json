@@ -1,0 +1,27 @@
+{
+  "schema": "causal-relay18-development-manifest/0.1",
+  "study_id": "CAUSAL-RELAY-18",
+  "claim_id": "C41",
+  "status": "development_only_prototype",
+  "created_on": "2026-12-25",
+  "seed": 20261225,
+  "python": "3.14.10",
+  "platform": "Android-13-aarch64-64bit-ELF",
+  "canonical_pool_sha256": "7827846886a5735e2fba0b56dde273c9cfa2f19b0aa699709fd0bd8fb7b1ed93",
+  "files": {
+    "build_causal_relay18_dev_pool.py": {
+      "sha256": "2ff2529da02a75bbb8e092d3b4f6ba0e9852ef0f41b4ee309b7c4d9addcd2904",
+      "role": "deterministic generator"
+    },
+    "validate_causal_relay18_dev_pool.py": {
+      "sha256": "6a7e8683fb2ff75ccd491eac8d1dd0bb4569d303c50f8480e32bdfb3e852ec2a",
+      "role": "independent semantic and integrity audit"
+    },
+    "causal_relay18_dev_pool_v0.1.json": {
+      "sha256": "782b8568c415d7b46421ef8adcd18d3ada5d88b37a2f37c9d00fae07ed3b3362",
+      "role": "development-only task pool; 80 pairs and 160 prompts"
+    }
+  },
+  "confirmatory_partition_generated": false,
+  "model_forward_pass_run": false
+}

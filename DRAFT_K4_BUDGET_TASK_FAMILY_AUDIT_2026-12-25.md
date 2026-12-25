@@ -23,7 +23,7 @@ The current split inventory has explicit causal families `opposite`, `past`, `ca
 
 An initial circuit prompt used sensor names as inputs while the formula referred to P/Q/R/S. The generator now explicitly pairs each variable with its alias (`P (sensor amber)=...`); the regenerated pool is the version whose hashes appear below. Receiver cues end with a space before the one-letter answer, so the intended continuation is an isolated code token.
 
-The [generator](bench/dev/build_causal_relay18_dev_pool.py), [independent validator](bench/dev/validate_causal_relay18_dev_pool.py), and [file manifest](bench/dev/causal_relay18_dev_manifest_v0.1.json) are archived with the pool. The validator reparses the prompts and independently recomputes all 160 answer keys: list intersection, exhaustive legal assignments, parsed gate evaluation, and route-cost sums. It also checks pair swaps, pool counts, split separation, and the canonical and generator hashes. The audit passed for every item. This is answer-key/data-integrity validation only; it is not a model evaluation, power analysis, or test suite. **Known `v0.1` defect:** a subsequent QA audit found **4 duplicate `sender_prompt` pairs** in `development_train` (`124/128` unique: `D104_A==D110_A`, `D104_B==D110_B`, `D300_A==D306_B`, `D310_A==D314_A`; `development_validation` is `32/32` unique) because the validator checks unique task `id`s only — to be fixed in `v0.2` under `causal_relay_draft_k4_budget_*` (or the ID frozen at preregistration).
+The [generator](bench/dev/build_causal_relay18_dev_pool.py), [independent validator](bench/dev/validate_causal_relay18_dev_pool.py), and [file manifest](bench/dev/causal_relay18_dev_manifest_v0.1.json) are archived with the pool. The validator reparses the prompts and independently recomputes all 160 answer keys: list intersection, exhaustive legal assignments, parsed gate evaluation, and route-cost sums. It also checks pair swaps, pool counts, split separation, and the canonical and generator hashes. The audit passed for every item. This is answer-key/data-integrity validation only; it is not a model evaluation, power analysis, or test suite. **Known `v0.1` defect (retained historically):** QA found 4 duplicate `sender_prompt` pairs in `development_train` (`124/128` unique: `D104_A==D110_A`, `D104_B==D110_B`, `D300_A==D306_B`, `D310_A==D314_A`). The v0.1 validator checks unique IDs but not prompt uniqueness. v0.1 remains byte-unchanged and is not the current development pool.
 
 ## Hashes (`v0.1`)
 
@@ -41,3 +41,42 @@ The [generator](bench/dev/build_causal_relay18_dev_pool.py), [independent valida
 - The local one-token code check is provisional: Qwen2.5 and SmolLM2 tokenizers and a cached Pythia-160M tokenizer map the space-prefixed A-H strings to one token. This is not verification of the pinned Pythia-70M tokenizer or of model behavior. The exact Pythia-70M tokenizer remains unavailable locally.
 - The GPT-NeoX NumPy engine and parity checker have not been run against weights/reference outputs. There are no Pythia-70M weights in the device cache; no architecture or relay result is established.
 - The current four-by-four family/template construction is deliberately small and hand-shaped. A human/domain review should check ambiguity and realism before any model pilot. If a family fails, replace it using another development family and keep all of its failed items archived as a deviation.
+
+
+## Archived development pool (`v0.2`, DRAFT-K4-BUDGET slug)
+
+The new files use the permanent number-free study slug and preserve v0.1 byte-for-byte. v0.2 has the same four prototype families and 80-pair / 160-prompt layout, but generation resamples deterministic candidate pairs when a normalized prompt collides with an earlier item. Normalization is NFKC, casefold, then whitespace collapse.
+
+The independent validator passed: **80 pairs, 160 prompts, 160/160 normalized prompts unique**, with all 160 answer keys recomputed from prompt semantics. Counts remain 16 development-training and 4 development-validation pairs per family. The pool is still exposed, development-only, too small for power, and not eligible for confirmation.
+
+- Generator SHA-256: `bcca9c73216c930ba06945fcfbabedb88f9602f1a3b787230c953e606d78a797`
+- Independent validator SHA-256: `36d6daefd54149b0d97fdf5cd70b51c84e5c823d76df04da62ecfe86926a5961`
+- Canonical pool SHA-256: `86411b6e8617249b3e75775997dd21edd97ca104a87c7f209f558fedcb4033b9`
+- Pool file SHA-256: `477df1afef05b9af955228f9496d9859b8d305615ed5347f22d38710c30d0e18`
+- Manifest SHA-256: `e68cef8bd6bf4b8c51f5a88ceeb111e97dcd6128ea9de7afbb8467a36360a5f0`
+- Seed: `20261225`
+
+Archived v0.2 artifacts: [generator](bench/dev/build_causal_relay_draft_k4_budget_v0.2.py), [validator](bench/dev/validate_causal_relay_draft_k4_budget_v0.2.py), [pool](bench/dev/causal_relay_draft_k4_budget_pool_v0.2.json), and [manifest](bench/dev/causal_relay_draft_k4_budget_manifest_v0.2.json).
+
+
+## Deep structural audit and current pool (`v0.3`)
+
+A second design audit of v0.2 found three paired-design imbalances before any model run: target-code counts varied by family (validation had one code with zero correct targets in two families), Boolean pivots were `P/Q/R/S = 4/8/3/5`, and all 20 route-B items had margin 1 while route-A margins varied from 4 to 12. These can make a small development pilot sensitive to token priors, one gate location, or unequal item difficulty. v0.2 is retained as provenance but is no longer the current development pool.
+
+v0.3 is generated under the number-free DRAFT-K4-BUDGET slug. The schedule now gives each code exactly 8 targets per family in training and 2 in validation; target codes are also balanced by pair role. Boolean training templates each use every input variable twice, with pair-A output 0/1 balanced 4/4. Validation uses every pivot once across the two validation templates and keeps pair-A output 0/1 at 2/2 overall. Route pairs change one edge and reverse the winner while preserving the same absolute margin on both pair members; margin values 2, 3, 4, and 5 are equally represented by family/split schedule. The set-intersection and assignment distractor-code roles are also balanced (4 occurrences per label per role in training; 1 in validation).
+
+Independent semantic validation and pair-level structural audit passed across all 80 pairs: one membership flip, unique indirect assignment, exactly one pivotal Boolean input flip, and one changed route edge with equal margins and reversed winner. The target/code balance, normalized-prompt uniqueness, and pair-role balance are exact by construction and independently checked. A second generator run reproduced the exact pool file SHA-256.
+
+The local contamination screen scanned all 11 `bench/splits/*.json` files (6,369 string leaves), whose individual SHA-256s are in the audit JSON. It found zero exact `sender_prompt` matches and zero shared six-token n-grams under the documented NFKC/casefold/whitespace normalization and `[a-z0-9]+` tokenization. This is a local repository split screen only; it does not inspect model pretraining corpora, private data, or every C01–C42 source generator.
+
+- Generator SHA-256: `7c24c0607f69646ec6734f5725213a0a06bc561a35e0dc1ceadfb06d58e18b2c`
+- Validator SHA-256: `12331e5336d68157a0c7f80867350ed9b58940ec3de1cf385943b90547d00118`
+- Deep audit script SHA-256: `8898848c4aa27eb5e44f03c10cbb18edea06fcea1ced8a61e182c9a3c5f0f623`
+- Pool file SHA-256: `0639eda1c84f2d5bc1e69940a4be842f6e2bfb56eb219b549ff8c4ebfd3ed187`
+- Canonical pool SHA-256: `091fbaccc13892913bc435450ff0eb677119a5df259d8b6c0105d5a9a471152c`
+- Deep audit JSON SHA-256: `0127b9ab2334724e5fc999a75f783c58e784ac8c012bb50db3f80b3889a19fbc`
+- Manifest SHA-256: `350442bbd0ac6bed048dd551dab9d8678d0b827ea03fd564175426b887f55d83`
+
+Artifacts: [generator](bench/dev/build_causal_relay_draft_k4_budget_v0.3.py), [validator](bench/dev/validate_causal_relay_draft_k4_budget_v0.3.py), [pair and contamination auditor](bench/dev/audit_draft_k4_budget_pool_v0.3.py), [audit results](bench/dev/draft_k4_budget_v0.3_deep_audit.json), [pool](bench/dev/causal_relay_draft_k4_budget_pool_v0.3.json), and [manifest](bench/dev/causal_relay_draft_k4_budget_manifest_v0.3.json).
+
+**Interpretation limit:** exact balance improves prototype comparability; it does not make 4 validation pairs per family statistically powered. The families remain artificial, exposed development material. No model forward pass, pilot-effect estimate, or external/pretraining contamination evaluation has run.

@@ -1,0 +1,2430 @@
+{
+  "created_on": "2026-12-25",
+  "environment": {
+    "numpy": "2.5.5",
+    "platform": "Android-13-aarch64-64bit-ELF",
+    "python": "3.14.10"
+  },
+  "global_assumptions": {
+    "bootstrap_interval": "ordinary percentile 95%; lower endpoint is 2.5th percentile",
+    "current_composite_rule": "lower 95% CI > 0 and point estimate >= delta_min",
+    "delta_min_nats": 0.15,
+    "families": [
+      4,
+      8,
+      16
+    ],
+    "family_population_bootstrap": "resample task families, then unique pairs within each sampled family, plus global seed blocks; model-pair strata remain fixed",
+    "family_stratified_bootstrap": "keep family counts fixed; resample unique pairs within each selected family and global seed blocks",
+    "models_fixed_equal_weight_strata": 3,
+    "practical_superiority_rule": "lower 95% CI > delta_min",
+    "total_unique_pairs": 80,
+    "training_seed_blocks_crossed_and_resampled_globally": 5,
+    "true_mean_scenarios_nats": [
+      0.0,
+      0.1,
+      0.15,
+      0.3
+    ],
+    "variance_model": "independent Gaussian family, family-by-model, pair, pair-by-model, model-by-seed, and residual terms"
+  },
+  "results": [
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 4,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.11234389579297323,
+        "mean": -0.0008471332680612722,
+        "mean_conditional_target": -0.0010656659636258845,
+        "mean_estimation_bias_for_superpopulation": -0.0008471332680612722
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.010107818755794942,
+          "n_mc": 500,
+          "rate": 0.054
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.010107818755794942,
+          "n_mc": 500,
+          "rate": 0.054
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.01185107590052481,
+          "n_mc": 500,
+          "rate": 0.924
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.002822764602300376,
+          "n_mc": 500,
+          "rate": 0.004
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.002822764602300376,
+          "n_mc": 500,
+          "rate": 0.004
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.05519933710725543,
+          "n_mc": 41,
+          "rate": 0.8536585365853658
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.006814031583104206,
+          "n_mc": 459,
+          "rate": 0.02178649237472767
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.012798437404620925,
+          "n_mc": 500,
+          "rate": 0.09
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.007870959280799264,
+          "n_mc": 500,
+          "rate": 0.968
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.07806365117108506,
+          "n_mc": 41,
+          "rate": 0.5121951219512195
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 459,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.008970618707759236,
+          "n_mc": 500,
+          "rate": 0.042
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.0
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 4,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.10886047968888152,
+        "mean": 0.10602842007647509,
+        "mean_conditional_target": 0.1044390624272191,
+        "mean_estimation_bias_for_superpopulation": 0.006028420076475083
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.019099738218101316,
+          "n_mc": 500,
+          "rate": 0.24
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.019099738218101316,
+          "n_mc": 500,
+          "rate": 0.24
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.012132600710482479,
+          "n_mc": 500,
+          "rate": 0.92
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.008331146379700696,
+          "n_mc": 500,
+          "rate": 0.036
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.008331146379700696,
+          "n_mc": 500,
+          "rate": 0.036
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.02318094780505476,
+          "n_mc": 159,
+          "rate": 0.9056603773584906
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.013851719342336321,
+          "n_mc": 341,
+          "rate": 0.07038123167155426
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.02112363605064242,
+          "n_mc": 500,
+          "rate": 0.336
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.00974679434480897,
+          "n_mc": 500,
+          "rate": 0.95
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.03965179504138737,
+          "n_mc": 159,
+          "rate": 0.5031446540880503
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.005056935437868003,
+          "n_mc": 341,
+          "rate": 0.008797653958944282
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.016639951923007473,
+          "n_mc": 500,
+          "rate": 0.166
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.1
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 4,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.10653377955967316,
+        "mean": 0.1533364082313862,
+        "mean_conditional_target": 0.15409007571539202,
+        "mean_estimation_bias_for_superpopulation": 0.003336408231386201
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.02175058619899703,
+          "n_mc": 500,
+          "rate": 0.384
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.02175058619899703,
+          "n_mc": 500,
+          "rate": 0.384
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.012269963325128561,
+          "n_mc": 500,
+          "rate": 0.918
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.012269963325128565,
+          "n_mc": 500,
+          "rate": 0.082
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.012269963325128565,
+          "n_mc": 500,
+          "rate": 0.082
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.01683598996886584,
+          "n_mc": 255,
+          "rate": 0.9215686274509803
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.017884818204250322,
+          "n_mc": 245,
+          "rate": 0.08571428571428572
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.022354238971613417,
+          "n_mc": 500,
+          "rate": 0.512
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.009559916317625384,
+          "n_mc": 500,
+          "rate": 0.952
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.030627445565356293,
+          "n_mc": 255,
+          "rate": 0.6039215686274509
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.004073294273253173,
+          "n_mc": 245,
+          "rate": 0.004081632653061225
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.02068332661831747,
+          "n_mc": 500,
+          "rate": 0.31
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.15
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 4,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.1073683877260146,
+        "mean": 0.30165057259956846,
+        "mean_conditional_target": 0.299013916704192,
+        "mean_estimation_bias_for_superpopulation": 0.0016505725995684672
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": {
+          "mc_se": 0.01775297158224504,
+          "n_mc": 500,
+          "rate": 0.804
+        },
+        "current_composite_rate_when_population_truth_at_or_below_delta": null,
+        "current_composite_success_rate": {
+          "mc_se": 0.01775297158224504,
+          "n_mc": 500,
+          "rate": 0.804
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.01253826144248077,
+          "n_mc": 500,
+          "rate": 0.914
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": {
+          "mc_se": 0.02210085971178497,
+          "n_mc": 500,
+          "rate": 0.424
+        },
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": null,
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.02210085971178497,
+          "n_mc": 500,
+          "rate": 0.424
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.0063617803867683,
+          "n_mc": 467,
+          "rate": 0.9807280513918629
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.062415594005386335,
+          "n_mc": 33,
+          "rate": 0.15151515151515152
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.011706750189527404,
+          "n_mc": 500,
+          "rate": 0.926
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.007870959280799264,
+          "n_mc": 500,
+          "rate": 0.968
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.016518437046599936,
+          "n_mc": 467,
+          "rate": 0.8501070663811563
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 33,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.01808668018183547,
+          "n_mc": 500,
+          "rate": 0.794
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.3
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 8,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.08273732282261642,
+        "mean": -6.332739258109177e-06,
+        "mean_conditional_target": 0.00043112988327430145,
+        "mean_estimation_bias_for_superpopulation": -6.332739258109177e-06
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.008104813384649889,
+          "n_mc": 500,
+          "rate": 0.034
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.008104813384649889,
+          "n_mc": 500,
+          "rate": 0.034
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.009172131704244116,
+          "n_mc": 500,
+          "rate": 0.956
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 500,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.0,
+          "n_mc": 500,
+          "rate": 0.0
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.11629129983033296,
+          "n_mc": 11,
+          "rate": 0.8181818181818182
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.006400360967661895,
+          "n_mc": 489,
+          "rate": 0.02044989775051125
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.00855055553750749,
+          "n_mc": 500,
+          "rate": 0.038
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.010107818755794947,
+          "n_mc": 500,
+          "rate": 0.946
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.14504073367590284,
+          "n_mc": 11,
+          "rate": 0.36363636363636365
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.002042897713352527,
+          "n_mc": 489,
+          "rate": 0.002044989775051125
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.0044497190922573975,
+          "n_mc": 500,
+          "rate": 0.01
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.0
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 8,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.07810027411220244,
+        "mean": 0.10857712234313363,
+        "mean_conditional_target": 0.10642387699794767,
+        "mean_estimation_bias_for_superpopulation": 0.008577122343133625
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.019760769215797242,
+          "n_mc": 500,
+          "rate": 0.266
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.019760769215797242,
+          "n_mc": 500,
+          "rate": 0.266
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.009929350431926557,
+          "n_mc": 500,
+          "rate": 0.948
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.0034536936748935914,
+          "n_mc": 500,
+          "rate": 0.006
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.0034536936748935914,
+          "n_mc": 500,
+          "rate": 0.006
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.026800575794168346,
+          "n_mc": 132,
+          "rate": 0.8939393939393939
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.016225391682516913,
+          "n_mc": 368,
+          "rate": 0.10869565217391304
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.020791536739741004,
+          "n_mc": 500,
+          "rate": 0.316
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.010453324829928518,
+          "n_mc": 500,
+          "rate": 0.942
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.04301697953304577,
+          "n_mc": 132,
+          "rate": 0.42424242424242425
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0038325145518215012,
+          "n_mc": 368,
+          "rate": 0.005434782608695652
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.014320893826853127,
+          "n_mc": 500,
+          "rate": 0.116
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.1
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 8,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.08267170608505472,
+        "mean": 0.14881885070782114,
+        "mean_conditional_target": 0.14693738054243494,
+        "mean_estimation_bias_for_superpopulation": -0.0011811492921788569
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.02218810492133116,
+          "n_mc": 500,
+          "rate": 0.438
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.02218810492133116,
+          "n_mc": 500,
+          "rate": 0.438
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.010282412168358165,
+          "n_mc": 500,
+          "rate": 0.944
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.010282412168358162,
+          "n_mc": 500,
+          "rate": 0.056
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.010282412168358162,
+          "n_mc": 500,
+          "rate": 0.056
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.01995333140370849,
+          "n_mc": 237,
+          "rate": 0.8945147679324894
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.022368393433146956,
+          "n_mc": 263,
+          "rate": 0.155893536121673
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.02235906974809104,
+          "n_mc": 500,
+          "rate": 0.506
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.007870959280799264,
+          "n_mc": 500,
+          "rate": 0.968
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.032478201007780566,
+          "n_mc": 237,
+          "rate": 0.5021097046413502
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0037950458125618684,
+          "n_mc": 263,
+          "rate": 0.0038022813688212928
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.019099738218101316,
+          "n_mc": 500,
+          "rate": 0.24
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.15
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 8,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.07884982161072648,
+        "mean": 0.2989231354497885,
+        "mean_conditional_target": 0.2999764349058942,
+        "mean_estimation_bias_for_superpopulation": -0.0010768645502114982
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": {
+          "mc_se": 0.010107818755794947,
+          "n_mc": 500,
+          "rate": 0.946
+        },
+        "current_composite_rate_when_population_truth_at_or_below_delta": null,
+        "current_composite_success_rate": {
+          "mc_se": 0.010107818755794947,
+          "n_mc": 500,
+          "rate": 0.946
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.007870959280799264,
+          "n_mc": 500,
+          "rate": 0.968
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": {
+          "mc_se": 0.02233490541730589,
+          "n_mc": 500,
+          "rate": 0.524
+        },
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": null,
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.02233490541730589,
+          "n_mc": 500,
+          "rate": 0.524
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.005759957889921903,
+          "n_mc": 487,
+          "rate": 0.9835728952772074
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.11685454235580768,
+          "n_mc": 13,
+          "rate": 0.23076923076923078
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.008331146379700699,
+          "n_mc": 500,
+          "rate": 0.964
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.00897061870775924,
+          "n_mc": 500,
+          "rate": 0.958
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.014112025668623518,
+          "n_mc": 487,
+          "rate": 0.891170431211499
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 13,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.01513776733867977,
+          "n_mc": 500,
+          "rate": 0.868
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.3
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 16,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.06362776895861777,
+        "mean": -0.0009332632244274924,
+        "mean_conditional_target": -0.001807004927298131,
+        "mean_estimation_bias_for_superpopulation": -0.0009332632244274924
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.0034536936748935914,
+          "n_mc": 500,
+          "rate": 0.006
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.0034536936748935914,
+          "n_mc": 500,
+          "rate": 0.006
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.008550555537507495,
+          "n_mc": 500,
+          "rate": 0.962
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 500,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.0,
+          "n_mc": 500,
+          "rate": 0.0
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": null,
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0034536936748935914,
+          "n_mc": 500,
+          "rate": 0.006
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.0034536936748935914,
+          "n_mc": 500,
+          "rate": 0.006
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.009929350431926557,
+          "n_mc": 500,
+          "rate": 0.948
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": null,
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 500,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.0,
+          "n_mc": 500,
+          "rate": 0.0
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.0
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 16,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.06172770514214496,
+        "mean": 0.09930804354144965,
+        "mean_conditional_target": 0.09826946873185176,
+        "mean_estimation_bias_for_superpopulation": -0.0006919564585503579
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.01768411716767337,
+          "n_mc": 500,
+          "rate": 0.194
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.01768411716767337,
+          "n_mc": 500,
+          "rate": 0.194
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.008104813384649892,
+          "n_mc": 500,
+          "rate": 0.966
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.0034536936748935914,
+          "n_mc": 500,
+          "rate": 0.006
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.0034536936748935914,
+          "n_mc": 500,
+          "rate": 0.006
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.04623593755371157,
+          "n_mc": 79,
+          "rate": 0.7848101265822784
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.013798863877746799,
+          "n_mc": 421,
+          "rate": 0.08788598574821853
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.01782111107647332,
+          "n_mc": 500,
+          "rate": 0.198
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.008550555537507495,
+          "n_mc": 500,
+          "rate": 0.962
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.04719114699416714,
+          "n_mc": 79,
+          "rate": 0.22784810126582278
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0033511885658890415,
+          "n_mc": 421,
+          "rate": 0.004750593824228029
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.008763560920082658,
+          "n_mc": 500,
+          "rate": 0.04
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.1
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 16,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.059212166203039165,
+        "mean": 0.15238174911777452,
+        "mean_conditional_target": 0.15274525066194974,
+        "mean_estimation_bias_for_superpopulation": 0.0023817491177745287
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.022342784070030305,
+          "n_mc": 500,
+          "rate": 0.52
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.022342784070030305,
+          "n_mc": 500,
+          "rate": 0.52
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.008331146379700699,
+          "n_mc": 500,
+          "rate": 0.964
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.008331146379700696,
+          "n_mc": 500,
+          "rate": 0.036
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.008331146379700696,
+          "n_mc": 500,
+          "rate": 0.036
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.024171589463581913,
+          "n_mc": 261,
+          "rate": 0.8122605363984674
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.02611427595422187,
+          "n_mc": 239,
+          "rate": 0.20502092050209206
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.0223390241505756,
+          "n_mc": 500,
+          "rate": 0.522
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.009559916317625384,
+          "n_mc": 500,
+          "rate": 0.952
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.02978208409878723,
+          "n_mc": 261,
+          "rate": 0.36398467432950193
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.008297878574646433,
+          "n_mc": 239,
+          "rate": 0.016736401673640166
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.01782111107647332,
+          "n_mc": 500,
+          "rate": 0.198
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.15
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 16,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.06000401976915061,
+        "mean": 0.2955358008421417,
+        "mean_conditional_target": 0.2976706491904108,
+        "mean_estimation_bias_for_superpopulation": -0.004464199157858284
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": {
+          "mc_se": 0.0044497190922574,
+          "n_mc": 500,
+          "rate": 0.99
+        },
+        "current_composite_rate_when_population_truth_at_or_below_delta": null,
+        "current_composite_success_rate": {
+          "mc_se": 0.0044497190922574,
+          "n_mc": 500,
+          "rate": 0.99
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.006260990336999414,
+          "n_mc": 500,
+          "rate": 0.98
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": {
+          "mc_se": 0.02112363605064242,
+          "n_mc": 500,
+          "rate": 0.664
+        },
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": null,
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.02112363605064242,
+          "n_mc": 500,
+          "rate": 0.664
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.0034605939737543602,
+          "n_mc": 499,
+          "rate": 0.9939879759519038
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 1,
+          "rate": 0.0
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.003983967871356396,
+          "n_mc": 500,
+          "rate": 0.992
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.008104813384649892,
+          "n_mc": 500,
+          "rate": 0.966
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.011280156278564598,
+          "n_mc": 499,
+          "rate": 0.9318637274549099
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 1,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.011410521460476728,
+          "n_mc": 500,
+          "rate": 0.93
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.3064745775209857,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "moderate",
+      "true_superpopulation_mean_nats": 0.3
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 4,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.1551856982046945,
+        "mean": -0.0066619580343638225,
+        "mean_conditional_target": -0.006573546958922444,
+        "mean_estimation_bias_for_superpopulation": -0.0066619580343638225
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.011851075900524812,
+          "n_mc": 500,
+          "rate": 0.076
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.011851075900524812,
+          "n_mc": 500,
+          "rate": 0.076
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.01253826144248077,
+          "n_mc": 500,
+          "rate": 0.914
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.004869496893930624,
+          "n_mc": 500,
+          "rate": 0.012
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.004869496893930624,
+          "n_mc": 500,
+          "rate": 0.012
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.03446170001233584,
+          "n_mc": 73,
+          "rate": 0.9041095890410958
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.007997842710670588,
+          "n_mc": 427,
+          "rate": 0.02810304449648712
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.01622738426241272,
+          "n_mc": 500,
+          "rate": 0.156
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.006844559883586383,
+          "n_mc": 500,
+          "rate": 0.976
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.05785237623779012,
+          "n_mc": 73,
+          "rate": 0.5753424657534246
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 427,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.012405160216619535,
+          "n_mc": 500,
+          "rate": 0.084
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.0
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 4,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.1574418509060986,
+        "mean": 0.10538804624878599,
+        "mean_conditional_target": 0.10473799504568977,
+        "mean_estimation_bias_for_superpopulation": 0.005388046248785985
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.01775297158224504,
+          "n_mc": 500,
+          "rate": 0.196
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.01775297158224504,
+          "n_mc": 500,
+          "rate": 0.196
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.013766916866168691,
+          "n_mc": 500,
+          "rate": 0.894
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.010784804124322332,
+          "n_mc": 500,
+          "rate": 0.062
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.010784804124322332,
+          "n_mc": 500,
+          "rate": 0.062
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.021113498373971303,
+          "n_mc": 201,
+          "rate": 0.900497512437811
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.010397816263637739,
+          "n_mc": 299,
+          "rate": 0.033444816053511704
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.02172905888436036,
+          "n_mc": 500,
+          "rate": 0.382
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.010107818755794947,
+          "n_mc": 500,
+          "rate": 0.946
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.03349017561127768,
+          "n_mc": 201,
+          "rate": 0.6567164179104478
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 299,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.019713142824014644,
+          "n_mc": 500,
+          "rate": 0.264
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.1
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 4,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.14907602033262798,
+        "mean": 0.15136478847389206,
+        "mean_conditional_target": 0.1534059333502804,
+        "mean_estimation_bias_for_superpopulation": 0.0013647884738920701
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.01994612744369192,
+          "n_mc": 500,
+          "rate": 0.274
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.01994612744369192,
+          "n_mc": 500,
+          "rate": 0.274
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.012269963325128561,
+          "n_mc": 500,
+          "rate": 0.918
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.012269963325128565,
+          "n_mc": 500,
+          "rate": 0.082
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.012269963325128565,
+          "n_mc": 500,
+          "rate": 0.082
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.01580001796117005,
+          "n_mc": 252,
+          "rate": 0.9325396825396826
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.013073533809225083,
+          "n_mc": 248,
+          "rate": 0.04435483870967742
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.022357817424784557,
+          "n_mc": 500,
+          "rate": 0.492
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.006559878047646925,
+          "n_mc": 500,
+          "rate": 0.978
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.02808984087953864,
+          "n_mc": 252,
+          "rate": 0.7261904761904762
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.004024120300289081,
+          "n_mc": 248,
+          "rate": 0.004032258064516129
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.021567382780485908,
+          "n_mc": 500,
+          "rate": 0.368
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.15
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 4,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.15679298549636778,
+        "mean": 0.29599829081030854,
+        "mean_conditional_target": 0.2942996658681635,
+        "mean_estimation_bias_for_superpopulation": -0.004001709189691449
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": {
+          "mc_se": 0.02172905888436036,
+          "n_mc": 500,
+          "rate": 0.618
+        },
+        "current_composite_rate_when_population_truth_at_or_below_delta": null,
+        "current_composite_success_rate": {
+          "mc_se": 0.02172905888436036,
+          "n_mc": 500,
+          "rate": 0.618
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.013174520864152895,
+          "n_mc": 500,
+          "rate": 0.904
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": {
+          "mc_se": 0.019900552756142227,
+          "n_mc": 500,
+          "rate": 0.272
+        },
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": null,
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.019900552756142227,
+          "n_mc": 500,
+          "rate": 0.272
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.005381334721806714,
+          "n_mc": 413,
+          "rate": 0.9878934624697336
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.027166848177873633,
+          "n_mc": 87,
+          "rate": 0.06896551724137931
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.0168769665520792,
+          "n_mc": 500,
+          "rate": 0.828
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.009929350431926557,
+          "n_mc": 500,
+          "rate": 0.948
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.01438941132309018,
+          "n_mc": 413,
+          "rate": 0.9055690072639225
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 87,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.019416281827373642,
+          "n_mc": 500,
+          "rate": 0.748
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.3
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 8,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.12037378990849774,
+        "mean": -0.003402337081518062,
+        "mean_conditional_target": -0.003361759712507343,
+        "mean_estimation_bias_for_superpopulation": -0.003402337081518062
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.00936845771725528,
+          "n_mc": 500,
+          "rate": 0.046
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.00936845771725528,
+          "n_mc": 500,
+          "rate": 0.046
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.010107818755794947,
+          "n_mc": 500,
+          "rate": 0.946
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.002822764602300376,
+          "n_mc": 500,
+          "rate": 0.004
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.002822764602300376,
+          "n_mc": 500,
+          "rate": 0.004
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.05934393390738866,
+          "n_mc": 43,
+          "rate": 0.813953488372093
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.008852715323048809,
+          "n_mc": 457,
+          "rate": 0.037199124726477024
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.013651666564928987,
+          "n_mc": 500,
+          "rate": 0.104
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.0073778045514909145,
+          "n_mc": 500,
+          "rate": 0.972
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.07371216890168013,
+          "n_mc": 43,
+          "rate": 0.37209302325581395
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.003087780328215606,
+          "n_mc": 457,
+          "rate": 0.00437636761487965
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.008331146379700696,
+          "n_mc": 500,
+          "rate": 0.036
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.0
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 8,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.11470372952300988,
+        "mean": 0.10387363056610958,
+        "mean_conditional_target": 0.1025618977022119,
+        "mean_estimation_bias_for_superpopulation": 0.003873630566109579
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.018525657883055057,
+          "n_mc": 500,
+          "rate": 0.22
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.018525657883055057,
+          "n_mc": 500,
+          "rate": 0.22
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.01110351295761841,
+          "n_mc": 500,
+          "rate": 0.934
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.007377804551490911,
+          "n_mc": 500,
+          "rate": 0.028
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.007377804551490911,
+          "n_mc": 500,
+          "rate": 0.028
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.022773604548537708,
+          "n_mc": 162,
+          "rate": 0.9074074074074074
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.013417754185692922,
+          "n_mc": 338,
+          "rate": 0.0650887573964497
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.02115447943108031,
+          "n_mc": 500,
+          "rate": 0.338
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.008550555537507495,
+          "n_mc": 500,
+          "rate": 0.962
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.03850969009226281,
+          "n_mc": 162,
+          "rate": 0.5987654320987654
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 338,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.01768411716767337,
+          "n_mc": 500,
+          "rate": 0.194
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.1
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 8,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.11368456682623664,
+        "mean": 0.15106723148624418,
+        "mean_conditional_target": 0.15280602940817103,
+        "mean_estimation_bias_for_superpopulation": 0.0010672314862441856
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.02102855201862458,
+          "n_mc": 500,
+          "rate": 0.33
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.02102855201862458,
+          "n_mc": 500,
+          "rate": 0.33
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.009172131704244116,
+          "n_mc": 500,
+          "rate": 0.956
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.009172131704244111,
+          "n_mc": 500,
+          "rate": 0.044
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.009172131704244111,
+          "n_mc": 500,
+          "rate": 0.044
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.01702778582928014,
+          "n_mc": 252,
+          "rate": 0.9206349206349206
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.01805460697077029,
+          "n_mc": 248,
+          "rate": 0.08870967741935484
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.022357817424784557,
+          "n_mc": 500,
+          "rate": 0.508
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.008104813384649892,
+          "n_mc": 500,
+          "rate": 0.966
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.029606126287135555,
+          "n_mc": 252,
+          "rate": 0.6706349206349206
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 248,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.02115447943108031,
+          "n_mc": 500,
+          "rate": 0.338
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.15
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 8,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.11155873476795339,
+        "mean": 0.29652219037517785,
+        "mean_conditional_target": 0.29750731663569424,
+        "mean_estimation_bias_for_superpopulation": -0.003477809624822137
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": {
+          "mc_se": 0.018820201911775546,
+          "n_mc": 500,
+          "rate": 0.77
+        },
+        "current_composite_rate_when_population_truth_at_or_below_delta": null,
+        "current_composite_success_rate": {
+          "mc_se": 0.018820201911775546,
+          "n_mc": 500,
+          "rate": 0.77
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.008331146379700699,
+          "n_mc": 500,
+          "rate": 0.964
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": {
+          "mc_se": 0.02124448163641561,
+          "n_mc": 500,
+          "rate": 0.344
+        },
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": null,
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.02124448163641561,
+          "n_mc": 500,
+          "rate": 0.344
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.008148795535122464,
+          "n_mc": 452,
+          "rate": 0.9690265486725663
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.050942363719170866,
+          "n_mc": 48,
+          "rate": 0.14583333333333334
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.013992855319769442,
+          "n_mc": 500,
+          "rate": 0.89
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.009172131704244116,
+          "n_mc": 500,
+          "rate": 0.956
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.014491176597162213,
+          "n_mc": 452,
+          "rate": 0.8938053097345132
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 48,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.017614539448989292,
+          "n_mc": 500,
+          "rate": 0.808
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.3
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 16,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.08126759793460524,
+        "mean": -0.005088261812172672,
+        "mean_conditional_target": -0.0034381619859106473,
+        "mean_estimation_bias_for_superpopulation": -0.005088261812172672
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.006559878047646922,
+          "n_mc": 500,
+          "rate": 0.022
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.006559878047646922,
+          "n_mc": 500,
+          "rate": 0.022
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.007870959280799264,
+          "n_mc": 500,
+          "rate": 0.968
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 500,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.0,
+          "n_mc": 500,
+          "rate": 0.0
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.10966421051124836,
+          "n_mc": 14,
+          "rate": 0.7857142857142857
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0035528738609785213,
+          "n_mc": 486,
+          "rate": 0.006172839506172839
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.007377804551490911,
+          "n_mc": 500,
+          "rate": 0.028
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.009172131704244116,
+          "n_mc": 500,
+          "rate": 0.956
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.12806020814297073,
+          "n_mc": 14,
+          "rate": 0.35714285714285715
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0020554951926933665,
+          "n_mc": 486,
+          "rate": 0.00205761316872428
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.004869496893930624,
+          "n_mc": 500,
+          "rate": 0.012
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.0
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 16,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.08181496555043431,
+        "mean": 0.09701742307107332,
+        "mean_conditional_target": 0.09725246566038728,
+        "mean_estimation_bias_for_superpopulation": -0.0029825769289266862
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.01768411716767337,
+          "n_mc": 500,
+          "rate": 0.194
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.01768411716767337,
+          "n_mc": 500,
+          "rate": 0.194
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.008104813384649892,
+          "n_mc": 500,
+          "rate": 0.966
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.003983967871356395,
+          "n_mc": 500,
+          "rate": 0.008
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.003983967871356395,
+          "n_mc": 500,
+          "rate": 0.008
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.03387695916463031,
+          "n_mc": 133,
+          "rate": 0.8120300751879699
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.01127326898699034,
+          "n_mc": 367,
+          "rate": 0.04904632152588556
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.019416281827373642,
+          "n_mc": 500,
+          "rate": 0.252
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.008331146379700699,
+          "n_mc": 500,
+          "rate": 0.964
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.0423123084349881,
+          "n_mc": 133,
+          "rate": 0.39097744360902253
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.0,
+          "n_mc": 367,
+          "rate": 0.0
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.013651666564928987,
+          "n_mc": 500,
+          "rate": 0.104
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.1
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 16,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.08072034815846911,
+        "mean": 0.1559453778699866,
+        "mean_conditional_target": 0.15488291601190649,
+        "mean_estimation_bias_for_superpopulation": 0.005945377869986612
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": null,
+        "current_composite_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.022248595461286987,
+          "n_mc": 500,
+          "rate": 0.45
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.022248595461286987,
+          "n_mc": 500,
+          "rate": 0.45
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.008763560920082661,
+          "n_mc": 500,
+          "rate": 0.96
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": null,
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": {
+          "mc_se": 0.008763560920082658,
+          "n_mc": 500,
+          "rate": 0.04
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.008763560920082658,
+          "n_mc": 500,
+          "rate": 0.04
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.018416979551675046,
+          "n_mc": 258,
+          "rate": 0.9031007751937985
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.020876887537244936,
+          "n_mc": 242,
+          "rate": 0.11983471074380166
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.02233490541730589,
+          "n_mc": 500,
+          "rate": 0.524
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.00974679434480897,
+          "n_mc": 500,
+          "rate": 0.95
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.030824113689028175,
+          "n_mc": 258,
+          "rate": 0.5697674418604651
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.007112733369181626,
+          "n_mc": 242,
+          "rate": 0.012396694214876033
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.020493901531919195,
+          "n_mc": 500,
+          "rate": 0.3
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.15
+    },
+    {
+      "assumed_variance_components_sd": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "crossed_training_seed_blocks": 5,
+        "families": 16,
+        "fixed_model_pair_strata": 3,
+        "unique_pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "estimate": {
+        "empirical_sd": 0.08257320332461801,
+        "mean": 0.3055476193012845,
+        "mean_conditional_target": 0.3047735962832965,
+        "mean_estimation_bias_for_superpopulation": 0.005547619301284501
+      },
+      "family_and_pair_hierarchical_bootstrap": {
+        "current_composite_rate_when_population_truth_above_delta": {
+          "mc_se": 0.009368457717255283,
+          "n_mc": 500,
+          "rate": 0.954
+        },
+        "current_composite_rate_when_population_truth_at_or_below_delta": null,
+        "current_composite_success_rate": {
+          "mc_se": 0.009368457717255283,
+          "n_mc": 500,
+          "rate": 0.954
+        },
+        "estimand": "mean over a task-family population and the fixed named model-pair strata",
+        "lower_bound_coverage_of_superpopulation_mean": {
+          "mc_se": 0.009929350431926557,
+          "n_mc": 500,
+          "rate": 0.948
+        },
+        "practical_superiority_rate_when_population_truth_above_delta": {
+          "mc_se": 0.022356207191739835,
+          "n_mc": 500,
+          "rate": 0.51
+        },
+        "practical_superiority_rate_when_population_truth_at_or_below_delta": null,
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.022356207191739835,
+          "n_mc": 500,
+          "rate": 0.51
+        }
+      },
+      "fixed_family_stratified_pair_seed_bootstrap": {
+        "current_composite_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.004968258519916227,
+          "n_mc": 490,
+          "rate": 0.9877551020408163
+        },
+        "current_composite_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.14491376746189438,
+          "n_mc": 10,
+          "rate": 0.3
+        },
+        "current_composite_success_rate": {
+          "mc_se": 0.007116740827092135,
+          "n_mc": 500,
+          "rate": 0.974
+        },
+        "estimand": "mean effect over these selected families and the fixed named model-pair strata",
+        "lower_bound_coverage_of_conditional_target": {
+          "mc_se": 0.010784804124322337,
+          "n_mc": 500,
+          "rate": 0.938
+        },
+        "practical_superiority_rate_when_conditional_truth_above_delta": {
+          "mc_se": 0.011321942630337286,
+          "n_mc": 490,
+          "rate": 0.9326530612244898
+        },
+        "practical_superiority_rate_when_conditional_truth_at_or_below_delta": {
+          "mc_se": 0.09486832980505139,
+          "n_mc": 10,
+          "rate": 0.1
+        },
+        "practical_superiority_success_rate_lower_ci_gt_delta": {
+          "mc_se": 0.012405160216619531,
+          "n_mc": 500,
+          "rate": 0.916
+        }
+      },
+      "interpretation": "All values are simulations under declared Gaussian assumptions. They are not a pilot, empirical variance estimates, selected sample sizes, or confirmatory power claims.",
+      "marginal_pair_aggregate_sd_implied_by_components_nats": 0.35691268773562346,
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 299,
+        "replicates": 500
+      },
+      "profile": "high_family",
+      "true_superpopulation_mean_nats": 0.3
+    }
+  ],
+  "schema": "draft-k4-budget-operating-characteristics/0.1",
+  "script_sha256": "0f404fa9564d30ac7e7de20b50b2988562895c3566f178335c35c364b29fff66",
+  "seed_root": 20261225,
+  "status": "planning_only_simulation_under_assumed_variance_components",
+  "study_id": "DRAFT-K4-BUDGET"
+}

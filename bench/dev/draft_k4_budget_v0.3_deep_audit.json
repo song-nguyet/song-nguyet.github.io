@@ -1,0 +1,292 @@
+{
+  "schema": "draft-k4-budget-pool-audit/0.2",
+  "study_id": "DRAFT-K4-BUDGET",
+  "created_on": "2026-12-25",
+  "audit_script_sha256": "8898848c4aa27eb5e44f03c10cbb18edea06fcea1ced8a61e182c9a3c5f0f623",
+  "status": "development_only_structural_audit",
+  "pool_sha256": "0639eda1c84f2d5bc1e69940a4be842f6e2bfb56eb219b549ff8c4ebfd3ed187",
+  "generator_sha256": "7c24c0607f69646ec6734f5725213a0a06bc561a35e0dc1ceadfb06d58e18b2c",
+  "canonical_pool_sha256": "091fbaccc13892913bc435450ff0eb677119a5df259d8b6c0105d5a9a471152c",
+  "n_pairs": 80,
+  "n_prompts": 160,
+  "normalized_unique_prompts": 160,
+  "pair_structure": {
+    "pairs_checked": 80,
+    "swapped_targets": 80,
+    "set_intersection_one_membership_flip": 20,
+    "assignment_unique_solution_and_query_indirect": 20,
+    "boolean_exactly_one_input_flip": 20,
+    "route_one_edge_flip_and_winner_reversal": 20
+  },
+  "target_counts": {
+    "boolean_circuit|development_train|A": 8,
+    "boolean_circuit|development_train|B": 8,
+    "boolean_circuit|development_train|C": 8,
+    "boolean_circuit|development_train|D": 8,
+    "boolean_circuit|development_validation|E": 2,
+    "boolean_circuit|development_validation|F": 2,
+    "boolean_circuit|development_validation|G": 2,
+    "boolean_circuit|development_validation|H": 2,
+    "injective_assignment|development_train|A": 8,
+    "injective_assignment|development_train|B": 8,
+    "injective_assignment|development_train|C": 8,
+    "injective_assignment|development_train|D": 8,
+    "injective_assignment|development_validation|E": 2,
+    "injective_assignment|development_validation|F": 2,
+    "injective_assignment|development_validation|G": 2,
+    "injective_assignment|development_validation|H": 2,
+    "set_intersection|development_train|A": 8,
+    "set_intersection|development_train|B": 8,
+    "set_intersection|development_train|C": 8,
+    "set_intersection|development_train|D": 8,
+    "set_intersection|development_validation|E": 2,
+    "set_intersection|development_validation|F": 2,
+    "set_intersection|development_validation|G": 2,
+    "set_intersection|development_validation|H": 2,
+    "weighted_route_choice|development_train|A": 8,
+    "weighted_route_choice|development_train|B": 8,
+    "weighted_route_choice|development_train|C": 8,
+    "weighted_route_choice|development_train|D": 8,
+    "weighted_route_choice|development_validation|E": 2,
+    "weighted_route_choice|development_validation|F": 2,
+    "weighted_route_choice|development_validation|G": 2,
+    "weighted_route_choice|development_validation|H": 2
+  },
+  "role_a_target_counts": {
+    "boolean_circuit|development_train|A": 4,
+    "boolean_circuit|development_train|B": 4,
+    "boolean_circuit|development_train|C": 4,
+    "boolean_circuit|development_train|D": 4,
+    "boolean_circuit|development_validation|E": 1,
+    "boolean_circuit|development_validation|F": 1,
+    "boolean_circuit|development_validation|G": 1,
+    "boolean_circuit|development_validation|H": 1,
+    "injective_assignment|development_train|A": 4,
+    "injective_assignment|development_train|B": 4,
+    "injective_assignment|development_train|C": 4,
+    "injective_assignment|development_train|D": 4,
+    "injective_assignment|development_validation|E": 1,
+    "injective_assignment|development_validation|F": 1,
+    "injective_assignment|development_validation|G": 1,
+    "injective_assignment|development_validation|H": 1,
+    "set_intersection|development_train|A": 4,
+    "set_intersection|development_train|B": 4,
+    "set_intersection|development_train|C": 4,
+    "set_intersection|development_train|D": 4,
+    "set_intersection|development_validation|E": 1,
+    "set_intersection|development_validation|F": 1,
+    "set_intersection|development_validation|G": 1,
+    "set_intersection|development_validation|H": 1,
+    "weighted_route_choice|development_train|A": 4,
+    "weighted_route_choice|development_train|B": 4,
+    "weighted_route_choice|development_train|C": 4,
+    "weighted_route_choice|development_train|D": 4,
+    "weighted_route_choice|development_validation|E": 1,
+    "weighted_route_choice|development_validation|F": 1,
+    "weighted_route_choice|development_validation|G": 1,
+    "weighted_route_choice|development_validation|H": 1
+  },
+  "distractor_role_counts": {
+    "injective_assignment|development_train|c2": {
+      "A": 4,
+      "B": 4,
+      "C": 4,
+      "D": 4
+    },
+    "injective_assignment|development_train|c3": {
+      "A": 4,
+      "B": 4,
+      "C": 4,
+      "D": 4
+    },
+    "injective_assignment|development_validation|c2": {
+      "E": 1,
+      "F": 1,
+      "G": 1,
+      "H": 1
+    },
+    "injective_assignment|development_validation|c3": {
+      "E": 1,
+      "F": 1,
+      "G": 1,
+      "H": 1
+    },
+    "set_intersection|development_train|c2": {
+      "A": 4,
+      "B": 4,
+      "C": 4,
+      "D": 4
+    },
+    "set_intersection|development_train|c3": {
+      "A": 4,
+      "B": 4,
+      "C": 4,
+      "D": 4
+    },
+    "set_intersection|development_validation|c2": {
+      "E": 1,
+      "F": 1,
+      "G": 1,
+      "H": 1
+    },
+    "set_intersection|development_validation|c3": {
+      "E": 1,
+      "F": 1,
+      "G": 1,
+      "H": 1
+    }
+  },
+  "template_counts": {},
+  "source_split_scan": {
+    "files_scanned": 11,
+    "source_string_leaves": 6369,
+    "source_files": [
+      {
+        "file": "bench/splits/adapter_12_v1.json",
+        "sha256": "9da062ed5c4c246285b8ddd525db192e559d09c71e50ca06eafe714fd8b353a7",
+        "string_leaves": 43
+      },
+      {
+        "file": "bench/splits/bridge_8model_v1.json",
+        "sha256": "36b6636426a05cbf41bcafb10196cd9e7b2475260cfb28b9567755e62dfe562a",
+        "string_leaves": 447
+      },
+      {
+        "file": "bench/splits/multihop_400_v1.json",
+        "sha256": "e96fc0a8a759a06bd1086fc22bf9123da4d10db011231cf939cf7bbc35d0a0ae",
+        "string_leaves": 405
+      },
+      {
+        "file": "bench/splits/relay_12_v1.json",
+        "sha256": "cfc568691ac1792cb6bdd9ad8296f2a38c0a162da8e3c0c45abb8df3d6387ffc",
+        "string_leaves": 67
+      },
+      {
+        "file": "bench/splits/relay_causal_audit_v1.json",
+        "sha256": "d0ebf43e9307440f36c1d844081e180ae6589e75abc8aba65f97aa7d4f1cba18",
+        "string_leaves": 813
+      },
+      {
+        "file": "bench/splits/relay_contextual_audit_v1.json",
+        "sha256": "dba10ba9e6eb1725d4689cb9f179bf72d695f026a3a82f75670ef1f72942b7d5",
+        "string_leaves": 1803
+      },
+      {
+        "file": "bench/splits/relay_contextual_audit_v2.json",
+        "sha256": "78b1227868320ec4ebbb940b3e07a3f0a897ef4f32929e4c7f0e18f46e7ea7c0",
+        "string_leaves": 1835
+      },
+      {
+        "file": "bench/splits/relay_neutral_align_v1.json",
+        "sha256": "c7bd94a969342fa4115eeb80f1981d7162fcb51ddf77e78e636b89cf2bbc6391",
+        "string_leaves": 516
+      },
+      {
+        "file": "bench/splits/relay_oot_paraphrase_v1.json",
+        "sha256": "d3441aaca43733f80ac3ec37297ad2d4fb1374a291b7957e68e4719a7f5b896a",
+        "string_leaves": 221
+      },
+      {
+        "file": "bench/splits/superposition_16_v1.json",
+        "sha256": "7b63ae85211b014b08061a87e66cf008d38ed2d6fccec17a0bd00009b17bedbe",
+        "string_leaves": 117
+      },
+      {
+        "file": "bench/splits/ucb_16_v1.json",
+        "sha256": "8824a649d9ac50cd5e8be45c96b6efd73da6ab2ecd05fc03deafd62e2c8e6d3b",
+        "string_leaves": 102
+      }
+    ],
+    "exact_sender_prompt_matches": [],
+    "unique_shared_6grams": 0,
+    "task_6gram_overlap_occurrences": 0,
+    "shared_6gram_examples": [],
+    "method": "NFKC+casefold+collapsed whitespace; word tokens [a-z0-9]+; compare exact sender_prompt strings and six-token n-grams against every string leaf of each bench/splits/*.json."
+  },
+  "scope_limit": "Scans local bench/splits files only; does not assess model pretraining corpora or hidden external datasets.",
+  "family_pair_counts": {
+    "set_intersection": 20,
+    "injective_assignment": 20,
+    "boolean_circuit": 20,
+    "weighted_route_choice": 20
+  },
+  "split_pair_counts": {
+    "development_train": 64,
+    "development_validation": 16
+  },
+  "template_pair_counts": {
+    "boolean_circuit|development_train|circuit_t0": 8,
+    "boolean_circuit|development_train|circuit_t1": 8,
+    "boolean_circuit|development_validation|circuit_t2": 2,
+    "boolean_circuit|development_validation|circuit_t3": 2,
+    "injective_assignment|development_train|assign_t0": 8,
+    "injective_assignment|development_train|assign_t1": 8,
+    "injective_assignment|development_validation|assign_t2": 2,
+    "injective_assignment|development_validation|assign_t3": 2,
+    "set_intersection|development_train|set_t0": 8,
+    "set_intersection|development_train|set_t1": 8,
+    "set_intersection|development_validation|set_t2": 2,
+    "set_intersection|development_validation|set_t3": 2,
+    "weighted_route_choice|development_train|route_t0": 8,
+    "weighted_route_choice|development_train|route_t1": 8,
+    "weighted_route_choice|development_validation|route_t2": 2,
+    "weighted_route_choice|development_validation|route_t3": 2
+  },
+  "boolean_pivotal_input_counts": {
+    "P": 5,
+    "Q": 5,
+    "R": 5,
+    "S": 5
+  },
+  "boolean_pivots_by_template": {
+    "circuit_t0|P": 2,
+    "circuit_t0|Q": 2,
+    "circuit_t0|R": 2,
+    "circuit_t0|S": 2,
+    "circuit_t1|P": 2,
+    "circuit_t1|Q": 2,
+    "circuit_t1|R": 2,
+    "circuit_t1|S": 2,
+    "circuit_t2|P": 1,
+    "circuit_t2|Q": 1,
+    "circuit_t3|R": 1,
+    "circuit_t3|S": 1
+  },
+  "boolean_pair_a_output_by_template": {
+    "circuit_t0|0": 4,
+    "circuit_t0|1": 4,
+    "circuit_t1|0": 4,
+    "circuit_t1|1": 4,
+    "circuit_t2|0": 1,
+    "circuit_t2|1": 1,
+    "circuit_t3|0": 1,
+    "circuit_t3|1": 1
+  },
+  "boolean_pair_item_output_counts": {
+    "0": 20,
+    "1": 20
+  },
+  "route_absolute_margin_counts": {
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10
+  },
+  "route_margins_by_split": {
+    "development_train|2": 8,
+    "development_train|3": 8,
+    "development_train|4": 8,
+    "development_train|5": 8,
+    "development_validation|2": 2,
+    "development_validation|3": 2,
+    "development_validation|4": 2,
+    "development_validation|5": 2
+  },
+  "interpretation": {
+    "confirmatory_eligible": false,
+    "model_forward_pass_run": false,
+    "power_analysis_run": false,
+    "external_pretraining_contamination_assessed": false,
+    "note": "This report is a structural/data-integrity audit. The prototype is small and exposed; it cannot estimate the DRAFT-K4-BUDGET primary effect or support generalization."
+  }
+}

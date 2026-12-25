@@ -1,0 +1,54 @@
+{
+  "schema": "draft-k4-budget-development-manifest/0.3",
+  "study_id": "DRAFT-K4-BUDGET",
+  "claim_id": "DRAFT-K4-BUDGET",
+  "status": "development_only_prototype",
+  "created_on": "2026-12-25",
+  "seed": 20261225,
+  "python": "3.14.10",
+  "platform": "Android-13-aarch64-64bit-ELF",
+  "canonical_pool_sha256": "091fbaccc13892913bc435450ff0eb677119a5df259d8b6c0105d5a9a471152c",
+  "normalized_prompt_unique_count": 160,
+  "deterministic_rebuild_sha256": "0639eda1c84f2d5bc1e69940a4be842f6e2bfb56eb219b549ff8c4ebfd3ed187",
+  "pair_balance": {
+    "target_codes_per_family_train": 8,
+    "target_codes_per_family_validation": 2,
+    "role_a_and_role_b_code_counts_train": 4,
+    "role_a_and_role_b_code_counts_validation": 1,
+    "boolean_train_pivots_per_template_each_variable": 2,
+    "route_pair_margins_equal": true,
+    "route_margin_values": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "set_and_assignment_distractor_code_counts_train_per_label_role": 4,
+    "set_and_assignment_distractor_code_counts_validation_per_label_role": 1
+  },
+  "local_split_scan": {
+    "files": 11,
+    "exact_prompt_matches": 0,
+    "shared_sixgrams": 0,
+    "external_pretraining_corpora_scanned": false
+  },
+  "confirmatory_partition_generated": false,
+  "model_forward_pass_run": false,
+  "files": {
+    "build_causal_relay_draft_k4_budget_v0.3.py": {
+      "sha256": "7c24c0607f69646ec6734f5725213a0a06bc561a35e0dc1ceadfb06d58e18b2c"
+    },
+    "validate_causal_relay_draft_k4_budget_v0.3.py": {
+      "sha256": "12331e5336d68157a0c7f80867350ed9b58940ec3de1cf385943b90547d00118"
+    },
+    "causal_relay_draft_k4_budget_pool_v0.3.json": {
+      "sha256": "0639eda1c84f2d5bc1e69940a4be842f6e2bfb56eb219b549ff8c4ebfd3ed187"
+    },
+    "audit_draft_k4_budget_pool_v0.3.py": {
+      "sha256": "8898848c4aa27eb5e44f03c10cbb18edea06fcea1ced8a61e182c9a3c5f0f623"
+    },
+    "draft_k4_budget_v0.3_deep_audit.json": {
+      "sha256": "0127b9ab2334724e5fc999a75f783c58e784ac8c012bb50db3f80b3889a19fbc"
+    }
+  }
+}

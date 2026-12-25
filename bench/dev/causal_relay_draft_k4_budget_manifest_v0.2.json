@@ -1,0 +1,29 @@
+{
+  "schema": "draft-k4-budget-development-manifest/0.2",
+  "study_id": "DRAFT-K4-BUDGET",
+  "claim_id": "DRAFT-K4-BUDGET",
+  "status": "development_only_prototype",
+  "created_on": "2026-12-25",
+  "seed": 20261225,
+  "python": "3.14.10",
+  "platform": "Android-13-aarch64-64bit-ELF",
+  "canonical_pool_sha256": "86411b6e8617249b3e75775997dd21edd97ca104a87c7f209f558fedcb4033b9",
+  "normalized_prompt_unique_count": 160,
+  "prompt_normalization": "NFKC + casefold + collapsed whitespace",
+  "confirmatory_partition_generated": false,
+  "model_forward_pass_run": false,
+  "files": {
+    "build_causal_relay_draft_k4_budget_v0.2.py": {
+      "sha256": "bcca9c73216c930ba06945fcfbabedb88f9602f1a3b787230c953e606d78a797",
+      "role": "deterministic generator"
+    },
+    "validate_causal_relay_draft_k4_budget_v0.2.py": {
+      "sha256": "36d6daefd54149b0d97fdf5cd70b51c84e5c823d76df04da62ecfe86926a5961",
+      "role": "independent semantic and integrity validator"
+    },
+    "causal_relay_draft_k4_budget_pool_v0.2.json": {
+      "sha256": "477df1afef05b9af955228f9496d9859b8d305615ed5347f22d38710c30d0e18",
+      "role": "development-only pool; 80 pairs and 160 prompts"
+    }
+  }
+}
