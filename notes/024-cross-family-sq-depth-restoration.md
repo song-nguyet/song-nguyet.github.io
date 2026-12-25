@@ -6,12 +6,14 @@ Pre-registered at [`3736fe5`](https://github.com/song-nguyet/song-nguyet.github.
 
 ![CAUSAL-RELAY-21](../assets/causal_relay_21_sq_depth_restoration.png)
 
-## 1. Pre-registered confirmatory results (**`4/4` PASS, `5/5` all, Holm `p ≤ 0.00055`**)
+## 1. Pre-registered confirmatory results (**`4/4` PASS, `5/5` all; item Holm `p ≤ 0.00055`; pair-level exact `2^8`/`2^32` 2-sided Holm `p ≤ 0.02344`**)
 
-- **H1 (`ctx_anc Δ_sym S18_orth_Q12 − S18_orth_Q20 > 1.00`, `n=16`): PASS** — **`+2.6842 nats`** (`t [+2.5378, +2.8305]`, `boot [+2.0215, +3.3821]`, **`5/5`**, Holm **`p=0.00020`**).
-- **H2 (`neg_pol Δ_sym S18_orth_Q12 − S18_orth_Q20 > 0.30`, `n=16`): PASS** — **`+0.3446 nats`** (`t [+0.1772, +0.5120]`, `boot [+0.2028, +0.4882]`, **`5/5`**, Holm **`p=0.00055`**).
-- **H3 (`v2 Δ_sym S12_orth_Q12 > 0.50`, `n=64`): PASS** — **`+1.4645 nats`** (`t [+1.2488, +1.6803]`, `boot [+1.2549, +1.6670]`, **`5/5`**, Holm **`p=0.00020`**).
-- **H4 (`v2 logP S18_orth_Q12 − nosnd_Q12 > 1.00`, `n=64`): PASS** — **`+6.8687 nats`** (`t [+6.5619, +7.1754]`, `boot [+6.3918, +7.3495]`, **`5/5`**, Holm **`p=0.00020`**; `nosnd_Q12 −10.879`).
+- **H1 (`ctx_anc Δ_sym S18_orth_Q12 − S18_orth_Q20 > 1.00`, `n=16` items / `8` pairs): PASS** — **`+2.6842 nats`** (`t [+2.5378, +2.8305]`, item `boot [+2.0215, +3.3821]`, pair `boot [+1.7818, +3.6818]`, **`5/5`** seeds, **`8/8`** pairs, item Holm `p=0.00020`; exact pair `2^8` 2-sided **`p=0.0078125`** [`2/256`, `78.1×` larger] / Holm **`0.015625`**, greater `0.003906` / Holm `0.007813`).
+- **H2 (`neg_pol Δ_sym S18_orth_Q12 − S18_orth_Q20 > 0.30`, `n=16` items / `8` pairs): PASS** — **`+0.3446 nats`** (`t [+0.1772, +0.5120]`, item `boot [+0.2028, +0.4882]`, pair `boot [+0.1462, +0.5419]`, **`5/5`** seeds [`3/5` individual seeds `<0.30`], **`7/8`** pairs, item Holm `p=0.00055`; exact pair `2^8` 2-sided **`p=0.0234375`** [`6/256`, `42.6×` larger] / Holm **`0.0234375`**, greater `0.011719` / Holm `0.011719`).
+- **H3 (`v2 Δ_sym S12_orth_Q12 > 0.50`, `n=64` items / `32` pairs): PASS** — **`+1.4645 nats`** (`t [+1.2488, +1.6803]`, item `boot [+1.2549, +1.6670]`, pair `boot [+1.1619, +1.7613]`, **`5/5`** seeds, **`26/32`** pairs, item Holm `p=0.00020`; exact pair `2^32` 2-sided **`p=5.261e-6`** / Holm **`1.578e-5`**, greater `2.631e-6` / Holm `7.892e-6`).
+- **H4 (`v2 logP S18_orth_Q12 − nosnd_Q12 > 1.00`, `n=64` items / `32` pairs, non-dup `r=0.602`): PASS** — **`+6.8687 nats`** (`t [+6.5619, +7.1754]`, item `boot [+6.3918, +7.3495]`, pair `boot [+6.3047, +7.4221]`, **`5/5`** seeds, **`32/32`** pairs, item Holm `p=0.00020`; exact pair `2^32` 2-sided **`p=4.657e-10`** / Holm **`1.863e-9`**, greater `2.328e-10` / Holm `9.313e-10`; `nosnd_Q12 −10.879`).
+
+> *Pair-level audit note (2026-12-25):* `run_causal_relay21_sq_depth_restoration.py` passed duplicated item-level symmetric-pair `Δ_sym` vectors (`max |Δ_sym[a]−Δ_sym[b]| = 0.0`) to two-sided `sign_flip_pvalue` and item bootstrap, narrowing `H1..H3` CIs to `0.688–0.721×` (`~1/√2`). All `4/4` confirmatory verdicts hold under exact pair-collapsed `2^8`/`2^32` inference and pair bootstrap (`low > 0`). On negative exploratory contrast `EXP_oot_S18_Q12_minus_Q20_dsym`, two-sided item MC marked `holm_p_lt_0_05=true`, whereas exact pair-level `2^12` gives `p=0.100586` (`greater p=0.950`).
 
 ## 2. Neutral-corpus map alignment & 200-perm probe-null audit (`87.3s` extractor)
 
@@ -37,7 +39,7 @@ Pre-registered at [`3736fe5`](https://github.com/song-nguyet/song-nguyet.github.
   - `S18_orth_Q12`: **`+0.151 / +0.607 / +1.229`** (**3/3 positive!**)
   - `S12_orth_Q12`: **`+0.227 / +0.200 / +0.982`** (**3/3 positive!**)
   - `S18_orth_Q20`: `+0.143 / +0.649 / +1.987`
-- **Honest `OOT` trade-off replicated cross-family:** `EXP_oot_S18_Q12_minus_Q20_dsym = −0.2644` (`0/5`) and `logP = −0.4022` (`0/5`), driven almost entirely by `update_overwrite` (`−0.758`, where `Q20`'s recency bias rewards last-entity updates), while `neg_polarity` (`+0.008`) and passive `role_binding` (`−0.042`) hold flat.
+- **Honest `OOT` trade-off replicated cross-family:** `EXP_oot_S18_Q12_minus_Q20_dsym = −0.2644` (`0/5` seeds, `3/12` pairs, exact pair `2^12` *p* = **`0.1006`**) and `logP = −0.4022` (`0/5`, exact pair *p* = `0.2793`), driven almost entirely by `update_overwrite` (`−0.758`, where `Q20`'s recency bias rewards last-entity updates), while `neg_polarity` (`+0.008`) and passive `role_binding` (`−0.042`) hold flat.
 - **Zero-shot `W_orth` (0 training steps):** all three arms sit at `0.0%/0.0%`, `−10.65..−10.91 logP`, `bin 48.4–51.6%` (`ALT>TGT 50–56%`), confirming the `11,778`p LoRA is causally necessary — and because `S18→Q12` achieves `28×` higher neutral `R²` (`0.3813` vs `0.0137`), it learns a **`38%` smaller** adaptation (`||ΔW||_F 1.847` vs `2.974`) while lifting `v2` Top-1 **`17×` (`1.56% → 26.56%`)** and binary accuracy **`+17.5 pts` above plain `Qwen2.5` blind English (`80.0%` vs `62.5%`)**!
 
 *Provenance:* pre-registered `3736fe5` (`sig=d2004253ad8908f2`, `runtime_seconds=2577.05`, `extract_seconds=87.3`, 0 restarts). Full ledger: [`CLAIMS.md`](../CLAIMS.md) (`C44`), [`REPRO.md`](../REPRO.md). External independent reproductions remain **0**.
