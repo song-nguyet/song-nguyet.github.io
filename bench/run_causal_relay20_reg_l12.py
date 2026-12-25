@@ -217,12 +217,12 @@ def render_chart_20(rep: dict, out_png: Path) -> str:
     ca = rep["ctx_anc_copy_head_audit"]
     oots = rep["oot_summary_5seed"]
     pts_spec = [
-        ("base_ep8", ca["L12_base"]["alt_gt_tgt_pct"], oots["L12_base"]["top5_pct"]["mean"], (248, 113, 113), (-24, -18)),
-        ("base_ep4", ca["L12_base_ep4"]["alt_gt_tgt_pct"], oots["L12_base_ep4"]["top5_pct"]["mean"], (251, 146, 60), (8, -6)),
-        ("base_ep2", ca["L12_base_ep2"]["alt_gt_tgt_pct"], oots["L12_base_ep2"]["top5_pct"]["mean"], (251, 191, 36), (8, -6)),
-        ("kl2_ep4", ca["L12_kl2_ep4"]["alt_gt_tgt_pct"], oots["L12_kl2_ep4"]["top5_pct"]["mean"], (125, 211, 252), (8, 4)),
-        ("kl2_ep8", ca["L12_kl2"]["alt_gt_tgt_pct"], oots["L12_kl2"]["top5_pct"]["mean"], (52, 211, 153), (8, -14)),
-        ("cal2_2p", ca["L12_cal2"]["alt_gt_tgt_pct"], oots["L12_cal2"]["top5_pct"]["mean"], (167, 139, 250), (8, 4)),
+        ("base_ep8", ca["L12_base"]["alt_gt_tgt_pct"], oots["L12_base"]["top5_pct"]["mean"], (248, 113, 113), (-24, -20)),
+        ("base_ep4", ca["L12_base_ep4"]["alt_gt_tgt_pct"], oots["L12_base_ep4"]["top5_pct"]["mean"], (251, 146, 60), (10, -8)),
+        ("base_ep2", ca["L12_base_ep2"]["alt_gt_tgt_pct"], oots["L12_base_ep2"]["top5_pct"]["mean"], (251, 191, 36), (10, -14)),
+        ("kl2_ep4", ca["L12_kl2_ep4"]["alt_gt_tgt_pct"], oots["L12_kl2_ep4"]["top5_pct"]["mean"], (125, 211, 252), (-22, -40)),
+        ("kl2_ep8", ca["L12_kl2"]["alt_gt_tgt_pct"], oots["L12_kl2"]["top5_pct"]["mean"], (52, 211, 153), (-22, -24)),
+        ("cal2_2p", ca["L12_cal2"]["alt_gt_tgt_pct"], oots["L12_cal2"]["top5_pct"]["mean"], (167, 139, 250), (-58, -14)),
         ("C42 L16*", 66.25, 75.83, (148, 163, 184), (-20, 8)),
         ("C42 L20*", 100.0, 66.67, (148, 163, 184), (-64, 8)),
     ]
@@ -281,7 +281,7 @@ def render_chart_20(rep: dict, out_png: Path) -> str:
             x0 = cx + (si - 2.0) * (bw + 2) + 1
             y0, y1 = min(my(0), my(val)), max(my(0), my(val))
             d.rectangle([x0, y0, x0 + bw, y1], fill=scol)
-            if fi in (3, 4, 5) or abs(val) > 2.5:
+            if fi == 3 or (fi in (1, 2) and si in (0, 2)) or (fi == 5 and si in (0, 2)):
                 ty = y0 - 13 if val >= 0 else y1 + 2
                 d.text((x0 - 2, max(by0 + 2, min(by1 - 13, ty))), f"{val:+.1f}", fill=scol, font=fms)
 
@@ -658,7 +658,16 @@ def main() -> int:
             pl = pair_level_summary(item_eff, pids, fams=pfams, alternative="greater", effect_index=hi)
         else:
             pvals, upids, upfams = _pair_avg(item_eff, pids, pfams)
-            pl = pair_level_summary(pvals, upids, fams=upfams, alternative="greater", effect_index=hi)
+            # pair_level_summary enforces 2 equal members per pair_id; H1/H4 are
+            # non-symmetric logP contrasts, so duplicate each pair average.
+            pl = pair_level_summary(
+                [v for v in pvals for _ in (0, 1)],
+                [p for p in upids for _ in (0, 1)],
+                fams=[f for f in upfams for _ in (0, 1)],
+                alternative="greater",
+                effect_index=hi,
+            )
+            assert pl["n_pairs"] == len(pvals)
         aggs[hk]["pair_level"] = pl
         pair_raw_ps.append(float(pl["p_value"]))
     holm_ps = holm_adjust(raw_ps)

@@ -39,8 +39,9 @@ Q12->Q20 ceiling (+3.2577 nats) plus zero-text 2-hop round-trip (+1.7392 nats,
 SmolLM2 copy-head attribution in favor of late-layer splice recency bias (C41).
 Restoring Qwen2.5 depth L20->L16->L12 monotonically cures copy-head bias
 (ALT>TGT 100%->26.3%, ctx_anc +4.779, v2 bin 82.2%) with an L12 OOT trade-off
-(C42; C43 confirms ep2/cal2 collapse while disclosing a kl_beta=2.0 CE sign-inversion
-bug in run 540d07a, patched in f59c6cf). Cross-family depth restoration
+(C42; clean C43 rerun fails 0/4, pair Holm p=1.000, showing KL=0.85/wd=0.20,
+ep2, and 2p cal2 slide L12 backward along one 1-D ||dW||_F curve; superseded
+540d07a kl_beta=2.0 bug disclosed). Cross-family depth restoration
 SmolLM2-135M L{12,18}->Qwen2.5-0.5B L12 (zero-dict W_orth, 4.6 KB FP16) passes
 4/4 (Holm p<=0.00055) and sets an all-time weak-to-strong blind record
 (S18->Q12: 26.6% T1, 46.3% T5, 80.0% bin, -4.01 logP, +2.32 d_sym, ALT>TGT 31.3%, C44).
