@@ -1,0 +1,3442 @@
+{
+  "created_on": "2026-12-25",
+  "environment": {
+    "numpy": "2.5.5",
+    "platform": "Android-13-aarch64-64bit-ELF",
+    "python": "3.14.10"
+  },
+  "global_assumptions": {
+    "delta_min_nats": 0.15,
+    "effect_scenarios_nats": [
+      0.1,
+      0.15,
+      0.3
+    ],
+    "estimand": "population mean over task families, conditional on the named model-pair strata and the selected seed blocks",
+    "families": [
+      4,
+      8,
+      16
+    ],
+    "family_distributions": [
+      "normal",
+      "student_t_df3",
+      "centered_exponential"
+    ],
+    "family_percentile_bootstrap": "resample the F family means; two-sided percentile interval",
+    "family_t_interval": "one mean per family; Student-t critical value with F-1 degrees of freedom",
+    "fixed_model_pair_strata": 3,
+    "fixed_training_seed_blocks": 5,
+    "total_unique_pairs": 80,
+    "variance_model": "independent family, family-by-model, pair, pair-by-model, model-by-seed, and residual terms"
+  },
+  "results": [
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.1073899341087646,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0028504385627478464,
+          "n_mc": 3000,
+          "rate": 0.975
+        },
+        "mean_estimate": 0.09874503848548652,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0019604893569000878,
+          "n_mc": 3000,
+          "rate": 0.011666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0038899252587316522,
+          "n_mc": 3000,
+          "rate": 0.9523333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005411701998310562,
+          "n_mc": 3000,
+          "rate": 0.9026666666666666
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0038639789509433576,
+          "n_mc": 3000,
+          "rate": 0.047
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007316624904968137,
+          "n_mc": 3000,
+          "rate": 0.799
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.10615722563417244,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0028688880282294943,
+          "n_mc": 3000,
+          "rate": 0.9746666666666667
+        },
+        "mean_estimate": 0.1519102645302739,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002868888028229495,
+          "n_mc": 3000,
+          "rate": 0.025333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003902819493648151,
+          "n_mc": 3000,
+          "rate": 0.952
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005395128117793627,
+          "n_mc": 3000,
+          "rate": 0.9033333333333333
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.005395128117793627,
+          "n_mc": 3000,
+          "rate": 0.09666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007152766882408099,
+          "n_mc": 3000,
+          "rate": 0.8106666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.1071985353659034,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0030976633965811235,
+          "n_mc": 3000,
+          "rate": 0.9703333333333334
+        },
+        "mean_estimate": 0.2994259193987294,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.006973431059438442,
+          "n_mc": 3000,
+          "rate": 0.17733333333333334
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004324602315263818,
+          "n_mc": 3000,
+          "rate": 0.9403333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005612522374780114,
+          "n_mc": 3000,
+          "rate": 0.8943333333333333
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.009118186954287202,
+          "n_mc": 3000,
+          "rate": 0.476
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007388276499267581,
+          "n_mc": 3000,
+          "rate": 0.7936666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.0792451054978212,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003029331915101389,
+          "n_mc": 3000,
+          "rate": 0.9716666666666667
+        },
+        "mean_estimate": 0.10175804103114221,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.001522169504358828,
+          "n_mc": 3000,
+          "rate": 0.007
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004126499727371858,
+          "n_mc": 3000,
+          "rate": 0.946
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004380698405336588,
+          "n_mc": 3000,
+          "rate": 0.9386666666666666
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0023141993255807757,
+          "n_mc": 3000,
+          "rate": 0.01633333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0060311659704374715,
+          "n_mc": 3000,
+          "rate": 0.8753333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.0776451148063997,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0028688880282294943,
+          "n_mc": 3000,
+          "rate": 0.9746666666666667
+        },
+        "mean_estimate": 0.15040920387722254,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002868888028229495,
+          "n_mc": 3000,
+          "rate": 0.025333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003928452715859098,
+          "n_mc": 3000,
+          "rate": 0.9513333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004380698405336588,
+          "n_mc": 3000,
+          "rate": 0.9386666666666666
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.004380698405336587,
+          "n_mc": 3000,
+          "rate": 0.06133333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005875548831732578,
+          "n_mc": 3000,
+          "rate": 0.8826666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.07720801936773337,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002941403041382095,
+          "n_mc": 3000,
+          "rate": 0.9733333333333334
+        },
+        "mean_estimate": 0.2988223388206258,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008832513588797716,
+          "n_mc": 3000,
+          "rate": 0.37366666666666665
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004065897012778179,
+          "n_mc": 3000,
+          "rate": 0.9476666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004244456079099819,
+          "n_mc": 3000,
+          "rate": 0.9426666666666667
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0090504430012303,
+          "n_mc": 3000,
+          "rate": 0.5653333333333334
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005875548831732578,
+          "n_mc": 3000,
+          "rate": 0.8826666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.05802096218128881,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0027942798714516784,
+          "n_mc": 3000,
+          "rate": 0.976
+        },
+        "mean_estimate": 0.10122977427905608,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0010523342660045845,
+          "n_mc": 3000,
+          "rate": 0.0033333333333333335
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003837818631964238,
+          "n_mc": 3000,
+          "rate": 0.9536666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003606147015347029,
+          "n_mc": 3000,
+          "rate": 0.9593333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0012443055478041944,
+          "n_mc": 3000,
+          "rate": 0.004666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004905684533349118,
+          "n_mc": 3000,
+          "rate": 0.9216666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.057029012744349884,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0027942798714516784,
+          "n_mc": 3000,
+          "rate": 0.976
+        },
+        "mean_estimate": 0.15017661850752528,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002794279871451677,
+          "n_mc": 3000,
+          "rate": 0.024
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.00394119271287259,
+          "n_mc": 3000,
+          "rate": 0.951
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003431337067977155,
+          "n_mc": 3000,
+          "rate": 0.9633333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0034313370679771573,
+          "n_mc": 3000,
+          "rate": 0.03666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004876914628768511,
+          "n_mc": 3000,
+          "rate": 0.9226666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.05824816062035028,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0028131371706229926,
+          "n_mc": 3000,
+          "rate": 0.9756666666666667
+        },
+        "mean_estimate": 0.2988293239425378,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0085848704125339,
+          "n_mc": 3000,
+          "rate": 0.67
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004078107767453302,
+          "n_mc": 3000,
+          "rate": 0.9473333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003620267025142392,
+          "n_mc": 3000,
+          "rate": 0.959
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.007961118477161824,
+          "n_mc": 3000,
+          "rate": 0.7446666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005036897193047851,
+          "n_mc": 3000,
+          "rate": 0.917
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.11795769529743641,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0026978111841241188,
+          "n_mc": 3000,
+          "rate": 0.9776666666666667
+        },
+        "mean_estimate": 0.10232576653010361,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.001448357946345012,
+          "n_mc": 3000,
+          "rate": 0.006333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.00364831264904547,
+          "n_mc": 3000,
+          "rate": 0.9583333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005557444123442466,
+          "n_mc": 3000,
+          "rate": 0.8966666666666666
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.00340117626711701,
+          "n_mc": 3000,
+          "rate": 0.036
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007266197742260366,
+          "n_mc": 3000,
+          "rate": 0.8026666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.10645012944507912,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0025560386016907763,
+          "n_mc": 3000,
+          "rate": 0.98
+        },
+        "mean_estimate": 0.15207530083392717,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002556038601690775,
+          "n_mc": 3000,
+          "rate": 0.02
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003505419085211205,
+          "n_mc": 3000,
+          "rate": 0.9616666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005436416984524793,
+          "n_mc": 3000,
+          "rate": 0.9016666666666666
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.005436416984524791,
+          "n_mc": 3000,
+          "rate": 0.09833333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.00727082195159886,
+          "n_mc": 3000,
+          "rate": 0.8023333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.11379176383455718,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0027942798714516784,
+          "n_mc": 3000,
+          "rate": 0.976
+        },
+        "mean_estimate": 0.3038001726707922,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.007815878898944313,
+          "n_mc": 3000,
+          "rate": 0.24166666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003850925814609991,
+          "n_mc": 3000,
+          "rate": 0.9533333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005620320275571491,
+          "n_mc": 3000,
+          "rate": 0.894
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008889692324801215,
+          "n_mc": 3000,
+          "rate": 0.6136666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007492097070815255,
+          "n_mc": 3000,
+          "rate": 0.7856666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.07815452014462342,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0026978111841241188,
+          "n_mc": 3000,
+          "rate": 0.9776666666666667
+        },
+        "mean_estimate": 0.10019645718250464,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0010523342660045845,
+          "n_mc": 3000,
+          "rate": 0.0033333333333333335
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003717326797379875,
+          "n_mc": 3000,
+          "rate": 0.9566666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004532990183091067,
+          "n_mc": 3000,
+          "rate": 0.934
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002170091310589556,
+          "n_mc": 3000,
+          "rate": 0.014333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.006038073644245599,
+          "n_mc": 3000,
+          "rate": 0.875
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.07655496635117066,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002717406170651763,
+          "n_mc": 3000,
+          "rate": 0.9773333333333334
+        },
+        "mean_estimate": 0.15005744278919386,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0027174061706517665,
+          "n_mc": 3000,
+          "rate": 0.02266666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0037981671993310238,
+          "n_mc": 3000,
+          "rate": 0.9546666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004413913187822075,
+          "n_mc": 3000,
+          "rate": 0.9376666666666666
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.004413913187822074,
+          "n_mc": 3000,
+          "rate": 0.06233333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005996415596003999,
+          "n_mc": 3000,
+          "rate": 0.877
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.07537732834977498,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0024925890154616354,
+          "n_mc": 3000,
+          "rate": 0.981
+        },
+        "mean_estimate": 0.30039858123632146,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.009125298574516567,
+          "n_mc": 3000,
+          "rate": 0.5136666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0037036468514155085,
+          "n_mc": 3000,
+          "rate": 0.957
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004290489050947023,
+          "n_mc": 3000,
+          "rate": 0.9413333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.00844643032204642,
+          "n_mc": 3000,
+          "rate": 0.6896666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0060518469785555435,
+          "n_mc": 3000,
+          "rate": 0.8743333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.05589428214608198,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002717406170651763,
+          "n_mc": 3000,
+          "rate": 0.9773333333333334
+        },
+        "mean_estimate": 0.10130894290099111,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0007447346034861208,
+          "n_mc": 3000,
+          "rate": 0.0016666666666666668
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003676104016583418,
+          "n_mc": 3000,
+          "rate": 0.9576666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0038639789509433598,
+          "n_mc": 3000,
+          "rate": 0.953
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0011523888232710345,
+          "n_mc": 3000,
+          "rate": 0.004
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005198685731349157,
+          "n_mc": 3000,
+          "rate": 0.911
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.05631478162026932,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002576812558756061,
+          "n_mc": 3000,
+          "rate": 0.9796666666666667
+        },
+        "mean_estimate": 0.14993958681986047,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0025768125587560618,
+          "n_mc": 3000,
+          "rate": 0.02033333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003744507088167059,
+          "n_mc": 3000,
+          "rate": 0.956
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0034611922587241307,
+          "n_mc": 3000,
+          "rate": 0.9626666666666667
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.003461192258724131,
+          "n_mc": 3000,
+          "rate": 0.037333333333333336
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0050276863097879956,
+          "n_mc": 3000,
+          "rate": 0.9173333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.058289733049826695,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0028688880282294943,
+          "n_mc": 3000,
+          "rate": 0.9746666666666667
+        },
+        "mean_estimate": 0.30052996468830845,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.00782321095392612,
+          "n_mc": 3000,
+          "rate": 0.7576666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003850925814609991,
+          "n_mc": 3000,
+          "rate": 0.9533333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.00394119271287259,
+          "n_mc": 3000,
+          "rate": 0.951
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0070991679220303834,
+          "n_mc": 3000,
+          "rate": 0.8143333333333334
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005259643700085764,
+          "n_mc": 3000,
+          "rate": 0.9086666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.10699113200685832,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0013704689654221284,
+          "n_mc": 3000,
+          "rate": 0.9943333333333333
+        },
+        "mean_estimate": 0.10033067105045819,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0008808875995057276,
+          "n_mc": 3000,
+          "rate": 0.0023333333333333335
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005082591931361472,
+          "n_mc": 3000,
+          "rate": 0.9153333333333333
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003744507088167059,
+          "n_mc": 3000,
+          "rate": 0.956
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0023141993255807757,
+          "n_mc": 3000,
+          "rate": 0.01633333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007733503350621507,
+          "n_mc": 3000,
+          "rate": 0.7656666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.10663927199983332,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0012443055478041998,
+          "n_mc": 3000,
+          "rate": 0.9953333333333333
+        },
+        "mean_estimate": 0.15031373049503907,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0012443055478041944,
+          "n_mc": 3000,
+          "rate": 0.004666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0049905985687163906,
+          "n_mc": 3000,
+          "rate": 0.9186666666666666
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003784838173555114,
+          "n_mc": 3000,
+          "rate": 0.955
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0037848381735551126,
+          "n_mc": 3000,
+          "rate": 0.045
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007679407288085214,
+          "n_mc": 3000,
+          "rate": 0.7703333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.10686111477485258,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0015221695043588287,
+          "n_mc": 3000,
+          "rate": 0.993
+        },
+        "mean_estimate": 0.30114060457597625,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.005581155462473367,
+          "n_mc": 3000,
+          "rate": 0.10433333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0049905985687163906,
+          "n_mc": 3000,
+          "rate": 0.9186666666666666
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003676104016583418,
+          "n_mc": 3000,
+          "rate": 0.9576666666666667
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.009127540742171463,
+          "n_mc": 3000,
+          "rate": 0.508
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007667642449980356,
+          "n_mc": 3000,
+          "rate": 0.7713333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.07787754467740433,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0015577286408481126,
+          "n_mc": 3000,
+          "rate": 0.9926666666666667
+        },
+        "mean_estimate": 0.09905310640466429,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0006662220739752263,
+          "n_mc": 3000,
+          "rate": 0.0013333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004769342683182833,
+          "n_mc": 3000,
+          "rate": 0.9263333333333333
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003029331915101389,
+          "n_mc": 3000,
+          "rate": 0.9716666666666667
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0015924707102370713,
+          "n_mc": 3000,
+          "rate": 0.007666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0064468079956931665,
+          "n_mc": 3000,
+          "rate": 0.854
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.07667494703984752,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0014483579463450086,
+          "n_mc": 3000,
+          "rate": 0.9936666666666667
+        },
+        "mean_estimate": 0.1497312068647963,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.001448357946345012,
+          "n_mc": 3000,
+          "rate": 0.006333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004808846015417835,
+          "n_mc": 3000,
+          "rate": 0.925
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0030465767066708846,
+          "n_mc": 3000,
+          "rate": 0.9713333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0030465767066708877,
+          "n_mc": 3000,
+          "rate": 0.028666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.006416157266937436,
+          "n_mc": 3000,
+          "rate": 0.8556666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.0808081322943579,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0015577286408481126,
+          "n_mc": 3000,
+          "rate": 0.9926666666666667
+        },
+        "mean_estimate": 0.3005089103051401,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008784531860036708,
+          "n_mc": 3000,
+          "rate": 0.364
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004876914628768511,
+          "n_mc": 3000,
+          "rate": 0.9226666666666666
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003261441399136279,
+          "n_mc": 3000,
+          "rate": 0.967
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008573808091226744,
+          "n_mc": 3000,
+          "rate": 0.6716666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.006525162123713153,
+          "n_mc": 3000,
+          "rate": 0.8496666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.05840618937402649,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0017863577676585642,
+          "n_mc": 3000,
+          "rate": 0.9903333333333333
+        },
+        "mean_estimate": 0.09858968153718486,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0003332777731473764,
+          "n_mc": 3000,
+          "rate": 0.0003333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004739417060575495,
+          "n_mc": 3000,
+          "rate": 0.9273333333333333
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002976923592246544,
+          "n_mc": 3000,
+          "rate": 0.9726666666666667
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0009415511236882033,
+          "n_mc": 3000,
+          "rate": 0.0026666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005689727585746087,
+          "n_mc": 3000,
+          "rate": 0.891
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.057176560404494765,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.001626448072744204,
+          "n_mc": 3000,
+          "rate": 0.992
+        },
+        "mean_estimate": 0.14891550990654437,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0016264480727442034,
+          "n_mc": 3000,
+          "rate": 0.008
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004500925830685651,
+          "n_mc": 3000,
+          "rate": 0.935
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0028504385627478464,
+          "n_mc": 3000,
+          "rate": 0.975
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002850438562747845,
+          "n_mc": 3000,
+          "rate": 0.025
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005302546558022852,
+          "n_mc": 3000,
+          "rate": 0.907
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.1,
+        "family_sd": 0.2,
+        "pair_model_sd": 0.15,
+        "pair_sd": 0.2,
+        "residual_sd": 0.2,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.057428473180383535,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0017242389625571053,
+          "n_mc": 3000,
+          "rate": 0.991
+        },
+        "mean_estimate": 0.2994806451720753,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.007923184451459644,
+          "n_mc": 3000,
+          "rate": 0.7483333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004500925830685651,
+          "n_mc": 3000,
+          "rate": 0.935
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002736847334677866,
+          "n_mc": 3000,
+          "rate": 0.977
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.006378990399625831,
+          "n_mc": 3000,
+          "rate": 0.8576666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005436416984524793,
+          "n_mc": 3000,
+          "rate": 0.9016666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "moderate",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.16051055967622485,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002994507317418687,
+          "n_mc": 3000,
+          "rate": 0.9723333333333334
+        },
+        "mean_estimate": 0.0955112105187443,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0022908513701242164,
+          "n_mc": 3000,
+          "rate": 0.016
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004090273014522789,
+          "n_mc": 3000,
+          "rate": 0.947
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005411701998310562,
+          "n_mc": 3000,
+          "rate": 0.9026666666666666
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.004457698293298244,
+          "n_mc": 3000,
+          "rate": 0.06366666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007419004625260024,
+          "n_mc": 3000,
+          "rate": 0.7913333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.15803774497766385,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.00288720677523501,
+          "n_mc": 3000,
+          "rate": 0.9743333333333334
+        },
+        "mean_estimate": 0.15719127466940297,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002887206775235013,
+          "n_mc": 3000,
+          "rate": 0.025666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.00394119271287259,
+          "n_mc": 3000,
+          "rate": 0.951
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005517564545931341,
+          "n_mc": 3000,
+          "rate": 0.8983333333333333
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.00551756454593134,
+          "n_mc": 3000,
+          "rate": 0.10166666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007325690461706715,
+          "n_mc": 3000,
+          "rate": 0.7983333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.1587084997467225,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002941403041382095,
+          "n_mc": 3000,
+          "rate": 0.9733333333333334
+        },
+        "mean_estimate": 0.2991801045598109,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0057049653486791335,
+          "n_mc": 3000,
+          "rate": 0.10966666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004126499727371858,
+          "n_mc": 3000,
+          "rate": 0.946
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0055732695371149355,
+          "n_mc": 3000,
+          "rate": 0.896
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008564870109931616,
+          "n_mc": 3000,
+          "rate": 0.327
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.00739268908123775,
+          "n_mc": 3000,
+          "rate": 0.7933333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.11384827423498538,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0028504385627478464,
+          "n_mc": 3000,
+          "rate": 0.975
+        },
+        "mean_estimate": 0.09880103818725484,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0017242389625571045,
+          "n_mc": 3000,
+          "rate": 0.009
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004065897012778179,
+          "n_mc": 3000,
+          "rate": 0.9476666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.00449017033414431,
+          "n_mc": 3000,
+          "rate": 0.9353333333333333
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002868888028229495,
+          "n_mc": 3000,
+          "rate": 0.025333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.006072402660732742,
+          "n_mc": 3000,
+          "rate": 0.8733333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.11232143488391369,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.00288720677523501,
+          "n_mc": 3000,
+          "rate": 0.9743333333333334
+        },
+        "mean_estimate": 0.14912688613208525,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002887206775235013,
+          "n_mc": 3000,
+          "rate": 0.025666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004041337329079002,
+          "n_mc": 3000,
+          "rate": 0.9483333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004290489050947023,
+          "n_mc": 3000,
+          "rate": 0.9413333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.004290489050947024,
+          "n_mc": 3000,
+          "rate": 0.058666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.00596130733859488,
+          "n_mc": 3000,
+          "rate": 0.8786666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.1139626059422958,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0026380688784426007,
+          "n_mc": 3000,
+          "rate": 0.9786666666666667
+        },
+        "mean_estimate": 0.2955697644543223,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.007374992780912976,
+          "n_mc": 3000,
+          "rate": 0.20533333333333334
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003979112128771109,
+          "n_mc": 3000,
+          "rate": 0.95
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004221198706353269,
+          "n_mc": 3000,
+          "rate": 0.9433333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008692772647222307,
+          "n_mc": 3000,
+          "rate": 0.3473333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.006106387062982738,
+          "n_mc": 3000,
+          "rate": 0.8716666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.08052871635828653,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0024925890154616354,
+          "n_mc": 3000,
+          "rate": 0.981
+        },
+        "mean_estimate": 0.09778047621166021,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0012443055478041944,
+          "n_mc": 3000,
+          "rate": 0.004666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003902819493648151,
+          "n_mc": 3000,
+          "rate": 0.952
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0034907496807037516,
+          "n_mc": 3000,
+          "rate": 0.962
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0015924707102370713,
+          "n_mc": 3000,
+          "rate": 0.007666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.00510972565763528,
+          "n_mc": 3000,
+          "rate": 0.9143333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.0792742821718782,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0024925890154616354,
+          "n_mc": 3000,
+          "rate": 0.981
+        },
+        "mean_estimate": 0.14973348518591528,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0024925890154616345,
+          "n_mc": 3000,
+          "rate": 0.019
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003620267025142392,
+          "n_mc": 3000,
+          "rate": 0.959
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0032294421029484786,
+          "n_mc": 3000,
+          "rate": 0.9676666666666667
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.003229442102948479,
+          "n_mc": 3000,
+          "rate": 0.03233333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004799012244047572,
+          "n_mc": 3000,
+          "rate": 0.9253333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "normal",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.07987078232199822,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0027752811002104217,
+          "n_mc": 3000,
+          "rate": 0.9763333333333334
+        },
+        "mean_estimate": 0.3020850109391568,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.009046380491666266,
+          "n_mc": 3000,
+          "rate": 0.433
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003902819493648151,
+          "n_mc": 3000,
+          "rate": 0.952
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0037036468514155085,
+          "n_mc": 3000,
+          "rate": 0.957
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.009118186954287202,
+          "n_mc": 3000,
+          "rate": 0.524
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004999907406550053,
+          "n_mc": 3000,
+          "rate": 0.9183333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.15259130638765286,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002717406170651763,
+          "n_mc": 3000,
+          "rate": 0.9773333333333334
+        },
+        "mean_estimate": 0.10121201998281436,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0018755344917195283,
+          "n_mc": 3000,
+          "rate": 0.010666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0037981671993310238,
+          "n_mc": 3000,
+          "rate": 0.9546666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005565365782794182,
+          "n_mc": 3000,
+          "rate": 0.8963333333333333
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.003824656847352452,
+          "n_mc": 3000,
+          "rate": 0.046
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007496329966254351,
+          "n_mc": 3000,
+          "rate": 0.7853333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.1510401058786396,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002535079807349198,
+          "n_mc": 3000,
+          "rate": 0.9803333333333333
+        },
+        "mean_estimate": 0.15102104477294717,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0025350798073491944,
+          "n_mc": 3000,
+          "rate": 0.019666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0035200168349765752,
+          "n_mc": 3000,
+          "rate": 0.9613333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005525576892958779,
+          "n_mc": 3000,
+          "rate": 0.898
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.00552557689295878,
+          "n_mc": 3000,
+          "rate": 0.102
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0072983991141639835,
+          "n_mc": 3000,
+          "rate": 0.8003333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.15800095595111247,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002535079807349198,
+          "n_mc": 3000,
+          "rate": 0.9803333333333333
+        },
+        "mean_estimate": 0.2956025033962765,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.006391426549162036,
+          "n_mc": 3000,
+          "rate": 0.143
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003689906151571798,
+          "n_mc": 3000,
+          "rate": 0.9573333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.005727697488390821,
+          "n_mc": 3000,
+          "rate": 0.8893333333333333
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.009043892967080051,
+          "n_mc": 3000,
+          "rate": 0.432
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007643927631108868,
+          "n_mc": 3000,
+          "rate": 0.7733333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.11179544663283303,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0027561379312901397,
+          "n_mc": 3000,
+          "rate": 0.9766666666666667
+        },
+        "mean_estimate": 0.09753819542412312,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0014099645385611654,
+          "n_mc": 3000,
+          "rate": 0.006
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003689906151571798,
+          "n_mc": 3000,
+          "rate": 0.9573333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.00444680492871838,
+          "n_mc": 3000,
+          "rate": 0.9366666666666666
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002678058998603279,
+          "n_mc": 3000,
+          "rate": 0.022
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.006099617474344873,
+          "n_mc": 3000,
+          "rate": 0.872
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.11288193784733151,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0026780589986032804,
+          "n_mc": 3000,
+          "rate": 0.978
+        },
+        "mean_estimate": 0.1497302250097743,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002678058998603279,
+          "n_mc": 3000,
+          "rate": 0.022
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003744507088167059,
+          "n_mc": 3000,
+          "rate": 0.956
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004324602315263818,
+          "n_mc": 3000,
+          "rate": 0.9403333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.004324602315263819,
+          "n_mc": 3000,
+          "rate": 0.059666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005968357922937958,
+          "n_mc": 3000,
+          "rate": 0.8783333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.10940163019607232,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0028504385627478464,
+          "n_mc": 3000,
+          "rate": 0.975
+        },
+        "mean_estimate": 0.29957380735353556,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008410995889420696,
+          "n_mc": 3000,
+          "rate": 0.30566666666666664
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003837818631964238,
+          "n_mc": 3000,
+          "rate": 0.9536666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004290489050947023,
+          "n_mc": 3000,
+          "rate": 0.9413333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.009123222302738501,
+          "n_mc": 3000,
+          "rate": 0.4826666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005925834837262892,
+          "n_mc": 3000,
+          "rate": 0.8803333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.08059662439132435,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002831855823909012,
+          "n_mc": 3000,
+          "rate": 0.9753333333333334
+        },
+        "mean_estimate": 0.09938566682773664,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0008808875995057276,
+          "n_mc": 3000,
+          "rate": 0.0023333333333333335
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003928452715859098,
+          "n_mc": 3000,
+          "rate": 0.9513333333333334
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.00394119271287259,
+          "n_mc": 3000,
+          "rate": 0.951
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0016597076940321838,
+          "n_mc": 3000,
+          "rate": 0.008333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005302546558022852,
+          "n_mc": 3000,
+          "rate": 0.907
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.07870125851756207,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002597406113513737,
+          "n_mc": 3000,
+          "rate": 0.9793333333333333
+        },
+        "mean_estimate": 0.14886663053313637,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0025974061135137336,
+          "n_mc": 3000,
+          "rate": 0.020666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.003824656847352454,
+          "n_mc": 3000,
+          "rate": 0.954
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003758008731978896,
+          "n_mc": 3000,
+          "rate": 0.9556666666666667
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.003758008731978896,
+          "n_mc": 3000,
+          "rate": 0.044333333333333336
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005285448227252158,
+          "n_mc": 3000,
+          "rate": 0.9076666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "student_t_df3",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.07920226921848027,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002736847334677866,
+          "n_mc": 3000,
+          "rate": 0.977
+        },
+        "mean_estimate": 0.3005248267960775,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.009118763723874627,
+          "n_mc": 3000,
+          "rate": 0.5233333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0037981671993310238,
+          "n_mc": 3000,
+          "rate": 0.9546666666666667
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0037981671993310238,
+          "n_mc": 3000,
+          "rate": 0.9546666666666667
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008907791013530838,
+          "n_mc": 3000,
+          "rate": 0.6093333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0052768677578022855,
+          "n_mc": 3000,
+          "rate": 0.908
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.15404516494689685,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0014483579463450086,
+          "n_mc": 3000,
+          "rate": 0.9936666666666667
+        },
+        "mean_estimate": 0.09716958349417298,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0010523342660045845,
+          "n_mc": 3000,
+          "rate": 0.0033333333333333335
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005294007793583092,
+          "n_mc": 3000,
+          "rate": 0.9073333333333333
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.004016590594023744,
+          "n_mc": 3000,
+          "rate": 0.949
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0027752811002104247,
+          "n_mc": 3000,
+          "rate": 0.023666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007909204670415258,
+          "n_mc": 3000,
+          "rate": 0.7496666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.15891310015141769,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.001485734635595274,
+          "n_mc": 3000,
+          "rate": 0.9933333333333333
+        },
+        "mean_estimate": 0.15043013677140335,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0014857346355952692,
+          "n_mc": 3000,
+          "rate": 0.006666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005242334792253741,
+          "n_mc": 3000,
+          "rate": 0.9093333333333333
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003824656847352454,
+          "n_mc": 3000,
+          "rate": 0.954
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.003824656847352452,
+          "n_mc": 3000,
+          "rate": 0.046
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007852282046216458,
+          "n_mc": 3000,
+          "rate": 0.755
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 4,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 20,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 3,
+        "estimate_sd": 0.1558093345067294,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0013704689654221284,
+          "n_mc": 3000,
+          "rate": 0.9943333333333333
+        },
+        "mean_estimate": 0.2999542589095197,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.003744507088167057,
+          "n_mc": 3000,
+          "rate": 0.044
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005224940191045252,
+          "n_mc": 3000,
+          "rate": 0.91
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.003689906151571798,
+          "n_mc": 3000,
+          "rate": 0.9573333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008038055320370304,
+          "n_mc": 3000,
+          "rate": 0.263
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.007801137144079748,
+          "n_mc": 3000,
+          "rate": 0.7596666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.11102912536503749,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.001103512909186274,
+          "n_mc": 3000,
+          "rate": 0.9963333333333333
+        },
+        "mean_estimate": 0.09810647209981292,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0,
+          "n_mc": 3000,
+          "rate": 0.0
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005242334792253741,
+          "n_mc": 3000,
+          "rate": 0.9093333333333333
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0027752811002104217,
+          "n_mc": 3000,
+          "rate": 0.9763333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0014857346355952692,
+          "n_mc": 3000,
+          "rate": 0.006666666666666667
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.006613241486817411,
+          "n_mc": 3000,
+          "rate": 0.8446666666666667
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.10995955723324821,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.001103512909186274,
+          "n_mc": 3000,
+          "rate": 0.9963333333333333
+        },
+        "mean_estimate": 0.14607609185000733,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.001103512909186268,
+          "n_mc": 3000,
+          "rate": 0.0036666666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.00525099990478004,
+          "n_mc": 3000,
+          "rate": 0.909
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002736847334677866,
+          "n_mc": 3000,
+          "rate": 0.977
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002736847334677865,
+          "n_mc": 3000,
+          "rate": 0.023
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.006513231547026804,
+          "n_mc": 3000,
+          "rate": 0.8503333333333334
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 8,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 10,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 7,
+        "estimate_sd": 0.11405443305121106,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0012877629181387911,
+          "n_mc": 3000,
+          "rate": 0.995
+        },
+        "mean_estimate": 0.29873656915516583,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0060103583426786965,
+          "n_mc": 3000,
+          "rate": 0.12366666666666666
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005285448227252158,
+          "n_mc": 3000,
+          "rate": 0.9076666666666666
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.002535079807349198,
+          "n_mc": 3000,
+          "rate": 0.9803333333333333
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008799829543803674,
+          "n_mc": 3000,
+          "rate": 0.367
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.006601638404943853,
+          "n_mc": 3000,
+          "rate": 0.8453333333333334
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.0816494490409172,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.001592470710237076,
+          "n_mc": 3000,
+          "rate": 0.9923333333333333
+        },
+        "mean_estimate": 0.10249181189763377,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.0006662220739752263,
+          "n_mc": 3000,
+          "rate": 0.0013333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004596230339455728,
+          "n_mc": 3000,
+          "rate": 0.932
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0027752811002104217,
+          "n_mc": 3000,
+          "rate": 0.9763333333333334
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.001199243588761343,
+          "n_mc": 3000,
+          "rate": 0.004333333333333333
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005485330605519768,
+          "n_mc": 3000,
+          "rate": 0.8996666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.1
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.08039605280744609,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0015221695043588287,
+          "n_mc": 3000,
+          "rate": 0.993
+        },
+        "mean_estimate": 0.15152194356202317,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.001522169504358828,
+          "n_mc": 3000,
+          "rate": 0.007
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.0045436117139790256,
+          "n_mc": 3000,
+          "rate": 0.9336666666666666
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0027561379312901397,
+          "n_mc": 3000,
+          "rate": 0.9766666666666667
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.002756137931290141,
+          "n_mc": 3000,
+          "rate": 0.023333333333333334
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005493416935717662,
+          "n_mc": 3000,
+          "rate": 0.8993333333333333
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.15
+    },
+    {
+      "assumed_variance_component_sd_nats": {
+        "family_model_sd": 0.15,
+        "family_sd": 0.3,
+        "pair_model_sd": 0.12,
+        "pair_sd": 0.15,
+        "residual_sd": 0.18,
+        "seed_model_sd": 0.08
+      },
+      "delta_min_nats": 0.15,
+      "design": {
+        "families": 16,
+        "fixed_equal_weight_model_pair_strata": 3,
+        "fixed_training_seed_blocks": 5,
+        "pairs_per_family": 5,
+        "unique_pairs_total": 80
+      },
+      "family_intercept_distribution": "centered_exponential",
+      "family_level_t_interval": {
+        "degrees_of_freedom": 15,
+        "estimate_sd": 0.08053034095471857,
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0016922918932181488,
+          "n_mc": 3000,
+          "rate": 0.9913333333333333
+        },
+        "mean_estimate": 0.30104842583434793,
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008876727792170733,
+          "n_mc": 3000,
+          "rate": 0.38333333333333336
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.004658325879540845,
+          "n_mc": 3000,
+          "rate": 0.93
+        }
+      },
+      "family_mean_percentile_bootstrap": {
+        "lower_endpoint_coverage": {
+          "monte_carlo_se": 0.0025560386016907763,
+          "n_mc": 3000,
+          "rate": 0.98
+        },
+        "practical_superiority_rejection_rate": {
+          "monte_carlo_se": 0.008968256777636869,
+          "n_mc": 3000,
+          "rate": 0.5933333333333334
+        },
+        "two_sided_95_coverage": {
+          "monte_carlo_se": 0.005336495590290055,
+          "n_mc": 3000,
+          "rate": 0.9056666666666666
+        }
+      },
+      "interpretation": "Planning-only. The t interval is exact for iid normal family summaries, conditional on the fixed model-pair and seed blocks; the t3 and skewed family scenarios assess sensitivity to nonnormal family effects.",
+      "monte_carlo": {
+        "bootstrap_draws_per_interval": 499,
+        "replicates": 3000
+      },
+      "profile": "high_family",
+      "target_mean_nats_conditional_on_selected_seed_blocks": 0.3
+    }
+  ],
+  "schema": "draft-k4-budget-interval-calibration/0.1",
+  "script_sha256": "d54b4849a88d3795db9cbfef5fd74b805deba575c1f34141ec89e762a78ce832",
+  "seed_root": 20261225,
+  "status": "planning_only_calibration_under_assumed_variance_and_distribution",
+  "study_id": "DRAFT-K4-BUDGET"
+}

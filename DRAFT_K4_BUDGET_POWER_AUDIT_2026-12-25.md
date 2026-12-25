@@ -118,6 +118,20 @@ The reproducible [simulator](bench/dev/draft_k4_budget_operating_characteristics
 - The calculations are planning aids only. No confirmatory sample size has been selected.
 
 
+## Family-level interval calibration follow-up
+
+The follow-up simulation compares two methods for a different, explicitly conditional estimand: the mean over a task-family population, conditional on the three fixed model-pair strata and the selected five seed blocks. It averages all pairs, model strata, and seed blocks within each family, then treats the family means as the independent units. Under two variance profiles and normal, Student-t(3), and centered-exponential family effects, the one-sample t lower bound had 97.4%–99.6% coverage at a 97.5% nominal target. A percentile bootstrap over family means had 89.8%–97.7% coverage. At an effect of 0.10 nats, the t rule's false-pass rate was 0.0%–1.6%, versus 0.3%–6.4% for the bootstrap. At an illustrative 0.30-nat alternative, t-interval power ranged from 4.4% to 75.8%; none of the tested cells reached 90%.
+
+The family-level t interval is a candidate only for the stated seed-conditional scope and balanced family summaries. Under skewed family effects its full two-sided coverage fell to 90.9%–93.5%, while the lower endpoint was conservative; distribution robustness is not established in general. Unequal family sizes or a claim over future training seeds require another model and a new calibrated simulation. Full design, rates by family count, and reproducible artifacts are in the [interval-calibration audit](DRAFT_K4_BUDGET_INTERVAL_CALIBRATION_2026-12-25.md).
+
+## Family-count and sample-size sensitivity follow-up
+
+A second simulation used the candidate family-level t interval to search a larger design grid: 4–64 families, 5–40 unique pairs per family, two variance profiles, three family-effect distributions, a family-by-seed SD of 0 or 0.10 nats, and alternatives of 0.30 or 0.40 nats. Each of 1,152 cells used 3,000 Monte Carlo datasets. The grid included a small Monte Carlo uncertainty guard: the power estimate minus 1.96 Monte Carlo SE had to be at least 90%; the boundary false-pass estimate plus 1.96 SE had to be at most 5%.
+
+At the 0.30-nat alternative, the smallest common design across all three assumed family distributions was 32 families under the moderate variance profile and 64 under the high-family profile, when the minimum per-family pair floor was five. At the 0.40-nat alternative, the corresponding family counts were 12–16 and 24. Raising the pair floor from 5 to 10 or 20 increased total pairs but generally did not reduce the required family count under these assumptions. The 80-pair allocations 4×20, 8×10, and 16×5 reached at most 24.4%, 50.9%, and 77.1% power at the 0.30 alternative across the scenario grid.
+
+These values show how strongly new-family claims depend on independent family count. They are assumption-driven design sensitivity results, not recommendations: the 0.30/0.40 alternatives, variance components, family-by-seed term, and task realism still require a separate development pilot. The full sizing grid and guarded search are in the [sample-size design audit](DRAFT_K4_BUDGET_SAMPLE_SIZE_DESIGN_AUDIT_2026-12-25.md).
+
 ## Operating-characteristic artifact hashes
 
 - Simulator SHA-256: 0f404fa9564d30ac7e7de20b50b2988562895c3566f178335c35c364b29fff66

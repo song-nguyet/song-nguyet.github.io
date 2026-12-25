@@ -54,3 +54,13 @@ The [`DRAFT-K4-BUDGET estimand and power audit`](../../DRAFT_K4_BUDGET_POWER_AUD
 ## Operating-characteristic simulation (2026-12-25)
 
 The [simulator](draft_k4_budget_operating_characteristics.py) and [results JSON](draft_k4_budget_operating_characteristics.json) compare the composite rule with a practical-superiority lower-bound rule under two assumed crossed variance structures. The simulation finds that the composite rule can pass under a subthreshold mean and that a percentile family bootstrap undercovers with few families. It is a planning stress screen only: no model/pilot data, final CI method, or confirmatory sample size is selected.
+
+
+## Family-level interval calibration (2026-12-25)
+
+The [calibration audit](../../DRAFT_K4_BUDGET_INTERVAL_CALIBRATION_2026-12-25.md), [simulator](draft_k4_budget_interval_calibration.py), and [results JSON](draft_k4_budget_interval_calibration.json) compare a family-level t interval with a percentile bootstrap over family means. The t interval is a candidate conditional on fixed model-pair and seed blocks; it does not reach 90% power in the simulated 80-pair grid. All variance and family-distribution inputs are assumptions.
+
+
+## Family-count and sample-size design sensitivity (2026-12-25)
+
+The [design audit](../../DRAFT_K4_BUDGET_SAMPLE_SIZE_DESIGN_AUDIT_2026-12-25.md), [simulator](draft_k4_family_power_design.py), and [results JSON](draft_k4_family_power_design.json) search family counts and pairs per family under the candidate family-level t interval. The grid shows how independent family count dominates power under the assumed scenarios. All outputs are planning sensitivities, not a pilot or final sample-size recommendation.
