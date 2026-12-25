@@ -1,0 +1,47 @@
+name: Evidence Integrity Gate (Internal Audit)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "CLAIMS.md"
+      - "bench/**"
+      - "assets/**"
+      - "docs/company/**"
+      - ".github/workflows/evidence.yml"
+  pull_request:
+    paths:
+      - "CLAIMS.md"
+      - "bench/**"
+      - "assets/**"
+      - "docs/company/**"
+      - ".github/workflows/evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evidence-gate:
+    name: Offline evidence audit (internal consistency only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the hub
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline evidence-integrity gate
+        run: python3 bench/verify_evidence.py --root .
+
+      - name: Run gate tests (NaN, bad hash, missing artifact, split mismatch)
+        run: python3 bench/test_verify_evidence.py -v
