@@ -3,6 +3,7 @@
 **Status:** program plan, 2026-12-24
 **Scope:** 13 ecosystem repositories, the hub, and the `jepa-neuralese` satellite. The separate `voynich-lab` workbench is out of scope.
 **Baseline rule:** preserve Baseline 2026 `v5.0.0`; new work is a research series, not a new Decalogy layer.
+**Portfolio readiness audit:** [all-repository evidence classes, promotion gates, and immediate queue](ALL_REPO_RESEARCH_READINESS_AUDIT_2026-12-25.md).
 
 ## 1. Central question
 
