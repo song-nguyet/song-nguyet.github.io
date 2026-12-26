@@ -519,10 +519,24 @@ def main() -> int:
     feat_ho = prep_q12_k4(ho_seq, mu_q, c_q)
     feat_oot = prep_q12_k4(oot_seq, mu_q, c_q)
 
+    # Normalize each frozen W_ridge base matrix to unit train median output norm
+    # (matching W_orth's ~1.01 and CR-16/17's _scale_orth_to_wlex_radius convention,
+    # strictly on train_tasks only with zero dictionary). Without this, raw W_ridge
+    # has med||XW|| = 5.08 (S12) / 6.10 (S18) / 10.92 (S24), which suppresses the
+    # LoRA update inside PrefixLoRAStitcher's RMS-normalized branch by 5x-11x
+    # (caught in superseded run afd1fbc / sig=09cb9cdaee58fac9).
+    X_tr_all = np.concatenate(feat_tr, axis=0)
     W_map: Dict[str, np.ndarray] = {}
+    w_scale_meta: Dict[str, Dict[str, float]] = {}
     for nm, _dL, msrc, mkey in ARM_SPECS:
         mz = c23 if msrc == "cr23" else c16
-        W_map[nm] = mz[mkey].astype(np.float32)
+        W_raw = mz[mkey].astype(np.float32)
+        raw_med = float(np.median(np.linalg.norm(X_tr_all @ W_raw, axis=1)))
+        W_sc = (W_raw / np.float32(raw_med + 1e-12)).astype(np.float32)
+        sc_med = float(np.median(np.linalg.norm(X_tr_all @ W_sc, axis=1)))
+        W_map[nm] = W_sc
+        w_scale_meta[nm] = {"raw_med_xw_norm": round(raw_med, 4), "scaled_med_xw_norm": round(sc_med, 4), "raw_w_fro": round(float(np.linalg.norm(W_raw)), 4)}
+        print(f"  [scale] {nm}: med||XW|| {raw_med:.3f} -> {sc_med:.4f} (||W_raw||_F={np.linalg.norm(W_raw):.2f})", flush=True)
 
     s_eng = SmolLM2Full30LayerEngine(ensure_cached("model.safetensors"))
     p0_tr_by_L: Dict[int, List[np.ndarray]] = {}
@@ -796,6 +810,7 @@ def main() -> int:
                 "Q12_to_S24": 0.54618,
             },
             "maps_meta": c23_meta["maps"],
+            "w_ridge_train_scaling": w_scale_meta,
             "grad_checks": grad_checks,
         },
         "ctx_anc_copy_head_audit": {ak: mean_copy(v2_res[ak]) for ak in ("Q12_ridge_S12", "Q12_ridge_S18", "Q12_ridge_S24")},
