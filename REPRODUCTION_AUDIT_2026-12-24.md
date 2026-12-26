@@ -60,7 +60,7 @@ The full task rows, training curves and checkpoint metadata match across the ori
 
 Both reruns therefore reproduce the utility result and the 0% direct-slot result after redaction, but do not reproduce the original 100% raw-inversion baseline. The cause is unresolved: the original report did not record hashes for its model and embedding inputs. Current input hashes are recorded below. The report values should not be silently merged; retain the original report and both rerun reports as separate evidence.
 
-The redaction code explicitly zeros the tested private subject slot before the cloud-side inversion check. Thus 0% means the attacker cannot reconstruct the token from that erased slot in this constructed protocol. It does not establish privacy against other channels or a general attacker. Top-1 remains 68.75%, while Top-5 falls from 87.50% to 81.25%.
+**Measurement-validity note (2026-12-26):** the scrubbed branch sets `h_scrub[:subj_pos + 1] = 0.0` and then checks `h_scrub[subj_pos]` itself against the dictionary. The observed 0% is structurally implied by directly zeroing the exact vector used by this probe; it is not an independent test of leakage from the surviving cloud state. Retain the raw 100.00%/81.25% values as an unresolved provenance discrepancy. Treat scrubbed 0% as a direct-erasure sanity check only. The Top-1/Top-5 continuation metrics remain separate and report 68.75% → 68.75% Top-1 and 87.50% → 81.25% Top-5. To measure residual leakage, train or evaluate an attacker on the surviving `h_cloud_scr`/post-redaction state and held-out subjects, with dictionary, training split, normalization, and baselines frozen in advance.
 
 ### Current C15 input manifest
 

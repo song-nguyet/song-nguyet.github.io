@@ -13,7 +13,7 @@ Four headline results rerun from one command on a CPU. They are real measurement
 - **C01 — cross-family relay.** Raw Qwen2.5-0.5B scores **8.33%** Top-1 on 12 held-out one-token tasks; the trained 30-layer relay to SmolLM2-135M scores **33.33%** Top-1 / **75.0%** Top-5. A text-oracle upper bound is 58.33% / 100%.
 - **C03 — 30-layer latent adapter.** The adapter reaches **75.0%** Top-1 / **91.67%** Top-5 — a **tie** with the direct 0-hop readout on Top-1 (75.0%), and worse on Top-5 (100%) and mean target probability (44.51% vs 52.35%). It beats the raw COCONUT-style single latent (50.0% / 66.67%), but it is not a general chain-of-thought win.
 - **C04 — 3-LLM bridge.** On 400 held-out words, the learned bridge reaches **100%** 1-hop and **99.75%** 2-hop Top-1; the linear baselines reach 48.0% and 2.25%. This is embedding retrieval over a shared vocabulary, not sentence translation.
-- **C15 — K=3 cognitive bus.** The trained bus reaches **31.25%** Top-1 / **68.75%** Top-5 on 16 unseen tasks (blind baseline 0.0% / 6.25%; text oracle 68.75% / 87.5%), while post-induction prefix redaction reduced a 1,035-word dictionary inversion from **100% to 0%** in the original report (**81.25% to 0%** in two isolated 2026-12-24 author reruns with the same utility/checkpoint hash; cause unresolved — see [REPRODUCTION_AUDIT_2026-12-24.md](REPRODUCTION_AUDIT_2026-12-24.md)).
+- **C15 — K=3 cognitive bus.** The trained bus reaches **31.25%** Top-1 / **68.75%** Top-5 on 16 unseen tasks (blind baseline 0.0% / 6.25%; text oracle 68.75% / 87.5%). A direct-slot erasure probe reports dictionary inversion **100% to 0%** in the original report and **81.25% to 0%** in two isolated 2026-12-24 author reruns with the same utility/checkpoint hash; the scrubbed branch zeros the measured subject slot before checking it, so this is not a general privacy or red-team result. See [REPRODUCTION_AUDIT_2026-12-24.md](REPRODUCTION_AUDIT_2026-12-24.md).
 
 ## The one table
 
@@ -33,7 +33,7 @@ Four headline results rerun from one command on a CPU. They are real measurement
 | **C12** | Neuralese SDK 10-layer audit | All 10 layers certified in **3.5 ms**; MCP / HTTP / NTP-2 self-tests pass | `measured (internal)` | manual |
 | **C13** | Pocket Lab v4.0.2 APK | Signed Android demo (+ offline `NTP` v0.1–v0.4 inspector; declares `INTERNET` for local probes only; uninstall-first upgrade; earlier `v4.0.0` device-run) | `demo` | manual |
 | **C14** | Hub site, film, PDFs | Communication artifacts | `demo` | n/a |
-| **C15** | 13-repo cognitive bus (K=3) | **31.25%** Top-1 / **68.75%** Top-5 on 16 unseen tasks; split privacy **100% → 0%** orig (**81.25% → 0%** in 2026-12-24 author reruns), **68.75%** Top-1 retained | `measured (internal)` | manual |
+| **C15** | 13-repo cognitive bus (K=3) | **31.25%** Top-1 / **68.75%** Top-5 on 16 unseen tasks; direct-slot erasure probe **100% → 0%** orig (**81.25% → 0%** in 2026-12-24 author reruns), **68.75%** Top-1 retained; not general privacy evidence | `measured (internal)` | manual |
 
 ## What is not yet known
 

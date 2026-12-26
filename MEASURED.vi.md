@@ -13,7 +13,7 @@ Bốn kết quả đầu chạy lại được bằng một lệnh trên CPU. Đ
 - **C01 — relay liên họ mô hình.** Qwen2.5-0.5B gốc đạt **8.33%** Top-1 trên 12 tác vụ one-token held-out; relay 30 tầng đã huấn luyện sang SmolLM2-135M đạt **33.33%** Top-1 / **75.0%** Top-5. Cận trên text-oracle là 58.33% / 100%.
 - **C03 — adapter latent 30 tầng.** Adapter đạt **75.0%** Top-1 / **91.67%** Top-5 — **hoà** với đọc thẳng 0-hop ở Top-1 (75.0%), và kém hơn ở Top-5 (100%) lẫn xác suất đích trung bình (44.51% so với 52.35%). Nó thắng latent đơn kiểu COCONUT (50.0% / 66.67%), nhưng không phải thắng lợi chain-of-thought tổng quát.
 - **C04 — bridge 3 mô hình.** Trên 400 từ held-out, bridge học được đạt **100%** 1-hop và **99.75%** 2-hop Top-1; baseline tuyến tính đạt 48.0% và 2.25%. Đây là truy hồi embedding trên từ vựng chung, không phải dịch câu.
-- **C15 — bus nhận thức K=3.** Bus đã huấn luyện đạt **31.25%** Top-1 / **68.75%** Top-5 trên 16 tác vụ chưa thấy (baseline mù 0.0% / 6.25%; text oracle 68.75% / 87.5%), trong khi redaction tiền tố sau induction cắt đảo ngược từ điển 1.035 từ từ **100% xuống 0%** ở báo cáo gốc (**81.25% xuống 0%** trong hai lần tác giả chạy lại cô lập ngày 2026-12-24 với cùng utility/checkpoint hash; nguyên nhân chưa rõ — xem [REPRODUCTION_AUDIT_2026-12-24.md](REPRODUCTION_AUDIT_2026-12-24.md)).
+- **C15 — bus nhận thức K=3.** Bus đã huấn luyện đạt **31.25%** Top-1 / **68.75%** Top-5 trên 16 tác vụ chưa thấy (baseline mù 0.0% / 6.25%; text oracle 68.75% / 87.5%). Một probe xóa trực tiếp slot đo được đảo ngược từ điển **100% xuống 0%** ở báo cáo gốc và **81.25% xuống 0%** trong hai lần tác giả chạy lại ngày 2026-12-24 với cùng utility/checkpoint hash; nhánh scrubbed đặt zero chính slot được đo trước khi kiểm tra, nên đây không phải bằng chứng privacy hay red-team tổng quát. Xem [REPRODUCTION_AUDIT_2026-12-24.md](REPRODUCTION_AUDIT_2026-12-24.md).
 
 ## Bảng duy nhất
 
@@ -33,7 +33,7 @@ Bốn kết quả đầu chạy lại được bằng một lệnh trên CPU. Đ
 | **C12** | Audit 10 tầng của Neuralese SDK | Cả 10 tầng được chứng nhận trong **3.5 ms**; self-test MCP / HTTP / NTP-2 đều qua | `measured (internal)` | thủ công |
 | **C13** | APK Pocket Lab v4.0.2 | Demo Android đã ký (+ trình kiểm tra `NTP` v0.1–v0.4 offline; khai báo `INTERNET` chỉ cho probe cục bộ; nâng cấp gỡ trước; bản `v4.0.0` cũ đã chạy trên thiết bị) | `demo` | thủ công |
 | **C14** | Hub, phim, PDF | Sản phẩm truyền thông | `demo` | không áp dụng |
-| **C15** | Bus nhận thức 13 repo (K=3) | **31.25%** Top-1 / **68.75%** Top-5 trên 16 tác vụ chưa thấy; split privacy **100% → 0%** gốc (**81.25% → 0%** ở rerun tác giả 2026-12-24), giữ **68.75%** Top-1 | `measured (internal)` | thủ công |
+| **C15** | Bus nhận thức 13 repo (K=3) | **31.25%** Top-1 / **68.75%** Top-5 trên 16 tác vụ chưa thấy; probe xóa trực tiếp slot **100% → 0%** gốc (**81.25% → 0%** ở rerun tác giả 2026-12-24), giữ **68.75%** Top-1; không phải privacy tổng quát | `measured (internal)` | thủ công |
 
 ## Những gì chưa biết
 
