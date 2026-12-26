@@ -145,6 +145,58 @@ class TestAtlasCore(unittest.TestCase):
         self.assertEqual(row0["observed_delta_sym"], 0.1)
         self.assertFalse(orth["label"] == "confirmatory")
         self.assertEqual(orth["label"], "development_exploratory")
+        self.assertEqual(orth["seed"], 7)
+        self.assertEqual(report["metrics"]["row_count"], len(rows))
+
+    def test_multi_seed_uses_every_seed_and_varies_random_maps(self):
+        payload = _payload()
+        payload["seeds"] = [7, 8]
+        report = core.run_atlas_sweep(payload)
+        rows = report["metrics"]["rows"]
+        self.assertEqual(len(rows), 2 * 6 * 2)
+        self.assertEqual(report["seeds"], [7, 8])
+        seeds_seen = {r["seed"] for r in rows}
+        self.assertEqual(seeds_seen, {7, 8})
+        rand_rows = [r for r in rows if r["map_class"] == "random_orthogonal"]
+        self.assertEqual(len(rand_rows), 4)
+        by_seed = {r["seed"]: r for r in rand_rows if r["src_layer"] == 1}
+        self.assertNotEqual(
+            by_seed[7]["alignment"]["cosine_centered"],
+            by_seed[8]["alignment"]["cosine_centered"],
+        )
+
+    def test_split_hash_binds_arrays_and_rejects_bogus_expected_hash(self):
+        payload = _payload()
+        report1 = core.run_atlas_sweep(payload)
+        # Supplying the correct expected split hash is accepted.
+        payload["split_sha256"] = report1["split"]["split_sha256"]
+        report_ok = core.run_atlas_sweep(payload)
+        self.assertEqual(report_ok["split"]["split_sha256"], report1["split"]["split_sha256"])
+        # Supplying a bogus expected split hash is rejected.
+        bad = _payload()
+        bad["split_sha256"] = "f" * 64
+        with self.assertRaises(ValueError):
+            core.run_atlas_sweep(bad)
+        # Changing .npz array contents changes the computed split hash.
+        with tempfile.TemporaryDirectory() as tmp:
+            td = Path(tmp)
+            p = _payload()
+            cell = p["pairs"][0]["cells"][0]
+            fit_src = np.asarray(cell["fit"]["source"])
+            fit_tgt = np.asarray(cell["fit"]["target"])
+            val_src = np.asarray(cell["val"]["source"])
+            val_tgt = np.asarray(cell["val"]["target"])
+            npz_path = td / "block.npz"
+            np.savez(npz_path, fit_source=fit_src, fit_target=fit_tgt, val_source=val_src, val_target=val_tgt)
+            del cell["fit"], cell["val"]
+            cell["arrays_npz"] = "block.npz"
+            r_before = core.run_atlas_sweep(p, base_dir=td)
+            np.savez(npz_path, fit_source=fit_src + 1.0, fit_target=fit_tgt, val_source=val_src, val_target=val_tgt)
+            r_after = core.run_atlas_sweep(p, base_dir=td)
+            self.assertNotEqual(r_before["split"]["split_sha256"], r_after["split"]["split_sha256"])
+            p["split_sha256"] = r_before["split"]["split_sha256"]
+            with self.assertRaises(ValueError):
+                core.run_atlas_sweep(p, base_dir=td)
 
     def test_npz_cell_arrays_supported(self):
         payload = _payload()

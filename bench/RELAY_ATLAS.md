@@ -63,9 +63,12 @@ Map classes:
 
 A `neuralese-big-bet-result-v1` result envelope with `study_id = "DRAFT-RELAY-ATLAS"`,
 `status = "pilot"`, `evidence_class = "internal_self_reported"`, `source_commit`, `split`
-(`split_id` + canonical SHA-256), `model_manifest`, `seeds`, `metrics.rows` (one per pair ×
-direction × layer cell × map class), `metrics.summary.by_map_class`, `uncertainties`, `deviations`,
-`artifacts`, `limits`, `development_only = true`, and `confirmatory_claim = false`.
+(`split_id` + canonical SHA-256 binding pair metadata and SHA-256 of every loaded fit/val array
+block), `model_manifest`, `seeds`, `metrics.rows` (one per pair × direction × layer cell × map
+class × seed; every row records its `seed`), `metrics.summary.by_map_class`, `uncertainties`,
+`deviations`, `artifacts`, `limits`, `development_only = true`, and `confirmatory_claim = false`.
+If the input supplies `split_sha256`, it must equal the computed split+array hash or the run fails;
+changing inline arrays or `.npz` contents changes the computed hash.
 
 All rows are labelled `development_exploratory`; no hidden split, confirmatory seed block, or
 headline claim is produced by this scaffold. `evaluate_prediction()` implements MAE / constant
@@ -77,5 +80,6 @@ baseline MAE / Spearman ρ for the later pilot prediction calibration.
 python3 -m unittest bench.test_relay_atlas -v
 ```
 
-Six synthetic tests cover orthogonal recovery, all map classes, prediction metrics, observed-metric
-joining, `.npz` loading, and CLI roundtrip. No empirical results are included.
+Eight synthetic tests cover orthogonal recovery, all map classes, prediction metrics, observed-metric
+joining, multi-seed rows/random-map variation, split+array hash binding and `.npz` tamper detection,
+`.npz` loading, and CLI roundtrip. No empirical results are included.

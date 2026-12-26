@@ -364,8 +364,15 @@ def _validate_model_descriptor(name: str, value: Any) -> Dict[str, Any]:
     return copy.deepcopy(dict(value))
 
 
-def run_atlas_sweep(payload: Mapping[str, Any], base_dir: Optional[Path | str] = None) -> Dict[str, Any]:
-    """Validate a dev-input payload, sweep map classes, and return a schema-shaped result envelope."""
+def _array_sha256(arr: np.ndarray) -> str:
+    a = np.ascontiguousarray(arr, dtype="<f8")
+    h = hashlib.sha256()
+    h.update(f"f64:{a.shape}:".encode("ascii"))
+    h.update(a.tobytes())
+    return h.hexdigest()
+
+
+def _prepare_payload(payload: Mapping[str, Any], base_dir: Optional[Path | str]):
     if not isinstance(payload, Mapping) or payload.get("schema") != ATLAS_INPUT_SCHEMA:
         raise ValueError(f"input schema must be {ATLAS_INPUT_SCHEMA!r}")
     split_id = payload.get("split_id")
@@ -380,14 +387,13 @@ def run_atlas_sweep(payload: Mapping[str, Any], base_dir: Optional[Path | str] =
     seeds = payload.get("seeds")
     if not isinstance(seeds, list) or not seeds or not all(isinstance(s, int) and not isinstance(s, bool) for s in seeds):
         raise ValueError("seeds must be a non-empty list of ints")
-    split_sha = payload.get("split_sha256")
-    if split_sha is None:
-        split_sha = canonical_json_sha256(payload)
-    elif not isinstance(split_sha, str) or not _HEX64_RE.match(split_sha):
-        raise ValueError("split_sha256 must be 64-char lowercase hex")
+    if len(set(seeds)) != len(seeds):
+        raise ValueError("seeds must be unique")
     map_classes = payload.get("map_classes", list(VALID_MAP_CLASSES))
     if not isinstance(map_classes, list) or not map_classes:
         raise ValueError("map_classes must be a non-empty list")
+    if len(set(map_classes)) != len(map_classes):
+        raise ValueError("map_classes must be unique")
     for mc in map_classes:
         if mc not in VALID_MAP_CLASSES:
             raise ValueError(f"unknown map_class {mc!r}")
@@ -401,8 +407,9 @@ def run_atlas_sweep(payload: Mapping[str, Any], base_dir: Optional[Path | str] =
     if not isinstance(pairs, list) or not pairs:
         raise ValueError("pairs must be a non-empty list")
     root = Path(base_dir) if base_dir is not None else None
-    rows: List[Dict[str, Any]] = []
-    deviations: List[str] = []
+    loaded_pairs = []
+    split_pairs_material = []
+    seen_pair_ids = set()
     for pair in pairs:
         if not isinstance(pair, Mapping):
             raise ValueError("each pair must be an object")
@@ -413,11 +420,16 @@ def run_atlas_sweep(payload: Mapping[str, Any], base_dir: Optional[Path | str] =
         direction = pair["direction"]
         if not isinstance(pair_id, str) or not pair_id or not isinstance(direction, str) or not direction:
             raise ValueError("pair_id and direction must be non-empty strings")
+        if pair_id in seen_pair_ids:
+            raise ValueError(f"duplicate pair_id {pair_id!r}")
+        seen_pair_ids.add(pair_id)
         sender = _validate_model_descriptor("sender", pair["sender"])
         receiver = _validate_model_descriptor("receiver", pair["receiver"])
         cells = pair["cells"]
         if not isinstance(cells, list) or not cells:
             raise ValueError(f"pair {pair_id!r} cells must be a non-empty list")
+        loaded_cells = []
+        material_cells = []
         for cell in cells:
             if not isinstance(cell, Mapping):
                 raise ValueError("each cell must be an object")
@@ -441,52 +453,129 @@ def run_atlas_sweep(payload: Mapping[str, Any], base_dir: Optional[Path | str] =
             if val_src.shape[1] != fit_src.shape[1] or val_tgt.shape[1] != fit_tgt.shape[1]:
                 raise ValueError("validation feature dimensions differ from fit dimensions")
             observed_map = cell.get("observed_delta_sym")
-            if observed_map is not None and not isinstance(observed_map, Mapping):
-                raise ValueError("cell.observed_delta_sym must be an object mapping map_class -> number")
-            for map_class in map_classes:
-                seed = _cell_seed(seeds[0], f"{pair_id}|{direction}|{src_layer}|{dst_layer}|{map_class}")
-                fit = fit_atlas_map(
-                    map_class,
-                    fit_src,
-                    fit_tgt,
-                    val_source=val_src,
-                    val_target=val_tgt,
-                    ridge_grid=ridge_grid,
-                    seed=seed,
-                )
-                align = evaluate_alignment(val_src, val_tgt, fit)
-                observed = None
-                if observed_map is not None and map_class in observed_map and observed_map[map_class] is not None:
-                    try:
+            if observed_map is not None:
+                if not isinstance(observed_map, Mapping):
+                    raise ValueError("cell.observed_delta_sym must be an object mapping map_class -> number")
+                for key, value in observed_map.items():
+                    if value is not None:
+                        try:
+                            fv = float(value)
+                        except (TypeError, ValueError) as exc:
+                            raise ValueError("observed_delta_sym values must be numbers") from exc
+                        if not math.isfinite(fv):
+                            raise ValueError("observed_delta_sym values must be finite")
+            array_shas = {
+                "fit_source": _array_sha256(fit_src),
+                "fit_target": _array_sha256(fit_tgt),
+                "val_source": _array_sha256(val_src),
+                "val_target": _array_sha256(val_tgt),
+            }
+            loaded_cells.append({
+                "src_layer": int(src_layer),
+                "dst_layer": int(dst_layer),
+                "fit_src": fit_src,
+                "fit_tgt": fit_tgt,
+                "val_src": val_src,
+                "val_tgt": val_tgt,
+                "observed_map": dict(observed_map) if observed_map is not None else None,
+            })
+            material_cells.append({
+                "src_layer": int(src_layer),
+                "dst_layer": int(dst_layer),
+                "array_sha256": array_shas,
+                "observed_delta_sym": dict(observed_map) if observed_map is not None else None,
+            })
+        loaded_pairs.append({
+            "pair_id": pair_id,
+            "direction": direction,
+            "sender": sender,
+            "receiver": receiver,
+            "cells": loaded_cells,
+        })
+        split_pairs_material.append({
+            "pair_id": pair_id,
+            "direction": direction,
+            "sender": sender,
+            "receiver": receiver,
+            "cells": material_cells,
+        })
+    split_material = {"split_id": split_id, "pairs": split_pairs_material}
+    computed_split_sha = canonical_json_sha256(split_material)
+    expected_split_sha = payload.get("split_sha256")
+    if expected_split_sha is not None:
+        if not isinstance(expected_split_sha, str) or not _HEX64_RE.match(expected_split_sha):
+            raise ValueError("split_sha256 must be 64-char lowercase hex")
+        if expected_split_sha != computed_split_sha:
+            raise ValueError("split_sha256 does not match canonical split + array contents")
+    return {
+        "split_id": split_id,
+        "source_commit": source_commit,
+        "manifest": manifest,
+        "seeds": [int(s) for s in seeds],
+        "map_classes": list(map_classes),
+        "ridge_grid": ridge_grid,
+        "pairs": loaded_pairs,
+        "split_sha256": computed_split_sha,
+    }
+
+
+def run_atlas_sweep(payload: Mapping[str, Any], base_dir: Optional[Path | str] = None) -> Dict[str, Any]:
+    """Validate a dev-input payload, sweep map classes across seeds, and return a result envelope."""
+    prepared = _prepare_payload(payload, base_dir)
+    map_classes = prepared["map_classes"]
+    ridge_grid = prepared["ridge_grid"]
+    rows: List[Dict[str, Any]] = []
+    deviations: List[str] = []
+    for pair in prepared["pairs"]:
+        for cell in pair["cells"]:
+            src_layer = cell["src_layer"]
+            dst_layer = cell["dst_layer"]
+            fit_src = cell["fit_src"]
+            fit_tgt = cell["fit_tgt"]
+            val_src = cell["val_src"]
+            val_tgt = cell["val_tgt"]
+            observed_map = cell["observed_map"]
+            for seed in prepared["seeds"]:
+                for map_class in map_classes:
+                    cell_seed = _cell_seed(seed, f"{pair['pair_id']}|{pair['direction']}|{src_layer}|{dst_layer}|{map_class}")
+                    fit = fit_atlas_map(
+                        map_class,
+                        fit_src,
+                        fit_tgt,
+                        val_source=val_src,
+                        val_target=val_tgt,
+                        ridge_grid=ridge_grid,
+                        seed=cell_seed,
+                    )
+                    align = evaluate_alignment(val_src, val_tgt, fit)
+                    observed = None
+                    if observed_map is not None and map_class in observed_map and observed_map[map_class] is not None:
                         observed = float(observed_map[map_class])
-                    except (TypeError, ValueError) as exc:
-                        raise ValueError("observed_delta_sym values must be numbers") from exc
-                    if not math.isfinite(observed):
-                        raise ValueError("observed_delta_sym values must be finite")
-                matrix = fit.matrix.astype(np.float32)
-                rows.append({
-                    "pair_id": pair_id,
-                    "direction": direction,
-                    "sender": copy.deepcopy(sender),
-                    "receiver": copy.deepcopy(receiver),
-                    "src_layer": int(src_layer),
-                    "dst_layer": int(dst_layer),
-                    "layer_offset": int(dst_layer - src_layer),
-                    "map_class": map_class,
-                    "label": "development_exploratory",
-                    "status": "measured",
-                    "alignment": align,
-                    "map": {
-                        "dtype": "float32",
-                        "bytes": int(matrix.size * 4 + fit.source_mean.size * 4 + fit.target_mean.size * 4),
-                        "matrix_elements": int(matrix.size),
-                        "seed": fit.metadata.get("seed"),
-                        "ridge_mult": fit.metadata.get("ridge_mult"),
-                        "scale_factor": fit.metadata.get("scale_factor"),
-                    },
-                    "map_fit": copy.deepcopy(fit.metadata),
-                    "observed_delta_sym": observed,
-                })
+                    matrix = fit.matrix.astype(np.float32)
+                    rows.append({
+                        "pair_id": pair["pair_id"],
+                        "direction": pair["direction"],
+                        "sender": copy.deepcopy(pair["sender"]),
+                        "receiver": copy.deepcopy(pair["receiver"]),
+                        "src_layer": int(src_layer),
+                        "dst_layer": int(dst_layer),
+                        "layer_offset": int(dst_layer - src_layer),
+                        "seed": int(seed),
+                        "map_class": map_class,
+                        "label": "development_exploratory",
+                        "status": "measured",
+                        "alignment": align,
+                        "map": {
+                            "dtype": "float32",
+                            "bytes": int(matrix.size * 4 + fit.source_mean.size * 4 + fit.target_mean.size * 4),
+                            "matrix_elements": int(matrix.size),
+                            "seed": fit.metadata.get("seed"),
+                            "ridge_mult": fit.metadata.get("ridge_mult"),
+                            "scale_factor": fit.metadata.get("scale_factor"),
+                        },
+                        "map_fit": copy.deepcopy(fit.metadata),
+                        "observed_delta_sym": observed,
+                    })
     by_class: Dict[str, Dict[str, Any]] = {}
     for mc in map_classes:
         subset = [r for r in rows if r["map_class"] == mc]
@@ -502,10 +591,10 @@ def run_atlas_sweep(payload: Mapping[str, Any], base_dir: Optional[Path | str] =
         "study_id": "DRAFT-RELAY-ATLAS",
         "status": "pilot",
         "evidence_class": "internal_self_reported",
-        "source_commit": source_commit,
-        "split": {"split_id": split_id, "split_sha256": split_sha},
-        "model_manifest": copy.deepcopy(manifest),
-        "seeds": [int(s) for s in seeds],
+        "source_commit": prepared["source_commit"],
+        "split": {"split_id": prepared["split_id"], "split_sha256": prepared["split_sha256"]},
+        "model_manifest": copy.deepcopy(prepared["manifest"]),
+        "seeds": prepared["seeds"],
         "metrics": {
             "row_count": len(rows),
             "rows": rows,
