@@ -56,6 +56,7 @@ for p in (BENCH_DIR, JKO_PY):
 
 from causal_relay_stats import canonical_json_sha256, file_sha256  # noqa: E402
 from extract_causal_relay15_neutral_maps import fit_maps_for_layer  # noqa: E402
+from extract_causal_relay17_oot_prefix import strip_oot_cue  # noqa: E402
 from full_30layer_latent_cot_benchmark import ExactBPETokenizer  # noqa: E402
 from gpt_neox_streaming import Pythia70MEngine  # noqa: E402
 from qwen25_streaming import (  # noqa: E402
@@ -116,7 +117,7 @@ def _pythia_b0(
         if len(t_ids) != 1 or len(a_ids) != 1:
             skipped += 1
             continue
-        p_ids = tok.encode((it["sender_prompt"] + " " + it["receiver_prefix"] + it["receiver_bridge"]).rstrip())
+        p_ids = tok.encode(it["oracle_text"].rstrip())
         _, logits = eng.forward(p_ids, capture_layers=(), capture_all_positions=False)
         assert np.all(np.isfinite(logits)), f"Non-finite logits on {it['id']}"
         lps.append(log_softmax_f64(logits).astype(np.float32))
@@ -217,10 +218,11 @@ def main() -> int:
             for L in SRC_LAYERS:
                 dst[L].append(caps[L][int(pp)])
 
-    def _extract_tail4(items: List[Dict[str, Any]]) -> Dict[int, np.ndarray]:
+    def _extract_tail4(items: List[Dict[str, Any]], is_oot: bool = False) -> Dict[int, np.ndarray]:
         out: Dict[int, List[np.ndarray]] = {L: [] for L in SRC_LAYERS}
         for it in items:
-            ids = p_tok.encode(it["sender_prompt"])
+            sp = strip_oot_cue(it) if is_oot else it["sender_prompt"]
+            ids = p_tok.encode(sp)
             assert len(ids) >= 6, f"Short sender prompt {it['id']}: {ids}"
             caps, _ = p_eng.forward(ids, capture_layers=SRC_LAYERS, capture_all_positions=True)
             for L in SRC_LAYERS:
@@ -229,7 +231,7 @@ def main() -> int:
 
     tr_t4 = _extract_tail4(v2["train_tasks"])
     ho_t4 = _extract_tail4(v2["heldout_tasks"])
-    oot_t4 = _extract_tail4(oot["tasks"])
+    oot_t4 = _extract_tail4(oot["tasks"], is_oot=True)
 
     b0_v2 = _pythia_b0(p_eng, p_tok, v2["heldout_tasks"], FAMILIES, track_copy=True)
     b0_oot = _pythia_b0(p_eng, p_tok, oot["tasks"], OOT_FAMILIES, track_copy=False)
