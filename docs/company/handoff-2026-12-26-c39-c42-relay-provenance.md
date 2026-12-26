@@ -1,0 +1,68 @@
+# Handoff — Kiểm toán provenance C39–C42 (`CAUSAL-RELAY-16..19`)
+
+- **Ngày:** 2026-12-26 (UTC)
+- **Người bàn giao:** Minh (CEO) — công ty agent
+- **Trạng thái bằng chứng:** **kiểm toán nội bộ, author-run / self-reported**; **external independent reproductions = 0**, external expert review = 0, security audit = 0; **Phase 0 CHƯA hoàn tất**; Baseline 2026 `v5.0.0` giữ nguyên đóng băng; không tạo Decalogy v6; không xóa fork nào.
+- **Kết luận:** Chuỗi bằng chứng C39–C42 **khớp phần lớn** (`0` hard mismatch hash/schema/signature thực thi; T3 `PASS_WITH_DISCLOSED_CAVEATS`). Còn **1 lệch tài liệu phụ** (HEAD-signature C41 stale: `9ff778cf9862a82d` trong tài liệu vs `34d873552b09cae9` tại HEAD thật) và **ma trận gap thủ công T2 G1–G16 vẫn mở** (model/tokenizer pin, raw per-item, environment, cache timing C39/C41 chưa disclosure, artifacts C41/C42 local-only, artifacts C39/C40 commit muộn, …). **Không** phải "provenance hoàn hảo", **không** nâng claim/external.
+- **Kế hoạch:** `evolution/pending/current.md` (đợt 2026-12-26, đã được người dùng duyệt); bản lưu sau khi đóng đợt: `evolution/pending/archive/2026-12-26-c39-c42-relay-provenance.md`.
+- **Snapshot chốt:** hub HEAD `17b8653d5204ea273a26f12d0434ca0e7a70a164` (`main`); T3 JSON `generated_at_utc 2026-12-26T07:55:20Z`, `runtime_seconds 0.426114`; T2 cập nhật cross-reference §8 lúc `14:57:13 +07`; QA/kiểm cuối sau đó trên bản chốt.
+
+## Tóm tắt
+
+Đợt T1–T5 kiểm toán provenance bốn nghiên cứu C39–C42 hoàn tất trong phạm vi file mới được duyệt, không sửa `CLAIMS.md`, report, figure, script, notes, cache hay file workstream khác:
+
+- **T1 (PM — Lan):** `docs/company/brief-2026-12-26-c39-c42-relay-provenance.md` (95 dòng, 16.382 B) — mục tiêu, 5 câu hỏi kiểm toán, phạm vi T1–T5, non-goals, tiêu chí nghiệm thu.
+- **T2 (Researcher — Vy):** `docs/company/c39-c42-relay-provenance-audit-2026-12-26.md` (733 dòng, 90.284 B) — báo cáo thủ công C39–C42 + ma trận gap G1–G16 + §8 cross-reference T3 **COMPLETED** (cập nhật 14:57:13 +07). Kết luận: C39 KHỚP; C40 KHỚP + disclosure timing; C41 KHỚP artifact + **lệch tài liệu HEAD-signature**; C42 KHỚP. 0 mismatch hash report/figure; 0 mismatch signature thực thi; 1 lệch tài liệu phụ C41.
+- **T3 (Engineer — Tuấn):** `bench/audit_c39_c42_provenance.py` (1.843 dòng, 79.244 B), `bench/test_audit_c39_c42_provenance.py` (567 dòng, 26.612 B), `docs/company/c39-c42-relay-provenance-audit-2026-12-26.json` (1.091 dòng, 54.057 B, strict-finite). Audit offline stdlib, chỉ đọc, ghi `--out` atomic sau validate; `status=PASS_WITH_DISCLOSED_CAVEATS`, `claims=4`, `hard_errors=0`; gaps 4/4/5/5 (thêm `runner_head_signature_not_recomputed`, `artifacts_dir_absent_under_root`); test 14/14 OK.
+- **T4 (QA — Khoa):** `docs/company/qa-report-2026-12-26-c39-c42-relay-provenance.md` (142 dòng, 15.362 B) — `approved: true`, `score: 4/5`, **0 lỗi Critical/Important**, 3 Minor công khai. QA chạy lại độc lập test 14/14 OK (5.149 s), full audit ra file tạm (exit 0, claim objects trùng bản committed), `--verify-only` exit 0, 4 mutation trên bản copy tạm ngoài repo đều bị bắt exit 1 đúng claim, kiểm tĩnh không mạng/train/ghi cache, 21 hash trước–sau không đổi, `verify_evidence.py` PASS 0 lỗi/21 cảnh báo. QA tự tính lại `compute_run_signature()` tại HEAD: C41 `34d873552b09cae9` (tài liệu `9ff778cf9862a82d` stale), C42 `2ccbea9e308abb7c` (khớp).
+- **T5 (CEO — Minh):** tích hợp, chạy lại kiểm tra cuối, viết handoff này, cập nhật `evolution/`, archive kế hoạch, commit chọn lọc đúng file trong phạm vi.
+
+**Ghi nhận workstream song song (không thuộc phạm vi, không đụng):** trong cửa sổ QA, bộ T3 được cập nhật 1 lần (script `76.632→79.244 B`, test `25.998→26.612 B`, JSON `49.692→54.057 B` lúc 14:55:20 +07) và T2 updated §8 COMPLETED (14:57:13 +07) — QA đã chạy lại toàn bộ trên bản chốt. Workstream research đang chạy C48 (`bench/run_causal_relay25_k4_budget_pilot.py`) và đã commit/prereq C46–C49; các file đó đã ở HEAD `17b8653` từ trước đợt này, không bị đợt này sửa.
+
+## Sản phẩm bàn giao và hash
+
+| File | Dòng / kích thước | SHA-256 | Trạng thái |
+|---|---|---|---|
+| `docs/company/brief-2026-12-26-c39-c42-relay-provenance.md` | 95 dòng / 16.382 B | `324b0b9527dd78cb2147a2e94b4ecfc0fd5668f198eaa7c447e4ef8849ba4d16` | T1 |
+| `docs/company/c39-c42-relay-provenance-audit-2026-12-26.md` | 733 dòng / 90.284 B | `879128ea63c862bbeba81e223b8a8e2dfab57642bfb484455b85eac596988ec2` | T2 (đã cập nhật §8 cross-ref) |
+| `bench/audit_c39_c42_provenance.py` | 1.843 dòng / 79.244 B | `e056649ba69849f888e7b2f28ce788c38ca28778c0a06da497b380eb82ecb853` | T3 |
+| `bench/test_audit_c39_c42_provenance.py` | 567 dòng / 26.612 B | `35ad08c4787f251d5b0b825f54f72432a829f4ad6b91f562364d976e60722ab8` | T3 |
+| `docs/company/c39-c42-relay-provenance-audit-2026-12-26.json` | 1.091 dòng / 54.057 B | `ebc0146c2ca80c90a368a9d88fe148c7b2808b76625abd139b6c9366385ed32d` | T3 |
+| `docs/company/qa-report-2026-12-26-c39-c42-relay-provenance.md` | 142 dòng / 15.362 B | `21a726d49e8e273db2a652df28a7042f0ce4efd048f88d382987d41ca694bdac` | T4 (commit T5 đợt này) |
+| `docs/company/handoff-2026-12-26-c39-c42-relay-provenance.md` | file này | — | T5 (commit T5 đợt này) |
+
+Cập nhật tiến hoá ngoài repo: `evolution/log.md`, `evolution/metrics.md`, archive `evolution/pending/archive/2026-12-26-c39-c42-relay-provenance.md`.
+
+## Bằng chứng chính (đọc trực tiếp, không sửa)
+
+- **T3 JSON committed:** `schema=c39-c42-relay-provenance-audit/1.0`, `kind=internal_audit_not_claim`, `generated_at_utc=2026-12-26T07:55:20Z`, `repo.head=17b8653…`, 17 input được ghi size/SHA-256/mtime (gồm `CLAIMS.md` `7d4d9e73…`, 4 report, 4 figure, 7 script/extract, `C40_PROTOCOL_AUDIT_2026-12-24.md`).
+- **T3 summary:** `n_claims=4`, `hard_error_count=0`, `all_hashes_match=true`, `all_figures_match=true`, `all_commits_exist=true`, `all_scripts_exist=true`, `all_hypotheses_consistent=true`, `disclosed_caveats` đều true (C40 timing, C41 pair-level, C41/C42 path-only shift), `gap_claims=["C39","C40","C41","C42"]`, `status=PASS_WITH_DISCLOSED_CAVEATS`. Per claim: C39 `PASS`; C40/C41/C42 `PASS_WITH_DISCLOSED_CAVEATS`; tất cả `verified_match`.
+- **Report/figure hash C39–C42:** khớp `CLAIMS.md` và report JSON (đã kiểm trong T3 + T2); executed signatures: C39 `b6056ffc7733aad0`, C40 `1119174095fcec31`, C41 `a2818780d083c461`, C42 `63fd306b036de603`.
+- **Disclosure đã biết (giữ nguyên):** C40 timing deviation; C41 pair-level caveat (`n=64`→`32` cặp); C41/C42 resume + path-only shift `db35c7d`; C42 `--resume-sig`; C41 self-correction attribution C40.
+- **Lệch tài liệu phụ (owner action):** HEAD-signature C41 trong `CLAIMS.md` mục C41, `notes/021-…:55`, `REPRO.md:164`, `bench/PREREG_DRAFT_K4_BUDGET.md:23` vẫn ghi `9ff778cf9862a82d`; tại HEAD thật `34d873552b09cae9` (QA tự tính). C42 `2ccbea9e308abb7c` đúng.
+- **Gap còn mở (T2 G1–G16, không bị T3 `PASS` xóa):** model/tokenizer revision/hash không nằm trong report/manifest C39–C42; raw per-item/pair-level không có; environment chỉ 4 trường; mtime cache C39/C41 trước prereg chưa disclosure; C39/C40 artifacts commit muộn `8f646fb`; C41/C42 artifacts local-only, cache C41 không hash-pin; HEAD-sig map C39/C40/C41 chưa đủ; T3 gap tự động là subset (4/4/5/5).
+
+## Kiểm tra cuối của T5 (local)
+
+- `python3 bench/test_audit_c39_c42_provenance.py` → exit 0, `Ran 14 tests in 5.149s — OK`.
+- `python3 bench/audit_c39_c42_provenance.py --root . --out <tmp ngoài repo>` → exit 0, `AUDIT status=PASS_WITH_DISCLOSED_CAVEATS claims=4 hard_errors=0`; claim objects trùng JSON committed.
+- `python3 bench/audit_c39_c42_provenance.py --verify-only docs/company/c39-c42-relay-provenance-audit-2026-12-26.json` → exit 0, `OK: … hard_errors=0`.
+- `python3 bench/verify_evidence.py` → exit 0, `RESULT: PASS (0 errors, 21 warnings)` (toàn bộ cảnh báo là `[external-skip]`).
+- 21 hash input T1–T3 trước–sau QA kiểm lại không đổi; `git status --porcelain --untracked-files=all` chỉ còn đúng 7 file của đợt (5 file T1–T3 + QA report + handoff).
+- Cổng giữ tuyên bố nội bộ: external independent reproductions = 0, Phase 0 chưa hoàn tất; C39–C42 vẫn `internal_self_reported`.
+
+## Việc đã xong / chưa xong
+
+### Đã xong (có bằng chứng)
+
+- T1–T4 theo kế hoạch đã duyệt; QA duyệt `approved: true`, `score: 4/5`, 0 lỗi Critical/Important, 3 Minor công khai; T5 handoff + evolution + archive + commit.
+- Báo cáo T2 kiểm chứng thủ công chuỗi claim↔report↔figure↔script↔prereg↔sig↔seeds↔hypotheses, nêu gap trung thực; T2 §8 cross-reference T3 COMPLETED, khớp T3 JSON.
+- Công cụ T3 offline stdlib, chỉ đọc, strict-finite, atomic-write sau validate; test 14/14 pass (5.149 s); 4 mutation bị bắt exit 1; `--verify-only` OK.
+- QA tự xác nhận lại lệch tài liệu HEAD-signature C41 bằng tính toán độc lập; không nâng claim, không sửa artifact.
+
+### Chưa xong / bị chặn (không tuyên bố hoàn tất)
+
+- **Owner action:** sửa tài liệu HEAD-signature C41 (`CLAIMS.md` mục C41, note 021:55, `REPRO.md:164`, `bench/PREREG_DRAFT_K4_BUDGET.md:23`) trong đợt riêng — non-goal của đợt này.
+- **Gap provenance T2 G1–G16** (model/tokenizer pin, raw per-item, environment, cache timing C39/C41, artifacts local-only, artifact commit muộn) vẫn mở; cần owner bổ sung bằng chứng nếu muốn đóng.
+- **Push:** commit đợt này mới ở local, **chưa push** — chờ người dùng duyệt.
+- Ngoài phạm vi, vẫn treo: C48 `CAUSAL-RELAY-25` đang chạy, C49 `CAUSAL-RELAY-26` chờ; external reproductions = 0; Phase 0 chưa hoàn tất; PyPI/APK.

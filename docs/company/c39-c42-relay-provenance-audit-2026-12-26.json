@@ -1,0 +1,1091 @@
+{
+  "schema": "c39-c42-relay-provenance-audit/1.0",
+  "schema_version": "1.0",
+  "kind": "internal_audit_not_claim",
+  "status_note": "Internal read-only provenance audit of C39-C42 (CAUSAL-RELAY-16..19); NOT a new claim and NOT an external independent reproduction. External independent reproductions = 0, expert review = 0, security audit = 0; Phase 0 remains incomplete. Author-run/self-reported evidence only. Status PASS/PASS_WITH_DISCLOSED_CAVEATS covers only the automated checks in this JSON (claimed report/figure hashes, report strict-finite/schema/seeds/hypotheses, cited scripts and prereg commits, and presence of known disclosures); documented gaps remain open in per-claim gaps and are not cleared by this status.",
+  "generated_at_utc": "2026-12-26T07:55:20Z",
+  "runtime_seconds": 0.426114,
+  "script": {
+    "path": "bench/audit_c39_c42_provenance.py",
+    "sha256": "e056649ba69849f888e7b2f28ce788c38ca28778c0a06da497b380eb82ecb853",
+    "size": 79244
+  },
+  "repo": {
+    "head": "17b8653d5204ea273a26f12d0434ca0e7a70a164",
+    "branch": "main",
+    "status_short": "?? bench/audit_c39_c42_provenance.py\n?? bench/test_audit_c39_c42_provenance.py\n?? docs/company/brief-2026-12-26-c39-c42-relay-provenance.md\n?? docs/company/c39-c42-relay-provenance-audit-2026-12-26.json\n?? docs/company/c39-c42-relay-provenance-audit-2026-12-26.md",
+    "git_available": true,
+    "git_error": null
+  },
+  "root": "/data/user/0/ai.antigem/files/home/projects/song-nguyet.github.io",
+  "inputs": {
+    "CLAIMS.md": {
+      "size": 195510,
+      "sha256": "7d4d9e738d93ffa7cf4424947554cd77585e70a5787c86d2cb0fd05abe2e9168",
+      "mtime_iso": "2026-12-26T03:53:41.699420Z"
+    },
+    "bench/causal_relay_16_report.json": {
+      "size": 34230,
+      "sha256": "b51a0ab4f39e459f163f916f2c5765177e6735b2abc3a33216828165926c0a9d",
+      "mtime_iso": "2026-12-24T13:51:58.188027Z"
+    },
+    "assets/causal_relay_16_qs_midlayers.png": {
+      "size": 122318,
+      "sha256": "a2862cf1c289d4b109e889168a6ae0d0b9ceee93ed8bb8115c33b920f33a5f16",
+      "mtime_iso": "2026-12-24T13:51:58.184027Z"
+    },
+    "bench/extract_causal_relay16_neutral_maps.py": {
+      "size": 8654,
+      "sha256": "2ce7493fd39790f34af220d790eec4250a53b197efd1f2ed3491581317e8b69b",
+      "mtime_iso": "2026-12-25T01:52:13.617156Z"
+    },
+    "bench/run_causal_relay16_qs_midlayers.py": {
+      "size": 28179,
+      "sha256": "b67d7165cbc8a7b7c403b3082c51772eca4d70f80c22d3f3da4da62742b98878",
+      "mtime_iso": "2026-12-25T01:52:14.521156Z"
+    },
+    "bench/causal_relay_17_report.json": {
+      "size": 37367,
+      "sha256": "54de3eb48c418edc28dee6835f266b11c0bc5d9e4797506eb2962e4979d034d1",
+      "mtime_iso": "2026-12-24T14:24:01.369359Z"
+    },
+    "assets/causal_relay_17_oot_and_copyhead.png": {
+      "size": 125270,
+      "sha256": "b0b437c7980718606b94305d96f5fb6e70309801add4738ad78ec7f55b87f865",
+      "mtime_iso": "2026-12-24T14:24:01.361359Z"
+    },
+    "bench/extract_causal_relay17_oot_prefix.py": {
+      "size": 9888,
+      "sha256": "7d749e64dfa65af8cb365ba487adea6d67cdeb576c4280a76c64cb03d313e6d6",
+      "mtime_iso": "2026-12-25T01:52:13.629156Z"
+    },
+    "bench/run_causal_relay17_oot_and_copyhead.py": {
+      "size": 34971,
+      "sha256": "b5635471d5d1c482ce780793ca17b07d8152845544c2fc180fbba6f48ebbc6dc",
+      "mtime_iso": "2026-12-25T01:52:14.573156Z"
+    },
+    "C40_PROTOCOL_AUDIT_2026-12-24.md": {
+      "size": 5017,
+      "sha256": "bc370466b08770fbd03889a99f6582b25a4b581c1941963d9afd9f67effcf9f9",
+      "mtime_iso": "2026-12-25T04:19:48.284121Z"
+    },
+    "bench/causal_relay_18_report.json": {
+      "size": 37279,
+      "sha256": "a114ad1c2e6f166a9314e6c14c6075d03c2933631faa230e1c3fb52184d2d0cf",
+      "mtime_iso": "2026-12-25T01:10:14.372000Z"
+    },
+    "assets/causal_relay_18_2hop_and_samefamily.png": {
+      "size": 122395,
+      "sha256": "6dbcce3a28b350e931b0f88247fe7dca5675db33d9b9ed5e65ca2600e4624df8",
+      "mtime_iso": "2026-12-25T01:10:14.364000Z"
+    },
+    "bench/extract_causal_relay18_maps.py": {
+      "size": 12585,
+      "sha256": "eb4ae7b2e173a2c094fa1b628bfe9074c94a68f8042db93b0aa6c79168b589de",
+      "mtime_iso": "2026-12-25T01:52:13.645156Z"
+    },
+    "bench/run_causal_relay18_2hop_and_samefamily.py": {
+      "size": 39153,
+      "sha256": "e96c5e82bb87693c6e38140c4259a276e125e503000c2fad78c114dd310557ae",
+      "mtime_iso": "2026-12-25T03:42:40.881275Z"
+    },
+    "bench/causal_relay_19_report.json": {
+      "size": 36822,
+      "sha256": "473bfb4412dcb7de065a6f5bfa82cf77c9c544b2351a111db60499ab9fe561de",
+      "mtime_iso": "2026-12-25T03:34:59.465275Z"
+    },
+    "assets/causal_relay_19_depth_restoration.png": {
+      "size": 112096,
+      "sha256": "942f9881b02fdbeb3c96bfd8d77e1100bae4fd979474eacda148a80d24ac7542",
+      "mtime_iso": "2026-12-25T03:34:59.457275Z"
+    },
+    "bench/run_causal_relay19_depth_restoration.py": {
+      "size": 37348,
+      "sha256": "2c9993bdddb862377604982fb7842b8aae106772d40c1ba746fa3a501895cabb",
+      "mtime_iso": "2026-12-25T01:52:14.701156Z"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "C39",
+      "heading": "CAUSAL-RELAY-16: symmetric `Q→S L24` mid-layer blind `K=4 tail4` record (`Qwen2.5 L12/L18 → SmolLM2 L24`) & the Compression-vs-Expansion `W_ctx` Law",
+      "claims_anchor": {
+        "path": "CLAIMS.md",
+        "heading": "## C39 — CAUSAL-RELAY-16: symmetric `Q→S L24` mid-layer blind `K=4 tail4` record (`Qwen2.5 L12/L18 → SmolLM2 L24`) & the Compression-vs-Expansion `W_ctx` Law",
+        "heading_line": 585,
+        "line_start": 585,
+        "line_end": 599,
+        "section_heading": "CAUSAL-RELAY-16: symmetric `Q→S L24` mid-layer blind `K=4 tail4` record (`Qwen2.5 L12/L18 → SmolLM2 L24`) & the Compression-vs-Expansion `W_ctx` Law",
+        "evidence_line": 598,
+        "evidence_snippet": "**Evidence.** `bench/extract_causal_relay16_neutral_maps.py` + `bench/run_causal_relay16_qs_midlayers.py` (pre-registered `86c22ce`, `sig=b6056ffc7733aad0`) · report `bench/causal_relay_16_report.json` (`b51a0ab4f39e459f163f916f2c5765177e6735b2abc3a33216828165926c0a9d`) · figure `assets/causal_relay_16_qs_midlayers.png` (`a2862cf1c289d4b109e889168a6ae0d0b9ceee93ed8bb8115c33b920f33a5f16`).",
+        "table_line": 63,
+        "table_snippet": "| **C39** | CAUSAL-RELAY-16: symmetric `Q→S L24` mid-layer blind `K=4 tail4` (`Qwen2.5 L12 & L18` → `SmolLM2 L24`, layer-matched neutral `W_ctx`, 0 dict, `7.2 KB` FP16) | **3/4 H1–H4 PASS (`5/5`, Holm `p≤0.0053`) — all-time blind record:** **`Q12_ridge` hits `19.1% T1 / 45.6% T5 / −4.31 logP / 62.5% bin`** (`20.3%/46.9%` peak, `+2.56 logP` vs `L24`!); **H1** `Q12_orth` **`+1.381`**, **H2** `Q18_orth` **`+1.383 / 65.9% bin`** (`70.3%` peak!), **H4** `−nosnd` **`+5.036`** (**PASS**); **H3** `Q12 orth−ridge logP` **`−0.316`** (`0/5`, **FAIL** — compression `896→576` favors Ridge!) | `measured (internal)` | `bench/run_causal_relay16_qs_midlayers.py` |",
+        "script_anchor_lines": [
+          598
+        ],
+        "commit_anchor_lines": [
+          587
+        ]
+      },
+      "study_id": "CAUSAL-RELAY-16",
+      "expected_study_id": "CAUSAL-RELAY-16",
+      "heading_study_id": "CAUSAL-RELAY-16",
+      "table_study_id": "CAUSAL-RELAY-16",
+      "report_path": "bench/causal_relay_16_report.json",
+      "report_exists": true,
+      "report_strict_finite": true,
+      "report_sha256_claimed": "b51a0ab4f39e459f163f916f2c5765177e6735b2abc3a33216828165926c0a9d",
+      "report_sha256_actual": "b51a0ab4f39e459f163f916f2c5765177e6735b2abc3a33216828165926c0a9d",
+      "report_hash_match": true,
+      "figure_path_claimed": "assets/causal_relay_16_qs_midlayers.png",
+      "figure_path_from_report": "assets/causal_relay_16_qs_midlayers.png",
+      "figure_exists": true,
+      "figure_sha256_claimed": "a2862cf1c289d4b109e889168a6ae0d0b9ceee93ed8bb8115c33b920f33a5f16",
+      "figure_sha256_report": "a2862cf1c289d4b109e889168a6ae0d0b9ceee93ed8bb8115c33b920f33a5f16",
+      "figure_sha256_actual": "a2862cf1c289d4b109e889168a6ae0d0b9ceee93ed8bb8115c33b920f33a5f16",
+      "figure_hashes_match": true,
+      "figure_path_match": true,
+      "scripts": [
+        {
+          "path": "bench/extract_causal_relay16_neutral_maps.py",
+          "exists": true,
+          "sha256": "2ce7493fd39790f34af220d790eec4250a53b197efd1f2ed3491581317e8b69b",
+          "size": 8654
+        },
+        {
+          "path": "bench/run_causal_relay16_qs_midlayers.py",
+          "exists": true,
+          "sha256": "b67d7165cbc8a7b7c403b3082c51772eca4d70f80c22d3f3da4da62742b98878",
+          "size": 28179
+        }
+      ],
+      "prereg_commits": [
+        {
+          "sha": "86c22ce",
+          "exists": true,
+          "type": "commit",
+          "resolved_sha": "86c22cef853808e035b87f379959ebe23dfc5f42",
+          "subject": "prereg(C39): CAUSAL-RELAY-16 symmetric Q->S L24 mid-layer K=4 tail4 (Qwen2.5 L12 & L18, layer-matched neutral W_ctx, 20/20 grad checks 2e-6..5.7e-4), sig=b6056ffc7733aad0",
+          "error": null
+        }
+      ],
+      "report_study_id": "CAUSAL-RELAY-16",
+      "report_evidence_class": "internal_self_reported",
+      "report_run_signature": "b6056ffc7733aad0",
+      "expected_run_signature": "b6056ffc7733aad0",
+      "signature_match": true,
+      "signature_mentions": [
+        "b6056ffc7733aad0"
+      ],
+      "signature_mentioned_in_claim": true,
+      "seeds": [
+        19101,
+        19102,
+        19103,
+        19104,
+        19105
+      ],
+      "expected_seeds": [
+        19101,
+        19102,
+        19103,
+        19104,
+        19105
+      ],
+      "seeds_match": true,
+      "design_hashes": {
+        "in_template_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+        "oot_split_sha256": null
+      },
+      "hypotheses": {
+        "H1": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        },
+        "H2": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        },
+        "H3": {
+          "supported": false,
+          "failed_criteria": [
+            "threshold_met",
+            "seed_t_ci_low_gt_zero",
+            "item_boot_ci_low_gt_zero",
+            "at_least_4_of_5_seeds_positive"
+          ],
+          "positive_seeds": 0,
+          "consistent": true
+        },
+        "H4": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        }
+      },
+      "hypotheses_summary": {
+        "H1": true,
+        "H2": true,
+        "H3": false,
+        "H4": true,
+        "n_supported": 3,
+        "n_failed": 1
+      },
+      "disclosed_caveats": {
+        "c40_timing_deviation": {
+          "detected": false,
+          "protocol_audit_referenced": false,
+          "protocol_audit_path": null,
+          "protocol_audit_exists": false,
+          "anchor_lines": [],
+          "anchors": [],
+          "note": "No disclosed C40 pre-registration timing deviation statement found in this claim section."
+        },
+        "c41_pair_level_audit": {
+          "detected": false,
+          "anchor_lines": [],
+          "anchors": [],
+          "note": "No disclosed C41 pair-level audit caveat statement found in this claim section."
+        },
+        "c41_c42_path_only_signature_shift": {
+          "detected": false,
+          "db35c7d_mentioned": false,
+          "sibling_repo_mentioned": false,
+          "documented_post_refactor_signature": null,
+          "post_refactor_signature_recomputed": false,
+          "post_refactor_signature_mentioned_in_section": false,
+          "post_refactor_signature_mentioned_in_claims": false,
+          "anchor_lines": [],
+          "anchors": [],
+          "note": "No disclosed db35c7d/_sibling_repo path-only signature-shift caveat in this claim section."
+        }
+      },
+      "cited_protocol_audit_exists": false,
+      "observations": {
+        "environment": {
+          "os": "Android (13)",
+          "cpu": "aarch64",
+          "python": "3.14.10",
+          "numpy": "2.5.5"
+        },
+        "environment_keys": [
+          "cpu",
+          "numpy",
+          "os",
+          "python"
+        ],
+        "environment_manifest_like_keys": [],
+        "manifest_like_keys": [],
+        "environment_has_model_or_tokenizer_manifest": false,
+        "design_hashes": {
+          "in_template_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+          "oot_split_sha256": null
+        },
+        "local_artifacts": {
+          "dir": "bench/causal_relay_16_artifacts",
+          "exists": true,
+          "file_count": 28,
+          "has_manifest_json": true,
+          "has_per_seed_checkpoints": true,
+          "raw_per_item_artifacts_present": false
+        }
+      },
+      "gaps": [
+        {
+          "id": "model_tokenizer_revision_manifest_absent",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "report.environment keys=['cpu', 'numpy', 'os', 'python']; no model/tokenizer revision or manifest field was found in report JSON, so upstream model/tokenizer revisions cannot be tied to this offline artifact by this audit.",
+          "needed_evidence": "Pinned upstream model/tokenizer revisions or content hashes plus a download/input manifest."
+        },
+        {
+          "id": "raw_per_item_artifacts_not_found_locally",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "Local artifacts dir 'bench/causal_relay_16_artifacts' has 28 file(s) (manifest/checkpoints/maps); no raw per-item evaluation artifact was found in its filenames.",
+          "needed_evidence": "Per-item/per-seed raw prediction logs or hashes sufficient to recompute aggregate report values independently."
+        },
+        {
+          "id": "environment_snapshot_limited",
+          "status": "unverifiable_gap",
+          "severity": "low",
+          "detail": "report.environment records only keys=['cpu', 'numpy', 'os', 'python']; no full package lockfile, OS build, accelerator details, or runtime command line is recorded.",
+          "needed_evidence": "Full environment/package lockfile and command-line/runtime metadata for this run."
+        },
+        {
+          "id": "runner_head_signature_not_recomputed",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "This audit verifies report.run_signature against the pinned executed signature and its mention in CLAIMS.md, but it does not recompute compute_run_signature() at current HEAD from runner source; therefore current-HEAD signature documentation/staleness is not settled here.",
+          "needed_evidence": "Recompute each runner signature from the current HEAD blob and compare it with the executed and documented HEAD signatures, recording any drift."
+        }
+      ],
+      "hard_errors": [],
+      "verification_state": "verified_match",
+      "status": "PASS"
+    },
+    {
+      "claim_id": "C40",
+      "heading": "CAUSAL-RELAY-17: blind OOT generalization (24 passive/paraphrase items), `full`/`shuf` controls & the `context_anchor` copy-head proof",
+      "claims_anchor": {
+        "path": "CLAIMS.md",
+        "heading": "## C40 — CAUSAL-RELAY-17: blind OOT generalization (24 passive/paraphrase items), `full`/`shuf` controls & the `context_anchor` copy-head proof",
+        "heading_line": 600,
+        "line_start": 600,
+        "line_end": 618,
+        "section_heading": "CAUSAL-RELAY-17: blind OOT generalization (24 passive/paraphrase items), `full`/`shuf` controls & the `context_anchor` copy-head proof",
+        "evidence_line": 617,
+        "evidence_snippet": "**Evidence.** `bench/extract_causal_relay17_oot_prefix.py` + `bench/run_causal_relay17_oot_and_copyhead.py` (pre-registered `7c74132` + `aeb21c9`, `sig=1119174095fcec31`; timing audit [`C40_PROTOCOL_AUDIT_2026-12-24.md`](C40_PROTOCOL_AUDIT_2026-12-24.md)) · report `bench/causal_relay_17_report.json` (`54de3eb48c418edc28dee6835f266b11c0bc5d9e4797506eb2962e4979d034d1`) · figure `assets/causal_relay_17_oot_and_copyhead.png` (`b0b437c7980718606b94305d96f5fb6e70309801add4738ad78ec7f55b87f865`).",
+        "table_line": 64,
+        "table_snippet": "| **C40** | CAUSAL-RELAY-17: blind OOT generalization (24 unseen passive/paraphrase items, cue stripped), `full`/`shuf` controls & `ctx_anc` copy-head audit (`Qwen2.5 L12/L18 → SmolLM2 L24`, `7.2 KB` FP16) | **4/4 H1–H4 PASS (`5/5` H1/H2/H4, `4/5` H3, Holm `p≤0.0312`) — first blind `4/4` sweep:** **H1** OOT `Q12_ridge` **`+0.859`** (`70.0% bin / −5.53 logP` > SmolLM2 text `+0.831 / −5.66`), **H2** OOT `Q18_orth` **`+0.601`**, **H3** `v2 Q12 ridge−orth logP` **`+0.262`**, **H4** OOT `−nosnd` **`+3.898`**; **`v2 Q12_ridge` new record `19.7% T1 / 46.9% T5 / −4.29 logP / 63.8% bin`**; copy-head audit: SmolLM2 plain text `ALT>TGT` **`87.5%` / `62.5%` T1 / `93.8%` T5 / `+2.29` ΔlogP**; passive `role_binding` at chance (`+0.003`); `tail4` beats `full*` by `+0.35..+0.72` (`0/5`) | `measured (internal)` | `bench/run_causal_relay17_oot_and_copyhead.py` |",
+        "script_anchor_lines": [
+          617
+        ],
+        "commit_anchor_lines": [
+          602
+        ]
+      },
+      "study_id": "CAUSAL-RELAY-17",
+      "expected_study_id": "CAUSAL-RELAY-17",
+      "heading_study_id": "CAUSAL-RELAY-17",
+      "table_study_id": "CAUSAL-RELAY-17",
+      "report_path": "bench/causal_relay_17_report.json",
+      "report_exists": true,
+      "report_strict_finite": true,
+      "report_sha256_claimed": "54de3eb48c418edc28dee6835f266b11c0bc5d9e4797506eb2962e4979d034d1",
+      "report_sha256_actual": "54de3eb48c418edc28dee6835f266b11c0bc5d9e4797506eb2962e4979d034d1",
+      "report_hash_match": true,
+      "figure_path_claimed": "assets/causal_relay_17_oot_and_copyhead.png",
+      "figure_path_from_report": "assets/causal_relay_17_oot_and_copyhead.png",
+      "figure_exists": true,
+      "figure_sha256_claimed": "b0b437c7980718606b94305d96f5fb6e70309801add4738ad78ec7f55b87f865",
+      "figure_sha256_report": "b0b437c7980718606b94305d96f5fb6e70309801add4738ad78ec7f55b87f865",
+      "figure_sha256_actual": "b0b437c7980718606b94305d96f5fb6e70309801add4738ad78ec7f55b87f865",
+      "figure_hashes_match": true,
+      "figure_path_match": true,
+      "scripts": [
+        {
+          "path": "bench/extract_causal_relay17_oot_prefix.py",
+          "exists": true,
+          "sha256": "7d749e64dfa65af8cb365ba487adea6d67cdeb576c4280a76c64cb03d313e6d6",
+          "size": 9888
+        },
+        {
+          "path": "bench/run_causal_relay17_oot_and_copyhead.py",
+          "exists": true,
+          "sha256": "b5635471d5d1c482ce780793ca17b07d8152845544c2fc180fbba6f48ebbc6dc",
+          "size": 34971
+        }
+      ],
+      "prereg_commits": [
+        {
+          "sha": "7c74132",
+          "exists": true,
+          "type": "commit",
+          "resolved_sha": "7c74132cd514d73b99a617183a3a14403796da6b",
+          "subject": "prereg(C40): CAUSAL-RELAY-17 blind OOT generalization (24 passive/paraphrase items) & ctx_anc copy-head audit (20/20 grad checks), sig=bac2b42157734eb9",
+          "error": null
+        },
+        {
+          "sha": "aeb21c9",
+          "exists": true,
+          "type": "commit",
+          "resolved_sha": "aeb21c9d691a48ef61ccef87625f2542adc568d2",
+          "subject": "prereg(C40): populate alt_id on v2 heldout_tasks before copy-head audit (no eval run yet)",
+          "error": null
+        }
+      ],
+      "report_study_id": "CAUSAL-RELAY-17",
+      "report_evidence_class": "internal_self_reported",
+      "report_run_signature": "1119174095fcec31",
+      "expected_run_signature": "1119174095fcec31",
+      "signature_match": true,
+      "signature_mentions": [
+        "1119174095fcec31",
+        "bac2b42157734eb9"
+      ],
+      "signature_mentioned_in_claim": true,
+      "seeds": [
+        20101,
+        20102,
+        20103,
+        20104,
+        20105
+      ],
+      "expected_seeds": [
+        20101,
+        20102,
+        20103,
+        20104,
+        20105
+      ],
+      "seeds_match": true,
+      "design_hashes": {
+        "in_template_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+        "oot_split_sha256": "f1d3f54ed21469d3ba02a4a14d3c053c87a0f1c60d9e51993b84a6a60acf5a54"
+      },
+      "hypotheses": {
+        "H1": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        },
+        "H2": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        },
+        "H3": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 4,
+          "consistent": true
+        },
+        "H4": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        }
+      },
+      "hypotheses_summary": {
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "n_supported": 4,
+        "n_failed": 0
+      },
+      "disclosed_caveats": {
+        "c40_timing_deviation": {
+          "detected": true,
+          "protocol_audit_referenced": true,
+          "protocol_audit_path": "C40_PROTOCOL_AUDIT_2026-12-24.md",
+          "protocol_audit_exists": true,
+          "anchor_lines": [
+            615
+          ],
+          "anchors": [
+            {
+              "line": 615,
+              "snippet": "**Not measured / limits.** Single model pair (`Qwen2.5-0.5B` → `SmolLM2-135M L24`), 24 unseen `OOT` items + 64 `v2` items, white-box residual access; **disclosed pre-registration timing deviation:** the OOT prefix cache and plain-text ceiling metrics were generated at `20:59:25 +07`, before registration commit `7c74132` (`21:00:26 +07`, commit msg sig `bac2b42157734eb9`) and pre-run amendment `aeb21c9` (`21:01:34 +07`, report sig `1119174095fcec31`); treat `C40` as a registered relay analysis with preprocessing exposure, not a fully blind confirmatory test (see [`C40_PROTOCOL_AUDIT_2026-12-24.md`](C40_PROTOCOL_AUDIT_2026-12-24.md)). `runtime_seconds = 1136.61` (`extract_seconds = 113.04`, 0 restarts). `C40` is not evidence for a new Decalogy layer. Author-run, self-reported; external independent reproductions: **0**."
+            }
+          ],
+          "note": "Disclosed pre-registration timing deviation is stated in C40 and C40_PROTOCOL_AUDIT_2026-12-24.md exists; recorded as observed caveat, not a hard error."
+        },
+        "c41_pair_level_audit": {
+          "detected": false,
+          "anchor_lines": [],
+          "anchors": [],
+          "note": "No disclosed C41 pair-level audit caveat statement found in this claim section."
+        },
+        "c41_c42_path_only_signature_shift": {
+          "detected": false,
+          "db35c7d_mentioned": false,
+          "sibling_repo_mentioned": false,
+          "documented_post_refactor_signature": null,
+          "post_refactor_signature_recomputed": false,
+          "post_refactor_signature_mentioned_in_section": false,
+          "post_refactor_signature_mentioned_in_claims": false,
+          "anchor_lines": [],
+          "anchors": [],
+          "note": "No disclosed db35c7d/_sibling_repo path-only signature-shift caveat in this claim section."
+        }
+      },
+      "cited_protocol_audit_exists": true,
+      "observations": {
+        "environment": {
+          "os": "Android (13)",
+          "cpu": "aarch64",
+          "python": "3.14.10",
+          "numpy": "2.5.5"
+        },
+        "environment_keys": [
+          "cpu",
+          "numpy",
+          "os",
+          "python"
+        ],
+        "environment_manifest_like_keys": [],
+        "manifest_like_keys": [],
+        "environment_has_model_or_tokenizer_manifest": false,
+        "design_hashes": {
+          "in_template_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+          "oot_split_sha256": "f1d3f54ed21469d3ba02a4a14d3c053c87a0f1c60d9e51993b84a6a60acf5a54"
+        },
+        "local_artifacts": {
+          "dir": "bench/causal_relay_17_artifacts",
+          "exists": true,
+          "file_count": 23,
+          "has_manifest_json": true,
+          "has_per_seed_checkpoints": true,
+          "raw_per_item_artifacts_present": false
+        }
+      },
+      "gaps": [
+        {
+          "id": "model_tokenizer_revision_manifest_absent",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "report.environment keys=['cpu', 'numpy', 'os', 'python']; no model/tokenizer revision or manifest field was found in report JSON, so upstream model/tokenizer revisions cannot be tied to this offline artifact by this audit.",
+          "needed_evidence": "Pinned upstream model/tokenizer revisions or content hashes plus a download/input manifest."
+        },
+        {
+          "id": "raw_per_item_artifacts_not_found_locally",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "Local artifacts dir 'bench/causal_relay_17_artifacts' has 23 file(s) (manifest/checkpoints/maps); no raw per-item evaluation artifact was found in its filenames.",
+          "needed_evidence": "Per-item/per-seed raw prediction logs or hashes sufficient to recompute aggregate report values independently."
+        },
+        {
+          "id": "environment_snapshot_limited",
+          "status": "unverifiable_gap",
+          "severity": "low",
+          "detail": "report.environment records only keys=['cpu', 'numpy', 'os', 'python']; no full package lockfile, OS build, accelerator details, or runtime command line is recorded.",
+          "needed_evidence": "Full environment/package lockfile and command-line/runtime metadata for this run."
+        },
+        {
+          "id": "runner_head_signature_not_recomputed",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "This audit verifies report.run_signature against the pinned executed signature and its mention in CLAIMS.md, but it does not recompute compute_run_signature() at current HEAD from runner source; therefore current-HEAD signature documentation/staleness is not settled here.",
+          "needed_evidence": "Recompute each runner signature from the current HEAD blob and compare it with the executed and documented HEAD signatures, recording any drift."
+        }
+      ],
+      "hard_errors": [],
+      "verification_state": "verified_match",
+      "status": "PASS_WITH_DISCLOSED_CAVEATS"
+    },
+    {
+      "claim_id": "C41",
+      "heading": "CAUSAL-RELAY-18: same-family `Q12→Q20` ceiling, true 2-hop zero-text round-trip & skip-layer recency/copy-head bias (correcting `C40`)",
+      "claims_anchor": {
+        "path": "CLAIMS.md",
+        "heading": "## C41 — CAUSAL-RELAY-18: same-family `Q12→Q20` ceiling, true 2-hop zero-text round-trip & skip-layer recency/copy-head bias (correcting `C40`)",
+        "heading_line": 619,
+        "line_start": 619,
+        "line_end": 637,
+        "section_heading": "CAUSAL-RELAY-18: same-family `Q12→Q20` ceiling, true 2-hop zero-text round-trip & skip-layer recency/copy-head bias (correcting `C40`)",
+        "evidence_line": 636,
+        "evidence_snippet": "**Evidence.** `bench/extract_causal_relay18_maps.py` + `bench/run_causal_relay18_2hop_and_samefamily.py` (pre-registered `4cce4d3` + `f539426`, `sig=a2818780d083c461`; post-`db35c7d` `HEAD` yields `9ff778cf9862a82d`) · report `bench/causal_relay_18_report.json` (`a114ad1c2e6f166a9314e6c14c6075d03c2933631faa230e1c3fb52184d2d0cf`) · figure `assets/causal_relay_18_2hop_and_samefamily.png` (`6dbcce3a28b350e931b0f88247fe7dca5675db33d9b9ed5e65ca2600e4624df8`).",
+        "table_line": 65,
+        "table_snippet": "| **C41** | CAUSAL-RELAY-18: same-family `Q12→Q20` ceiling (`I_896`, `14,338`p) & TRUE 2-hop zero-text round-trip `Q12→6L SmolLM2[L18..L23]→Q20` vs rank-576 linear bottleneck (`11,778`p) | **3/4 H1–H4 PASS (`5/5`, Holm `p≤0.00075`), H3 reversed (`0/5`) + major `C40` self-correction:** **H1** `Q12_same_Q20` **`+3.258 / 41.3% T1 / 64.4% T5 / −3.09 logP`** (`OOT 41.7/65.0%, +0.999`), **H2** `Q12_2hop_S_Q20` **`+1.739`** (`53.4%` retention, 0 text!), **H4** `+5.376`; **H3** `2hop_S−2hop_lin` **`−0.633`** (`0/5`, `OOT −0.037` tie). **`C40` corrected:** `Qwen2.5` plain text `ALT T1 0.0% (+0.085)` yet `Q12_same_Q20` spikes **`100.0% ALT>TGT / 50.0% ALT T1 / 95.0% ALT T5 / +3.96`** (`role_active +11.84` vs `role_passive −0.37`, `neg +0.005`) — **skip-layer `L20` recency/copy-head bias!** | `measured (internal)` | `bench/run_causal_relay18_2hop_and_samefamily.py` |",
+        "script_anchor_lines": [
+          636
+        ],
+        "commit_anchor_lines": [
+          621
+        ]
+      },
+      "study_id": "CAUSAL-RELAY-18",
+      "expected_study_id": "CAUSAL-RELAY-18",
+      "heading_study_id": "CAUSAL-RELAY-18",
+      "table_study_id": "CAUSAL-RELAY-18",
+      "report_path": "bench/causal_relay_18_report.json",
+      "report_exists": true,
+      "report_strict_finite": true,
+      "report_sha256_claimed": "a114ad1c2e6f166a9314e6c14c6075d03c2933631faa230e1c3fb52184d2d0cf",
+      "report_sha256_actual": "a114ad1c2e6f166a9314e6c14c6075d03c2933631faa230e1c3fb52184d2d0cf",
+      "report_hash_match": true,
+      "figure_path_claimed": "assets/causal_relay_18_2hop_and_samefamily.png",
+      "figure_path_from_report": "assets/causal_relay_18_2hop_and_samefamily.png",
+      "figure_exists": true,
+      "figure_sha256_claimed": "6dbcce3a28b350e931b0f88247fe7dca5675db33d9b9ed5e65ca2600e4624df8",
+      "figure_sha256_report": "6dbcce3a28b350e931b0f88247fe7dca5675db33d9b9ed5e65ca2600e4624df8",
+      "figure_sha256_actual": "6dbcce3a28b350e931b0f88247fe7dca5675db33d9b9ed5e65ca2600e4624df8",
+      "figure_hashes_match": true,
+      "figure_path_match": true,
+      "scripts": [
+        {
+          "path": "bench/extract_causal_relay18_maps.py",
+          "exists": true,
+          "sha256": "eb4ae7b2e173a2c094fa1b628bfe9074c94a68f8042db93b0aa6c79168b589de",
+          "size": 12585
+        },
+        {
+          "path": "bench/run_causal_relay18_2hop_and_samefamily.py",
+          "exists": true,
+          "sha256": "e96c5e82bb87693c6e38140c4259a276e125e503000c2fad78c114dd310557ae",
+          "size": 39153
+        }
+      ],
+      "prereg_commits": [
+        {
+          "sha": "4cce4d3",
+          "exists": true,
+          "type": "commit",
+          "resolved_sha": "4cce4d3d69273b93ab04b0a7b76377053cd8ad45",
+          "subject": "prereg(C41): CAUSAL-RELAY-18 same-family Q12->Q20 ceiling & true 2-hop zero-text round-trip Q12->6L SmolLM2[L18..L23]->Q20 (20/20 grad checks 8e-6..3.3e-4), sig=c964f5770b139136",
+          "error": null
+        },
+        {
+          "sha": "f539426",
+          "exists": true,
+          "type": "commit",
+          "resolved_sha": "f539426cd72beb14a4ad33c1bd4f934ee55f018e",
+          "subject": "prereg(C41): fix derive_stream_seed/rng arg order before any eval runs",
+          "error": null
+        }
+      ],
+      "report_study_id": "CAUSAL-RELAY-18",
+      "report_evidence_class": "internal_self_reported",
+      "report_run_signature": "a2818780d083c461",
+      "expected_run_signature": "a2818780d083c461",
+      "signature_match": true,
+      "signature_mentions": [
+        "a2818780d083c461",
+        "9ff778cf9862a82d",
+        "63fd306b036de603",
+        "2ccbea9e308abb7c"
+      ],
+      "signature_mentioned_in_claim": true,
+      "seeds": [
+        21101,
+        21102,
+        21103,
+        21104,
+        21105
+      ],
+      "expected_seeds": [
+        21101,
+        21102,
+        21103,
+        21104,
+        21105
+      ],
+      "seeds_match": true,
+      "design_hashes": {
+        "in_template_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+        "oot_split_sha256": "f1d3f54ed21469d3ba02a4a14d3c053c87a0f1c60d9e51993b84a6a60acf5a54"
+      },
+      "hypotheses": {
+        "H1": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        },
+        "H2": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        },
+        "H3": {
+          "supported": false,
+          "failed_criteria": [
+            "threshold_met",
+            "seed_t_ci_low_gt_zero",
+            "item_boot_ci_low_gt_zero",
+            "at_least_4_of_5_seeds_positive"
+          ],
+          "positive_seeds": 0,
+          "consistent": true
+        },
+        "H4": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        }
+      },
+      "hypotheses_summary": {
+        "H1": true,
+        "H2": true,
+        "H3": false,
+        "H4": true,
+        "n_supported": 3,
+        "n_failed": 1
+      },
+      "disclosed_caveats": {
+        "c40_timing_deviation": {
+          "detected": false,
+          "protocol_audit_referenced": false,
+          "protocol_audit_path": null,
+          "protocol_audit_exists": false,
+          "anchor_lines": [],
+          "anchors": [],
+          "note": "No disclosed C40 pre-registration timing deviation statement found in this claim section."
+        },
+        "c41_pair_level_audit": {
+          "detected": true,
+          "anchor_lines": [
+            628
+          ],
+          "anchors": [
+            {
+              "line": 628,
+              "snippet": "  - *(Pair-level audit caveat: symmetric-swap `delta_sym` is identically duplicated across swap-pair members, so the runner's `n=64` sign-flip/bootstrap double-counts `32` independent pairs, making reported item-level `p`-values `24×–40×` too small and CIs `29%–44%` too narrow on `H1–H3`. Under unique-pair `n=32` 100k sign-flip / Holm testing, all four `H1–H4` decisions remain unchanged.)*"
+            }
+          ],
+          "note": "Disclosed C41 pair-level audit caveat is stated (symmetric-swap duplication / unique-pair reanalysis); recorded as observed caveat, not a hard error."
+        },
+        "c41_c42_path_only_signature_shift": {
+          "detected": true,
+          "db35c7d_mentioned": true,
+          "sibling_repo_mentioned": true,
+          "documented_post_refactor_signature": "9ff778cf9862a82d",
+          "post_refactor_signature_recomputed": false,
+          "post_refactor_signature_mentioned_in_section": true,
+          "post_refactor_signature_mentioned_in_claims": true,
+          "anchor_lines": [
+            634,
+            636
+          ],
+          "anchors": [
+            {
+              "line": 634,
+              "snippet": "**Not measured / limits.** Single model pair (`Qwen2.5-0.5B` & `SmolLM2-135M`), 64 `v2` (`32` pairs) + 24 `OOT` items, white-box residual access; `Q12_same_Q20` is a **trained** `14,338`p LoRA (`+2,560`p vs 2-hop arms), not pure zero-shot. **Recency & `OOT`-shuffle confounds:** `v2_train` (and `v2_heldout`) has **`40/64 = 62.50%` `TGT_last`** (`role_binding 16/16`, `update_overwrite 16/16`, `neg_polarity 8/16`, `context_anchor 0/16`), and `Q12_same_Q20` scores `62.50%` `bin%` (`std=0.00`) on `v2` even when shuffled; on `OOT`, shuffling `tail4` slightly *increases* `Δ_sym` for both 2-hop arms (`2hop_S`: `+0.5381 → +0.5573`; `2hop_lin`: `+0.5748 → +0.6159`). `ctx_anc` uses 8 pairs from a single template. **`db35c7d` portability `run_signature` shift:** commit `db35c7d` replaced hardcoded Termux paths with `_sibling_repo()` (no algorithmic change), shifting `compute_run_signature()` from executed `a2818780d083c461` (`f539426`/`8ce1255`) to `9ff778cf9862a82d` at `HEAD` (and shifting pre-registered `C42`/`CR-19` from `63fd306b036de603` at `059a5f4` to `2ccbea9e308abb7c` at `HEAD`). `runtime_seconds = 1615.68` (`extract_seconds = 108.52`; resumed once from `1/20` atomic checkpoint after server restart). `C41` is not evidence for a new Decalogy layer. Author-run, self-reported; external independent reproductions: **0**."
+            },
+            {
+              "line": 636,
+              "snippet": "**Evidence.** `bench/extract_causal_relay18_maps.py` + `bench/run_causal_relay18_2hop_and_samefamily.py` (pre-registered `4cce4d3` + `f539426`, `sig=a2818780d083c461`; post-`db35c7d` `HEAD` yields `9ff778cf9862a82d`) · report `bench/causal_relay_18_report.json` (`a114ad1c2e6f166a9314e6c14c6075d03c2933631faa230e1c3fb52184d2d0cf`) · figure `assets/causal_relay_18_2hop_and_samefamily.png` (`6dbcce3a28b350e931b0f88247fe7dca5675db33d9b9ed5e65ca2600e4624df8`)."
+            }
+          ],
+          "note": "Disclosed path-only `_sibling_repo` refactor via db35c7d is mentioned; executed report signature remains the pinned expectation and any post-refactor signature shift is recorded as an observed caveat, never a hash error. The documented post-refactor signature is recorded as written in CLAIMS.md and is NOT recomputed from current HEAD by this script; staleness is a gap."
+        }
+      },
+      "cited_protocol_audit_exists": false,
+      "observations": {
+        "environment": {
+          "os": "Android (13)",
+          "cpu": "aarch64",
+          "python": "3.14.10",
+          "numpy": "2.5.5"
+        },
+        "environment_keys": [
+          "cpu",
+          "numpy",
+          "os",
+          "python"
+        ],
+        "environment_manifest_like_keys": [],
+        "manifest_like_keys": [],
+        "environment_has_model_or_tokenizer_manifest": false,
+        "design_hashes": {
+          "in_template_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+          "oot_split_sha256": "f1d3f54ed21469d3ba02a4a14d3c053c87a0f1c60d9e51993b84a6a60acf5a54"
+        },
+        "local_artifacts": {
+          "dir": "bench/causal_relay_18_artifacts",
+          "exists": false,
+          "file_count": 0,
+          "has_manifest_json": false,
+          "has_per_seed_checkpoints": false,
+          "raw_per_item_artifacts_present": false
+        }
+      },
+      "gaps": [
+        {
+          "id": "model_tokenizer_revision_manifest_absent",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "report.environment keys=['cpu', 'numpy', 'os', 'python']; no model/tokenizer revision or manifest field was found in report JSON, so upstream model/tokenizer revisions cannot be tied to this offline artifact by this audit.",
+          "needed_evidence": "Pinned upstream model/tokenizer revisions or content hashes plus a download/input manifest."
+        },
+        {
+          "id": "artifacts_dir_absent_under_root",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "No artifacts directory 'bench/causal_relay_18_artifacts' exists under root; checkpoints/artifacts kept only outside the repository cannot be hashed or manifested by this offline root-scoped audit.",
+          "needed_evidence": "Commit artifacts/checkpoints or add a hash manifest under the repository for this study's run outputs and input caches."
+        },
+        {
+          "id": "raw_per_item_artifacts_not_found_locally",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "No local artifacts directory 'bench/causal_relay_18_artifacts' was found under root; raw per-item/per-seed evaluation artifacts are not present under root.",
+          "needed_evidence": "Per-item/per-seed raw prediction logs or hashes sufficient to recompute aggregate report values independently."
+        },
+        {
+          "id": "environment_snapshot_limited",
+          "status": "unverifiable_gap",
+          "severity": "low",
+          "detail": "report.environment records only keys=['cpu', 'numpy', 'os', 'python']; no full package lockfile, OS build, accelerator details, or runtime command line is recorded.",
+          "needed_evidence": "Full environment/package lockfile and command-line/runtime metadata for this run."
+        },
+        {
+          "id": "runner_head_signature_not_recomputed",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "This audit verifies report.run_signature against the pinned executed signature and its mention in CLAIMS.md, but it does not recompute compute_run_signature() at current HEAD from runner source; therefore current-HEAD signature documentation/staleness is not settled here.",
+          "needed_evidence": "Recompute each runner signature from the current HEAD blob and compare it with the executed and documented HEAD signatures, recording any drift."
+        }
+      ],
+      "hard_errors": [],
+      "verification_state": "verified_match",
+      "status": "PASS_WITH_DISCLOSED_CAVEATS"
+    },
+    {
+      "claim_id": "C42",
+      "heading": "CAUSAL-RELAY-19: causal depth restoration (`Q12→Q{12,16,20}`) monotonically cures skip-layer copy-head bias & exposes a depth-vs-OOT trade-off",
+      "claims_anchor": {
+        "path": "CLAIMS.md",
+        "heading": "## C42 — CAUSAL-RELAY-19: causal depth restoration (`Q12→Q{12,16,20}`) monotonically cures skip-layer copy-head bias & exposes a depth-vs-OOT trade-off",
+        "heading_line": 638,
+        "line_start": 638,
+        "line_end": 659,
+        "section_heading": "CAUSAL-RELAY-19: causal depth restoration (`Q12→Q{12,16,20}`) monotonically cures skip-layer copy-head bias & exposes a depth-vs-OOT trade-off",
+        "evidence_line": 658,
+        "evidence_snippet": "**Evidence.** `bench/run_causal_relay19_depth_restoration.py` (pre-registered `059a5f4`, path-only `_sibling_repo` refactor `db35c7d`, `sig=63fd306b036de603`) · report `bench/causal_relay_19_report.json` (`473bfb4412dcb7de065a6f5bfa82cf77c9c544b2351a111db60499ab9fe561de`) · figure `assets/causal_relay_19_depth_restoration.png` (`942f9881b02fdbeb3c96bfd8d77e1100bae4fd979474eacda148a80d24ac7542`).",
+        "table_line": 66,
+        "table_snippet": "| **C42** | CAUSAL-RELAY-19: causal depth restoration `Qwen2.5 L12 K=4 tail4 (I_896) → Qwen2.5 L{12,16,20}` (`14,338`p, `ep=8`, seeds `22101..22105`) | **3/4 H1–H4 PASS (`5/5`, item Holm `p≤0.00045`, pair-level exact `2^8` / `n=32` Holm `p≤0.02004`), H2 missed `0.50` by `0.076`:** **H1** `ctx_anc L12−L20` **`+4.779`** (`−3.860 → −0.899 → +0.919`!), **H3** `v2 logP L12−L20` **`+0.810`** (`bin 62.5% → 71.3% → 82.2%`!), **H4** `−nosnd +8.600`; **H2** `neg_pol L12−L20` **`+0.424`** (`+0.027 → +0.258 → +0.451`, **FAIL**). **Monotonic copy-head cure:** `ALT>TGT` **`100.0% → 66.25% → 26.25%`**, `ΔlogP +3.86 → +0.90 → −0.92` (`raw_L20→L12` `87.5%→56.3%`). **Honest `OOT` trade-off:** `L12` overfits (`3.3/10.8% / −5.94 logP` vs `L16` **`45.0/75.8% / −2.93`**, `L12−L20 −0.486 Δ_sym`, `0/5`), though `OOT neg_pol` climbs `−0.112→+0.058→+0.324` | `measured (internal)` | `bench/run_causal_relay19_depth_restoration.py` |",
+        "script_anchor_lines": [
+          658
+        ],
+        "commit_anchor_lines": [
+          640
+        ]
+      },
+      "study_id": "CAUSAL-RELAY-19",
+      "expected_study_id": "CAUSAL-RELAY-19",
+      "heading_study_id": "CAUSAL-RELAY-19",
+      "table_study_id": "CAUSAL-RELAY-19",
+      "report_path": "bench/causal_relay_19_report.json",
+      "report_exists": true,
+      "report_strict_finite": true,
+      "report_sha256_claimed": "473bfb4412dcb7de065a6f5bfa82cf77c9c544b2351a111db60499ab9fe561de",
+      "report_sha256_actual": "473bfb4412dcb7de065a6f5bfa82cf77c9c544b2351a111db60499ab9fe561de",
+      "report_hash_match": true,
+      "figure_path_claimed": "assets/causal_relay_19_depth_restoration.png",
+      "figure_path_from_report": "assets/causal_relay_19_depth_restoration.png",
+      "figure_exists": true,
+      "figure_sha256_claimed": "942f9881b02fdbeb3c96bfd8d77e1100bae4fd979474eacda148a80d24ac7542",
+      "figure_sha256_report": "942f9881b02fdbeb3c96bfd8d77e1100bae4fd979474eacda148a80d24ac7542",
+      "figure_sha256_actual": "942f9881b02fdbeb3c96bfd8d77e1100bae4fd979474eacda148a80d24ac7542",
+      "figure_hashes_match": true,
+      "figure_path_match": true,
+      "scripts": [
+        {
+          "path": "bench/run_causal_relay19_depth_restoration.py",
+          "exists": true,
+          "sha256": "2c9993bdddb862377604982fb7842b8aae106772d40c1ba746fa3a501895cabb",
+          "size": 37348
+        }
+      ],
+      "prereg_commits": [
+        {
+          "sha": "059a5f4",
+          "exists": true,
+          "type": "commit",
+          "resolved_sha": "059a5f4567dc416069640420f01644700d7ca174",
+          "subject": "prereg(C42): CAUSAL-RELAY-19 causal depth restoration Q12->Q{12,16,20} testing L20 skip-layer copy-head bias (20/20 grad checks 1.6e-5..6.6e-3), sig=63fd306b036de603",
+          "error": null
+        },
+        {
+          "sha": "db35c7d",
+          "exists": true,
+          "type": "commit",
+          "resolved_sha": "db35c7d0be1877e87a1c80552a126251d5794c67",
+          "subject": "fix(evidence,bench,repro): correct C13 INTERNET claim, add UCB rerun caveat, C16-C41 template, and remove hardcoded Termux paths in bench/",
+          "error": null
+        }
+      ],
+      "report_study_id": "CAUSAL-RELAY-19",
+      "report_evidence_class": "internal_self_reported",
+      "report_run_signature": "63fd306b036de603",
+      "expected_run_signature": "63fd306b036de603",
+      "signature_match": true,
+      "signature_mentions": [
+        "63fd306b036de603"
+      ],
+      "signature_mentioned_in_claim": true,
+      "seeds": [
+        22101,
+        22102,
+        22103,
+        22104,
+        22105
+      ],
+      "expected_seeds": [
+        22101,
+        22102,
+        22103,
+        22104,
+        22105
+      ],
+      "seeds_match": true,
+      "design_hashes": {
+        "in_template_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+        "oot_split_sha256": "f1d3f54ed21469d3ba02a4a14d3c053c87a0f1c60d9e51993b84a6a60acf5a54"
+      },
+      "hypotheses": {
+        "H1": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        },
+        "H2": {
+          "supported": false,
+          "failed_criteria": [
+            "threshold_met"
+          ],
+          "positive_seeds": 5,
+          "consistent": true
+        },
+        "H3": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        },
+        "H4": {
+          "supported": true,
+          "failed_criteria": [],
+          "positive_seeds": 5,
+          "consistent": true
+        }
+      },
+      "hypotheses_summary": {
+        "H1": true,
+        "H2": false,
+        "H3": true,
+        "H4": true,
+        "n_supported": 3,
+        "n_failed": 1
+      },
+      "disclosed_caveats": {
+        "c40_timing_deviation": {
+          "detected": false,
+          "protocol_audit_referenced": false,
+          "protocol_audit_path": null,
+          "protocol_audit_exists": false,
+          "anchor_lines": [],
+          "anchors": [],
+          "note": "No disclosed C40 pre-registration timing deviation statement found in this claim section."
+        },
+        "c41_pair_level_audit": {
+          "detected": false,
+          "anchor_lines": [],
+          "anchors": [],
+          "note": "No disclosed C41 pair-level audit caveat statement found in this claim section."
+        },
+        "c41_c42_path_only_signature_shift": {
+          "detected": true,
+          "db35c7d_mentioned": true,
+          "sibling_repo_mentioned": true,
+          "documented_post_refactor_signature": "2ccbea9e308abb7c",
+          "post_refactor_signature_recomputed": false,
+          "post_refactor_signature_mentioned_in_section": false,
+          "post_refactor_signature_mentioned_in_claims": true,
+          "anchor_lines": [
+            640,
+            658
+          ],
+          "anchors": [
+            {
+              "line": 640,
+              "snippet": "**Measured.** Pre-registered at [`059a5f4`](https://github.com/song-nguyet/song-nguyet.github.io/commit/059a5f4) (with later path-only `_sibling_repo` refactor in [`db35c7d`](https://github.com/song-nguyet/song-nguyet.github.io/commit/db35c7d), zero math/seed/threshold changes; `sig=63fd306b036de603`, **20/20** steepest-direction gradient checks `1.6e-5`–`6.56e-3`, 0 new HF downloads). Holds the sender fixed at `Qwen2.5-0.5B L12 K=4 tail4` (`7,168 B` FP16, `I_896`, `14,338`p, `ep=8`, 5 fresh seeds `22101..22105`) and restores downstream Transformer depth monotonically: `L20` (`4L`, skip `8`) → `L16` (`8L`, skip `4`) → `L12` (`12L`, skip `0`; non-sink RMS norms `{12: 15.8219, 16: 21.5947, 20: 44.9507}`):"
+            },
+            {
+              "line": 658,
+              "snippet": "**Evidence.** `bench/run_causal_relay19_depth_restoration.py` (pre-registered `059a5f4`, path-only `_sibling_repo` refactor `db35c7d`, `sig=63fd306b036de603`) · report `bench/causal_relay_19_report.json` (`473bfb4412dcb7de065a6f5bfa82cf77c9c544b2351a111db60499ab9fe561de`) · figure `assets/causal_relay_19_depth_restoration.png` (`942f9881b02fdbeb3c96bfd8d77e1100bae4fd979474eacda148a80d24ac7542`)."
+            }
+          ],
+          "note": "Disclosed path-only `_sibling_repo` refactor via db35c7d is mentioned; executed report signature remains the pinned expectation and any post-refactor signature shift is recorded as an observed caveat, never a hash error. The documented post-refactor signature is recorded as written in CLAIMS.md and is NOT recomputed from current HEAD by this script; staleness is a gap."
+        }
+      },
+      "cited_protocol_audit_exists": false,
+      "observations": {
+        "environment": {
+          "os": "Android (13)",
+          "cpu": "aarch64",
+          "python": "3.14.10",
+          "numpy": "2.5.5"
+        },
+        "environment_keys": [
+          "cpu",
+          "numpy",
+          "os",
+          "python"
+        ],
+        "environment_manifest_like_keys": [],
+        "manifest_like_keys": [],
+        "environment_has_model_or_tokenizer_manifest": false,
+        "design_hashes": {
+          "in_template_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+          "oot_split_sha256": "f1d3f54ed21469d3ba02a4a14d3c053c87a0f1c60d9e51993b84a6a60acf5a54"
+        },
+        "local_artifacts": {
+          "dir": "bench/causal_relay_19_artifacts",
+          "exists": false,
+          "file_count": 0,
+          "has_manifest_json": false,
+          "has_per_seed_checkpoints": false,
+          "raw_per_item_artifacts_present": false
+        }
+      },
+      "gaps": [
+        {
+          "id": "model_tokenizer_revision_manifest_absent",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "report.environment keys=['cpu', 'numpy', 'os', 'python']; no model/tokenizer revision or manifest field was found in report JSON, so upstream model/tokenizer revisions cannot be tied to this offline artifact by this audit.",
+          "needed_evidence": "Pinned upstream model/tokenizer revisions or content hashes plus a download/input manifest."
+        },
+        {
+          "id": "artifacts_dir_absent_under_root",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "No artifacts directory 'bench/causal_relay_19_artifacts' exists under root; checkpoints/artifacts kept only outside the repository cannot be hashed or manifested by this offline root-scoped audit.",
+          "needed_evidence": "Commit artifacts/checkpoints or add a hash manifest under the repository for this study's run outputs and input caches."
+        },
+        {
+          "id": "raw_per_item_artifacts_not_found_locally",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "No local artifacts directory 'bench/causal_relay_19_artifacts' was found under root; raw per-item/per-seed evaluation artifacts are not present under root.",
+          "needed_evidence": "Per-item/per-seed raw prediction logs or hashes sufficient to recompute aggregate report values independently."
+        },
+        {
+          "id": "environment_snapshot_limited",
+          "status": "unverifiable_gap",
+          "severity": "low",
+          "detail": "report.environment records only keys=['cpu', 'numpy', 'os', 'python']; no full package lockfile, OS build, accelerator details, or runtime command line is recorded.",
+          "needed_evidence": "Full environment/package lockfile and command-line/runtime metadata for this run."
+        },
+        {
+          "id": "runner_head_signature_not_recomputed",
+          "status": "unverifiable_gap",
+          "severity": "medium",
+          "detail": "This audit verifies report.run_signature against the pinned executed signature and its mention in CLAIMS.md, but it does not recompute compute_run_signature() at current HEAD from runner source; therefore current-HEAD signature documentation/staleness is not settled here.",
+          "needed_evidence": "Recompute each runner signature from the current HEAD blob and compare it with the executed and documented HEAD signatures, recording any drift."
+        }
+      ],
+      "hard_errors": [],
+      "verification_state": "verified_match",
+      "status": "PASS_WITH_DISCLOSED_CAVEATS"
+    }
+  ],
+  "summary": {
+    "n_claims": 4,
+    "hard_error_count": 0,
+    "hard_error_claims": [],
+    "claims_checked": 4,
+    "all_hashes_match": true,
+    "all_figures_match": true,
+    "all_commits_exist": true,
+    "all_scripts_exist": true,
+    "all_hypotheses_consistent": true,
+    "disclosed_caveats": {
+      "c40_timing_deviation": true,
+      "c41_pair_level_audit": true,
+      "c41_c42_path_only_signature_shift": true
+    },
+    "gap_claims": [
+      "C39",
+      "C40",
+      "C41",
+      "C42"
+    ],
+    "status": "PASS_WITH_DISCLOSED_CAVEATS"
+  }
+}
