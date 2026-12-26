@@ -711,7 +711,7 @@ The project is deliberately small. Most claims below are about **small pretraine
   - `S18_orth_Q20` (`4L`): `v2 1.56%/15.31% / 60.62% bin / −6.232 / +1.113 / ALT>TGT 86.25% (+1.84) / ||ΔW||_F 2.946`; `OOT 4.17%/10.00% / 62.50% bin / −6.526 / +0.983`.
   - **Honest active-to-passive shortcut mirroring `C42 same_L16`:** `Q16` boosts `v2:role_active` to **`+5.941`** (vs `Q12 +3.770`, `Q20 +3.426`) while flipping `OOT:role_passive` to **`−1.395`** (`EXP_oot_Q16_minus_Q20_dsym −0.9024`, `0/5`; `Q16−Q12 −0.4959`, `0/5`). Zero-shot `W_orth` scores `0.0/0.0%` at all depths (`Q16 −10.10 / +0.169`).
 
-**Not measured / limits.** Single model pair (`SmolLM2-135M → Qwen2.5-0.5B`), 64 `v2` + 24 `OOT` items, white-box residual access; `H3` is underpowered at `n=8` pairs under exact `2^8` testing. 14/15 seeds ran prior to a server restart and resumed cleanly via atomic checkpoints (`runtime_seconds = 224.7` for final seed + aggregation; `extract_seconds = 119.2`). `C45` is not evidence for a new Decalogy layer. Author-run, self-reported; external independent reproductions: **0**.
+**Not measured / limits.** Single model pair (`SmolLM2-135M → Qwen2.5-0.5B`), 64 `v2` + 24 `OOT` items, white-box residual access; `H3` is underpowered at `n=8` pairs under exact `2^8` testing. 14/15 seeds ran prior to a server restart and resumed cleanly via atomic checkpoints (`runtime_seconds = 224.7` for final seed + aggregation; `extract_seconds = 119.2`). **Disclosed pre-registration timing note:** the neutral-corpus `S18→Q16` map cache was extracted at `21:02:28 +07`, ~3.5 min before registration commit `b5c6cd5` (`21:06:02 +07`); no `v2`/`OOT` evaluation ran before registration (first seed checkpoint `21:11:49 +07`), so this is a preprocessing-timing disclosure only. `C45` is not evidence for a new Decalogy layer. Author-run, self-reported; external independent reproductions: **0**.
 
 **Evidence.** `bench/extract_causal_relay22_sq_l16_map.py` + `bench/run_causal_relay22_sq_sweetspot.py` (pre-registered `b5c6cd5`, `sig=7439b2d7fa05614b`) · report `bench/causal_relay_22_report.json` (`aeeffc6be7f467e45f6a9b17dfc15a409e73261bc54c4920cb6cf85a30b1dce6`) · figure `assets/causal_relay_22_sq_sweetspot.png` (`2c150a6aae0efecebc93e8ebc995f9bb8c7c53a626afe4c5acb88889e93ca5c0`).
 
@@ -745,7 +745,7 @@ The following repo is **outside the frozen 13-repository baseline** and does not
 
 ## What is not claimed
 
-- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C44) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
+- **No external empirical reproduction.** All empirical rows (C01–C21, C23–C45) are author-run and the external reproduction ledger is empty. C22 has one third-party wire-level check (using §5 inputs; not an end-to-end implementation or security audit; see C22).
 - **No frontier-model result.** The largest model here is Qwen2.5-0.5B; the main model is SmolLM2-135M (135M parameters) and GPT-2 (124M).
 - **No general reasoning claim.** Tasks are small, synthetic, and often one token. “Relay” and “bridge” mean vector transport on these tasks, not general intelligence.
 - **No “zero text” absolutism.** The project studies latent exchange as an alternative channel; it does not claim text can or should be eliminated everywhere.
