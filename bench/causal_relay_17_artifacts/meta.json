@@ -1,0 +1,92 @@
+{
+  "oot_split_sha256": "f1d3f54ed21469d3ba02a4a14d3c053c87a0f1c60d9e51993b84a6a60acf5a54",
+  "blind_prompts": {
+    "ON00A": "Actually, the soup is truly good.",
+    "ON00B": "Actually, the soup is not at all good.",
+    "ON01A": "Actually, the soup is truly warm.",
+    "ON01B": "Actually, the soup is not at all warm.",
+    "ON02A": "Actually, the soup is truly strong.",
+    "ON02B": "Actually, the soup is not at all strong.",
+    "ON03A": "Actually, the soup is truly young.",
+    "ON03B": "Actually, the soup is not at all young.",
+    "OR00A": "The watch was handed to Lucy by Jack.",
+    "OR00B": "The watch was handed to Jack by Lucy.",
+    "OR01A": "The letter was handed to Sara by Nick.",
+    "OR01B": "The letter was handed to Nick by Sara.",
+    "OR02A": "The ticket was handed to Lisa by Eric.",
+    "OR02B": "The ticket was handed to Eric by Lisa.",
+    "OR03A": "The badge was handed to Anna by Mike.",
+    "OR03B": "The badge was handed to Mike by Anna.",
+    "OU00A": "Initially the badge looked red, yet ultimately it looked blue.",
+    "OU00B": "Initially the badge looked blue, yet ultimately it looked red.",
+    "OU01A": "Initially the badge looked sharp, yet ultimately it looked dull.",
+    "OU01B": "Initially the badge looked dull, yet ultimately it looked sharp.",
+    "OU02A": "Initially the badge looked thick, yet ultimately it looked thin.",
+    "OU02B": "Initially the badge looked thin, yet ultimately it looked thick.",
+    "OU03A": "Initially the badge looked wide, yet ultimately it looked narrow.",
+    "OU03B": "Initially the badge looked narrow, yet ultimately it looked wide."
+  },
+  "qwen_oot_blind_text_ceiling": {
+    "n": 24,
+    "top1_pct": 20.8333,
+    "top5_pct": 41.6667,
+    "bin_pct": 75.0,
+    "logp": -4.9998,
+    "delta_sym": 1.2769,
+    "per_family": {
+      "neg_polarity": {
+        "top1_pct": 0.0,
+        "top5_pct": 25.0,
+        "bin_pct": 75.0,
+        "logp": -4.251,
+        "delta_sym": 1.649
+      },
+      "role_binding": {
+        "top1_pct": 0.0,
+        "top5_pct": 0.0,
+        "bin_pct": 50.0,
+        "logp": -8.653,
+        "delta_sym": 0.382
+      },
+      "update_overwrite": {
+        "top1_pct": 62.5,
+        "top5_pct": 100.0,
+        "bin_pct": 100.0,
+        "logp": -2.096,
+        "delta_sym": 1.8
+      }
+    }
+  },
+  "smollm2_oot_blind_text_ceiling": {
+    "n": 24,
+    "top1_pct": 20.8333,
+    "top5_pct": 29.1667,
+    "bin_pct": 75.0,
+    "logp": -5.6627,
+    "delta_sym": 0.8313,
+    "per_family": {
+      "neg_polarity": {
+        "top1_pct": 0.0,
+        "top5_pct": 12.5,
+        "bin_pct": 87.5,
+        "logp": -4.63,
+        "delta_sym": 1.637
+      },
+      "role_binding": {
+        "top1_pct": 0.0,
+        "top5_pct": 0.0,
+        "bin_pct": 50.0,
+        "logp": -9.704,
+        "delta_sym": 0.076
+      },
+      "update_overwrite": {
+        "top1_pct": 62.5,
+        "top5_pct": 75.0,
+        "bin_pct": 87.5,
+        "logp": -2.654,
+        "delta_sym": 0.781
+      }
+    }
+  },
+  "extract_seconds": 38.94
+}

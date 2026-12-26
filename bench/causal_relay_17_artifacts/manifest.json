@@ -1,0 +1,186 @@
+{
+  "claim_id": "C40",
+  "current_run_signature": "1119174095fcec31",
+  "evidence_class": "internal_self_reported",
+  "external_independent_reproductions": 0,
+  "extractor_sha256": "fa418e1954076cd01450db156e6842770bc537ed68d59b5ab42e8b0979fe429b",
+  "figure_sha256": "b0b437c7980718606b94305d96f5fb6e70309801add4738ad78ec7f55b87f865",
+  "hypotheses": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true
+  },
+  "in_template_split_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+  "initial_commit_message_signature": "bac2b42157734eb9",
+  "oot_split_sha256": "f1d3f54ed21469d3ba02a4a14d3c053c87a0f1c60d9e51993b84a6a60acf5a54",
+  "pre_run_amendment_commit": "aeb21c9d691a48ef61ccef87625f2542adc568d2",
+  "pre_run_cache": {
+    "amendment_commit_local": "2026-12-24 21:01:34 +07:00",
+    "created_local": "2026-12-24 20:59:25 +07:00",
+    "disclosure": "Deterministic OOT prefix extraction and plain-text ceiling metrics were computed before the registration commit. Relay training and relay outcome evaluation had not run at that time.",
+    "meta_json_sha256": "9ae57fb7995fe9e13e6d3bd239dbf15d2b2343caab49dd7fb8c36f12e34a2691",
+    "oot_blind_qwen_smol_npz_sha256": "56f76864dc7d5d0d563c8edc5684817bfa45a7430f6cbfd5a8c046fb314f2760",
+    "registration_commit_local": "2026-12-24 21:00:26 +07:00"
+  },
+  "registration_commit": "7c74132cd514d73b99a617183a3a14403796da6b",
+  "report_sha256": "54de3eb48c418edc28dee6835f266b11c0bc5d9e4797506eb2962e4979d034d1",
+  "runner_sha256": "439e75a8b066c4d0a39ae7894c65d84ecb1f5a3993a4dc6231d9ce96872f2be4",
+  "runtime_seconds": 1136.61,
+  "seed_artifact_count": 20,
+  "seed_artifacts": [
+    {
+      "arm": "Q12_nosnd",
+      "file": "checkpoints/Q12_nosnd_s20101.json",
+      "seed": 20101,
+      "sha256": "1b7b106c31939fbc748127652fce6acb31734bc4af2c5922b05407a255ecc9c6"
+    },
+    {
+      "arm": "Q12_nosnd",
+      "file": "checkpoints/Q12_nosnd_s20102.json",
+      "seed": 20102,
+      "sha256": "8d8ece92c6afbe5f88494852e8c49160a9c3c3b09cafdee63b5aa056ab169cfd"
+    },
+    {
+      "arm": "Q12_nosnd",
+      "file": "checkpoints/Q12_nosnd_s20103.json",
+      "seed": 20103,
+      "sha256": "f591c621f6b4e5b1eedff690032af7630bda896529a0afe238c6a23ba3815f20"
+    },
+    {
+      "arm": "Q12_nosnd",
+      "file": "checkpoints/Q12_nosnd_s20104.json",
+      "seed": 20104,
+      "sha256": "8d24632920983c932b149f4e1e9dcc6db9c22f23c11cc04d3e9f48136c11e4d5"
+    },
+    {
+      "arm": "Q12_nosnd",
+      "file": "checkpoints/Q12_nosnd_s20105.json",
+      "seed": 20105,
+      "sha256": "c64b8480f74aa797b97264f4ca1d2eba4d3f160352c11a2618fd3a6be0a6edd0"
+    },
+    {
+      "arm": "Q12_orth",
+      "file": "checkpoints/Q12_orth_s20101.json",
+      "seed": 20101,
+      "sha256": "854abbc401503354591cb4eeb079c305f42bb51b48f9788de1ae35ba21d0a189"
+    },
+    {
+      "arm": "Q12_orth",
+      "file": "checkpoints/Q12_orth_s20102.json",
+      "seed": 20102,
+      "sha256": "1ba4b61cd3d839d57cee1c2f016bac49bad4e269d206d9249a090bac65889c89"
+    },
+    {
+      "arm": "Q12_orth",
+      "file": "checkpoints/Q12_orth_s20103.json",
+      "seed": 20103,
+      "sha256": "ee8cb0fc244fab452b1ff15fe9053bd7bf010e9e1b5300a57578a85d00e25ae9"
+    },
+    {
+      "arm": "Q12_orth",
+      "file": "checkpoints/Q12_orth_s20104.json",
+      "seed": 20104,
+      "sha256": "7493f25bf1119a0b340ceb3f7521e9750ccd5a52487dbdaa8d476253ffd94bd0"
+    },
+    {
+      "arm": "Q12_orth",
+      "file": "checkpoints/Q12_orth_s20105.json",
+      "seed": 20105,
+      "sha256": "3fd38429082a6324bcf2deeb6b2b62384bc523a255d985c59c369036b8d52cc7"
+    },
+    {
+      "arm": "Q12_ridge",
+      "file": "checkpoints/Q12_ridge_s20101.json",
+      "seed": 20101,
+      "sha256": "dc23c5f6d7d8a6a38bafc27a17226bf55bb3257ee0a6d55b93a6504f0250f957"
+    },
+    {
+      "arm": "Q12_ridge",
+      "file": "checkpoints/Q12_ridge_s20102.json",
+      "seed": 20102,
+      "sha256": "979ddc631700c8b2759834aa1c403818ac40e28271ec84bf35a29d164940cc68"
+    },
+    {
+      "arm": "Q12_ridge",
+      "file": "checkpoints/Q12_ridge_s20103.json",
+      "seed": 20103,
+      "sha256": "75812758e506c38a06fc5ee1e35c2badb2d7e8b733a9440df9a1025d87f24153"
+    },
+    {
+      "arm": "Q12_ridge",
+      "file": "checkpoints/Q12_ridge_s20104.json",
+      "seed": 20104,
+      "sha256": "09f949b5c6be80d92b989349a09224080f845627014a962e82f73a536acf2ab1"
+    },
+    {
+      "arm": "Q12_ridge",
+      "file": "checkpoints/Q12_ridge_s20105.json",
+      "seed": 20105,
+      "sha256": "8439a67fc5cfeea9239ea1f15ed442e735f692c879ec44a64a9be0fa64626968"
+    },
+    {
+      "arm": "Q18_orth",
+      "file": "checkpoints/Q18_orth_s20101.json",
+      "seed": 20101,
+      "sha256": "920bbb9f6e5cef196852cf15fe1657020fd77fdc983e0e3dc09740959b39f0ab"
+    },
+    {
+      "arm": "Q18_orth",
+      "file": "checkpoints/Q18_orth_s20102.json",
+      "seed": 20102,
+      "sha256": "50713f1aaf6d2f5a647012f14b15d739b0ee7134ae991a8e3f19d9f01a1b498f"
+    },
+    {
+      "arm": "Q18_orth",
+      "file": "checkpoints/Q18_orth_s20103.json",
+      "seed": 20103,
+      "sha256": "1e9b63bc4fb589b4cf5b0d5e138e5ee9f226d21764f940ea30f40ae3585bda76"
+    },
+    {
+      "arm": "Q18_orth",
+      "file": "checkpoints/Q18_orth_s20104.json",
+      "seed": 20104,
+      "sha256": "ed43b17a8d69e697d72217bd48d6c5f2f2803abc2d49d243e3a5f5f745be2e31"
+    },
+    {
+      "arm": "Q18_orth",
+      "file": "checkpoints/Q18_orth_s20105.json",
+      "seed": 20105,
+      "sha256": "cce163b81d6a049710dadbe48f7aa50e5e58f7413c91e815878c13f070be9cbf"
+    }
+  ],
+  "provenance_notes": {
+    "pre_db35c7d_commit": "db35c7d~1",
+    "pre_db35c7d_commit_sha": "059a5f4567dc416069640420f01644700d7ca174",
+    "recorded_hashes_match_pre_db35c7d": {
+      "runner_sha256": {
+        "file": "bench/run_causal_relay17_oot_and_copyhead.py",
+        "sha256": "439e75a8b066c4d0a39ae7894c65d84ecb1f5a3993a4dc6231d9ce96872f2be4"
+      },
+      "extractor_sha256": {
+        "file": "bench/extract_causal_relay17_oot_prefix.py",
+        "sha256": "fa418e1954076cd01450db156e6842770bc537ed68d59b5ab42e8b0979fe429b"
+      }
+    },
+    "actual_extractor_file": {
+      "extract_w_ctx_qs_mid.py": "bench/extract_causal_relay16_neutral_maps.py",
+      "extract_oot_blind_qwen_smol.py": "bench/extract_causal_relay17_oot_prefix.py"
+    },
+    "post_db35c7d_commit": "db35c7d",
+    "post_db35c7d_commit_sha": "db35c7d0be1877e87a1c80552a126251d5794c67",
+    "db35c7d_note": "Portability-only refactor replacing hardcoded Termux JKO_PY path with _sibling_repo('NEURALESE_JKO_DIR', 'jko-neuralese', ...); no algorithmic, statistical, or seed changes.",
+    "post_db35c7d_head_sha256": {
+      "bench/run_causal_relay17_oot_and_copyhead.py": "b5635471d5d1c482ce780793ca17b07d8152845544c2fc180fbba6f48ebbc6dc",
+      "bench/extract_causal_relay17_oot_prefix.py": "7d749e64dfa65af8cb365ba487adea6d67cdeb576c4280a76c64cb03d313e6d6"
+    }
+  },
+  "seeds": [
+    20101,
+    20102,
+    20103,
+    20104,
+    20105
+  ],
+  "study_id": "CAUSAL-RELAY-17"
+}

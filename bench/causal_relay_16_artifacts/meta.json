@@ -1,0 +1,100 @@
+{
+  "corpus_sha256": "884a52a97be06662bb435b9724ca2c59b45a555586ce97a45f4d9979c6fe8ab1",
+  "n_fit_pairs": 1424,
+  "n_val_pairs": 204,
+  "layers": {
+    "Q12_to_S24": {
+      "layer": 12,
+      "c_Q_med_norm": 13.3802,
+      "rms_Q": 13.4008,
+      "rms_S": 225.6967,
+      "s_orth": 16.8421,
+      "orth_val_r2_centered": 0.28289,
+      "orth_val_cos_centered": 0.65009,
+      "orth_val_cos_with_mean": 0.8591,
+      "ridge_best_mult": 0.5,
+      "ridge_val_r2_centered": 0.54618,
+      "ridge_val_cos_centered": 0.74707,
+      "ridge_val_cos_with_mean": 0.90759,
+      "ridge_grid": [
+        {
+          "mult": 0.01,
+          "val_r2_centered": 0.34522,
+          "val_cos_centered": 0.66416
+        },
+        {
+          "mult": 0.1,
+          "val_r2_centered": 0.5114,
+          "val_cos_centered": 0.72944
+        },
+        {
+          "mult": 0.5,
+          "val_r2_centered": 0.54618,
+          "val_cos_centered": 0.74707
+        },
+        {
+          "mult": 1.0,
+          "val_r2_centered": 0.54146,
+          "val_cos_centered": 0.74646
+        },
+        {
+          "mult": 5.0,
+          "val_r2_centered": 0.47176,
+          "val_cos_centered": 0.72151
+        },
+        {
+          "mult": 20.0,
+          "val_r2_centered": 0.33832,
+          "val_cos_centered": 0.67417
+        }
+      ]
+    },
+    "Q18_to_S24": {
+      "layer": 18,
+      "c_Q_med_norm": 22.9704,
+      "rms_Q": 23.6819,
+      "rms_S": 225.6967,
+      "s_orth": 9.5303,
+      "orth_val_r2_centered": 0.41162,
+      "orth_val_cos_centered": 0.71244,
+      "orth_val_cos_with_mean": 0.88491,
+      "ridge_best_mult": 0.5,
+      "ridge_val_r2_centered": 0.61448,
+      "ridge_val_cos_centered": 0.79052,
+      "ridge_val_cos_with_mean": 0.92216,
+      "ridge_grid": [
+        {
+          "mult": 0.01,
+          "val_r2_centered": 0.42169,
+          "val_cos_centered": 0.71492
+        },
+        {
+          "mult": 0.1,
+          "val_r2_centered": 0.594,
+          "val_cos_centered": 0.77917
+        },
+        {
+          "mult": 0.5,
+          "val_r2_centered": 0.61448,
+          "val_cos_centered": 0.79052
+        },
+        {
+          "mult": 1.0,
+          "val_r2_centered": 0.60033,
+          "val_cos_centered": 0.78551
+        },
+        {
+          "mult": 5.0,
+          "val_r2_centered": 0.50871,
+          "val_cos_centered": 0.74878
+        },
+        {
+          "mult": 20.0,
+          "val_r2_centered": 0.36432,
+          "val_cos_centered": 0.69423
+        }
+      ]
+    }
+  },
+  "extract_seconds": 113.04
+}

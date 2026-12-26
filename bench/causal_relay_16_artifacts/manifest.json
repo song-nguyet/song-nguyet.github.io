@@ -1,0 +1,181 @@
+{
+  "claim_id": "C39",
+  "evidence_class": "internal_self_reported",
+  "external_independent_reproductions": 0,
+  "figure_sha256": "a2862cf1c289d4b109e889168a6ae0d0b9ceee93ed8bb8115c33b920f33a5f16",
+  "in_template_split_sha256": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+  "map_artifacts": {
+    "meta.json": "8fe7e968d8734e7f151240fbc9fadcc89434f22b4779e87a20ddace1818ebd87",
+    "w_ctx_qs_mid_maps.npz": "45e465d193f1590f737e846eeb8fedc23a042958e47ba616d47cbaa9f79c6069"
+  },
+  "neutral_corpus_sha256": "884a52a97be06662bb435b9724ca2c59b45a555586ce97a45f4d9979c6fe8ab1",
+  "preregistration_commit": "86c22cef853808e035b87f379959ebe23dfc5f42",
+  "report_sha256": "b51a0ab4f39e459f163f916f2c5765177e6735b2abc3a33216828165926c0a9d",
+  "run_signature": "b6056ffc7733aad0",
+  "runtime_seconds": 1143.26,
+  "seed_artifact_count": 25,
+  "seed_artifacts": [
+    {
+      "file": "checkpoints/Q12_nosnd_s19101.json",
+      "seed": 19101,
+      "sha256": "5364972afa162550c58d27d5b53f03c41307577be5c68812f8c5e8bbe9edafbf"
+    },
+    {
+      "file": "checkpoints/Q12_nosnd_s19102.json",
+      "seed": 19102,
+      "sha256": "1a19d167e592a29653731ad718c1fd2e9764200081adf4ba990d9028dc4ee59e"
+    },
+    {
+      "file": "checkpoints/Q12_nosnd_s19103.json",
+      "seed": 19103,
+      "sha256": "a03431b9b0d7e7a660ceb0fa420a718357a13611bd63b8fb7c7ae738405d972b"
+    },
+    {
+      "file": "checkpoints/Q12_nosnd_s19104.json",
+      "seed": 19104,
+      "sha256": "4368308759f968546cbb68c35fa979408a5c21422f2f50e914ad339b8447ba49"
+    },
+    {
+      "file": "checkpoints/Q12_nosnd_s19105.json",
+      "seed": 19105,
+      "sha256": "c1098a89ba7e8b0b05ca8e80f58ec85731251c238bfe0d3b0ffc64aa82a5b0f9"
+    },
+    {
+      "file": "checkpoints/Q12_orth_s19101.json",
+      "seed": 19101,
+      "sha256": "f8df6fb940227da95aaface08761f1430e29cc4ff5ecd2f80baba6ec45a486d4"
+    },
+    {
+      "file": "checkpoints/Q12_orth_s19102.json",
+      "seed": 19102,
+      "sha256": "938928066b1a44e704de052908bd399ab2554e75f9b5a57bdfc52dd1511bc477"
+    },
+    {
+      "file": "checkpoints/Q12_orth_s19103.json",
+      "seed": 19103,
+      "sha256": "85afa5f94224876db1a8440062d98051e034037387ba32dd5c7fa0b82b4665e8"
+    },
+    {
+      "file": "checkpoints/Q12_orth_s19104.json",
+      "seed": 19104,
+      "sha256": "2196564ccb48cdd62bceff12255e5b256b4601d205a33ee183fed84a37e40172"
+    },
+    {
+      "file": "checkpoints/Q12_orth_s19105.json",
+      "seed": 19105,
+      "sha256": "75ac4fddeef8e438ddecf1f53ae3757a4b799ba2319f8bb48f28737d71e46fc1"
+    },
+    {
+      "file": "checkpoints/Q12_ridge_s19101.json",
+      "seed": 19101,
+      "sha256": "634f9d83ecdefdf1f024b0a52fb15d2d402c2fafa470102d7f78bf3f2043d8ae"
+    },
+    {
+      "file": "checkpoints/Q12_ridge_s19102.json",
+      "seed": 19102,
+      "sha256": "8ee3949dfac6b6390210083c30cf9b60e4e31ec9a71275dbee4eda2048c0c5df"
+    },
+    {
+      "file": "checkpoints/Q12_ridge_s19103.json",
+      "seed": 19103,
+      "sha256": "092a31183efde534c3e7315d6e30bfc501d28a950aa990de78c139691b02e311"
+    },
+    {
+      "file": "checkpoints/Q12_ridge_s19104.json",
+      "seed": 19104,
+      "sha256": "6fa07a21b94c3659b06b95f07f445b884da5a0e6e316e89e283d97872237eaad"
+    },
+    {
+      "file": "checkpoints/Q12_ridge_s19105.json",
+      "seed": 19105,
+      "sha256": "17fa49e586c83e3889ef9b302ed8727103f6a2a6ae35737e20512ec6d0419774"
+    },
+    {
+      "file": "checkpoints/Q18_orth_s19101.json",
+      "seed": 19101,
+      "sha256": "7be2907dbcdca3f42d1c32975adf3c404b2185853bd49b2412092f070274e728"
+    },
+    {
+      "file": "checkpoints/Q18_orth_s19102.json",
+      "seed": 19102,
+      "sha256": "1011552eb6e19a60c3fe019b3c67a2aab424ad845bf6abe4f62bb1884e476167"
+    },
+    {
+      "file": "checkpoints/Q18_orth_s19103.json",
+      "seed": 19103,
+      "sha256": "c6003ade987e5d88088b1ec807140e330150c2a615ca022191efcc5ac41efb02"
+    },
+    {
+      "file": "checkpoints/Q18_orth_s19104.json",
+      "seed": 19104,
+      "sha256": "9cb2b83b52ba514ff8a26d7349a6767b84c03c92ebfd95fd2db437e2833ce7d1"
+    },
+    {
+      "file": "checkpoints/Q18_orth_s19105.json",
+      "seed": 19105,
+      "sha256": "66fec46a4523afe0912c330ef2c88afe7b261c65cc6d37cd7d9ce808f515c564"
+    },
+    {
+      "file": "checkpoints/Q18_ridge_s19101.json",
+      "seed": 19101,
+      "sha256": "9b40d9833c27f16b86073f7e1029b08102904a705f43d223068b5e98765d24d2"
+    },
+    {
+      "file": "checkpoints/Q18_ridge_s19102.json",
+      "seed": 19102,
+      "sha256": "acfa0c84f64d7ef7e8e3e15229e0a22bed92257051a7202d7d24f9243b11fd5b"
+    },
+    {
+      "file": "checkpoints/Q18_ridge_s19103.json",
+      "seed": 19103,
+      "sha256": "32cd8a17656eb5233cfe4d618b78b41b31bf3075f301b2de66cf8853b3ac40d2"
+    },
+    {
+      "file": "checkpoints/Q18_ridge_s19104.json",
+      "seed": 19104,
+      "sha256": "c42728c6d711e47c5cc6703ea66e3d6917fc2bdb4b17f9ce8f8d0cdf1625ed7a"
+    },
+    {
+      "file": "checkpoints/Q18_ridge_s19105.json",
+      "seed": 19105,
+      "sha256": "6baf7c5d91647c0ec179b789b22b97b65edb7a736ba76949b4cfd8b580f9d9b7"
+    }
+  ],
+  "provenance_notes": {
+    "pre_db35c7d_commit": "db35c7d~1",
+    "pre_db35c7d_commit_sha": "059a5f4567dc416069640420f01644700d7ca174",
+    "recorded_hashes_match_pre_db35c7d": {
+      "runner": {
+        "file": "bench/run_causal_relay16_qs_midlayers.py",
+        "sha256": "6d6af8480df387adb9759ba27438f9f8d19f5ef1cef50e5cc7109aa52cd64fc8"
+      },
+      "neutral_map_extractor": {
+        "file": "bench/extract_causal_relay16_neutral_maps.py",
+        "sha256": "b8da76c1bf07c277463cba079834cf2d34916c426aad843af8321777228b1bf8"
+      }
+    },
+    "actual_extractor_file": {
+      "extract_w_ctx_qs_mid.py": "bench/extract_causal_relay16_neutral_maps.py",
+      "extract_oot_blind_qwen_smol.py": "bench/extract_causal_relay17_oot_prefix.py"
+    },
+    "post_db35c7d_commit": "db35c7d",
+    "post_db35c7d_commit_sha": "db35c7d0be1877e87a1c80552a126251d5794c67",
+    "db35c7d_note": "Portability-only refactor replacing hardcoded Termux JKO_PY path with _sibling_repo('NEURALESE_JKO_DIR', 'jko-neuralese', ...); no algorithmic, statistical, or seed changes.",
+    "post_db35c7d_head_sha256": {
+      "bench/run_causal_relay16_qs_midlayers.py": "b67d7165cbc8a7b7c403b3082c51772eca4d70f80c22d3f3da4da62742b98878",
+      "bench/extract_causal_relay16_neutral_maps.py": "2ce7493fd39790f34af220d790eec4250a53b197efd1f2ed3491581317e8b69b"
+    }
+  },
+  "seeds": [
+    19101,
+    19102,
+    19103,
+    19104,
+    19105
+  ],
+  "source_sha256": {
+    "neutral_map_extractor": "b8da76c1bf07c277463cba079834cf2d34916c426aad843af8321777228b1bf8",
+    "runner": "6d6af8480df387adb9759ba27438f9f8d19f5ef1cef50e5cc7109aa52cd64fc8"
+  },
+  "study_id": "CAUSAL-RELAY-16"
+}
