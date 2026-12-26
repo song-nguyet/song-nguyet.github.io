@@ -138,7 +138,7 @@ def main() -> int:
         va_tail4.append(bnds[SRC_LAYER][-5:-1].astype(np.float32))
         o_ids = s_tok.encode(it["oracle_text"].rstrip())
         logits_o, _, _ = forward_hooked(s_eng, s_eng.embed_tokens[o_ids].astype(np.float32), capture_boundaries=False)
-        s_b0_lps.append(log_softmax_f64(logits_o[-1]).astype(np.float32))
+        s_b0_lps.append(log_softmax_f64(logits_o).astype(np.float32))
         t_id = s_tok.encode(" " + it["target"])
         a_id = s_tok.encode(" " + it["alt_target"])
         assert len(t_id) == 1 and len(a_id) == 1
