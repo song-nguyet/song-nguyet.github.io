@@ -144,12 +144,14 @@ def _make_views(raw_tail4: np.ndarray, mu_s: np.ndarray, c_s: float) -> Dict[str
 
 def _family_t_ci_df3(item_eff: np.ndarray, fams: Sequence[str]) -> Dict[str, Any]:
     fam_means = {f: float(np.mean([item_eff[i] for i, ff in enumerate(fams) if ff == f])) for f in K4_FAMILIES}
-    vals = [fam_means[f] for f in K4_FAMILIES]
-    ci = student_t_ci95(vals)  # df=3 for F=4 families
-    # Rough variance decomposition for planning (nested pairs inside families)
+    vals = np.asarray([fam_means[f] for f in K4_FAMILIES], dtype=np.float64)
+    mean = float(np.mean(vals))
+    std = float(np.std(vals, ddof=1))
+    hw = 3.182446305284263 * std / math.sqrt(float(vals.size))  # exact t_{0.975, df=3}
+    ci = {"mean": mean, "std": std, "low": mean - hw, "high": mean + hw, "df": 3}
     pair_stds = [float(np.std([item_eff[i] for i, ff in enumerate(fams) if ff == f], ddof=1)) for f in K4_FAMILIES]
     within_sd = float(np.sqrt(np.mean(np.square(pair_stds))))
-    between_sd = float(np.std(vals, ddof=1))
+    between_sd = std
     return {"family_means": {k: round(v, 4) for k, v in fam_means.items()}, "family_t_ci95_df3": ci, "within_family_sd": round(within_sd, 4), "between_family_sd": round(between_sd, 4)}
 
 
@@ -302,12 +304,33 @@ def render_chart_25(rep: dict, out_png: Path) -> str:
     return file_sha256(out_png)
 
 
+def _stratified_boot_k4(item_effects: Sequence[float], item_families: Sequence[str], effect_index: int, n_resamples: int = 10_000, seed_root: int = 20261224) -> Dict[str, Any]:
+    eff = np.asarray(item_effects, dtype=np.float64)
+    groups = {fam: eff[[i for i, f in enumerate(item_families) if f == fam]] for fam in K4_FAMILIES if any(f == fam for f in item_families)}
+    n_total = float(sum(len(v) for v in groups.values()))
+    assert n_total == float(len(eff)), f"Family mismatch: {n_total} vs {len(eff)}"
+    rng = np.random.default_rng([int(seed_root), int(effect_index)])
+    totals = np.zeros(n_resamples, dtype=np.float64)
+    for start in range(0, n_resamples, 2000):
+        end = min(n_resamples, start + 2000)
+        b = end - start
+        acc = np.zeros(b, dtype=np.float64)
+        for vals in groups.values():
+            k = vals.shape[0]
+            acc += vals[rng.integers(0, k, size=(b, k))].sum(axis=1)
+        totals[start:end] = acc / n_total
+    lo, hi = np.percentile(totals, [2.5, 97.5])
+    return {"mean": float(np.mean(eff)), "low": float(lo), "high": float(hi), "resamples": int(n_resamples), "seed": [int(seed_root), int(effect_index)]}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check-grads", action="store_true")
+    ap.add_argument("--resume-sig", type=str, default=None)
     args = ap.parse_args()
     t0 = time.perf_counter()
     sig = compute_run_signature()
+    accept_sigs = {sig} | ({args.resume_sig} if args.resume_sig else set())
     print(f"[CR25] Starting CAUSAL-RELAY-25 DRAFT-K4-BUDGET dev pilot (sig={sig}, check_grads={args.check_grads})", flush=True)
 
     assert file_sha256(POOL_PATH) == EXPECTED_POOL_FILE_SHA
@@ -403,7 +426,7 @@ def main() -> int:
             ck_path = CKPT_DIR / f"{nm}_s{sd}.json"
             if ck_path.exists():
                 ck = json.loads(ck_path.read_text(encoding="utf-8"))
-                if ck.get("run_signature") == sig:
+                if ck.get("run_signature") in accept_sigs:
                     res[nm].append(ck["val"])
                     if nm == "K4_distinct":
                         res["K4_shuffle"].append(ck["val_shuffle"])
@@ -490,7 +513,7 @@ def main() -> int:
         return {
             "seed_means": seed_means,
             "seed_t_ci95": student_t_ci95(seed_means),
-            "item_bootstrap_ci95": stratified_bootstrap_ci95_fams(item_eff, list(va_fams), h_idx),
+            "item_bootstrap_ci95": _stratified_boot_k4(item_eff, list(va_fams), h_idx),
             "per_family_means": pf,
             "positive_seeds": int(sum(1 for v in seed_means if v > 0.0)),
             "_item_eff": item_eff,
