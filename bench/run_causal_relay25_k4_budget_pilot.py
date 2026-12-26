@@ -194,8 +194,12 @@ def render_chart_25(rep: dict, out_png: Path) -> str:
         d.ellipse([mx(ci["mean"]) - 6, y - 6, mx(ci["mean"]) + 6, y + 6], fill=col)
         st = "PASS" if ok else "FAIL"
         txt = f"{ci['mean']:+.3f} [{ci['low']:+.2f}, {ci['high']:+.2f}] ({aggs[k]['positive_seeds']}/5) {st}"
-        tx = px0 + 6 if mx(ci["mean"]) > (px0 + px1) * 0.55 else int(mx(max(ci["high"], thr))) + 10
-        d.text((tx, y + 10 if mx(ci["mean"]) > (px0 + px1) * 0.55 else y - 9), txt, fill=col, font=fms)
+        tx = int(mx(max(ci["high"], thr))) + 10
+        ty = y - 9
+        if tx > px1 - 210:
+            tx = px0 + 4
+            ty = y + 10
+        d.text((tx, ty), txt, fill=col, font=fms)
     d.text((42, 424), "Yellow line = pre-reg pilot threshold. H1 = exact matched-budget (4,608B, 4 pos, 11,778p).", fill=(143, 165, 212), font=fms)
 
     # Panel 2: Arm comparison bars (Bin% & d_sym)
