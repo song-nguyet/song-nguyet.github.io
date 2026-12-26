@@ -6,7 +6,7 @@
 - **Kết luận:** **G10 đã đóng trong tài liệu.** Sáu tài liệu liên quan C39–C42 đã bỏ câu stale `HEAD yields 9ff778cf9862a82d` của C41 và ghi bản đồ chữ ký đầy đủ, ghim theo commit/SHA-256 runner và audit HEAD `d8d6253`: C39 `c32011e295d85ff0`, C40 `73793c738c6967f0`, C41 `34d873552b09cae9` (sau `70081e2`; `9ff778cf9862a82d` chỉ còn là chữ ký lịch sử tại `db35c7d`), C42 `2ccbea9e308abb7c`; executed/report signature giữ nguyên không tráo. Không thay đổi bất kỳ số liệu, bảng điểm, CI, p-value, seed, threshold, hash report/figure/artifact, hypothesis/verdict hay kết luận khoa học nào. Báo cáo/JSON audit/QA/handoff cũ giữ nguyên làm snapshot lịch sử. **Các gap provenance khác G1–G16 vẫn mở**; external = 0/0/0; Phase 0 chưa hoàn tất.
 - **Kế hoạch:** `evolution/pending/current.md` (đợt 2026-12-26, đã được người dùng duyệt `ok all`); bản lưu sau khi đóng đợt: `evolution/pending/archive/2026-12-26-c39-c42-signature-map-fix.md`.
 - **Snapshot:** hub HEAD `d8d6253212c73aba06f3483deb1611f6f97de150` (`main`, khớp `origin/main`) trong suốt T1–T4 QA; QA chạy lúc `2026-12-26T08:18–08:23Z`.
-- **Commit/push/CI:** sẽ cập nhật sau khi commit/push và kiểm CI thực tế (mục "Commit/push & CI" cuối file; bản cập nhật được commit riêng như thông lệ đợt trước).
+- **Commit/push/CI:** commit `e6a67376eaec878a9364bb0c600120997d6261c7` (9 file trong phạm vi, tạo `2026-12-26T15:24:21+07:00` / `08:24:21Z`) đã push lên `origin/main`; CI **Evidence Integrity Gate** run `51921447667` trên `e6a6737` **success** lúc `08:24:55Z` (gate PASS 0 lỗi/21 cảnh báo, 15/15 test OK). Bản cập nhật mục push/CI này được commit riêng sau đó; CI của commit cập nhật ghi trong `evolution/log.md`. Chi tiết ở mục "Commit/push & CI".
 
 ## Tóm tắt
 
@@ -66,7 +66,9 @@ Cập nhật tiến hoá ngoài repo: `evolution/log.md`, `evolution/metrics.md`
 
 ## Commit/push & CI
 
-- **Trạng thái:** chờ commit/push và kiểm CI; mục này sẽ được cập nhật bằng commit riêng sau khi đọc kết quả CI thực tế (run id, thời điểm, kết luận), giữ đúng thông lệ đợt C39–C42 trước (`2e77353` + `d8d6253`).
+- **Commit chính:** `e6a67376eaec878a9364bb0c600120997d6261c7` — `docs(C39-C42): fix run_signature map (close G10) in 6 docs + brief/QA/handoff` (9 file trong phạm vi: 6 tài liệu sửa + brief T1 + QA report T3 + handoff T4), tạo lúc `2026-12-26T15:24:21+07:00` (`2026-12-26T08:24:21Z`). Stage tường minh 9 đường dẫn (không `git add -A`); `git fetch` + `git rebase --autostash origin/main` báo up-to-date; `git push origin main` thành công (`d8d6253..e6a6737`); worktree sạch sau push.
+- **CI Evidence Integrity Gate:** run [`51921447667`](https://github.com/song-nguyet/song-nguyet.github.io/actions/runs/51921447667) trên `e6a6737` (tạo `08:24:39Z`) — **success** lúc `2026-12-26T08:24:55Z`. Log xác nhận gate `RESULT: PASS (0 errors, 21 warnings) — internal consistency only; external independent reproductions remain 0; Phase 0 not complete.` và `Ran 15 tests in 1.113s — OK`.
+- **Cập nhật handoff:** mục commit/push/CI này được sửa bằng một commit riêng sau `e6a6737` (chỉ file handoff này); kết quả CI của commit cập nhật được ghi trong `evolution/log.md` và `evolution/pending/archive/2026-12-26-c39-c42-signature-map-fix.md`. Các workflow khác chạy cùng push (Paper schema check, Pages, Repro) không thuộc cổng bắt buộc của đợt này; trạng thái thực tế ghi trong `evolution/log.md`.
 
 ## Việc đã xong / chưa xong
 
@@ -75,7 +77,7 @@ Cập nhật tiến hoá ngoài repo: `evolution/log.md`, `evolution/metrics.md`
 - T1–T3 theo kế hoạch đã duyệt; QA `approved: true`, `score: 5/5`, 0 lỗi Critical/Important, 2 Minor observation ngoài phạm vi/thiết kế snapshot.
 - **G10 đã đóng trong tài liệu:** 6 tài liệu C39–C42 có bản đồ signature đầy đủ, đúng commit/SHA runner; bỏ stale `HEAD yields 9ff778…`; C41 `9ff778…` chỉ còn là chữ ký lịch sử `db35c7d`.
 - Không đổi bất kỳ số liệu/kết luận/artifact nào; mọi report/figure/runner/audit script/test/JSON cũ và file dirty/untracked sibling không đổi.
-- T4: handoff + evolution + archive + commit/push/CI (ghi ở mục trên sau khi hoàn tất).
+- T4: handoff + evolution + archive + commit/push/CI đã hoàn tất — commit chính `e6a6737` (9 file trong phạm vi), push `origin/main`, Evidence CI run `51921447667` success; mục push/CI trong handoff cập nhật bằng commit riêng sau đó.
 
 ### Chưa xong / còn mở (không tuyên bố hoàn tất)
 
