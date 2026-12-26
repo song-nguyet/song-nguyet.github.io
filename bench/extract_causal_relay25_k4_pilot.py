@@ -96,7 +96,7 @@ def _b0_summary(lps: List[np.ndarray], items: List[Dict[str, Any]], tids: List[i
 
 
 def _qwen_last_lps(states: List[np.ndarray], final_norm: np.ndarray, emb_u16: np.ndarray, eps: float) -> List[np.ndarray]:
-    hn = np.stack([rmsnorm(h[-1:], eps)[0] * final_norm for h in states], axis=0).astype(np.float32)
+    hn = np.stack([rmsnorm(h[-1:], final_norm, eps)[0] for h in states], axis=0).astype(np.float32)
     V = emb_u16.shape[0]
     logits = np.empty((hn.shape[0], V), dtype=np.float32)
     for r0 in range(0, V, 16384):
