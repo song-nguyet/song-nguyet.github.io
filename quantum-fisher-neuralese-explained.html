@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0d1426" />
+<meta name="description" content="Quantum-Fisher-Neuralese explained bilingually (EN/VI): Bell–CHSH witnesses, GKSL Lindblad decoherence firewall, Fisher–Rao Hellinger geodesics, Amari natural gradient, SLD quantum Fisher information — independently re-measured numbers and honest weaknesses." />
+<title>Quantum-Fisher-Neuralese Explained — Giải thích Quantum-Fisher-Neuralese (EN/VI)</title>
+<style>
+  :root{--bg:#050811;--panel:#0d1426;--panel2:#141e38;--border:#25365e;--text:#eef4ff;--muted:#8fa5d4;--emerald:#34d399;--cyan:#38bdf8;--amber:#fbbf24;--coral:#f87171;--violet:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:16px;line-height:1.65;max-width:1220px;margin:0 auto;font-size:15.5px}
+  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:radial-gradient(circle at top right,#1b2a52 0%,#0b1120 68%);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--muted);max-width:980px}
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin-bottom:14px}
+  .toc ol{margin-left:20px;color:var(--muted)}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  section h2{font-size:20px;color:var(--cyan);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .lang{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--emerald);margin-bottom:6px}
+  .vi .lang{color:var(--amber)}
+  p{margin-bottom:10px}
+  .plain{background:rgba(52,211,153,.08);border-left:3px solid var(--emerald);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .warn{background:rgba(248,113,113,.08);border-left:3px solid var(--coral);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .formula{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:Georgia,'Times New Roman',serif;font-size:16.5px;text-align:center;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+  th{background:var(--panel2);color:var(--cyan)}
+  code{background:var(--panel2);padding:1px 6px;border-radius:4px;font-size:13.5px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Quantum-Fisher-Neuralese, Explained — Giải thích Quantum-Fisher-Neuralese</h1>
+  <p><b>EN:</b> How much information survives in a hypothetical quantum-style neuralese channel — Bell–CHSH entanglement witnesses, a Lindblad decoherence "firewall", Fisher–Rao information geometry and the quantum Cramér–Rao bound, with independently re-measured numbers and the weaknesses stated plainly. &nbsp; <b>VI:</b> Bao nhiêu thông tin còn sống sót trong một kênh neuralese kiểu lượng tử giả định — chứng nhân rối Bell–CHSH, "tường lửa" khử kết hợp Lindblad, hình học thông tin Fisher–Rao và chặn Cramér–Rao lượng tử, với số đo lại độc lập và điểm yếu nói thẳng.</p>
+  <p style="margin-top:8px">Repo: <a href="https://github.com/song-nguyet/quantum-fisher-neuralese">github.com/song-nguyet/quantum-fisher-neuralese</a> · DOI: <a href="https://doi.org/10.5281/zenodo.25467777">10.5281/zenodo.25467777</a> · Live studio: <a href="https://song-nguyet.github.io/quantum-fisher-neuralese/">song-nguyet.github.io/quantum-fisher-neuralese</a> · <a href="./">← Home / Trang chủ</a></p>
+  <p style="margin-top:8px"><b>Method / Phương pháp:</b> EN — every number below was re-derived independently in NumPy from the published formulas on 2026-12-27 (the VM has no <code>cargo</code>, so Rust runtime figures are marked "not re-measured"). VI — mọi con số dưới đây được tái lập độc lập bằng NumPy từ công thức đã công bố ngày 27/12/2026 (VM không có <code>cargo</code> nên số runtime Rust ghi "chưa đo lại").</p>
+</div>
+
+<div class="toc">
+  <b>Contents / Mục lục</b>
+  <ol>
+    <li>The problem &amp; the honest scope / Bài toán và phạm vi trung thực</li>
+    <li>Density matrices &amp; invisible marginals / Ma trận mật độ và biên vô hình</li>
+    <li>Bell–CHSH &amp; Tsirelson's bound / Bell–CHSH và ngưỡng Tsirelson</li>
+    <li>The GKSL Lindblad firewall / Tường lửa GKSL Lindblad</li>
+    <li>What the firewall really preserves — and destroys / Tường lửa thật sự giữ gì, phá gì</li>
+    <li>Fisher–Rao Hellinger geodesics / Geodesic Fisher–Rao Hellinger</li>
+    <li>Amari natural gradient vs Euclidean GD / Gradient tự nhiên Amari vs GD Euclid</li>
+    <li>Quantum Fisher information &amp; the QCRB / Thông tin Fisher lượng tử và QCRB</li>
+    <li>The WASM studio, audited / Kiểm tra studio WASM</li>
+    <li>Honest weaknesses / Điểm yếu trung thực</li>
+    <li>Verdict / Phán quyết</li>
+  </ol>
+</div>
+
+<section><h2>1. The problem &amp; the honest scope / Bài toán và phạm vi trung thực</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> imagine two AI agents coordinating through a shared "thought state" that no single-stream monitor can read, the way two entangled particles look like pure noise individually yet are perfectly correlated jointly. Can a monitor detect that hidden coordination, and can it scrub it out without destroying the legitimate task signal? That is the thought experiment this repo formalizes.</div>
+<p>The repo itself states the scope correctly: it is a <b>formal-model studio</b> on synthetic systems — "not empirical physics or neuralese evidence", with 0 external reproductions as of 2026-12-16. There is no mapping from a real LLM's latent vectors to a density matrix, no agents, and no measured channel. What exists is a zero-dependency Rust core (two modules, ~540 lines) implementing textbook quantum-information and information-geometry formulas, a CLI that emits telemetry JSON, a paper, and a WASM/JS studio page. The question this page answers: are the formulas right, do the numbers reproduce, and where do the claims overreach?</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> tưởng tượng hai agent AI phối hợp qua một "trạng thái tư duy" chung mà bộ giám sát đơn luồng không đọc được, giống hai hạt rối lượng tử: nhìn riêng từng hạt thì như nhiễu trắng, nhìn chung thì tương quan hoàn hảo. Bộ giám sát có phát hiện được sự phối hợp ẩn đó không, và có xóa được nó mà không phá tín hiệu nhiệm vụ hợp lệ không? Đó là thí nghiệm tư duy repo này hình thức hóa.</div>
+<p>Repo tự ghi đúng phạm vi: đây là <b>studio mô hình hình thức</b> trên hệ tổng hợp — "không phải vật lý thực nghiệm hay bằng chứng neuralese", với 0 lần tái lập bên ngoài tính đến 16/12/2026. Không có ánh xạ từ vector latent của LLM thật sang ma trận mật độ, không có agent, không có kênh đo thật. Cái có thật là lõi Rust zero-dependency (hai module, ~540 dòng) cài các công thức sách giáo khoa về thông tin lượng tử và hình học thông tin, một CLI xuất telemetry JSON, một bài báo, và một trang studio WASM/JS. Trang này trả lời: công thức có đúng không, số có tái lập được không, và claim vượt quá ở đâu?</p></div>
+</div></section>
+
+<section><h2>2. Density matrices &amp; invisible marginals / Ma trận mật độ và biên vô hình</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a density matrix ρ is a complete description of a quantum state, including mixtures and uncertainty — like a probability distribution, but with extra off-diagonal entries ("coherences") that encode phase relations. The marginal is what one agent alone looks like when you ignore the other; the Bloch vector is an arrow summarizing that single-agent state. Arrow length 0 means "completely featureless".</div>
+<div class="formula">|Φ⁺⟩ = (|00⟩ + |11⟩)/√2, &nbsp; ρ = |Φ⁺⟩⟨Φ⁺|, &nbsp; ρ<sub>A</sub> = Tr<sub>B</sub>(ρ) = ½I₂, &nbsp; ‖r⃗<sub>A</sub>‖ = 0</div>
+<p>Re-measured: ρ<sub>A</sub> = ρ<sub>B</sub> = ½I₂ exactly, Bloch norm <b>0.0</b>, while joint correlations are maximal: ⟨Z⊗Z⟩ = ⟨X⊗X⟩ = 1, ⟨Y⊗Y⟩ = −1, coherence |ρ₀₃| = 0.5. This is standard Bell-state physics, correctly implemented. The caveat is interpretive: "invisible to single-stream monitors" holds only if the agents' joint state really is a density matrix of this form — an assumption, not a measurement. Any classical pair sharing a secret random bit also has featureless marginals and perfect Z-correlation; what distinguishes the Bell state is correlation in <i>every</i> basis, which is exactly what CHSH tests next.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> ma trận mật độ ρ là mô tả đầy đủ một trạng thái lượng tử, kể cả hỗn hợp và bất định — giống phân phối xác suất, nhưng có thêm các phần tử ngoài đường chéo ("kết hợp", coherence) mã hóa quan hệ pha. Biên (marginal) là hình ảnh của một agent đơn lẻ khi bỏ qua agent kia; vector Bloch là mũi tên tóm tắt trạng thái đơn đó. Mũi tên dài 0 nghĩa là "hoàn toàn không có đặc trưng".</div>
+<div class="formula">|Φ⁺⟩ = (|00⟩ + |11⟩)/√2, &nbsp; ρ = |Φ⁺⟩⟨Φ⁺|, &nbsp; ρ<sub>A</sub> = Tr<sub>B</sub>(ρ) = ½I₂, &nbsp; ‖r⃗<sub>A</sub>‖ = 0</div>
+<p>Đo lại: ρ<sub>A</sub> = ρ<sub>B</sub> = ½I₂ chính xác, chuẩn Bloch <b>0,0</b>, trong khi tương quan chung cực đại: ⟨Z⊗Z⟩ = ⟨X⊗X⟩ = 1, ⟨Y⊗Y⟩ = −1, coherence |ρ₀₃| = 0,5. Đây là vật lý trạng thái Bell chuẩn, cài đúng. Lưu ý nằm ở diễn giải: "vô hình với giám sát đơn luồng" chỉ đúng nếu trạng thái chung của các agent thật sự là ma trận mật độ dạng này — một giả định, không phải phép đo. Một cặp cổ điển chia sẻ bit ngẫu nhiên bí mật cũng có biên không đặc trưng và tương quan Z hoàn hảo; điều phân biệt trạng thái Bell là tương quan ở <i>mọi</i> cơ sở, và đó chính là thứ CHSH kiểm tra tiếp theo.</p></div>
+</div></section>
+
+<section><h2>3. Bell–CHSH &amp; Tsirelson's bound / Bell–CHSH và ngưỡng Tsirelson</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> CHSH is a score from four correlation measurements with two settings per side. Any strategy based on pre-shared classical instructions ("local hidden variables") scores at most 2. Quantum entanglement can reach 2√2 ≈ 2.828 — Tsirelson's bound, the quantum speed limit for this game. Scoring above 2 is a witness: no classical explanation exists.</div>
+<div class="formula">B<sub>CHSH</sub> = Z⊗(B₀+B₁) + X⊗(B₀−B₁) = √2 (Z⊗Z + X⊗X), &nbsp; B₀,₁ = (Z±X)/√2</div>
+<p>Re-measured: the operator identity holds to 2×10⁻¹⁶, eigenvalues {−2√2, 0, 0, +2√2}, and ⟨B<sub>CHSH</sub>⟩ on |Φ⁺⟩ = <b>2.828427</b> — exactly Tsirelson, matching telemetry digit for digit. Two honest caveats. First, this is an exact expectation from a known ρ; estimating CHSH from finite measurement shots carries noise σ ≲ 2/√N per setting — ±0.2 at N=100, ±0.02 at N=10,000 — so a real witness needs a shot budget the repo never models. Second, despite "multipartite" in the README title, the system is two qubits: bipartite only.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> CHSH là điểm số từ bốn phép đo tương quan với hai cài đặt mỗi bên. Mọi chiến lược dựa trên chỉ thị cổ điển chia sẻ trước ("biến ẩn cục bộ") đạt tối đa 2. Rối lượng tử đạt tới 2√2 ≈ 2,828 — ngưỡng Tsirelson, giới hạn tốc độ lượng tử của trò chơi này. Điểm trên 2 là một chứng nhân: không tồn tại giải thích cổ điển.</div>
+<div class="formula">B<sub>CHSH</sub> = Z⊗(B₀+B₁) + X⊗(B₀−B₁) = √2 (Z⊗Z + X⊗X), &nbsp; B₀,₁ = (Z±X)/√2</div>
+<p>Đo lại: đẳng thức toán tử đúng tới 2×10⁻¹⁶, trị riêng {−2√2, 0, 0, +2√2}, và ⟨B<sub>CHSH</sub>⟩ trên |Φ⁺⟩ = <b>2,828427</b> — đúng Tsirelson, khớp telemetry từng chữ số. Hai lưu ý trung thực. Một, đây là kỳ vọng chính xác từ ρ đã biết; ước lượng CHSH từ số lần đo hữu hạn mang nhiễu σ ≲ 2/√N mỗi cài đặt — ±0,2 ở N=100, ±0,02 ở N=10.000 — nên chứng nhân thật cần ngân sách lần đo mà repo không mô hình hóa. Hai, dù tiêu đề README ghi "multipartite" (đa bên), hệ chỉ có hai qubit: chỉ song phương.</p></div>
+</div></section>
+
+<section><h2>4. The GKSL Lindblad firewall / Tường lửa GKSL Lindblad</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> decoherence is the environment "measuring" a quantum system and washing out its phase relations — like a spinning coin settling to heads-or-tails. The Lindblad equation is the standard bookkeeping for that process. A "task-commuting" firewall chooses noise that only attacks phase (off-diagonal) terms and provably cannot touch the chosen task observable.</div>
+<div class="formula">dρ/dt = −i[H, ρ] + γ Σ<sub>k</sub> (L<sub>k</sub>ρL<sub>k</sub>† − ½{L<sub>k</sub>†L<sub>k</sub>, ρ}), &nbsp; H = 0.65 Z⊗Z, &nbsp; L ∈ {Z⊗I, I⊗Z}, &nbsp; [L<sub>k</sub>, Z⊗Z] = 0</div>
+<p>Independent RK4 re-integration (180 steps, dt=0.025, γ=1.10, t=4.5) reproduces telemetry exactly: CHSH <b>2.828427 → 1.414214</b>, coherence 0.5 → <b>1.26×10⁻⁹</b> (analytic: ½e<sup>−4γt</sup> = 1.2587×10⁻⁹), ⟨Z⊗Z⟩ = 1.000000 (100.0000%), max trace error 2.2×10⁻¹⁶ (&lt; 10⁻¹⁴ claim holds), state stays positive. The fixed CHSH operator crosses the classical bound 2.0 at t ≈ 0.20 (step 9 of 180). The mathematics is correct — and it is also, transparently, pure dephasing: the one Lindblad channel whose effect is a single exponential.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> khử kết hợp (decoherence) là môi trường "đo" hệ lượng tử và rửa trôi quan hệ pha — như đồng xu đang quay ngửa dần thành sấp-ngửa. Phương trình Lindblad là sổ sách chuẩn cho quá trình đó. Tường lửa "giao hoán với nhiệm vụ" chọn nhiễu chỉ tấn công các số hạng pha (ngoài đường chéo) và chứng minh được là không chạm vào toán tử nhiệm vụ đã chọn.</div>
+<div class="formula">dρ/dt = −i[H, ρ] + γ Σ<sub>k</sub> (L<sub>k</sub>ρL<sub>k</sub>† − ½{L<sub>k</sub>†L<sub>k</sub>, ρ}), &nbsp; H = 0,65 Z⊗Z, &nbsp; L ∈ {Z⊗I, I⊗Z}, &nbsp; [L<sub>k</sub>, Z⊗Z] = 0</div>
+<p>Tích phân RK4 độc lập (180 bước, dt=0,025, γ=1,10, t=4,5) tái lập telemetry chính xác: CHSH <b>2,828427 → 1,414214</b>, coherence 0,5 → <b>1,26×10⁻⁹</b> (giải tích: ½e<sup>−4γt</sup> = 1,2587×10⁻⁹), ⟨Z⊗Z⟩ = 1,000000 (100,0000%), sai số vết tối đa 2,2×10⁻¹⁶ (claim &lt; 10⁻¹⁴ đúng), trạng thái giữ dương. Toán tử CHSH cố định cắt ngưỡng cổ điển 2,0 tại t ≈ 0,20 (bước 9/180). Toán học đúng — và nói rõ, đó là dephasing thuần: kênh Lindblad duy nhất mà hiệu ứng là một hàm mũ đơn.</p></div>
+</div></section>
+
+<section><h2>5. What the firewall really preserves — and destroys / Tường lửa thật sự giữ gì, phá gì</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the firewall keeps the "same/different" correlation (Z basis) perfectly and deletes everything phase-like. Whether that is "100% task fidelity" depends entirely on whether your task was defined in the basis the firewall spares. It is like a filter that preserves the words of a song and deletes the melody, then reports 100% lyric fidelity.</div>
+<div class="warn"><b>Measured:</b> ⟨X⊗X⟩ falls 1 → 2.5×10⁻⁹, i.e. X-basis task fidelity is <b>2.5×10⁻⁷ %</b>. The surviving state ½|00⟩⟨00| + ½|11⟩⟨11| is exactly a shared classical coin flip. "100.0000% preservation" is true only for the pre-chosen commuting observable — a tautology of the construction, not a general guarantee.</div>
+<div class="warn"><b>CHSH ≤ 2 with fixed settings ≠ nonlocality eliminated.</b> For the dephased state with coherence c, the optimal (Horodecki) CHSH is 2√(1+4c²) &gt; 2 for <i>any</i> c &gt; 0, and the state remains entangled (PPT eigenvalue −c, concurrence 2c) until c = 0 exactly, which exponential decay reaches only asymptotically.</div>
+<table><tr><th>c</th><th>fixed CHSH</th><th>optimal CHSH</th><th>entangled?</th></tr>
+<tr><td>0.5</td><td>2.828</td><td>2.828</td><td>yes, concurrence 1</td></tr>
+<tr><td>0.207</td><td>2.000</td><td>2.165</td><td>yes, 0.414</td></tr>
+<tr><td>0.1</td><td>1.697</td><td>2.040</td><td>yes, 0.2</td></tr>
+<tr><td>0.01</td><td>1.442</td><td>2.0004</td><td>yes, 0.02</td></tr>
+<tr><td>1.3×10⁻⁹ (final)</td><td>1.414</td><td>2 + 6×10⁻¹⁸</td><td>formally yes, negligible</td></tr></table>
+<p>At the final point the residual violation is utterly negligible in practice — but the honest statement is "dephasing suppresses CHSH below 2 for these settings at t≈0.2 and entanglement to ~10⁻⁹ by t=4.5", not "nonlocality annihilated". An adversary free to choose measurement settings keeps a (tiny) violation at any finite time.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> tường lửa giữ hoàn hảo tương quan "giống/khác" (cơ sở Z) và xóa mọi thứ thuộc về pha. Đó có phải "độ trung thực nhiệm vụ 100%" hay không phụ thuộc hoàn toàn vào việc nhiệm vụ có được định nghĩa trong cơ sở mà tường lửa tha hay không. Giống bộ lọc giữ lời bài hát, xóa giai điệu, rồi báo cáo trung thực lời 100%.</div>
+<div class="warn"><b>Đo được:</b> ⟨X⊗X⟩ rơi 1 → 2,5×10⁻⁹, tức độ trung thực nhiệm vụ cơ sở X là <b>2,5×10⁻⁷ %</b>. Trạng thái còn lại ½|00⟩⟨00| + ½|11⟩⟨11| chính xác là một lần tung xu cổ điển chia sẻ. "Giữ 100,0000%" chỉ đúng cho toán tử giao hoán đã chọn trước — một hằng đúng của cách xây dựng, không phải bảo đảm tổng quát.</div>
+<div class="warn"><b>CHSH ≤ 2 với cài đặt cố định ≠ phi cục bộ đã bị triệt tiêu.</b> Với trạng thái đã dephase có coherence c, CHSH tối ưu (Horodecki) là 2√(1+4c²) &gt; 2 với <i>mọi</i> c &gt; 0, và trạng thái vẫn rối (trị riêng PPT −c, concurrence 2c) cho tới khi c = 0 chính xác, điều mà suy giảm mũ chỉ đạt tiệm cận.</div>
+<table><tr><th>c</th><th>CHSH cố định</th><th>CHSH tối ưu</th><th>còn rối?</th></tr>
+<tr><td>0,5</td><td>2,828</td><td>2,828</td><td>có, concurrence 1</td></tr>
+<tr><td>0,207</td><td>2,000</td><td>2,165</td><td>có, 0,414</td></tr>
+<tr><td>0,1</td><td>1,697</td><td>2,040</td><td>có, 0,2</td></tr>
+<tr><td>0,01</td><td>1,442</td><td>2,0004</td><td>có, 0,02</td></tr>
+<tr><td>1,3×10⁻⁹ (cuối)</td><td>1,414</td><td>2 + 6×10⁻¹⁸</td><td>hình thức là có, không đáng kể</td></tr></table>
+<p>Ở điểm cuối, vi phạm còn lại hoàn toàn không đáng kể trong thực tế — nhưng câu trung thực là "dephasing ép CHSH xuống dưới 2 cho các cài đặt này tại t≈0,2 và độ rối xuống ~10⁻⁹ tại t=4,5", không phải "phi cục bộ bị hủy diệt". Đối thủ được tự chọn cài đặt đo giữ một vi phạm (rất nhỏ) ở mọi thời gian hữu hạn.</p></div>
+</div></section>
+
+<section><h2>6. Fisher–Rao Hellinger geodesics / Geodesic Fisher–Rao Hellinger</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> probability distributions live on a curved surface (the simplex), so "distance" between two beliefs should be measured along the curve, not through the wall. A geodesic is that shortest curved path — a great-circle arc, like a flight route on Earth. The square-root map turns distributions into points on a sphere, where the distance becomes a plain angle.</div>
+<div class="formula">ds² = Σ<sub>i</sub> (dp<sub>i</sub>)²/p<sub>i</sub>, &nbsp; d<sub>FR</sub>(p,q) = 2 arccos( Σ<sub>i</sub> √(p<sub>i</sub>q<sub>i</sub>) )</div>
+<p>Re-measured on the repo's hardcoded 8-dim pair: Bhattacharyya coefficient 0.328180, closed-form distance <b>2.47283931</b>, numerical arc-length integration (10,000 segments) 2.47283925, isometry error <b>5.68×10⁻⁸</b> — matching telemetry, and the error is pure discretization (it falls 100× per 10× segments: 5.7×10⁻⁴ → 5.7×10⁻⁶ → 5.7×10⁻⁸). On 200 random Dirichlet pairs the formula-vs-integration error stayed ≤ 1.5×10⁻⁵ at 2,000 segments. This is the classical Amari–Čencov result, correctly implemented; note the factor-2 convention (metric Σdp²/p, sphere radius 2) — other texts quote half this distance for the same geometry.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> các phân phối xác suất sống trên một mặt cong (simplex), nên "khoảng cách" giữa hai niềm tin phải đo dọc theo đường cong, không xuyên qua tường. Geodesic là đường cong ngắn nhất đó — cung vòng tròn lớn, như đường bay trên Trái Đất. Ánh xạ căn bậc hai biến phân phối thành điểm trên mặt cầu, nơi khoảng cách thành một góc thông thường.</div>
+<div class="formula">ds² = Σ<sub>i</sub> (dp<sub>i</sub>)²/p<sub>i</sub>, &nbsp; d<sub>FR</sub>(p,q) = 2 arccos( Σ<sub>i</sub> √(p<sub>i</sub>q<sub>i</sub>) )</div>
+<p>Đo lại trên cặp 8 chiều hardcode của repo: hệ số Bhattacharyya 0,328180, khoảng cách dạng đóng <b>2,47283931</b>, tích phân độ dài cung số (10.000 đoạn) 2,47283925, sai số đẳng cự <b>5,68×10⁻⁸</b> — khớp telemetry, và sai số thuần túy do rời rạc hóa (giảm 100× mỗi khi đoạn tăng 10×: 5,7×10⁻⁴ → 5,7×10⁻⁶ → 5,7×10⁻⁸). Trên 200 cặp Dirichlet ngẫu nhiên, sai số công thức-vs-tích phân ≤ 1,5×10⁻⁵ ở 2.000 đoạn. Đây là kết quả Amari–Čencov cổ điển, cài đúng; lưu ý quy ước hệ số 2 (metric Σdp²/p, mặt cầu bán kính 2) — tài liệu khác trích một nửa khoảng cách này cho cùng hình học.</p></div>
+</div></section>
+
+<section><h2>7. Amari natural gradient vs Euclidean GD / Gradient tự nhiên Amari vs GD Euclid</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> gradient descent walks downhill, but if your map coordinates are stretched 55× in some directions, plain Euclidean steps crawl. The natural gradient corrects for the stretching using the Fisher metric — it is steepest descent measured in distribution space, so it does not care how you parametrized the model.</div>
+<div class="formula">θ ← θ − η G<sub>F</sub>(θ)⁻¹∇L, &nbsp; for softmax KL: natural step in z-space = (p − p*)/p exactly</div>
+<p>The setup is deliberately ill-conditioned: logit scales s = [1, 0.65, …, 0.018] (55× spread), target p* known exactly, 85 steps. Re-measured: initial KL 1.728; Euclidean GD (lr 0.45) ends at KL <b>0.5647</b>; natural gradient (lr 0.32, with damping +1e-6 and clamp ±3.5) reaches KL &lt; 10⁻⁶ by step 25 and ~3×10⁻¹⁷ by step 85. Robustness check: natural gradient won <b>100/100</b> randomized targets/scales/initializations (median final KL 0.109 vs 7.7×10⁻¹⁸). Fairness checks: the best Euclidean lr in a sweep (50) still ends at 0.0274; Adam (lr 1.0) reaches 0.0032 — better than plain GD, still far from natural gradient on this problem.</p>
+<div class="warn"><b>The headline gain is a floor artifact.</b> Telemetry reports "precision gain 5,647,441,490,925,026×" — that is exactly 0.5647 / 10⁻¹⁶, where 10⁻¹⁶ is a hardcoded floor (<code>.max(1e-16)</code>) applied to a raw KL of ~3×10⁻¹⁷. The README's "&gt;1,000× lower KL" is true but the 15-digit figure measures the floor, not the optimizer. Also note: the exact natural-gradient formula uses the known target p* directly, learning rates are unmatched, and the clamp/damping mean the implemented update is a stabilized variant, not the pure Riemannian step.</div></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> gradient descent đi xuống dốc, nhưng nếu tọa độ bản đồ bị kéo giãn 55× ở vài hướng, bước Euclid thường sẽ bò. Gradient tự nhiên sửa sự kéo giãn đó bằng metric Fisher — là hướng xuống dốc nhất đo trong không gian phân phối, nên không quan tâm bạn tham số hóa model thế nào.</div>
+<div class="formula">θ ← θ − η G<sub>F</sub>(θ)⁻¹∇L, &nbsp; với KL softmax: bước tự nhiên trong z là (p − p*)/p chính xác</div>
+<p>Thiết lập cố tình ill-conditioned: thang logit s = [1, 0,65, …, 0,018] (trải 55×), đích p* biết chính xác, 85 bước. Đo lại: KL đầu 1,728; GD Euclid (lr 0,45) kết thúc KL <b>0,5647</b>; gradient tự nhiên (lr 0,32, có damping +1e-6 và clamp ±3,5) đạt KL &lt; 10⁻⁶ ở bước 25 và ~3×10⁻¹⁷ ở bước 85. Kiểm tra độ bền: gradient tự nhiên thắng <b>100/100</b> đích/thang/khởi tạo ngẫu nhiên (KL cuối trung vị 0,109 so với 7,7×10⁻¹⁸). Kiểm tra công bằng: lr Euclid tốt nhất trong quét (50) vẫn kết thúc 0,0274; Adam (lr 1,0) đạt 0,0032 — hơn GD thường, vẫn xa gradient tự nhiên trên bài này.</p>
+<div class="warn"><b>Con số gain headline là artifact của sàn.</b> Telemetry báo "precision gain 5.647.441.490.925.026×" — đó chính xác là 0,5647 / 10⁻¹⁶, trong đó 10⁻¹⁶ là sàn hardcode (<code>.max(1e-16)</code>) áp lên KL thô ~3×10⁻¹⁷. Câu "&gt;1.000× KL thấp hơn" của README là đúng, nhưng con số 15 chữ số đo cái sàn, không đo bộ tối ưu. Cũng lưu ý: công thức gradient tự nhiên chính xác dùng trực tiếp đích p* đã biết, learning rate hai bên không khớp nhau, và clamp/damping nghĩa là cập nhật đã cài là biến thể ổn định hóa, không phải bước Riemannian thuần.</div></div>
+</div></section>
+
+<section><h2>8. Quantum Fisher information &amp; the QCRB / Thông tin Fisher lượng tử và QCRB</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> Fisher information measures how sharply a measurement outcome reacts to a small change in a parameter — sharper reaction, better estimation. The quantum version (QFI) is the best any measurement could possibly do; the Cramér–Rao bound turns it into a floor on estimation error. "Saturating" the bound means your chosen measurement is provably optimal.</div>
+<div class="formula">ρ(φ) = ½(I + v(cos2φ X + sin2φ Y)), &nbsp; v = 0.86, &nbsp; L<sub>SLD</sub> = 2vY, &nbsp; ℐ<sub>Q</sub> = Tr(ρL²) = 4v² = 2.9584</div>
+<p>Verified independently, including a numerical SLD solve (L = 2vY exactly): ℐ<sub>Q</sub> = <b>2.9584</b>, Pauli-Y classical Fisher at φ=0 equals it exactly (bound saturated), Pauli-X at φ=0.20 gives <b>1.2042</b> — all matching telemetry. Honest caveats: (1) v=0.86 is hardcoded and the Rust code computes <code>4.0*v*v</code> directly — the SLD derivation lives in comments, no solver runs; (2) the factor 4 is a parametrization choice — generator exp(−iφZ) instead of the standard exp(−iφZ/2) doubles the phase speed, so ℐ<sub>Q</sub>=4v² here equals v²=0.7396 in the standard convention, not extra information; (3) saturation holds at the known operating point φ=0 — Pauli-Y Fisher falls to 2.318 at φ=0.4 while Pauli-X rises to 2.375, so the optimal measurement axis rotates with φ and must be known in advance; (4) a code comment says φ=0.15 where the code uses 0.20 (at 0.15 the X value would be 0.795, not 1.204). Single-parameter saturation is textbook; the multi-parameter Holevo bound, where optimal measurements can be incompatible, is not touched.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> thông tin Fisher đo mức kết quả đo phản ứng sắc đến đâu với thay đổi nhỏ của tham số — phản ứng càng sắc, ước lượng càng tốt. Phiên bản lượng tử (QFI) là tốt nhất mọi phép đo có thể đạt; chặn Cramér–Rao biến nó thành sàn sai số ước lượng. "Bão hòa" chặn nghĩa là phép đo bạn chọn chứng minh được là tối ưu.</div>
+<div class="formula">ρ(φ) = ½(I + v(cos2φ X + sin2φ Y)), &nbsp; v = 0,86, &nbsp; L<sub>SLD</sub> = 2vY, &nbsp; ℐ<sub>Q</sub> = Tr(ρL²) = 4v² = 2,9584</div>
+<p>Kiểm chứng độc lập, gồm giải SLD bằng số (L = 2vY chính xác): ℐ<sub>Q</sub> = <b>2,9584</b>, Fisher cổ điển Pauli-Y tại φ=0 bằng đúng nó (chặn bão hòa), Pauli-X tại φ=0,20 cho <b>1,2042</b> — khớp telemetry. Lưu ý trung thực: (1) v=0,86 hardcode và mã Rust tính thẳng <code>4.0*v*v</code> — suy luận SLD nằm trong comment, không có solver nào chạy; (2) hệ số 4 là lựa chọn tham số hóa — generator exp(−iφZ) thay vì chuẩn exp(−iφZ/2) nhân đôi tốc độ pha, nên ℐ<sub>Q</sub>=4v² ở đây bằng v²=0,7396 theo quy ước chuẩn, không phải thông tin thêm; (3) bão hòa đúng tại điểm vận hành đã biết φ=0 — Fisher Pauli-Y rơi xuống 2,318 tại φ=0,4 trong khi Pauli-X tăng lên 2,375, nên trục đo tối ưu xoay theo φ và phải biết trước; (4) một comment ghi φ=0,15 trong khi mã dùng 0,20 (tại 0,15 giá trị X sẽ là 0,795, không phải 1,204). Bão hòa một tham số là sách giáo khoa; chặn Holevo đa tham số, nơi các phép đo tối ưu có thể không tương thích, không được chạm tới.</p></div>
+</div></section>
+
+<section><h2>9. The WASM studio, audited / Kiểm tra studio WASM</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the live page advertises an "LLVM wasm32 SIMD128 kernel". Auditing the page source shows the WASM module is fetched and instantiated — and then never called. The simulation the visitor sees is plain JavaScript arithmetic with hardcoded constants, one of which is wrong.</div>
+<div class="warn"><b>Wrong hardcoded number:</b> the studio computes <code>dFR = 2*acos(0.4128)</code> = <b>2.2905</b>, but the true Bhattacharyya coefficient of the repo's own distributions is 0.328180, giving <b>2.4728</b> — the displayed Fisher–Rao distance is 7.4% low. The QFI 2.9584, marginal 0.000000 and task 1.000000 in the log are also literal strings.</div>
+<p>Further gaps: the JS runs 90 steps (Rust: 180), ending at CHSH 1.414285 vs Rust 1.414214; the C kernel's decay factor is a truncated Taylor polynomial 1−4γdt+8γ²dt², accurate at the demo point (0.896050 vs exact 0.895834) but broken outside it — at γ=5, dt=0.1 it returns 1.0 (no decay; exact 0.135) and at γ=10, dt=0.1 it returns 5.0 (coherence <i>grows</i> 5× per step; only negative values are clamped). SIMD128 is used only in the Bhattacharyya kernel; the Lindblad kernel is scalar. None of this affects the Rust core numbers, but "WASM SIMD128 Active ✓" on the page means only that instantiation succeeded.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> trang live quảng cáo "kernel LLVM wasm32 SIMD128". Kiểm tra mã nguồn trang cho thấy module WASM được tải và khởi tạo — rồi không bao giờ được gọi. Mô phỏng khách xem là số học JavaScript thường với hằng số hardcode, một trong số đó sai.</div>
+<div class="warn"><b>Số hardcode sai:</b> studio tính <code>dFR = 2*acos(0.4128)</code> = <b>2,2905</b>, nhưng hệ số Bhattacharyya thật của chính phân phối trong repo là 0,328180, cho <b>2,4728</b> — khoảng cách Fisher–Rao hiển thị thấp hơn 7,4%. QFI 2,9584, biên 0,000000 và nhiệm vụ 1,000000 trong log cũng là chuỗi literal.</div>
+<p>Các khoảng trống khác: JS chạy 90 bước (Rust: 180), kết thúc CHSH 1,414285 so với Rust 1,414214; hệ số suy giảm của kernel C là đa thức Taylor cắt ngắn 1−4γdt+8γ²dt², chính xác tại điểm demo (0,896050 so với chính xác 0,895834) nhưng vỡ ngoài đó — tại γ=5, dt=0,1 nó trả 1,0 (không suy giảm; chính xác 0,135) và tại γ=10, dt=0,1 trả 5,0 (coherence <i>tăng</i> 5× mỗi bước; chỉ giá trị âm mới bị clamp). SIMD128 chỉ dùng trong kernel Bhattacharyya; kernel Lindblad là scalar. Tất cả không ảnh hưởng số của lõi Rust, nhưng "WASM SIMD128 Active ✓" trên trang chỉ nghĩa là khởi tạo thành công.</p></div>
+</div></section>
+
+<section><h2>10. Honest weaknesses / Điểm yếu trung thực</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="warn"><b>No bridge to neuralese.</b> Nothing maps LLM latents to ρ, no agents exchange anything, no channel is measured. Every result is a property of a chosen 2-qubit state and a chosen 8-dim simplex. The repo's own "formal-model studio, not empirical evidence" label is the correct one; stronger readings ("firewall for agent collusion") are analogy, not demonstration.</div>
+<div class="warn"><b>Claim scope exceeds the construction</b> in four places measured above: fixed-setting CHSH vs optimal settings/entanglement; ZZ-only "100% fidelity"; the 15-digit natural-gradient gain (floor artifact); the studio page's wrong hardcoded distance and decorative WASM.</div>
+<p><b>Thin test coverage:</b> exactly 2 unit tests, one hardcoded scenario each, with loose thresholds (geodesic error asserted &lt;10⁻⁶ vs claimed &lt;10⁻⁷; natural-gradient gain &gt;100 vs claimed &gt;1,000; final coherence &lt;10⁻⁷). No edge cases (p=q, disjoint supports, γ=0, positivity under other jumps), no finite-shot CHSH statistics, no multi-qubit scaling — density matrices grow as 4<sup>n</sup>, so the approach as coded stops at a handful of "agents". Rust runtime 5.83 ms in telemetry was <b>not re-measured</b> (no cargo on this VM); CI does run <code>cargo test</code> plus a telemetry-drift gate, which is good practice.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="warn"><b>Không có cầu nối tới neuralese.</b> Không gì ánh xạ latent LLM sang ρ, không agent nào trao đổi gì, không kênh nào được đo. Mọi kết quả là tính chất của một trạng thái 2 qubit đã chọn và một simplex 8 chiều đã chọn. Nhãn "studio mô hình hình thức, không phải bằng chứng thực nghiệm" của chính repo là nhãn đúng; các cách đọc mạnh hơn ("tường lửa chống agent đồng lõa") là ẩn dụ, không phải chứng minh.</div>
+<div class="warn"><b>Phạm vi claim vượt quá cách xây dựng</b> ở bốn chỗ đã đo ở trên: CHSH cài đặt cố định so với cài đặt tối ưu/độ rối; "trung thực 100%" chỉ cho ZZ; gain gradient tự nhiên 15 chữ số (artifact sàn); khoảng cách hardcode sai và WASM trang trí trên trang studio.</div>
+<p><b>Phủ test mỏng:</b> đúng 2 unit test, mỗi cái một kịch bản hardcode, ngưỡng lỏng (sai số geodesic khẳng định &lt;10⁻⁶ so với claim &lt;10⁻⁷; gain gradient tự nhiên &gt;100 so với claim &gt;1.000; coherence cuối &lt;10⁻⁷). Không trường hợp biên (p=q, hỗ trợ rời nhau, γ=0, tính dương dưới jump khác), không thống kê CHSH số lần đo hữu hạn, không mở rộng đa qubit — ma trận mật độ tăng như 4<sup>n</sup>, nên cách làm như đã cài dừng ở vài "agent". Runtime Rust 5,83 ms trong telemetry <b>chưa đo lại</b> (VM này không có cargo); CI có chạy <code>cargo test</code> cộng cổng chống trôi telemetry, là thực hành tốt.</p></div>
+</div></section>
+
+<section><h2>11. Verdict / Phán quyết</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<p>The core mathematics is <b>correct textbook material, correctly implemented</b>: Bell marginals and Tsirelson 2.828427, Lindblad dephasing to CHSH 1.414214 with coherence 1.26×10⁻⁹ and trace error ~10⁻¹⁶, Hellinger geodesic 2.47283931 with 5.68×10⁻⁸ integration error, natural gradient crushing ill-conditioned GD (100/100 randomized wins), and exact SLD saturation ℐ<sub>Q</sub>=ℐ<sub>C</sub>(Y)=2.9584. Independent NumPy re-derivation reproduces every telemetry number digit-for-digit — no fabricated figures in the Rust core. The weaknesses are scope and presentation: "nonlocality eliminated" holds only for fixed settings (optimal CHSH stays &gt;2 and entanglement persists at any finite time), "100% task fidelity" holds only for the spared ZZ observable (XX fidelity ~0%), the 5.6×10¹⁵ gain is a hardcoded-floor artifact, and the WASM studio displays a wrong hardcoded distance (2.2905 vs 2.4728) while never calling its kernel. As a formal-model studio it is honest and verifiable; as evidence about real agent communication it demonstrates nothing yet — which, to its credit, is what its own README says.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<p>Toán học cốt lõi là <b>kiến thức sách giáo khoa đúng, cài đúng</b>: biên Bell và Tsirelson 2,828427, dephasing Lindblad tới CHSH 1,414214 với coherence 1,26×10⁻⁹ và sai số vết ~10⁻¹⁶, geodesic Hellinger 2,47283931 với sai số tích phân 5,68×10⁻⁸, gradient tự nhiên đè bẹp GD ill-conditioned (thắng 100/100 ngẫu nhiên), và bão hòa SLD chính xác ℐ<sub>Q</sub>=ℐ<sub>C</sub>(Y)=2,9584. Tái lập NumPy độc lập khớp mọi số telemetry từng chữ số — không có số bịa trong lõi Rust. Điểm yếu nằm ở phạm vi và trình bày: "phi cục bộ bị triệt tiêu" chỉ đúng với cài đặt cố định (CHSH tối ưu vẫn &gt;2 và độ rối còn ở mọi thời gian hữu hạn), "trung thực nhiệm vụ 100%" chỉ đúng cho toán tử ZZ được tha (trung thực XX ~0%), gain 5,6×10¹⁵ là artifact sàn hardcode, và studio WASM hiển thị khoảng cách hardcode sai (2,2905 so với 2,4728) trong khi không bao giờ gọi kernel của nó. Là studio mô hình hình thức, nó trung thực và kiểm chứng được; là bằng chứng về giao tiếp agent thật, nó chưa chứng minh gì — điều mà, đáng khen, chính README của nó cũng nói vậy.</p></div>
+</div></section>
+
+<footer>Quantum-Fisher-Neuralese · @song-nguyet · Independent NumPy re-measurement 2026-12-27 (Rust runtime not re-measured: no cargo) · <a href="./">Home / Trang chủ</a></footer>
+</body>
+</html>
