@@ -412,12 +412,12 @@ def main() -> int:
         print(f"[CR27] --check-grads PASSED ({len(grad_checks)}/{len(grad_checks)} checks < 0.01).", flush=True)
         return 0
 
-    pm_v2 = {t["id"]: t["swap_partner"] for t in v2["heldout_tasks"]}
-    pm_oot = {t["id"]: t["swap_partner"] for t in oot["tasks"]}
+    pm_v2 = {a: b for a, b in v2["heldout_pairs"]} | {b: a for a, b in v2["heldout_pairs"]}
+    pm_oot = {a: b for a, b in oot["pairs"]} | {b: a for a, b in oot["pairs"]}
     v2_fams = [t["family"] for t in v2["heldout_tasks"]]
     oot_fams = [t["family"] for t in oot["tasks"]]
-    v2_pids = ["::".join(sorted((t["id"], t["swap_partner"]))) for t in v2["heldout_tasks"]]
-    oot_pids = ["::".join(sorted((t["id"], t["swap_partner"]))) for t in oot["tasks"]]
+    v2_pids = [tuple(sorted((t["id"], pm_v2[t["id"]]))) for t in v2["heldout_tasks"]]
+    oot_pids = [tuple(sorted((t["id"], pm_oot[t["id"]]))) for t in oot["tasks"]]
 
     # Zero-shot W_base & nosnd_Q14
     zeroshot_v2: Dict[str, Dict[str, Any]] = {}
