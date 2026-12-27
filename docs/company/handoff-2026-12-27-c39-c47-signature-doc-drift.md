@@ -55,9 +55,13 @@ QA tự viết evaluator AST độc lập (khác implementation cổng) + `sha25
 
 ## Commit/push & CI
 
-- **Commit chính:** `[cập nhật sau khi commit/push]` — chỉ stage tường minh các file trong phạm vi (4 file sửa + 2 script + 3 tài liệu `docs/company/`), không `git add -A`, không gồm `bench/run_causal_relay28_c48b.py` hay bất kỳ thay đổi khác.
-- **CI Evidence Integrity Gate:** `[cập nhật sau khi đọc log CI thực tế]` — cần xác nhận success cho cả gate cũ (0 lỗi/21 cảnh báo, 15/15 test), cổng mới `verify_signature_docs.py`, và `test_verify_signature_docs.py` 14/14.
-- Cập nhật mục commit/push/CI này bằng một commit riêng chỉ chạm handoff (theo quy trình các đợt trước).
+- **Commit chính:** `bc1e5d0f938879c1c200af3f8e9881fca921c09f` (`bc1e5d0`, `docs(C39-C47): pin signature map, remove stale HEAD, add offline drift gate`) — 9 file, 1430 insertions/7 deletions: 4 file sửa (`REPRO.md`, `ROADMAP.md`, `RESEARCH_PROGRAM_2027.md`, `.github/workflows/evidence.yml`) + 2 script mới (`bench/verify_signature_docs.py`, `bench/test_verify_signature_docs.py`) + 3 tài liệu `docs/company/` (follow-up, QA, handoff). Stage tường minh theo đường dẫn, không `git add -A`; `git diff --cached --name-status` chỉ 9 file trên; không gồm `a5bcec4` (commit của workstream khác cho `bench/run_causal_relay28_c48b.py` đã có sẵn trên `origin/main` trước khi push) hay bất kỳ thay đổi khác. Push `a5bcec4..bc1e5d0 main -> main`.
+- **CI commit `bc1e5d0` — tất cả success:**
+  - Evidence Integrity Gate run `52031664274` → **success** lúc `2026-12-27T00:29:41Z` (log thực tế đã đọc): bước gate cũ `RESULT: PASS (0 errors, 21 warnings)` (toàn bộ `[external-skip]`); `test_verify_evidence.py` 15/15 OK (0.625s); bước mới `verify_signature_docs.py --root .` in `SIGNATURE DOC DRIFT CHECK — INTERNAL STATIC CONSISTENCY ONLY (C39-C47)` + `RESULT: PASS (9 runner signatures recomputed, 9 report pins and doc pins checked, 0 errors)`; `test_verify_signature_docs.py` 14/14 OK (0.553s); cả 4 bước gate/test đều `success`.
+  - Flagship Empirical Paper & Bench v2 Schema Check run `52031664286` → **success** (`00:30:08Z`).
+  - Pages build and deployment run `52031663892` → **success** (`00:30:24Z`).
+  - Repro run `52031664283` → **success** (`00:31:45Z`).
+- Cập nhật mục commit/push/CI này bằng một commit riêng chỉ chạm handoff (theo quy trình các đợt trước); kết quả CI của commit cập nhật handoff được ghi trong `evolution/log.md`.
 
 ## Việc đã xong / chưa xong
 
