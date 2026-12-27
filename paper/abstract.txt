@@ -6,7 +6,7 @@ hypothesis mixture to a different model family through a continuous latent
 channel, without decoding to text? We study this question on small open models --
 Qwen2.5-0.5B, GPT-2 and SmolLM2-135M for relay and reasoning, and eight
 open-weight embedding tables from five families for cross-family geometry -- and
-on small, fully specified tasks with a pre-registered claims ledger (C01-C49),
+on small, fully specified tasks with a pre-registered claims ledger (C01-C51),
 frozen splits and five-seed 95% confidence intervals. A 30-layer relay lifts
 one-token concept accuracy from 8.33% to 33.33% Top-1 (78.33% Top-5) on 12
 held-out tasks, against a 58.33% Top-1 text baseline at rank 384. A 3-model
@@ -29,7 +29,7 @@ slots (KL 1.08 bits, Dual-Top-5 32.5%) narrows but does not close the gap. On th
 Layer-26 split-inference shadow, linear scrubbing reduces a stronger adaptive
 attacker from 13.75% to 10.0% Top-5 only by lowering utility Top-1 from 68.75%
 to 67.5%, while a weaker attacker stays at 18.75% against 0.477% chance; it is
-not a privacy guarantee. In twenty-six post-freeze causal-relay studies (C24-C49)
+not a privacy guarantee. In twenty-eight post-freeze causal-relay studies (C24-C51)
 between Qwen2.5-0.5B and SmolLM2-135M, we map honest blind failures,
 matched-space double dissociations, mid-layer breakthroughs (up to 19.69% Top-1 /
 46.88% Top-5 / -4.294 logP without dictionary), blind out-of-template transfer
@@ -71,6 +71,17 @@ H2 orth-ridge +0.048, 3/5; H3 QI18-QI16 +0.345), qualitatively replicating every
 C47 finding: QI14 is again the only 7/7-positive depth (v2:anc +0.94, OOT:pas
 +0.32, ALT>T 35.0%), QI16_orth sets a new S->Q OOT T5 record (40.0%, 45.8% peak)
 with the same localized shortcut, and scale-matched QI16_ridge leads v2 T1/d_sym.
+Adding a third architecture family -- EleutherAI/pythia-70m (GPT-NeoX, 6L, 512D,
+parallel residual, partial RoPE 0.25, LayerNorm, untied head) -> Qwen2.5-0.5B
+L{14,16} (C50, 4.0 KB FP16, no PyTorch reference parity locally) -- passes 3/4
+(H1 +0.715, H2 +0.503, H4 +5.565, pair Holm p<=0.014; H3 +0.167 fails):
+train-scaled P4_ridge_Q14 (R^2 +0.411 vs orth -0.363) jumps +1.47 logP over
+W_orth to 29.1% T1 / 46.6% T5 / 65.3% bin / -3.84 logP (18x Pythia B0 T1 1.6%),
+and Q16 replicates the OOT:pas dip (-0.287). A shared-codebook 2-family dev pilot
+(C51/C48b, K4_chunks vs 4xK1_mean, 4,608 B) passes 1/4 (H3 +2.364; H1 +0.038,
+H2 +0.062, H4 +0.106 fail), isolating C48's confounds: K4_tail4 stays at
+d_sym 0.000 despite +2.18 logP, while interior chunks reach 59.4% bin / -2.03 logP
+(injective +0.124 vs K1r4 +0.022; set_intersection favors K1_mean_single +0.191).
 A 76-byte NTP v0.3 frame adds RFC 8439 ChaCha20-Poly1305 AEAD payload encryption
 and RFC 5869 HKDF-SHA-256 subkeys under a pre-shared key only; NTP v0.4 adds
 ephemeral X25519 forward secrecy, directional AEAD, and epoch ratcheting (still

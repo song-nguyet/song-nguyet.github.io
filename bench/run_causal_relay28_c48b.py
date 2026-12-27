@@ -250,11 +250,13 @@ def render_chart_28(rep: dict, out_png: Path) -> str:
         d.ellipse([mx(ci["mean"]) - 6, y - 6, mx(ci["mean"]) + 6, y + 6], fill=col)
         st = "PASS" if ok else "FAIL"
         txt = f"{ci['mean']:+.3f} [{ci['low']:+.2f}, {ci['high']:+.2f}] ({aggs[k]['positive_seeds']}/5) {st}"
-        tx = int(mx(max(ci["high"], thr))) + 10
-        ty = y - 9
-        if tx > px1 - 240:
+        if mx(ci["high"]) > px1 - 245:
             tx = px0 + 4
-            ty = y + 10
+            ty = y + 12
+        else:
+            tx = int(mx(max(ci["high"], thr))) + 10
+            ty = y - 9
+        d.rectangle([tx - 3, ty - 1, tx + len(txt) * 7, ty + 14], fill=(12, 19, 36))
         d.text((tx, ty), txt, fill=col, font=fms)
     d.text((42, 424), "Yellow = pre-reg pilot thr. H1 matches 100% token cov, 4,608B, 4 pos, 11,778p.", fill=(143, 165, 212), font=fms)
 
@@ -294,15 +296,14 @@ def render_chart_28(rep: dict, out_png: Path) -> str:
     qb = b0["qwen25_05b"]["binary_pair_acc_pct"]
     sb = b0["smollm2_135m"]["binary_pair_acc_pct"]
     d.line([rx0, my_b(qb), rx1, my_b(qb)], fill=(96, 165, 250), width=2)
-    d.text((rx0 + 4, my_b(qb) - 14), f"Qwen B0 {qb:.0f}%", fill=(96, 165, 250), font=fms)
     d.line([rx0, my_b(sb), rx1, my_b(sb)], fill=(244, 114, 182), width=2)
-    d.text((rx0 + 4, my_b(sb) + 3), f"Smol B0 {sb:.0f}%", fill=(244, 114, 182), font=fms)
+    d.text((rx0 + 4, my_b(sb) - 16), f"Smol B0 {sb:.0f}% | Qwen B0 {qb:.0f}%", fill=(244, 114, 182), font=fms)
     for i, (ak, col) in enumerate(arm_cols):
         val = vs[ak]["binary_pair_acc_pct"]["mean"]
         x0 = rx0 + 10 + i * 52
         d.rectangle([x0, my_b(val), x0 + 36, by1], fill=col)
         d.text((x0 + 2, by1 + 6), short_lbl[ak], fill=(200, 212, 236), font=fms)
-        d.text((x0 + 2, max(by0 + 2, my_b(val) - 14)), f"{val:.0f}%", fill=col, font=fms)
+        d.text((x0 + 2, min(by1 - 14, my_b(val) + 3)), f"{val:.0f}%", fill=(10, 15, 28), font=fms)
     d.text((rx0, 116), "Binary Pair Acc (%)", fill=(200, 212, 236), font=fm)
 
     # Panel 3: Per-family delta_sym (2 families)

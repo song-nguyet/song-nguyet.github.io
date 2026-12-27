@@ -187,11 +187,13 @@ def render_chart_27(rep: dict, out_png: Path) -> str:
         d.ellipse([mx(ci["mean"]) - 6, y - 6, mx(ci["mean"]) + 6, y + 6], fill=col)
         st = "PASS" if ok else "FAIL"
         txt = f"{ci['mean']:+.3f} [{ci['low']:+.2f}, {ci['high']:+.2f}] ({aggs[k]['positive_seeds']}/5) {st}"
-        tx = int(mx(max(ci["high"], thr))) + 10
-        ty = y - 9
-        if tx > px1 - 240:
+        if mx(ci["high"]) > px1 - 245:
             tx = px0 + 4
-            ty = y + 10
+            ty = y + 12
+        else:
+            tx = int(mx(max(ci["high"], thr))) + 10
+            ty = y - 9
+        d.rectangle([tx - 3, ty - 1, tx + len(txt) * 7, ty + 14], fill=(12, 19, 36))
         d.text((tx, ty), txt, fill=col, font=fms)
     d.text((42, 418), "H1/H4: 32 pairs; H2/H3: 12 exact sym pairs. Yellow = pre-reg thr.", fill=(154, 174, 216), font=fms)
 
@@ -232,7 +234,7 @@ def render_chart_27(rep: dict, out_png: Path) -> str:
     d.line([rx0, mb(50), rx1, mb(50)], fill=(90, 110, 145), width=1)
     pb_v2 = rep["pythia_b0_plain_text"]["v2"]["binary_pair_acc_pct"]
     d.line([rx0, mb(pb_v2), rx1, mb(pb_v2)], fill=(244, 114, 182), width=2)
-    d.text((rx0 + 4, max(by0 + 2, mb(pb_v2) - 14)), f"Pythia v2 B0 {pb_v2:.0f}%", fill=(244, 114, 182), font=fms)
+    d.text((rx0 + 4, by0 + 6), f"Pink line = Pythia v2 B0 {pb_v2:.1f}%", fill=(244, 114, 182), font=fms)
     for i, (ak, col) in enumerate(arm_cols):
         cx = rx0 + 12 + i * 61
         v_b = v2s[ak]["binary_pair_acc_pct"]["mean"]
@@ -240,7 +242,7 @@ def render_chart_27(rep: dict, out_png: Path) -> str:
         d.rectangle([cx, mb(v_b), cx + 20, by1], fill=col)
         d.rectangle([cx + 23, mb(o_b), cx + 43, by1], fill=tuple(max(40, int(c * 0.65)) for c in col))
         d.text((cx + 2, by1 + 6), short_l[ak], fill=(224, 232, 248), font=fms)
-        d.text((cx, max(by0 + 2, mb(v_b) - 14)), f"{v_b:.0f}", fill=col, font=fms)
+        d.text((cx, max(by0 + 20, mb(v_b) - 14)), f"{v_b:.0f}", fill=col, font=fms)
 
     # Panel 3: Per-family delta_sym across 4 learned arms
     d.rounded_rectangle([24, 476, 756, 896], radius=12, fill=(12, 19, 36), outline=(37, 54, 94), width=2)
@@ -282,8 +284,12 @@ def render_chart_27(rep: dict, out_png: Path) -> str:
             y0, y1 = min(my(0), my(val)), max(my(0), my(val))
             d.rectangle([x0, y0, x0 + bw, y1], fill=scol)
             if si == 0 or (fi in (3, 5) and si == 1):
-                ty = y0 - 13 if val >= 0 else y1 + 2
-                d.text((x0 - 2, max(by0p + 2, min(by1p - 13, ty))), f"{val:+.1f}", fill=scol, font=fms)
+                ty = y0 - 14 if val >= 0 else y1 + 3
+                lbl_v = f"{val:+.1f}"
+                lx_t = int(x0 - 8) if si == 0 else int(x0)
+                ty = int(max(by0p + 2, min(by1p - 14, ty)))
+                d.rectangle([lx_t - 1, ty - 1, lx_t + len(lbl_v) * 6 + 2, ty + 12], fill=(12, 19, 36))
+                d.text((lx_t, ty), lbl_v, fill=scol, font=fms)
 
     # Panel 4: Summary table
     d.rounded_rectangle([780, 476, 1536, 896], radius=12, fill=(12, 19, 36), outline=(37, 54, 94), width=2)
@@ -326,7 +332,8 @@ def main() -> int:
     ap.add_argument("--resume-sig", default="")
     args = ap.parse_args()
     t0 = time.perf_counter()
-    sig = args.resume_sig or compute_run_signature()
+    sig = compute_run_signature()
+    accept_sigs = {sig} | ({args.resume_sig} if args.resume_sig else set())
     print(f"[CR27] Starting CAUSAL-RELAY-27 Pythia-70M->Qwen2.5 (sig={sig}, check_grads={args.check_grads})", flush=True)
 
     v2 = json.loads((SPLITS_DIR / "relay_contextual_audit_v2.json").read_text(encoding="utf-8"))
@@ -453,7 +460,7 @@ def main() -> int:
             ck_path = CKPT_DIR / f"{nm}_s{sd}.json"
             if ck_path.exists():
                 ck = json.loads(ck_path.read_text(encoding="utf-8"))
-                if ck.get("run_signature") == sig:
+                if ck.get("run_signature") in accept_sigs:
                     res_v2[nm].append(ck["v2"])
                     res_oot[nm].append(ck["oot"])
                     print(f"    s={sd}: [CACHED] v2 d={np.mean(ck['v2']['delta_sym']):+.3f} OOT d={np.mean(ck['oot']['delta_sym']):+.3f}", flush=True)
