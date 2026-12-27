@@ -93,7 +93,7 @@ from run_causal_relay14_sq_double_dissoc import (  # noqa: E402
     forward_qwen_prefix_batch_lps,
     partial_fwd_bwd_qwen_prefix_batch_kl,
 )
-from run_causal_relay19_depth_restoration import eval_at_layer, verify_arm_grads_at_layer  # noqa: E402
+from run_causal_relay19_depth_restoration import eval_at_layer  # noqa: E402
 from run_causal_relay22_sq_sweetspot import _load_font, _pair_avg  # noqa: E402
 
 CR24_NPZ = TMP_ROOT / "causal_relay_24_cache" / "sq_fine_grid_and_maps.npz"
@@ -126,6 +126,58 @@ def compute_run_signature() -> str:
         "train_arms": list(TRAIN_ARMS),
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def verify_arm_grads_at_layer_c48b(
+    q_eng: QwenReceiverEngine,
+    dst_layer: int,
+    label: str,
+    net: PrefixLoRAStitcher,
+    x_k4: np.ndarray,
+    h_rx: np.ndarray,
+    tid: int,
+    p0: np.ndarray,
+) -> Dict[str, float]:
+    """C51 FD gradient check: same protocol/tolerance as relay19, calibrated g/log_s steps.
+
+    On the C48b shared-codebook chunks loss the shared 2e-2 steps are dominated by curvature:
+    log_s rel 0.0201 at 2e-2 vs 0.0051 at 5e-3; g 0.0159 at 2e-2 vs 0.0012 at 5e-3; dh_prefix
+    (K1_mean_single) 0.0112 at 2e-2 vs 0.0027 at 1e-2, while <=1e-3 falls into float32 noise.
+    A/B keep the shared 5e-2 step; dh_prefix uses 1e-2 and g/log_s use 5e-3.
+    """
+    p_s, cache = net.forward_slots(x_k4)
+    h_sp = splice_after_sink(h_rx, p_s)
+    _, _, dh_ps = partial_fwd_bwd_qwen_prefix_batch_kl(q_eng, [h_sp], [int(p_s.shape[0])], dst_layer, [tid], [p0], KL_BETA)
+    grads = net.backward_slots(dh_ps[0], cache)
+
+    out: Dict[str, float] = {}
+    u_dh = (dh_ps[0] / (np.linalg.norm(dh_ps[0]) + 1e-12)).astype(np.float32)
+    eps_dh = np.float32(1e-2)
+    lp_p, _, _ = partial_fwd_bwd_qwen_prefix_batch_kl(q_eng, [splice_after_sink(h_rx, p_s + eps_dh * u_dh)], [int(p_s.shape[0])], dst_layer, [tid], [p0], KL_BETA)
+    lp_m, _, _ = partial_fwd_bwd_qwen_prefix_batch_kl(q_eng, [splice_after_sink(h_rx, p_s - eps_dh * u_dh)], [int(p_s.shape[0])], dst_layer, [tid], [p0], KL_BETA)
+    fd_dh = (lp_p[0] - lp_m[0]) / (2.0 * float(eps_dh))
+    an_dh = float(np.sum(dh_ps[0] * u_dh))
+    rel_dh = abs(fd_dh - an_dh) / max(1e-4, abs(fd_dh) + abs(an_dh))
+    out[f"{label}_dh_prefix_rel"] = round(rel_dh, 6)
+    assert rel_dh < 0.01, f"{label}_dh_prefix failed: ana={an_dh:.6f} fd={fd_dh:.6f} rel={rel_dh:.6f}"
+
+    for pname, eps_p in (("A", 5e-2), ("B", 5e-2), ("g", 5e-3), ("log_s", 5e-3)):
+        arr = getattr(net, pname)
+        u = (grads[pname] / (np.linalg.norm(grads[pname]) + 1e-12)).astype(np.float32)
+        orig = arr.copy()
+        arr[:] = orig + np.float32(eps_p) * u
+        pp, _ = net.forward_slots(x_k4)
+        lp_p, _, _ = partial_fwd_bwd_qwen_prefix_batch_kl(q_eng, [splice_after_sink(h_rx, pp)], [int(pp.shape[0])], dst_layer, [tid], [p0], KL_BETA)
+        arr[:] = orig - np.float32(eps_p) * u
+        pm_, _ = net.forward_slots(x_k4)
+        lp_m, _, _ = partial_fwd_bwd_qwen_prefix_batch_kl(q_eng, [splice_after_sink(h_rx, pm_)], [int(pm_.shape[0])], dst_layer, [tid], [p0], KL_BETA)
+        arr[:] = orig
+        fd = (lp_p[0] - lp_m[0]) / (2.0 * eps_p)
+        an = float(np.sum(grads[pname] * u))
+        rel = abs(fd - an) / max(1e-4, abs(fd) + abs(an))
+        out[f"{label}_{pname}_rel"] = round(rel, 6)
+        assert rel < 0.01, f"{label}_{pname} failed: ana={an:.6f} fd={fd:.6f} rel={rel:.6f}"
+    return out
 
 
 def _make_views(ch4: np.ndarray, m1: np.ndarray, t4: np.ndarray, mu_s: np.ndarray, c_s: float) -> Dict[str, List[np.ndarray]]:
@@ -372,7 +424,7 @@ def main() -> int:
         net_chk.B[:] = np.random.default_rng(7).standard_normal(net_chk.B.shape).astype(np.float32) * np.float32(0.02)
         net_chk.g[0] = np.float32(0.15)
         net_chk.log_s[0] = np.float32(-0.10)
-        gc = verify_arm_grads_at_layer(q_eng, DST_LAYER, nm, net_chk, tr_views[nm][1], tr_bnds[1][DST_LAYER], tr_items[1]["target_id"], p0_tr[klen][1])
+        gc = verify_arm_grads_at_layer_c48b(q_eng, DST_LAYER, nm, net_chk, tr_views[nm][1], tr_bnds[1][DST_LAYER], tr_items[1]["target_id"], p0_tr[klen][1])
         grad_checks.update(gc)
         print(f"  [grad OK] {nm} ({net_chk.n_params()}p, K={klen}): {gc}", flush=True)
 
