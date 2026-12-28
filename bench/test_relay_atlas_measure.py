@@ -166,6 +166,21 @@ class TestRelayAtlasMeasure(unittest.TestCase):
                 map_classes=("orthogonal",),
             )
 
+    def test_context_caches_only_scored_pair_values(self):
+        model = FakeAtlasModel("fake/A", 8)
+        ctx = measure._Context({"fake/A": model})
+        item = _suite()["items"][0]
+        target = model.token_id(item["target"])
+        alternate = model.token_id(item["alternate"])
+        first = ctx.scored_pair(model, item, 2, None, target, alternate)
+        second = ctx.scored_pair(model, item, 2, None, target, alternate)
+        self.assertEqual(first, second)
+        self.assertEqual(model.logprob_calls, 1)
+        self.assertEqual(len(ctx._scores), 1)
+        cached = next(iter(ctx._scores.values()))
+        self.assertIsInstance(cached, tuple)
+        self.assertEqual(len(cached), 2)
+
     def test_identical_matrices_reuse_cached_receiver_evaluations(self):
         suite = _suite()
         one = _models()

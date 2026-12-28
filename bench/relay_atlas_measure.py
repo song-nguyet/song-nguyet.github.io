@@ -54,7 +54,7 @@ class _Context:
     def __init__(self, models: Mapping[str, Any]) -> None:
         self.models = models
         self._boundaries: dict[tuple[str, int, str], np.ndarray] = {}
-        self._logprobs: dict[tuple[str, int, str, str], np.ndarray] = {}
+        self._scores: dict[tuple[str, int, str, str], tuple[float, float]] = {}
 
     def boundary(self, model: Any, text: str, layer: int, *, min_rows: int = 1) -> np.ndarray:
         key = (model.id, int(layer), text)
@@ -77,13 +77,30 @@ class _Context:
             )
         return cached
 
-    def logprobs(
+    def _score_result(
+        self,
+        receiver: Any,
+        result: Any,
+        target_id: int,
+        alternate_id: int,
+        item_id: str,
+    ) -> tuple[float, float]:
+        logprobs = np.asarray(result, dtype=np.float64)
+        if logprobs.ndim != 1 or logprobs.size == 0 or not np.isfinite(logprobs).all():
+            raise ValueError(f"invalid vocabulary log-probabilities for {receiver.id}")
+        return _logprob_pair(
+            logprobs, target_id, alternate_id, model_id=receiver.id, item_id=item_id,
+        )
+
+    def scored_pair(
         self,
         receiver: Any,
         item: Mapping[str, Any],
         dst_layer: int,
         prefix_slots: Optional[np.ndarray],
-    ) -> np.ndarray:
+        target_id: int,
+        alternate_id: int,
+    ) -> tuple[float, float]:
         boundary = self.boundary(receiver, str(item["receiver_prompt"]), dst_layer, min_rows=1)
         if prefix_slots is None:
             digest = "none"
@@ -94,27 +111,25 @@ class _Context:
                 raise ValueError(f"invalid mapped prefix slots for {receiver.id}: {slots.shape}")
             digest = hashlib.sha256(np.ascontiguousarray(slots, dtype="<f4").tobytes()).hexdigest()
         key = (receiver.id, int(dst_layer), str(item["id"]), digest)
-        cached = self._logprobs.get(key)
+        cached = self._scores.get(key)
         if cached is None:
-            result = np.asarray(
-                receiver.logprobs_from_boundary(boundary, int(dst_layer), slots),
-                dtype=np.float64,
-            )
-            if result.ndim != 1 or result.size == 0 or not np.isfinite(result).all():
-                raise ValueError(f"invalid vocabulary log-probabilities for {receiver.id}")
-            self._logprobs[key] = result
-            cached = result
+            result = receiver.logprobs_from_boundary(boundary, int(dst_layer), slots)
+            cached = self._score_result(receiver, result, target_id, alternate_id, str(item["id"]))
+            self._scores[key] = cached
         return cached
 
-    def direct_logprobs(self, receiver: Any, text: str, dst_layer: int) -> np.ndarray:
+    def direct_scored_pair(
+        self,
+        receiver: Any,
+        text: str,
+        dst_layer: int,
+        target_id: int,
+        alternate_id: int,
+        item_id: str,
+    ) -> tuple[float, float]:
         boundary = self.boundary(receiver, text, dst_layer, min_rows=1)
-        result = np.asarray(
-            receiver.logprobs_from_boundary(boundary, int(dst_layer), None),
-            dtype=np.float64,
-        )
-        if result.ndim != 1 or result.size == 0 or not np.isfinite(result).all():
-            raise ValueError(f"invalid control log-probabilities for {receiver.id}")
-        return result
+        result = receiver.logprobs_from_boundary(boundary, int(dst_layer), None)
+        return self._score_result(receiver, result, target_id, alternate_id, item_id)
 
 
 def _validate_layers(values: Sequence[int], name: str) -> tuple[int, ...]:
@@ -267,28 +282,29 @@ def _evaluate_map(
     token_ids: Mapping[tuple[str, str], tuple[int, int]],
     random_totals: Optional[_Totals] = None,
 ) -> float:
-    own: dict[str, np.ndarray] = {}
+    own: dict[str, tuple[float, float]] = {}
     for item in items:
         item_id = str(item["id"])
-        logprobs = ctx.logprobs(receiver, item, dst_layer, slots[item_id])
         target_id, alternate_id = token_ids[(receiver.id, item_id)]
-        target, alternate = _logprob_pair(
-            logprobs, target_id, alternate_id, model_id=receiver.id, item_id=item_id,
-        )
-        own[item_id] = logprobs
+        scored = ctx.scored_pair(receiver, item, dst_layer, slots[item_id], target_id, alternate_id)
+        own[item_id] = scored
         if random_totals is not None:
-            random_totals.add(target, alternate)
+            random_totals.add(*scored)
     contrasts = []
     for first, second in scenario_pairs:
         first_id, second_id = str(first["id"]), str(second["id"])
-        first_target, _ = token_ids[(receiver.id, first_id)]
-        second_target, _ = token_ids[(receiver.id, second_id)]
-        swapped_first = ctx.logprobs(receiver, first, dst_layer, slots[second_id])[first_target]
-        swapped_second = ctx.logprobs(receiver, second, dst_layer, slots[first_id])[second_target]
+        first_target, first_alt = token_ids[(receiver.id, first_id)]
+        second_target, second_alt = token_ids[(receiver.id, second_id)]
+        swapped_first = ctx.scored_pair(
+            receiver, first, dst_layer, slots[second_id], first_target, first_alt,
+        )[0]
+        swapped_second = ctx.scored_pair(
+            receiver, second, dst_layer, slots[first_id], second_target, second_alt,
+        )[0]
         contrasts.append(symmetric_swap_contrast(
-            own[first_id][first_target],
+            own[first_id][0],
             swapped_first,
-            own[second_id][second_target],
+            own[second_id][0],
             swapped_second,
         ))
     delta = float(np.mean(contrasts))
@@ -380,10 +396,9 @@ def measure_pilot(
         receiver = models[receiver_id]
         for dst_layer in dst_layers:
             for item in items:
-                logprobs = ctx.logprobs(receiver, item, dst_layer, None)
                 target_id, alternate_id = token_ids[(receiver_id, str(item["id"]))]
-                target, alternate = _logprob_pair(
-                    logprobs, target_id, alternate_id, model_id=receiver_id, item_id=str(item["id"]),
+                target, alternate = ctx.scored_pair(
+                    receiver, item, dst_layer, None, target_id, alternate_id,
                 )
                 controls["no_sender"].add(target, alternate)
 
@@ -417,10 +432,9 @@ def measure_pilot(
             for dst_layer in dst_layers:
                 for item in items:
                     combined = f"{item['sender_prompt']}\n{item['receiver_prompt']}"
-                    logprobs = ctx.direct_logprobs(receiver, combined, dst_layer)
                     target_id, alternate_id = token_ids[(receiver_id, str(item["id"]))]
-                    target, alternate = _logprob_pair(
-                        logprobs, target_id, alternate_id, model_id=receiver_id, item_id=str(item["id"]),
+                    target, alternate = ctx.direct_scored_pair(
+                        receiver, combined, dst_layer, target_id, alternate_id, str(item["id"]),
                     )
                     controls["text"].add(target, alternate)
 
@@ -497,10 +511,9 @@ def measure_pilot(
                         ref_slots = src_slots[(src_layer, dst_layer)]
                     for item in items:
                         item_id = str(item["id"])
-                        logprobs = ctx.logprobs(receiver, item, dst_layer, ref_slots[rotated[item_id]])
                         target_id, alternate_id = token_ids[(receiver_id, item_id)]
-                        target, alternate = _logprob_pair(
-                            logprobs, target_id, alternate_id, model_id=receiver_id, item_id=item_id,
+                        target, alternate = ctx.scored_pair(
+                            receiver, item, dst_layer, ref_slots[rotated[item_id]], target_id, alternate_id,
                         )
                         controls["shuffled_sender"].add(target, alternate)
 
