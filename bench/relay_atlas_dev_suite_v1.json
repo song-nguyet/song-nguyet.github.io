@@ -774,8 +774,8 @@
       "variant": "1",
       "sender_prompt": "The week is ordered Monday through Sunday. Advance one day from Monday.",
       "receiver_prompt": "From the sender's calendar instruction, return the day reached. Choose one: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
-      "target": "tuesday",
-      "alternate": "thursday"
+      "target": "Tuesday",
+      "alternate": "Thursday"
     },
     {
       "id": "atlas-dev-weekday_next-01-2",
@@ -784,8 +784,8 @@
       "variant": "2",
       "sender_prompt": "In the same seven-day cycle, move forward once from Wednesday.",
       "receiver_prompt": "From the sender's calendar instruction, return the day reached. Choose one: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
-      "target": "thursday",
-      "alternate": "tuesday"
+      "target": "Thursday",
+      "alternate": "Tuesday"
     },
     {
       "id": "atlas-dev-weekday_next-02-1",
@@ -794,8 +794,8 @@
       "variant": "1",
       "sender_prompt": "What day follows Friday when the week wraps around after Sunday?",
       "receiver_prompt": "Which weekday is indicated by the upstream step? Answer exactly one: Sunday / Monday / Tuesday / Wednesday / Thursday / Friday / Saturday.",
-      "target": "saturday",
-      "alternate": "monday"
+      "target": "Saturday",
+      "alternate": "Monday"
     },
     {
       "id": "atlas-dev-weekday_next-02-2",
@@ -804,8 +804,8 @@
       "variant": "2",
       "sender_prompt": "Starting on Sunday, continue the weekly sequence by one day.",
       "receiver_prompt": "Which weekday is indicated by the upstream step? Answer exactly one: Sunday / Monday / Tuesday / Wednesday / Thursday / Friday / Saturday.",
-      "target": "monday",
-      "alternate": "saturday"
+      "target": "Monday",
+      "alternate": "Saturday"
     },
     {
       "id": "atlas-dev-weekday_next-03-1",
@@ -814,8 +814,8 @@
       "variant": "1",
       "sender_prompt": "Move one place backward from Monday in a repeating weekly calendar.",
       "receiver_prompt": "Read the weekly-cycle operation and provide its resulting day from this set: Thursday, Saturday, Monday, Sunday, Tuesday, Friday, Wednesday.",
-      "target": "sunday",
-      "alternate": "tuesday"
+      "target": "Sunday",
+      "alternate": "Tuesday"
     },
     {
       "id": "atlas-dev-weekday_next-03-2",
@@ -824,8 +824,8 @@
       "variant": "2",
       "sender_prompt": "In reverse order, which day comes immediately before Wednesday?",
       "receiver_prompt": "Read the weekly-cycle operation and provide its resulting day from this set: Thursday, Saturday, Monday, Sunday, Tuesday, Friday, Wednesday.",
-      "target": "tuesday",
-      "alternate": "sunday"
+      "target": "Tuesday",
+      "alternate": "Sunday"
     },
     {
       "id": "atlas-dev-weekday_next-04-1",
@@ -834,8 +834,8 @@
       "variant": "1",
       "sender_prompt": "A weekly schedule is read backward. Step once before Friday.",
       "receiver_prompt": "Give only the weekday produced by the sender's rule; valid labels are Wednesday, Monday, Saturday, Tuesday, Sunday, Thursday, Friday.",
-      "target": "thursday",
-      "alternate": "saturday"
+      "target": "Thursday",
+      "alternate": "Saturday"
     },
     {
       "id": "atlas-dev-weekday_next-04-2",
@@ -844,8 +844,8 @@
       "variant": "2",
       "sender_prompt": "Go back a single day from Sunday in the repeating seven-day cycle.",
       "receiver_prompt": "Give only the weekday produced by the sender's rule; valid labels are Wednesday, Monday, Saturday, Tuesday, Sunday, Thursday, Friday.",
-      "target": "saturday",
-      "alternate": "thursday"
+      "target": "Saturday",
+      "alternate": "Thursday"
     }
   ]
 }

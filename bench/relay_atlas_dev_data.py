@@ -77,20 +77,20 @@ _TASKS: dict[str, list[tuple[tuple[str, str], tuple[str, str]]]] = {
     ],
     "weekday_next": [
         (
-            ("The week is ordered Monday through Sunday. Advance one day from Monday.", "tuesday"),
-            ("In the same seven-day cycle, move forward once from Wednesday.", "thursday"),
+            ("The week is ordered Monday through Sunday. Advance one day from Monday.", "Tuesday"),
+            ("In the same seven-day cycle, move forward once from Wednesday.", "Thursday"),
         ),
         (
-            ("What day follows Friday when the week wraps around after Sunday?", "saturday"),
-            ("Starting on Sunday, continue the weekly sequence by one day.", "monday"),
+            ("What day follows Friday when the week wraps around after Sunday?", "Saturday"),
+            ("Starting on Sunday, continue the weekly sequence by one day.", "Monday"),
         ),
         (
-            ("Move one place backward from Monday in a repeating weekly calendar.", "sunday"),
-            ("In reverse order, which day comes immediately before Wednesday?", "tuesday"),
+            ("Move one place backward from Monday in a repeating weekly calendar.", "Sunday"),
+            ("In reverse order, which day comes immediately before Wednesday?", "Tuesday"),
         ),
         (
-            ("A weekly schedule is read backward. Step once before Friday.", "thursday"),
-            ("Go back a single day from Sunday in the repeating seven-day cycle.", "saturday"),
+            ("A weekly schedule is read backward. Step once before Friday.", "Thursday"),
+            ("Go back a single day from Sunday in the repeating seven-day cycle.", "Saturday"),
         ),
     ],
 }
