@@ -57,3 +57,6 @@ jobs:
 
       - name: Run signature/doc drift tests
         run: python3 bench/test_verify_signature_docs.py -v
+
+      - name: Run Relay Atlas pilot tests
+        run: python3 -m unittest bench.test_relay_atlas bench.test_relay_atlas_audit bench.test_relay_atlas_dev_data bench.test_relay_atlas_prediction bench.test_relay_atlas_probe bench.test_relay_atlas_measure bench.test_run_relay_atlas_pilot bench.test_relay_atlas_freeze -v
