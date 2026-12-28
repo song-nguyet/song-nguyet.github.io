@@ -67,7 +67,7 @@ def evaluate_freeze_gate(
     if report is None:
         blockers.append(REPORT_PENDING_BLOCKER)
     else:
-        if report.get("confirmatory_claim") is True:
+        if report.get("confirmatory_claim") is not False:
             blockers.append("confirmatory_claim_present")
         if report.get("status") != "pilot":
             blockers.append("report_status_not_pilot")

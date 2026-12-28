@@ -63,6 +63,13 @@ class TestEvaluateFreezeGate(unittest.TestCase):
         cases.append((audit, _report(), _release(), "fewer_than_three_eligible_families"))
 
         cases.append((_audit(), _report(confirmatory_claim=True), _release(), "confirmatory_claim_present"))
+        cases.append((_audit(), _report(confirmatory_claim=None), _release(), "confirmatory_claim_present"))
+        cases.append((_audit(), _report(confirmatory_claim=0), _release(), "confirmatory_claim_present"))
+        cases.append((_audit(), _report(confirmatory_claim="false"), _release(), "confirmatory_claim_present"))
+
+        report_missing_claim = _report()
+        del report_missing_claim["confirmatory_claim"]
+        cases.append((_audit(), report_missing_claim, _release(), "confirmatory_claim_present"))
         cases.append((_audit(), _report(status="confirmatory"), _release(), "report_status_not_pilot"))
         cases.append((_audit(), _report(evidence_class="external_reproduced"), _release(), "evidence_class_not_internal_self_reported"))
         cases.append((_audit(), _report(development_only=False), _release(), "development_only_not_true"))
