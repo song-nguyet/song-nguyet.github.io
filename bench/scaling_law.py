@@ -15,7 +15,10 @@ import math
 import re
 from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
-from bench.relay_atlas_core import evaluate_prediction
+try:
+    from bench.relay_atlas_core import evaluate_prediction
+except ImportError:  # executed directly from bench/
+    from relay_atlas_core import evaluate_prediction  # type: ignore
 
 RESULT_ENVELOPE_SCHEMA = "neuralese-big-bet-result-v1"
 _HEX40_RE = re.compile(r"^[0-9a-f]{7,40}$")
