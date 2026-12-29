@@ -3,10 +3,10 @@
   "study_id": "DRAFT-RELAY-ATLAS",
   "status": "pilot",
   "evidence_class": "internal_self_reported",
-  "source_commit": "3633c00",
+  "source_commit": "4a22287",
   "split": {
     "split_id": "relay-atlas-dev-neutral-884a52a97be0",
-    "split_sha256": "e54e8677f4a3b0254823e6f1180c602f9a03e5e206344a2b73d2c377e8a57bfd"
+    "split_sha256": "748a3086a6384d06533eef36c549cc0d5dafa4665076a79aca1cf3e5b9dad5b9"
   },
   "model_manifest": [
     {
@@ -2912,21 +2912,21 @@
         "status": "measured",
         "alignment": {
           "n_pairs": 204,
-          "r2_centered": 0.5505853473815718,
-          "cosine_centered": 0.7470728746645036
+          "r2_centered": 0.5459142117265898,
+          "cosine_centered": 0.746458413871562
         },
         "map": {
           "dtype": "float32",
           "bytes": 2070272,
           "matrix_elements": 516096,
           "seed": null,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "scale_factor": null
         },
         "map_fit": {
           "map_class": "ridge",
           "n_pairs": 1424,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "mean_var": 285.4055261502581,
           "ridge_grid": [
             {
@@ -2960,8 +2960,8 @@
               "val_cosine_centered": 0.6741673487788877
             }
           ],
-          "fit_r2_centered": 0.7235754083936033,
-          "fit_cosine_centered": 0.8597551292394805
+          "fit_r2_centered": 0.681465928276459,
+          "fit_cosine_centered": 0.8401783136731781
         },
         "observed_delta_sym": null
       },
@@ -3819,21 +3819,21 @@
         "status": "measured",
         "alignment": {
           "n_pairs": 204,
-          "r2_centered": 0.5505853473815718,
-          "cosine_centered": 0.7470728746645036
+          "r2_centered": 0.5459142117265898,
+          "cosine_centered": 0.746458413871562
         },
         "map": {
           "dtype": "float32",
           "bytes": 2070272,
           "matrix_elements": 516096,
           "seed": null,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "scale_factor": null
         },
         "map_fit": {
           "map_class": "ridge",
           "n_pairs": 1424,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "mean_var": 285.4055261502581,
           "ridge_grid": [
             {
@@ -3867,8 +3867,8 @@
               "val_cosine_centered": 0.6741673487788877
             }
           ],
-          "fit_r2_centered": 0.7235754083936033,
-          "fit_cosine_centered": 0.8597551292394805
+          "fit_r2_centered": 0.681465928276459,
+          "fit_cosine_centered": 0.8401783136731781
         },
         "observed_delta_sym": null
       },
@@ -4726,21 +4726,21 @@
         "status": "measured",
         "alignment": {
           "n_pairs": 204,
-          "r2_centered": 0.5505853473815718,
-          "cosine_centered": 0.7470728746645036
+          "r2_centered": 0.5459142117265898,
+          "cosine_centered": 0.746458413871562
         },
         "map": {
           "dtype": "float32",
           "bytes": 2070272,
           "matrix_elements": 516096,
           "seed": null,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "scale_factor": null
         },
         "map_fit": {
           "map_class": "ridge",
           "n_pairs": 1424,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "mean_var": 285.4055261502581,
           "ridge_grid": [
             {
@@ -4774,8 +4774,8 @@
               "val_cosine_centered": 0.6741673487788877
             }
           ],
-          "fit_r2_centered": 0.7235754083936033,
-          "fit_cosine_centered": 0.8597551292394805
+          "fit_r2_centered": 0.681465928276459,
+          "fit_cosine_centered": 0.8401783136731781
         },
         "observed_delta_sym": null
       },
@@ -5633,21 +5633,21 @@
         "status": "measured",
         "alignment": {
           "n_pairs": 204,
-          "r2_centered": 0.5274938849872376,
-          "cosine_centered": 0.7184802735828562
+          "r2_centered": 0.5271941251571893,
+          "cosine_centered": 0.7206873167444097
         },
         "map": {
           "dtype": "float32",
           "bytes": 2070272,
           "matrix_elements": 516096,
           "seed": null,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "scale_factor": null
         },
         "map_fit": {
           "map_class": "ridge",
           "n_pairs": 1424,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "mean_var": 285.4055261502581,
           "ridge_grid": [
             {
@@ -5681,8 +5681,8 @@
               "val_cosine_centered": 0.6672676903963752
             }
           ],
-          "fit_r2_centered": 0.7101920483808324,
-          "fit_cosine_centered": 0.8480700637076832
+          "fit_r2_centered": 0.6681501644286418,
+          "fit_cosine_centered": 0.8267140040481786
         },
         "observed_delta_sym": null
       },
@@ -6540,21 +6540,21 @@
         "status": "measured",
         "alignment": {
           "n_pairs": 204,
-          "r2_centered": 0.5274938849872376,
-          "cosine_centered": 0.7184802735828562
+          "r2_centered": 0.5271941251571893,
+          "cosine_centered": 0.7206873167444097
         },
         "map": {
           "dtype": "float32",
           "bytes": 2070272,
           "matrix_elements": 516096,
           "seed": null,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "scale_factor": null
         },
         "map_fit": {
           "map_class": "ridge",
           "n_pairs": 1424,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "mean_var": 285.4055261502581,
           "ridge_grid": [
             {
@@ -6588,8 +6588,8 @@
               "val_cosine_centered": 0.6672676903963752
             }
           ],
-          "fit_r2_centered": 0.7101920483808324,
-          "fit_cosine_centered": 0.8480700637076832
+          "fit_r2_centered": 0.6681501644286418,
+          "fit_cosine_centered": 0.8267140040481786
         },
         "observed_delta_sym": null
       },
@@ -7447,21 +7447,21 @@
         "status": "measured",
         "alignment": {
           "n_pairs": 204,
-          "r2_centered": 0.5274938849872376,
-          "cosine_centered": 0.7184802735828562
+          "r2_centered": 0.5271941251571893,
+          "cosine_centered": 0.7206873167444097
         },
         "map": {
           "dtype": "float32",
           "bytes": 2070272,
           "matrix_elements": 516096,
           "seed": null,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "scale_factor": null
         },
         "map_fit": {
           "map_class": "ridge",
           "n_pairs": 1424,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "mean_var": 285.4055261502581,
           "ridge_grid": [
             {
@@ -7495,8 +7495,8 @@
               "val_cosine_centered": 0.6672676903963752
             }
           ],
-          "fit_r2_centered": 0.7101920483808324,
-          "fit_cosine_centered": 0.8480700637076832
+          "fit_r2_centered": 0.6681501644286418,
+          "fit_cosine_centered": 0.8267140040481786
         },
         "observed_delta_sym": null
       },
@@ -13796,21 +13796,21 @@
         "status": "measured",
         "alignment": {
           "n_pairs": 204,
-          "r2_centered": 0.5972455642698993,
-          "cosine_centered": 0.7669746845706706
+          "r2_centered": 0.5908068536076636,
+          "cosine_centered": 0.766442271582355
         },
         "map": {
           "dtype": "float32",
           "bytes": 2070272,
           "matrix_elements": 516096,
           "seed": null,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "scale_factor": null
         },
         "map_fit": {
           "map_class": "ridge",
           "n_pairs": 1424,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "mean_var": 891.3229995997773,
           "ridge_grid": [
             {
@@ -13844,8 +13844,8 @@
               "val_cosine_centered": 0.7011675114324607
             }
           ],
-          "fit_r2_centered": 0.7760134127263587,
-          "fit_cosine_centered": 0.8850351736403439
+          "fit_r2_centered": 0.7328705110927958,
+          "fit_cosine_centered": 0.8643298734347095
         },
         "observed_delta_sym": null
       },
@@ -14703,21 +14703,21 @@
         "status": "measured",
         "alignment": {
           "n_pairs": 204,
-          "r2_centered": 0.5972455642698993,
-          "cosine_centered": 0.7669746845706706
+          "r2_centered": 0.5908068536076636,
+          "cosine_centered": 0.766442271582355
         },
         "map": {
           "dtype": "float32",
           "bytes": 2070272,
           "matrix_elements": 516096,
           "seed": null,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "scale_factor": null
         },
         "map_fit": {
           "map_class": "ridge",
           "n_pairs": 1424,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "mean_var": 891.3229995997773,
           "ridge_grid": [
             {
@@ -14751,8 +14751,8 @@
               "val_cosine_centered": 0.7011675114324607
             }
           ],
-          "fit_r2_centered": 0.7760134127263587,
-          "fit_cosine_centered": 0.8850351736403439
+          "fit_r2_centered": 0.7328705110927958,
+          "fit_cosine_centered": 0.8643298734347095
         },
         "observed_delta_sym": null
       },
@@ -15610,21 +15610,21 @@
         "status": "measured",
         "alignment": {
           "n_pairs": 204,
-          "r2_centered": 0.5972455642698993,
-          "cosine_centered": 0.7669746845706706
+          "r2_centered": 0.5908068536076636,
+          "cosine_centered": 0.766442271582355
         },
         "map": {
           "dtype": "float32",
           "bytes": 2070272,
           "matrix_elements": 516096,
           "seed": null,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "scale_factor": null
         },
         "map_fit": {
           "map_class": "ridge",
           "n_pairs": 1424,
-          "ridge_mult": 0.5,
+          "ridge_mult": 1.0,
           "mean_var": 891.3229995997773,
           "ridge_grid": [
             {
@@ -15658,8 +15658,8 @@
               "val_cosine_centered": 0.7011675114324607
             }
           ],
-          "fit_r2_centered": 0.7760134127263587,
-          "fit_cosine_centered": 0.8850351736403439
+          "fit_r2_centered": 0.7328705110927958,
+          "fit_cosine_centered": 0.8643298734347095
         },
         "observed_delta_sym": null
       },
@@ -32732,8 +32732,8 @@
         },
         "ridge": {
           "rows": 36,
-          "mean_r2_centered": 0.5441557720134416,
-          "mean_cosine_centered": 0.73879398313867,
+          "mean_r2_centered": 0.5432049715011693,
+          "mean_cosine_centered": 0.7388823305870279,
           "mean_observed_delta_sym": null
         },
         "cca": {

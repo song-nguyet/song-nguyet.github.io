@@ -1,10 +1,10 @@
 # Relay Atlas real development pilot — neutral-corpus alignment (`DRAFT-RELAY-ATLAS`)
 
-**Status:** development-only pilot · 2026-12-29  
-**Runner commit:** `3633c00` (`bench/build_relay_atlas_dev_pilot.py`)  
-**Result artifact:** `bench/results/relay_atlas_dev_pilot_neutral_v1.json`  
-**Result SHA-256:** `b4db2ba3905e6aa7d44ac0d58ac15ead07f2940a7f47301e2994e8376aca1fe4`  
-**Split hash:** `e54e8677f4a3b0254823e6f1180c602f9a03e5e206344a2b73d2c377e8a57bfd`
+**Status:** development-only pilot · 2026-12-29
+**Runner commit:** `4a22287` (`bench/build_relay_atlas_dev_pilot.py`, `bench/relay_atlas_core.py`)
+**Result artifact:** `bench/results/relay_atlas_dev_pilot_neutral_v1.json`
+**Result SHA-256:** `3bc8cd385d9b615f0e0ec4d0b1bb3e47cba15ea8b3eea97a5d675bd38c6bb5a0`
+**Split hash:** `748a3086a6384d06533eef36c549cc0d5dafa4665076a79aca1cf3e5b9dad5b9`
 
 This is a real-model development pilot, not a synthetic scaffold. It extracts fresh aligned
 activation blocks from cached `Qwen/Qwen2.5-0.5B` and `HuggingFaceTB/SmolLM2-135M` checkpoints on
@@ -37,7 +37,7 @@ verifies these hashes and the neutral corpus canonical hash before extracting fe
 - Seeds: `7, 11, 13` (random-orthogonal baseline varies per seed; deterministic maps repeat).
 - Map classes: `raw`, `orthogonal`, `ridge`, `cca`, `random_orthogonal`, `wrong_direction`.
 - 12 cells × 3 seeds × 6 map classes = **216 rows** in `metrics.rows`.
-- Fit on 1,424 neutral pairs; evaluate centered R²/cosine on 204 validation pairs.
+- Fit on 1,424 neutral pairs; evaluate centered R²/cosine on 204 validation pairs. Ridge `ridge_mult` is selected per cell on an inner 20% split of the fit rows only (1,139 inner-train / 285 inner-validation); the 204 split validation rows are untouched by hyperparameter selection.
 
 ## Observed alignment summary (development exploratory)
 
@@ -47,7 +47,7 @@ Means over all cells/seeds (n = 36 rows per map class):
 | :--- | ---: | ---: |
 | `raw` | −244.2416 | −0.0064 |
 | `orthogonal` | 0.2658 | 0.6403 |
-| `ridge` | **0.5442** | **0.7388** |
+| `ridge` | **0.5432** | **0.7389** |
 | `cca` | 0.1999 | 0.6293 |
 | `random_orthogonal` | −0.8229 | 0.0011 |
 | `wrong_direction` | −312392.8006 | 0.6403 |
@@ -56,7 +56,7 @@ Direction breakdown for the main map classes (centered R² / centered cosine):
 
 | Direction | `orthogonal` | `ridge` | `cca` |
 | :--- | ---: | ---: | ---: |
-| `qwen_to_smol` | 0.2973 / 0.6481 | 0.5898 / 0.7676 | 0.1552 / 0.6217 |
+| `qwen_to_smol` | 0.2973 / 0.6481 | 0.5879 / 0.7678 | 0.1552 / 0.6217 |
 | `smol_to_qwen` | 0.2342 / 0.6325 | 0.4985 / 0.7100 | 0.2446 / 0.6369 |
 
 Within `ridge`, the best cell was Qwen L12 → SmolLM2 L18 (R² 0.6262, ridge mult 0.5) and the
@@ -65,8 +65,9 @@ weakest was SmolLM2 L30 → Qwen L12 (R² 0.3940, ridge mult 0.5). Each ridge ma
 
 The randomized-orthogonal control is near zero cosine and negative R², while wrong-direction
 transposition stays high in cosine but collapses in centered R² because the transposed map has the
-wrong scale. Ridge is selected over its grid on the validation block itself, so its validation R²
-is optimistic and is a development selection diagnostic rather than an unbiased estimate.
+wrong scale. Fixed per-cell inner selection chose `ridge_mult = 0.5` for 27 rows and `1.0` for 9
+rows; because the split validation block is not used for selection, these ridge validation scores
+are honest for the inner-selected multiplier (though still one development corpus).
 
 ## Limits and non-claims
 
@@ -74,8 +75,9 @@ is optimistic and is a development selection diagnostic rather than an unbiased 
   `observed_delta_sym = null`. No held-out pair prediction or confirmatory inference is performed.
 - Only two small checkpoints and one neutral corpus; no scaling-law claim and no new model family.
 - The neutral corpus has fit/validation aligned pairs only; there is no sequestered test split here.
-- `ridge` hyperparameter selection uses validation R²; the optimistic bias is not corrected in this
-  pilot. Seed variation affects only `random_orthogonal`.
+- Seed variation affects only `random_orthogonal`; deterministic maps repeat across seeds. The
+  ridge multiplier is chosen on an inner fit split, but the corpus/model matrix remains narrow
+  (two checkpoints, one neutral corpus).
 - No independent reproduction exists. `CLAIMS.md` and Baseline 2026 `v5.0.0` are untouched.
 - Report envelope is `development_only = true`, `confirmatory_claim = false`, and passes
   `bench/big_bets/validate_result.py` structurally; that does not make it evidence.
@@ -86,7 +88,7 @@ is optimistic and is a development selection diagnostic rather than an unbiased 
 python3 bench/build_relay_atlas_dev_pilot.py \
   --out-input "$TMPDIR/relay_atlas_pilot/input.json" \
   --out-result bench/results/relay_atlas_dev_pilot_neutral_v1.json \
-  --source-commit 3633c00 \
+  --source-commit 4a22287 \
   --seeds 7 11 13
 
 python3 bench/big_bets/validate_result.py bench/results/relay_atlas_dev_pilot_neutral_v1.json
@@ -96,4 +98,4 @@ python3 -m unittest bench.test_relay_atlas_dev_pilot bench.test_relay_atlas -v
 The runner expects the frozen sibling `jko-neuralese` checkout (`NEURALESE_JKO_DIR` or sibling
 directory) and the cached model directories under `$TMPDIR/qwen25_05b_safetensors_cache/` and
 `$TMPDIR/smollm2_safetensors_cache/`. In the recorded Android CPU run, SmolLM2 extraction took
-26.4 s and Qwen streaming through L18 finished at 75.7 s; sweep wall time was not separately logged.
+23.4 s and Qwen streaming through L18 finished at 71.1 s; sweep wall time was not separately logged.
