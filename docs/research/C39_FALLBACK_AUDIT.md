@@ -33,9 +33,11 @@ files, export `TMPDIR=<tmp_root>`, include the stego sibling needed by
    cross-platform floating-point variation (BLAS/LAPACK) is the same class the
    baseline manifest already tolerates (`repro/baseline_v5_metrics.json:18`),
    and applies equally to C39.
-3. The C39 fallback chain is **not simpler** — it needs strictly more caches
-   (CR06 Phase A + Phase B, CR11 blind prefix, CR16 maps, plus the same bridge
-   files and the same `ensure_cached`/`QWEN_DIR` exposure; §3). Falling back
+3. The C39 fallback chain is **not simpler** — it is longer than the brief's
+   abbreviated chain, but equal in count to C44 (4 producer commands + runner
+   and 4 main `.npz` caches in both chains; §3). The valid argument is equal
+   exposure: C39 needs the same bridge files and the same
+   `ensure_cached`/`QWEN_DIR`/tmp-layout exposure as C44 (§3). Falling back
    would buy nothing on prerequisites while changing the claim identity.
 4. Known traps are all pack-controllable: `TMPDIR` alignment (§2), QWEN_DIR
    has no in-repo producer and must be pre-staged by the pack (§1.1), and
@@ -70,7 +72,7 @@ Runner `bench/run_causal_relay21_sq_depth_restoration.py` loads:
 
 | # | Command (from temp checkout root) | Output (under `$TMPDIR` unless noted) | Size (author cache) |
 |---|---|---|---|
-| 0a | pack pre-stage: download Qwen `config.json`/`tokenizer.json`/`model.safetensors` @ rev `060db64…` (URLs `repro/baseline_v5_metrics.json:45-46`) into `qwen25_05b_safetensors_cache/`; verify vs `EXPECTED_QWEN_SHAS` (`run_causal_relay02.py:81-85`) | `qwen25_05b_safetensors_cache/{config.json,tokenizer.json,model.safetensors}` | 681 B / 7,031,645 B / 988,097,824 B |
+| 0a | pack pre-stage: download Qwen `model.safetensors`+`tokenizer.json` @ rev `060db64…` (URLs `repro/baseline_v5_metrics.json:45-46`) and `config.json` from the **inferred URL** `https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/config.json` (pattern inferred from the manifest's other two files; **inferred URL, SHA-pinned**) into `qwen25_05b_safetensors_cache/`; verify all three vs `EXPECTED_QWEN_SHAS` (`run_causal_relay02.py:81-85`; config SHA-256 `479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b` at :82) | `qwen25_05b_safetensors_cache/{config.json,tokenizer.json,model.safetensors}` | 681 B / 7,031,645 B / 988,097,824 B |
 | 0b | pack pre-stage: download SmolLM2 `model.safetensors`+`tokenizer.json` @ rev `93efa2f…` (`repro/baseline_v5_metrics.json:88,95`) into `smollm2_safetensors_cache/`; verify size+SHA (`:85-97`) | `smollm2_safetensors_cache/{model.safetensors,tokenizer.json}` | 269,060,552 B / 2,104,556 B |
 | 0c | `python3 repro/bootstrap_cache.py --jko-dir <jko> --stego-dir <stego> --cache-dir <tmp_root> --config repro/baseline_v5_metrics.json` | `cross_family_safetensors_v2/{matched3_16384.json,qwen25_05b_emb_16384.npy,smollm2_135m_emb_16384.npy}` (+ GPT-2 file, unused by C44) | 123,596 B / 58,720,384 B / 37,748,864 B |
 | 1 | `python3 bench/run_causal_relay06_residual_stitch.py --extract-qwen-only` | `causal_relay_06_cache/qwen_neutral_L24.npz` | 5,835,258 B |
@@ -156,8 +158,17 @@ assertions e.g. `run_causal_relay08…:556-558`).
 - **`QWEN_DIR` (`qwen25_05b_safetensors_cache/`) has no producer in hub code.**
   No script in this repo downloads/populates it; `bootstrap_cache.py` fetches
   only embedding *rows* by URL. The pack must pre-stage
-  `config.json`+`tokenizer.json`+`model.safetensors` itself (immutable-rev
-  URLs `repro/baseline_v5_metrics.json:45-46`; SHAs
+  `config.json`+`tokenizer.json`+`model.safetensors` itself. Exact pack
+  producer: `model.safetensors`+`tokenizer.json` from the manifest's
+  immutable-rev URLs (`repro/baseline_v5_metrics.json:45-46`); `config.json`
+  (which has **no** URL in the manifest and is never fetched by
+  `bootstrap_cache.py`) by direct download from the **inferred URL**
+  `https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/config.json`
+  (pattern inferred from the manifest's other two files; **inferred URL,
+  SHA-pinned** — SHA-256
+  `479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b`,
+  `run_causal_relay02.py:82`; cached copy stat-verified 681 B with matching
+  SHA-256, 2026-12-29). SHAs for all three:
   `479dcf0c…83484b` / `c0382117…6ce87539` / `88c14255…a0ed342` at
   `run_causal_relay02.py:82-84`). Note `verify_pins()`
   (`run_causal_relay02.py:93-116`) is **never called** by any C44/C39 producer
@@ -218,7 +229,7 @@ brief. Runner `bench/run_causal_relay16_qs_midlayers.py` (docstring :2 "C39")
 writes `bench/causal_relay_16_report.json` (:516-517) +
 `assets/causal_relay_16_qs_midlayers.png` (:488,:513; 122,318 B on disk).
 
-**Actual C39 producer chain (longer than the brief states):**
+**Actual C39 producer chain (longer than the brief's abbreviated chain; equal in producer/cache count to C44 — 4 producer commands + runner, 4 main `.npz` caches):**
 
 | # | Command | Output | Size (author cache) |
 |---|---|---|---|
@@ -239,7 +250,7 @@ does **not** consume `qwen_blind_prefix.npz` — it streams Qwen L1–L18 itself
 `build_leak_free_w_lex_v5(v2, oot)` (:747), which reads the same
 `BRIDGE_CACHE_DIR` files (`run_causal_relay03.py:92,99-101`). So C39 needs
 the bridge files, `QWEN_DIR` pre-stage, and `ensure_cached` neutralization
-exactly as C44 does, plus two extra caches (C2, C3). Fallback therefore does
+exactly as C44 does — equal exposure, equal count (4 producer commands + runner, 4 main `.npz` caches; C2/C3 replace rather than add to C44's step-2/step-3 caches). Fallback therefore does
 not reduce clean-room risk; it only changes claim identity (which the brief
 forbids doing silently).
 
