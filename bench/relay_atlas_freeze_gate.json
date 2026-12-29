@@ -1,0 +1,25 @@
+{
+  "blockers": [
+    "fewer_than_three_eligible_families",
+    "owner_approval_missing",
+    "prereg_sha256_missing",
+    "hidden_split_not_frozen",
+    "custodian_missing",
+    "reveal_rule_missing",
+    "external_reviewer_contact_missing"
+  ],
+  "eligible_count": 2,
+  "freeze_ready": false,
+  "metadata_only": true,
+  "minimum_eligible_for_freeze": 3,
+  "note": "Metadata-only gate. Passing does not preregister, freeze a hidden split, or authorize confirmatory evaluation.",
+  "release": {
+    "custodian": null,
+    "external_reviewer_contact": null,
+    "hidden_split_sha256": null,
+    "owner_approval": null,
+    "prereg_sha256": null,
+    "reveal_rule": null
+  },
+  "schema": "neuralese.relay-atlas-freeze-gate.v1"
+}
