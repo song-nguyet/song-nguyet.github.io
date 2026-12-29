@@ -48,3 +48,7 @@ python3 -m unittest bench.test_memory_os -v
 
 Four synthetic tests cover the add/update/query/repair API, deterministic four-family split,
 oracle/verifier correctness, ablation behavior, and validator-clean envelope output.
+
+A subsequent real-device pure-Python CPU resource + accuracy pilot is documented in
+[`MEMORY_OS_PILOT.md`](MEMORY_OS_PILOT.md) with result artifact
+`bench/results/memory_os_cpu_pilot_v1.json` (still no neural model or confirmatory claim).
