@@ -37,5 +37,9 @@ python3 -m unittest bench.test_geometry_probe -v
 ```
 
 Four tests cover isotropic and rank-deficient metric behavior, validation errors, leave-one-out
-prediction against a constant baseline, and validator-clean envelope emission. No real model
-outcome or empirical claim is included.
+prediction against a constant baseline, and validator-clean envelope emission.
+
+A real-activation development pilot on 12 neutral Relay-Atlas cells is documented in
+[`GEOMETRY_PROBE_PILOT.md`](GEOMETRY_PROBE_PILOT.md) with result artifact
+`bench/results/geometry_probe_neutral_pilot_v1.json` (alignment R² proxy only; mostly negative/
+inconclusive; still no task-utility or confirmatory claim).
