@@ -1,6 +1,6 @@
 # DRAFT-RELAY-ATLAS — Scaling Atlas and Held-Out Pair Prediction for Cross-Family Latent Relay
 
-**Status:** design draft only · 2026-12-26 · not frozen · no claim assigned
+**Status:** development pilot complete on reduced grid; not frozen; confirmatory blocked · 2026-12-29
 
 ## A. Identity and scope
 - **Study ID:** `DRAFT-RELAY-ATLAS` (next free `Cxx` only at freeze).

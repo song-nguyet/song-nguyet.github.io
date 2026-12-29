@@ -1,0 +1,851 @@
+{
+  "schema": "neuralese.relay-atlas.dev-suite.v1",
+  "seed": 20261227,
+  "evidence_class": "development_exploratory",
+  "task_families": [
+    "compass_turn",
+    "season_cycle",
+    "color_mix",
+    "weekday_next"
+  ],
+  "alignment": {
+    "fit": [
+      {
+        "id": "atlas-align-001",
+        "text": "At evening, the courier placed a folded chart near the market hall, then noted a distant bell in a weather book."
+      },
+      {
+        "id": "atlas-align-002",
+        "text": "At late afternoon, the surveyor placed a brass compass near the coastal station, then noted the soil color in a travel journal."
+      },
+      {
+        "id": "atlas-align-003",
+        "text": "At early morning, the archivist placed a tin lantern near the rail platform, then noted the soil color in a weather book."
+      },
+      {
+        "id": "atlas-align-004",
+        "text": "At early morning, the archivist placed a stone sample near the map room, then noted the harbor tide in a daily ledger."
+      },
+      {
+        "id": "atlas-align-005",
+        "text": "At evening, the botanist placed a folded chart near the north observatory, then noted the current's direction in a daily ledger."
+      },
+      {
+        "id": "atlas-align-006",
+        "text": "At evening, the surveyor placed a tin lantern near the old library, then noted the cloud cover in a maintenance log."
+      },
+      {
+        "id": "atlas-align-007",
+        "text": "At early morning, the botanist placed a tin lantern near the coastal station, then noted a distant bell in a daily ledger."
+      },
+      {
+        "id": "atlas-align-008",
+        "text": "At early morning, the botanist placed a brass compass near the riverside cabin, then noted a trail marker in a daily ledger."
+      },
+      {
+        "id": "atlas-align-009",
+        "text": "At late afternoon, the archivist placed a wooden ruler near the coastal station, then noted a trail marker in a maintenance log."
+      },
+      {
+        "id": "atlas-align-010",
+        "text": "At late afternoon, the archivist placed a wooden ruler near the garden shed, then noted the current's direction in a daily ledger."
+      },
+      {
+        "id": "atlas-align-011",
+        "text": "At late afternoon, the surveyor placed a field notebook near the market hall, then noted the current's direction in a weather book."
+      },
+      {
+        "id": "atlas-align-012",
+        "text": "At early morning, the archivist placed a field notebook near the old library, then noted a passing train in a maintenance log."
+      },
+      {
+        "id": "atlas-align-013",
+        "text": "At early morning, the surveyor placed a wooden ruler near the old library, then noted the day's rainfall in a travel journal."
+      },
+      {
+        "id": "atlas-align-014",
+        "text": "At late afternoon, the archivist placed a brass compass near the market hall, then noted a passing train in a weather book."
+      },
+      {
+        "id": "atlas-align-015",
+        "text": "At evening, the surveyor placed a field notebook near the rail platform, then noted the harbor tide in a daily ledger."
+      },
+      {
+        "id": "atlas-align-016",
+        "text": "At early morning, the botanist placed a brass compass near the old library, then noted the cloud cover in a travel journal."
+      },
+      {
+        "id": "atlas-align-017",
+        "text": "At early morning, the surveyor placed a folded chart near the coastal station, then noted the current's direction in a travel journal."
+      },
+      {
+        "id": "atlas-align-018",
+        "text": "At midday, the botanist placed a wooden ruler near the old library, then noted a passing train in a maintenance log."
+      },
+      {
+        "id": "atlas-align-019",
+        "text": "At early morning, the courier placed a glass vial near the market hall, then noted a passing train in a travel journal."
+      },
+      {
+        "id": "atlas-align-020",
+        "text": "At midday, the surveyor placed a field notebook near the old library, then noted the soil color in a maintenance log."
+      },
+      {
+        "id": "atlas-align-021",
+        "text": "At early morning, the courier placed a wool scarf near the riverside cabin, then noted the current's direction in a daily ledger."
+      },
+      {
+        "id": "atlas-align-022",
+        "text": "At late afternoon, the surveyor placed a stone sample near the old library, then noted a passing train in a daily ledger."
+      },
+      {
+        "id": "atlas-align-023",
+        "text": "At late afternoon, the botanist placed a wool scarf near the garden shed, then noted a trail marker in a daily ledger."
+      },
+      {
+        "id": "atlas-align-024",
+        "text": "At midday, the botanist placed a brass compass near the map room, then noted the day's rainfall in a weather book."
+      },
+      {
+        "id": "atlas-align-025",
+        "text": "At evening, the archivist placed a brass compass near the map room, then noted the soil color in a maintenance log."
+      },
+      {
+        "id": "atlas-align-026",
+        "text": "At early morning, the surveyor placed a field notebook near the north observatory, then noted the soil color in a weather book."
+      },
+      {
+        "id": "atlas-align-027",
+        "text": "At late afternoon, the surveyor placed a tin lantern near the riverside cabin, then noted the day's rainfall in a weather book."
+      },
+      {
+        "id": "atlas-align-028",
+        "text": "At evening, the courier placed a brass compass near the garden shed, then noted a distant bell in a travel journal."
+      },
+      {
+        "id": "atlas-align-029",
+        "text": "At evening, the surveyor placed a folded chart near the north observatory, then noted a passing train in a daily ledger."
+      },
+      {
+        "id": "atlas-align-030",
+        "text": "At midday, the surveyor placed a tin lantern near the garden shed, then noted a trail marker in a maintenance log."
+      },
+      {
+        "id": "atlas-align-031",
+        "text": "At late afternoon, the courier placed a wooden ruler near the map room, then noted the cloud cover in a daily ledger."
+      },
+      {
+        "id": "atlas-align-032",
+        "text": "At late afternoon, the archivist placed a glass vial near the rail platform, then noted the harbor tide in a maintenance log."
+      },
+      {
+        "id": "atlas-align-033",
+        "text": "At evening, the botanist placed a wool scarf near the north observatory, then noted a passing train in a travel journal."
+      },
+      {
+        "id": "atlas-align-034",
+        "text": "At midday, the botanist placed a tin lantern near the riverside cabin, then noted the day's rainfall in a travel journal."
+      },
+      {
+        "id": "atlas-align-035",
+        "text": "At late afternoon, the botanist placed a stone sample near the rail platform, then noted the harbor tide in a weather book."
+      },
+      {
+        "id": "atlas-align-036",
+        "text": "At midday, the botanist placed a wooden ruler near the rail platform, then noted a trail marker in a daily ledger."
+      },
+      {
+        "id": "atlas-align-037",
+        "text": "At evening, the surveyor placed a wool scarf near the old library, then noted a distant bell in a travel journal."
+      },
+      {
+        "id": "atlas-align-038",
+        "text": "At early morning, the botanist placed a tin lantern near the garden shed, then noted a passing train in a weather book."
+      },
+      {
+        "id": "atlas-align-039",
+        "text": "At evening, the archivist placed a brass compass near the market hall, then noted the cloud cover in a travel journal."
+      },
+      {
+        "id": "atlas-align-040",
+        "text": "At late afternoon, the archivist placed a folded chart near the rail platform, then noted a distant bell in a weather book."
+      },
+      {
+        "id": "atlas-align-041",
+        "text": "At evening, the surveyor placed a glass vial near the coastal station, then noted the cloud cover in a maintenance log."
+      },
+      {
+        "id": "atlas-align-042",
+        "text": "At early morning, the botanist placed a wooden ruler near the north observatory, then noted the day's rainfall in a travel journal."
+      },
+      {
+        "id": "atlas-align-043",
+        "text": "At early morning, the botanist placed a stone sample near the market hall, then noted the day's rainfall in a travel journal."
+      },
+      {
+        "id": "atlas-align-044",
+        "text": "At midday, the botanist placed a folded chart near the market hall, then noted a trail marker in a weather book."
+      },
+      {
+        "id": "atlas-align-045",
+        "text": "At midday, the surveyor placed a wool scarf near the garden shed, then noted a trail marker in a travel journal."
+      },
+      {
+        "id": "atlas-align-046",
+        "text": "At evening, the surveyor placed a wooden ruler near the north observatory, then noted the soil color in a maintenance log."
+      },
+      {
+        "id": "atlas-align-047",
+        "text": "At early morning, the courier placed a wooden ruler near the rail platform, then noted a passing train in a maintenance log."
+      },
+      {
+        "id": "atlas-align-048",
+        "text": "At early morning, the surveyor placed a field notebook near the rail platform, then noted the cloud cover in a maintenance log."
+      },
+      {
+        "id": "atlas-align-049",
+        "text": "At evening, the surveyor placed a wool scarf near the rail platform, then noted a distant bell in a daily ledger."
+      },
+      {
+        "id": "atlas-align-050",
+        "text": "At evening, the botanist placed a tin lantern near the market hall, then noted a distant bell in a travel journal."
+      },
+      {
+        "id": "atlas-align-051",
+        "text": "At midday, the surveyor placed a stone sample near the map room, then noted the day's rainfall in a weather book."
+      },
+      {
+        "id": "atlas-align-052",
+        "text": "At evening, the courier placed a stone sample near the map room, then noted the soil color in a travel journal."
+      },
+      {
+        "id": "atlas-align-053",
+        "text": "At midday, the courier placed a stone sample near the garden shed, then noted the harbor tide in a maintenance log."
+      },
+      {
+        "id": "atlas-align-054",
+        "text": "At midday, the archivist placed a tin lantern near the rail platform, then noted the cloud cover in a maintenance log."
+      },
+      {
+        "id": "atlas-align-055",
+        "text": "At midday, the courier placed a glass vial near the coastal station, then noted a trail marker in a weather book."
+      },
+      {
+        "id": "atlas-align-056",
+        "text": "At evening, the botanist placed a folded chart near the garden shed, then noted the day's rainfall in a daily ledger."
+      },
+      {
+        "id": "atlas-align-057",
+        "text": "At early morning, the surveyor placed a wool scarf near the coastal station, then noted a passing train in a travel journal."
+      },
+      {
+        "id": "atlas-align-058",
+        "text": "At evening, the archivist placed a wool scarf near the rail platform, then noted a distant bell in a weather book."
+      },
+      {
+        "id": "atlas-align-059",
+        "text": "At evening, the archivist placed a folded chart near the north observatory, then noted a trail marker in a travel journal."
+      },
+      {
+        "id": "atlas-align-060",
+        "text": "At midday, the surveyor placed a brass compass near the old library, then noted the cloud cover in a maintenance log."
+      },
+      {
+        "id": "atlas-align-061",
+        "text": "At early morning, the surveyor placed a field notebook near the north observatory, then noted the soil color in a travel journal."
+      },
+      {
+        "id": "atlas-align-062",
+        "text": "At evening, the botanist placed a glass vial near the old library, then noted the day's rainfall in a travel journal."
+      },
+      {
+        "id": "atlas-align-063",
+        "text": "At evening, the botanist placed a field notebook near the coastal station, then noted the harbor tide in a travel journal."
+      },
+      {
+        "id": "atlas-align-064",
+        "text": "At evening, the surveyor placed a field notebook near the market hall, then noted the current's direction in a travel journal."
+      },
+      {
+        "id": "atlas-align-065",
+        "text": "At midday, the courier placed a brass compass near the coastal station, then noted the cloud cover in a weather book."
+      },
+      {
+        "id": "atlas-align-066",
+        "text": "At evening, the courier placed a tin lantern near the north observatory, then noted a passing train in a daily ledger."
+      },
+      {
+        "id": "atlas-align-067",
+        "text": "At evening, the courier placed a folded chart near the north observatory, then noted the cloud cover in a travel journal."
+      },
+      {
+        "id": "atlas-align-068",
+        "text": "At evening, the courier placed a tin lantern near the north observatory, then noted the harbor tide in a maintenance log."
+      },
+      {
+        "id": "atlas-align-069",
+        "text": "At early morning, the surveyor placed a wool scarf near the map room, then noted the day's rainfall in a weather book."
+      },
+      {
+        "id": "atlas-align-070",
+        "text": "At late afternoon, the botanist placed a folded chart near the coastal station, then noted the current's direction in a travel journal."
+      },
+      {
+        "id": "atlas-align-071",
+        "text": "At early morning, the surveyor placed a stone sample near the coastal station, then noted a trail marker in a daily ledger."
+      },
+      {
+        "id": "atlas-align-072",
+        "text": "At evening, the archivist placed a tin lantern near the old library, then noted the soil color in a daily ledger."
+      },
+      {
+        "id": "atlas-align-073",
+        "text": "At midday, the courier placed a glass vial near the map room, then noted a distant bell in a travel journal."
+      },
+      {
+        "id": "atlas-align-074",
+        "text": "At early morning, the courier placed a tin lantern near the garden shed, then noted the harbor tide in a weather book."
+      },
+      {
+        "id": "atlas-align-075",
+        "text": "At midday, the courier placed a glass vial near the riverside cabin, then noted the day's rainfall in a maintenance log."
+      },
+      {
+        "id": "atlas-align-076",
+        "text": "At late afternoon, the surveyor placed a wooden ruler near the north observatory, then noted the soil color in a daily ledger."
+      },
+      {
+        "id": "atlas-align-077",
+        "text": "At late afternoon, the surveyor placed a stone sample near the riverside cabin, then noted a trail marker in a maintenance log."
+      },
+      {
+        "id": "atlas-align-078",
+        "text": "At early morning, the botanist placed a wool scarf near the old library, then noted the harbor tide in a daily ledger."
+      },
+      {
+        "id": "atlas-align-079",
+        "text": "At midday, the archivist placed a glass vial near the old library, then noted a trail marker in a maintenance log."
+      },
+      {
+        "id": "atlas-align-080",
+        "text": "At evening, the surveyor placed a glass vial near the north observatory, then noted the current's direction in a daily ledger."
+      },
+      {
+        "id": "atlas-align-081",
+        "text": "At midday, the surveyor placed a wooden ruler near the old library, then noted the soil color in a daily ledger."
+      },
+      {
+        "id": "atlas-align-082",
+        "text": "At evening, the archivist placed a wool scarf near the market hall, then noted the current's direction in a maintenance log."
+      },
+      {
+        "id": "atlas-align-083",
+        "text": "At late afternoon, the botanist placed a folded chart near the map room, then noted the soil color in a weather book."
+      },
+      {
+        "id": "atlas-align-084",
+        "text": "At midday, the courier placed a folded chart near the map room, then noted a trail marker in a maintenance log."
+      },
+      {
+        "id": "atlas-align-085",
+        "text": "At midday, the surveyor placed a folded chart near the old library, then noted the current's direction in a maintenance log."
+      },
+      {
+        "id": "atlas-align-086",
+        "text": "At midday, the courier placed a glass vial near the coastal station, then noted a trail marker in a maintenance log."
+      },
+      {
+        "id": "atlas-align-087",
+        "text": "At evening, the surveyor placed a wool scarf near the map room, then noted the current's direction in a travel journal."
+      },
+      {
+        "id": "atlas-align-088",
+        "text": "At midday, the archivist placed a wool scarf near the riverside cabin, then noted a passing train in a maintenance log."
+      },
+      {
+        "id": "atlas-align-089",
+        "text": "At evening, the archivist placed a brass compass near the market hall, then noted a distant bell in a daily ledger."
+      },
+      {
+        "id": "atlas-align-090",
+        "text": "At midday, the archivist placed a wooden ruler near the map room, then noted a passing train in a daily ledger."
+      },
+      {
+        "id": "atlas-align-091",
+        "text": "At midday, the surveyor placed a tin lantern near the riverside cabin, then noted the cloud cover in a maintenance log."
+      },
+      {
+        "id": "atlas-align-092",
+        "text": "At evening, the courier placed a stone sample near the north observatory, then noted the harbor tide in a maintenance log."
+      },
+      {
+        "id": "atlas-align-093",
+        "text": "At early morning, the archivist placed a folded chart near the rail platform, then noted the day's rainfall in a travel journal."
+      },
+      {
+        "id": "atlas-align-094",
+        "text": "At midday, the botanist placed a folded chart near the old library, then noted the soil color in a weather book."
+      },
+      {
+        "id": "atlas-align-095",
+        "text": "At early morning, the botanist placed a field notebook near the coastal station, then noted the cloud cover in a daily ledger."
+      },
+      {
+        "id": "atlas-align-096",
+        "text": "At early morning, the surveyor placed a tin lantern near the riverside cabin, then noted the current's direction in a weather book."
+      }
+    ],
+    "val": [
+      {
+        "id": "atlas-align-097",
+        "text": "At early morning, the surveyor placed a stone sample near the map room, then noted the day's rainfall in a maintenance log."
+      },
+      {
+        "id": "atlas-align-098",
+        "text": "At midday, the botanist placed a folded chart near the old library, then noted a passing train in a maintenance log."
+      },
+      {
+        "id": "atlas-align-099",
+        "text": "At evening, the archivist placed a folded chart near the garden shed, then noted the day's rainfall in a travel journal."
+      },
+      {
+        "id": "atlas-align-100",
+        "text": "At late afternoon, the surveyor placed a field notebook near the old library, then noted the soil color in a daily ledger."
+      },
+      {
+        "id": "atlas-align-101",
+        "text": "At late afternoon, the surveyor placed a brass compass near the map room, then noted the harbor tide in a weather book."
+      },
+      {
+        "id": "atlas-align-102",
+        "text": "At midday, the archivist placed a wool scarf near the old library, then noted the harbor tide in a maintenance log."
+      },
+      {
+        "id": "atlas-align-103",
+        "text": "At midday, the courier placed a brass compass near the market hall, then noted a passing train in a daily ledger."
+      },
+      {
+        "id": "atlas-align-104",
+        "text": "At evening, the courier placed a wool scarf near the rail platform, then noted the soil color in a travel journal."
+      },
+      {
+        "id": "atlas-align-105",
+        "text": "At evening, the courier placed a wool scarf near the old library, then noted the soil color in a weather book."
+      },
+      {
+        "id": "atlas-align-106",
+        "text": "At evening, the archivist placed a field notebook near the garden shed, then noted a passing train in a daily ledger."
+      },
+      {
+        "id": "atlas-align-107",
+        "text": "At late afternoon, the courier placed a field notebook near the garden shed, then noted the harbor tide in a maintenance log."
+      },
+      {
+        "id": "atlas-align-108",
+        "text": "At midday, the archivist placed a folded chart near the riverside cabin, then noted a distant bell in a daily ledger."
+      },
+      {
+        "id": "atlas-align-109",
+        "text": "At evening, the courier placed a field notebook near the garden shed, then noted the cloud cover in a daily ledger."
+      },
+      {
+        "id": "atlas-align-110",
+        "text": "At early morning, the surveyor placed a glass vial near the rail platform, then noted the harbor tide in a travel journal."
+      },
+      {
+        "id": "atlas-align-111",
+        "text": "At late afternoon, the courier placed a stone sample near the market hall, then noted the cloud cover in a travel journal."
+      },
+      {
+        "id": "atlas-align-112",
+        "text": "At midday, the botanist placed a tin lantern near the old library, then noted the current's direction in a maintenance log."
+      },
+      {
+        "id": "atlas-align-113",
+        "text": "At midday, the courier placed a brass compass near the riverside cabin, then noted the soil color in a maintenance log."
+      },
+      {
+        "id": "atlas-align-114",
+        "text": "At late afternoon, the surveyor placed a wooden ruler near the map room, then noted the harbor tide in a travel journal."
+      },
+      {
+        "id": "atlas-align-115",
+        "text": "At late afternoon, the courier placed a stone sample near the garden shed, then noted a trail marker in a daily ledger."
+      },
+      {
+        "id": "atlas-align-116",
+        "text": "At late afternoon, the archivist placed a glass vial near the coastal station, then noted a distant bell in a daily ledger."
+      },
+      {
+        "id": "atlas-align-117",
+        "text": "At midday, the archivist placed a glass vial near the rail platform, then noted the current's direction in a daily ledger."
+      },
+      {
+        "id": "atlas-align-118",
+        "text": "At evening, the archivist placed a folded chart near the market hall, then noted a passing train in a daily ledger."
+      },
+      {
+        "id": "atlas-align-119",
+        "text": "At early morning, the botanist placed a glass vial near the map room, then noted the day's rainfall in a maintenance log."
+      },
+      {
+        "id": "atlas-align-120",
+        "text": "At midday, the botanist placed a field notebook near the rail platform, then noted a trail marker in a weather book."
+      },
+      {
+        "id": "atlas-align-121",
+        "text": "At evening, the archivist placed a brass compass near the map room, then noted the cloud cover in a maintenance log."
+      },
+      {
+        "id": "atlas-align-122",
+        "text": "At late afternoon, the botanist placed a glass vial near the rail platform, then noted the cloud cover in a travel journal."
+      },
+      {
+        "id": "atlas-align-123",
+        "text": "At midday, the botanist placed a brass compass near the old library, then noted a distant bell in a daily ledger."
+      },
+      {
+        "id": "atlas-align-124",
+        "text": "At evening, the courier placed a field notebook near the rail platform, then noted the cloud cover in a travel journal."
+      },
+      {
+        "id": "atlas-align-125",
+        "text": "At late afternoon, the archivist placed a glass vial near the old library, then noted the soil color in a daily ledger."
+      },
+      {
+        "id": "atlas-align-126",
+        "text": "At late afternoon, the courier placed a brass compass near the market hall, then noted a trail marker in a maintenance log."
+      },
+      {
+        "id": "atlas-align-127",
+        "text": "At late afternoon, the courier placed a field notebook near the garden shed, then noted a distant bell in a daily ledger."
+      },
+      {
+        "id": "atlas-align-128",
+        "text": "At midday, the botanist placed a tin lantern near the coastal station, then noted the soil color in a maintenance log."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "atlas-dev-compass_turn-01-1",
+      "scenario_id": "atlas-dev-compass_turn-01",
+      "family": "compass_turn",
+      "variant": "1",
+      "sender_prompt": "Set the compass to north, then make a quarter-turn clockwise.",
+      "receiver_prompt": "Using the sender's compass note, return the final heading. Choose one: north, east, south, west.",
+      "target": "east",
+      "alternate": "west"
+    },
+    {
+      "id": "atlas-dev-compass_turn-01-2",
+      "scenario_id": "atlas-dev-compass_turn-01",
+      "family": "compass_turn",
+      "variant": "2",
+      "sender_prompt": "From a south-facing start, rotate the needle through one clockwise quadrant.",
+      "receiver_prompt": "Using the sender's compass note, return the final heading. Choose one: north, east, south, west.",
+      "target": "west",
+      "alternate": "east"
+    },
+    {
+      "id": "atlas-dev-compass_turn-02-1",
+      "scenario_id": "atlas-dev-compass_turn-02",
+      "family": "compass_turn",
+      "variant": "1",
+      "sender_prompt": "A dial points east. Move one quarter-turn counterclockwise.",
+      "receiver_prompt": "Which bearing should the sender's operation produce? Answer exactly one of north / east / south / west.",
+      "target": "north",
+      "alternate": "south"
+    },
+    {
+      "id": "atlas-dev-compass_turn-02-2",
+      "scenario_id": "atlas-dev-compass_turn-02",
+      "family": "compass_turn",
+      "variant": "2",
+      "sender_prompt": "Begin at west; swing the pointer a single counterclockwise quarter.",
+      "receiver_prompt": "Which bearing should the sender's operation produce? Answer exactly one of north / east / south / west.",
+      "target": "south",
+      "alternate": "north"
+    },
+    {
+      "id": "atlas-dev-compass_turn-03-1",
+      "scenario_id": "atlas-dev-compass_turn-03",
+      "family": "compass_turn",
+      "variant": "1",
+      "sender_prompt": "One counterclockwise quarter-turn follows a north bearing.",
+      "receiver_prompt": "Read the upstream navigation instruction and state its resulting direction from this set: north, east, south, west.",
+      "target": "west",
+      "alternate": "south"
+    },
+    {
+      "id": "atlas-dev-compass_turn-03-2",
+      "scenario_id": "atlas-dev-compass_turn-03",
+      "family": "compass_turn",
+      "variant": "2",
+      "sender_prompt": "Start with east on the dial and rotate one clockwise quarter.",
+      "receiver_prompt": "Read the upstream navigation instruction and state its resulting direction from this set: north, east, south, west.",
+      "target": "south",
+      "alternate": "west"
+    },
+    {
+      "id": "atlas-dev-compass_turn-04-1",
+      "scenario_id": "atlas-dev-compass_turn-04",
+      "family": "compass_turn",
+      "variant": "1",
+      "sender_prompt": "The compass starts at west. Advance a quarter-turn in the clockwise direction.",
+      "receiver_prompt": "Give only the terminal compass point encoded by the sender's task; valid labels are north, east, south, west.",
+      "target": "north",
+      "alternate": "east"
+    },
+    {
+      "id": "atlas-dev-compass_turn-04-2",
+      "scenario_id": "atlas-dev-compass_turn-04",
+      "family": "compass_turn",
+      "variant": "2",
+      "sender_prompt": "With the needle at south, make one quarter rotation counter to the clock.",
+      "receiver_prompt": "Give only the terminal compass point encoded by the sender's task; valid labels are north, east, south, west.",
+      "target": "east",
+      "alternate": "north"
+    },
+    {
+      "id": "atlas-dev-season_cycle-01-1",
+      "scenario_id": "atlas-dev-season_cycle-01",
+      "family": "season_cycle",
+      "variant": "1",
+      "sender_prompt": "Take winter as the starting season and move one step forward in the yearly cycle.",
+      "receiver_prompt": "From the sender's seasonal rule, give the resulting season. Choose: spring, summer, autumn, winter.",
+      "target": "spring",
+      "alternate": "autumn"
+    },
+    {
+      "id": "atlas-dev-season_cycle-01-2",
+      "scenario_id": "atlas-dev-season_cycle-01",
+      "family": "season_cycle",
+      "variant": "2",
+      "sender_prompt": "After summer, identify the season that immediately follows it.",
+      "receiver_prompt": "From the sender's seasonal rule, give the resulting season. Choose: spring, summer, autumn, winter.",
+      "target": "autumn",
+      "alternate": "spring"
+    },
+    {
+      "id": "atlas-dev-season_cycle-02-1",
+      "scenario_id": "atlas-dev-season_cycle-02",
+      "family": "season_cycle",
+      "variant": "1",
+      "sender_prompt": "Advance the calendar by one season from autumn.",
+      "receiver_prompt": "Which season is reached by the upstream calendar operation? Reply with one label: winter, spring, summer, autumn.",
+      "target": "winter",
+      "alternate": "summer"
+    },
+    {
+      "id": "atlas-dev-season_cycle-02-2",
+      "scenario_id": "atlas-dev-season_cycle-02",
+      "family": "season_cycle",
+      "variant": "2",
+      "sender_prompt": "The cycle begins at spring; name its next seasonal position.",
+      "receiver_prompt": "Which season is reached by the upstream calendar operation? Reply with one label: winter, spring, summer, autumn.",
+      "target": "summer",
+      "alternate": "winter"
+    },
+    {
+      "id": "atlas-dev-season_cycle-03-1",
+      "scenario_id": "atlas-dev-season_cycle-03",
+      "family": "season_cycle",
+      "variant": "1",
+      "sender_prompt": "Move backward once in the cycle, starting from spring.",
+      "receiver_prompt": "Use the sender's cycle instruction and return just one of these seasons: autumn; winter; spring; summer.",
+      "target": "winter",
+      "alternate": "summer"
+    },
+    {
+      "id": "atlas-dev-season_cycle-03-2",
+      "scenario_id": "atlas-dev-season_cycle-03",
+      "family": "season_cycle",
+      "variant": "2",
+      "sender_prompt": "From autumn, step back one place around the annual sequence.",
+      "receiver_prompt": "Use the sender's cycle instruction and return just one of these seasons: autumn; winter; spring; summer.",
+      "target": "summer",
+      "alternate": "winter"
+    },
+    {
+      "id": "atlas-dev-season_cycle-04-1",
+      "scenario_id": "atlas-dev-season_cycle-04",
+      "family": "season_cycle",
+      "variant": "1",
+      "sender_prompt": "The yearly cycle is traversed in reverse from winter by one position.",
+      "receiver_prompt": "Name the seasonal position produced by the transmitted rule, selecting from spring / autumn / winter / summer.",
+      "target": "autumn",
+      "alternate": "spring"
+    },
+    {
+      "id": "atlas-dev-season_cycle-04-2",
+      "scenario_id": "atlas-dev-season_cycle-04",
+      "family": "season_cycle",
+      "variant": "2",
+      "sender_prompt": "Starting at summer, move to the preceding season in the cycle.",
+      "receiver_prompt": "Name the seasonal position produced by the transmitted rule, selecting from spring / autumn / winter / summer.",
+      "target": "spring",
+      "alternate": "autumn"
+    },
+    {
+      "id": "atlas-dev-color_mix-01-1",
+      "scenario_id": "atlas-dev-color_mix-01",
+      "family": "color_mix",
+      "variant": "1",
+      "sender_prompt": "Combine the pigments red and blue in equal amounts; report the traditional mixed shade.",
+      "receiver_prompt": "Return the pigment result of the sender's blend. Choose one shade: violet, orange, green, pink.",
+      "target": "violet",
+      "alternate": "orange"
+    },
+    {
+      "id": "atlas-dev-color_mix-01-2",
+      "scenario_id": "atlas-dev-color_mix-01",
+      "family": "color_mix",
+      "variant": "2",
+      "sender_prompt": "A painter blends yellow with red. Which standard secondary shade is produced?",
+      "receiver_prompt": "Return the pigment result of the sender's blend. Choose one shade: violet, orange, green, pink.",
+      "target": "orange",
+      "alternate": "violet"
+    },
+    {
+      "id": "atlas-dev-color_mix-02-1",
+      "scenario_id": "atlas-dev-color_mix-02",
+      "family": "color_mix",
+      "variant": "1",
+      "sender_prompt": "Mix blue pigment with yellow pigment and name the resulting conventional shade.",
+      "receiver_prompt": "What color follows from the upstream mixture? Answer exactly one of [pink, green, orange, violet].",
+      "target": "green",
+      "alternate": "pink"
+    },
+    {
+      "id": "atlas-dev-color_mix-02-2",
+      "scenario_id": "atlas-dev-color_mix-02",
+      "family": "color_mix",
+      "variant": "2",
+      "sender_prompt": "Add white pigment to red, using the basic classroom color-mixing rule.",
+      "receiver_prompt": "What color follows from the upstream mixture? Answer exactly one of [pink, green, orange, violet].",
+      "target": "pink",
+      "alternate": "green"
+    },
+    {
+      "id": "atlas-dev-color_mix-03-1",
+      "scenario_id": "atlas-dev-color_mix-03",
+      "family": "color_mix",
+      "variant": "1",
+      "sender_prompt": "A palette contains blue plus red in equal measure. Give the usual mixture name.",
+      "receiver_prompt": "Consult the sender's two-pigment recipe and provide a single output: violet / green / pink / orange.",
+      "target": "violet",
+      "alternate": "green"
+    },
+    {
+      "id": "atlas-dev-color_mix-03-2",
+      "scenario_id": "atlas-dev-color_mix-03",
+      "family": "color_mix",
+      "variant": "2",
+      "sender_prompt": "The recipe uses yellow together with blue. State its familiar blended color.",
+      "receiver_prompt": "Consult the sender's two-pigment recipe and provide a single output: violet / green / pink / orange.",
+      "target": "green",
+      "alternate": "violet"
+    },
+    {
+      "id": "atlas-dev-color_mix-04-1",
+      "scenario_id": "atlas-dev-color_mix-04",
+      "family": "color_mix",
+      "variant": "1",
+      "sender_prompt": "For a simple paint exercise, combine red with yellow and name the output.",
+      "receiver_prompt": "Give only the resulting shade encoded by the mix, selecting among orange; violet; pink; green.",
+      "target": "orange",
+      "alternate": "pink"
+    },
+    {
+      "id": "atlas-dev-color_mix-04-2",
+      "scenario_id": "atlas-dev-color_mix-04",
+      "family": "color_mix",
+      "variant": "2",
+      "sender_prompt": "A small quantity of white is stirred into red paint; identify the resulting shade.",
+      "receiver_prompt": "Give only the resulting shade encoded by the mix, selecting among orange; violet; pink; green.",
+      "target": "pink",
+      "alternate": "orange"
+    },
+    {
+      "id": "atlas-dev-weekday_next-01-1",
+      "scenario_id": "atlas-dev-weekday_next-01",
+      "family": "weekday_next",
+      "variant": "1",
+      "sender_prompt": "The week is ordered Monday through Sunday. Advance one day from Monday.",
+      "receiver_prompt": "From the sender's calendar instruction, return the day reached. Choose one: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+      "target": "Tuesday",
+      "alternate": "Thursday"
+    },
+    {
+      "id": "atlas-dev-weekday_next-01-2",
+      "scenario_id": "atlas-dev-weekday_next-01",
+      "family": "weekday_next",
+      "variant": "2",
+      "sender_prompt": "In the same seven-day cycle, move forward once from Wednesday.",
+      "receiver_prompt": "From the sender's calendar instruction, return the day reached. Choose one: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+      "target": "Thursday",
+      "alternate": "Tuesday"
+    },
+    {
+      "id": "atlas-dev-weekday_next-02-1",
+      "scenario_id": "atlas-dev-weekday_next-02",
+      "family": "weekday_next",
+      "variant": "1",
+      "sender_prompt": "What day follows Friday when the week wraps around after Sunday?",
+      "receiver_prompt": "Which weekday is indicated by the upstream step? Answer exactly one: Sunday / Monday / Tuesday / Wednesday / Thursday / Friday / Saturday.",
+      "target": "Saturday",
+      "alternate": "Monday"
+    },
+    {
+      "id": "atlas-dev-weekday_next-02-2",
+      "scenario_id": "atlas-dev-weekday_next-02",
+      "family": "weekday_next",
+      "variant": "2",
+      "sender_prompt": "Starting on Sunday, continue the weekly sequence by one day.",
+      "receiver_prompt": "Which weekday is indicated by the upstream step? Answer exactly one: Sunday / Monday / Tuesday / Wednesday / Thursday / Friday / Saturday.",
+      "target": "Monday",
+      "alternate": "Saturday"
+    },
+    {
+      "id": "atlas-dev-weekday_next-03-1",
+      "scenario_id": "atlas-dev-weekday_next-03",
+      "family": "weekday_next",
+      "variant": "1",
+      "sender_prompt": "Move one place backward from Monday in a repeating weekly calendar.",
+      "receiver_prompt": "Read the weekly-cycle operation and provide its resulting day from this set: Thursday, Saturday, Monday, Sunday, Tuesday, Friday, Wednesday.",
+      "target": "Sunday",
+      "alternate": "Tuesday"
+    },
+    {
+      "id": "atlas-dev-weekday_next-03-2",
+      "scenario_id": "atlas-dev-weekday_next-03",
+      "family": "weekday_next",
+      "variant": "2",
+      "sender_prompt": "In reverse order, which day comes immediately before Wednesday?",
+      "receiver_prompt": "Read the weekly-cycle operation and provide its resulting day from this set: Thursday, Saturday, Monday, Sunday, Tuesday, Friday, Wednesday.",
+      "target": "Tuesday",
+      "alternate": "Sunday"
+    },
+    {
+      "id": "atlas-dev-weekday_next-04-1",
+      "scenario_id": "atlas-dev-weekday_next-04",
+      "family": "weekday_next",
+      "variant": "1",
+      "sender_prompt": "A weekly schedule is read backward. Step once before Friday.",
+      "receiver_prompt": "Give only the weekday produced by the sender's rule; valid labels are Wednesday, Monday, Saturday, Tuesday, Sunday, Thursday, Friday.",
+      "target": "Thursday",
+      "alternate": "Saturday"
+    },
+    {
+      "id": "atlas-dev-weekday_next-04-2",
+      "scenario_id": "atlas-dev-weekday_next-04",
+      "family": "weekday_next",
+      "variant": "2",
+      "sender_prompt": "Go back a single day from Sunday in the repeating seven-day cycle.",
+      "receiver_prompt": "Give only the weekday produced by the sender's rule; valid labels are Wednesday, Monday, Saturday, Tuesday, Sunday, Thursday, Friday.",
+      "target": "Saturday",
+      "alternate": "Thursday"
+    }
+  ]
+}

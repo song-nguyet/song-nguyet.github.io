@@ -1,0 +1,359 @@
+{
+  "schema": "neuralese.c44-cleanroom-manifest.v1",
+  "claim": "C44",
+  "study_id": "CAUSAL-RELAY-21",
+  "run_signature": "d2004253ad8908f2",
+  "hub_ref": "264ff2687af201e1c0bdfa948c2afc1d4cf77168",
+  "jko_ref": "83b9416650e1b02816496b8c913aa9ac88a91d00",
+  "files": [
+    {
+      "path": "bench/run_causal_relay21_sq_depth_restoration.py",
+      "sha256": "d1ae8dbf22601e19f4b2332bffd19b9ccddf8d6134361d521c4f33b5c96c2081",
+      "size": 32601
+    },
+    {
+      "path": "bench/run_causal_relay06_residual_stitch.py",
+      "sha256": "49ade28a34343442d9e548027cabb34a2f45a44c24dfef898ea0a21e58ff96de",
+      "size": 51428
+    },
+    {
+      "path": "bench/run_causal_relay08_reverse_w2s.py",
+      "sha256": "d7b7458d001ef5953f91b0d0139ac117b0025abca21d04c2b2b60d0fb7d4a2df",
+      "size": 80101
+    },
+    {
+      "path": "bench/extract_causal_relay15_neutral_maps.py",
+      "sha256": "57fa754dc90a29878aa5da6c34a8dd92acf8009cf08ce1f57931c6d28394dca8",
+      "size": 6906
+    },
+    {
+      "path": "bench/extract_causal_relay21_sq_l12_maps.py",
+      "sha256": "d972b0effd4050ede2e042107d219e806929cf0a142b9e147f84895bcde335b3",
+      "size": 11492
+    },
+    {
+      "path": "bench/causal_relay_stats.py",
+      "sha256": "68fa3ce3d75be5221cc9d58715ae7a1b9cd463fa787f2abdaaf443c6c5aba982",
+      "size": 32330
+    },
+    {
+      "path": "bench/extract_causal_relay11_prefix.py",
+      "sha256": "6fb210ebeb1f12fdb803bb432146cec064af02f9312b830ff50e20ddebc4010e",
+      "size": 15296
+    },
+    {
+      "path": "bench/extract_causal_relay17_oot_prefix.py",
+      "sha256": "7d749e64dfa65af8cb365ba487adea6d67cdeb576c4280a76c64cb03d313e6d6",
+      "size": 9888
+    },
+    {
+      "path": "bench/qwen25_streaming.py",
+      "sha256": "598ecd9a2516730f7f55205da575e0089c46bf175339eaf1511957044e760475",
+      "size": 10803
+    },
+    {
+      "path": "bench/run_causal_relay02.py",
+      "sha256": "cbf09577d64d5902f6a5f56028630e3c92876d3acac96229852fb833e562a39b",
+      "size": 48938
+    },
+    {
+      "path": "bench/run_causal_relay03.py",
+      "sha256": "711ca5fe71764a058506065cf2a7b6b9d374ba9f184952a915653449f31169ac",
+      "size": 35487
+    },
+    {
+      "path": "bench/run_causal_relay04_stitching.py",
+      "sha256": "8ecde1a5005faee775c59bf8ca7b5ee93bc8fa3de47a791fb918110cecf53d23",
+      "size": 41199
+    },
+    {
+      "path": "bench/run_causal_relay05_l24_lowrank.py",
+      "sha256": "396197cb47379a13a41e7be5d08ca00a64e7cbbda9b657f3acb3c86bcf739b7f",
+      "size": 58599
+    },
+    {
+      "path": "bench/run_causal_relay07_dualbasis_and_ceiling.py",
+      "sha256": "3ed0a932e32f84c6fb94b770cb57283665ad7a384d542eb2fa6227cfaa0651b2",
+      "size": 57662
+    },
+    {
+      "path": "bench/run_causal_relay11_blind_prefix.py",
+      "sha256": "8f3e050d768610617d5d3dbfb2dba6f91c23d8c8a51cf3db8db789ec0a9f972c",
+      "size": 55252
+    },
+    {
+      "path": "bench/run_causal_relay12_k4_dualbasis.py",
+      "sha256": "1f91c2fc6951aa2075463140fb98a6ca2123b0a4de2f2304c82bc80eeb1c29f1",
+      "size": 41084
+    },
+    {
+      "path": "bench/run_causal_relay14_sq_double_dissoc.py",
+      "sha256": "92b243d62cf0506215678ce784d6c187749617c3de5eab2f3c8035b2bca39614",
+      "size": 45628
+    },
+    {
+      "path": "bench/run_causal_relay19_depth_restoration.py",
+      "sha256": "2c9993bdddb862377604982fb7842b8aae106772d40c1ba746fa3a501895cabb",
+      "size": 37348
+    },
+    {
+      "path": "bench/run_causal_relay_audit.py",
+      "sha256": "67934b9e882eb7369281a0f327f6c66c62bd119c93f20e52f8b5c1a718811361",
+      "size": 77003
+    },
+    {
+      "path": "repro/bootstrap_cache.py",
+      "sha256": "b85c963e8bed9a9735b7ffa58bbe08067ec713873c4944c828ebe87f421e3558",
+      "size": 9654
+    },
+    {
+      "path": "repro/baseline_v5_metrics.json",
+      "sha256": "ef87442f03b5b2e5156898aab2e89bec80b23899ffe9cf0f09721c139d2915b4",
+      "size": 12688
+    },
+    {
+      "path": "bench/splits/relay_contextual_audit_v2.json",
+      "sha256": "78b1227868320ec4ebbb940b3e07a3f0a897ef4f32929e4c7f0e18f46e7ea7c0",
+      "size": 70863
+    },
+    {
+      "path": "bench/splits/relay_oot_paraphrase_v1.json",
+      "sha256": "d3441aaca43733f80ac3ec37297ad2d4fb1374a291b7957e68e4719a7f5b896a",
+      "size": 8885
+    },
+    {
+      "path": "bench/splits/relay_neutral_align_v1.json",
+      "sha256": "c7bd94a969342fa4115eeb80f1981d7162fcb51ddf77e78e636b89cf2bbc6391",
+      "size": 108820
+    },
+    {
+      "path": "bench/splits/SHA256SUMS",
+      "sha256": "1b8e9ca186088d11691ea7984779e0251ad1e7085b782d2fd5a6a0b08d4908fc",
+      "size": 991
+    }
+  ],
+  "splits": {
+    "relay_contextual_audit_v2.json": "9cf086557cd68b9eb46d9ae53fe980e686392d24dde53593547091cda8bc6bc0",
+    "relay_oot_paraphrase_v1.json": "f1d3f54ed21469d3ba02a4a14d3c053c87a0f1c60d9e51993b84a6a60acf5a54",
+    "relay_neutral_align_v1.json": "884a52a97be06662bb435b9724ca2c59b45a555586ce97a45f4d9979c6fe8ab1"
+  },
+  "hf": {
+    "Qwen/Qwen2.5-0.5B": {
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "files": {
+        "config.json": {
+          "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/config.json",
+          "sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "size": 681,
+          "inferred_url": true,
+          "notes": "Inferred URL: pattern inferred from the pinned-revision model.safetensors/tokenizer.json URLs in repro/baseline_v5_metrics.json hf_revisions; config.json has no URL there. SHA-pinned via EXPECTED_QWEN_SHAS."
+        },
+        "tokenizer.json": {
+          "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/tokenizer.json",
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "size": 7031645
+        },
+        "model.safetensors": {
+          "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/model.safetensors",
+          "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+          "size": 988097824
+        }
+      }
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "files": {
+        "model.safetensors": {
+          "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/resolve/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/model.safetensors",
+          "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+          "size": 269060552
+        },
+        "tokenizer.json": {
+          "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/resolve/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/tokenizer.json",
+          "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "size": 2104556
+        }
+      }
+    },
+    "cross_family_safetensors_v2": {
+      "produced_by": "repro/bootstrap_cache.py",
+      "requires_sibling_refs": {
+        "neuralese-stego-sspj": "1d4a3fcce032af228286a143d8b71250c9c814fa"
+      },
+      "files": {
+        "matched3_16384.json": {
+          "sha256": "824974ca5e243d4b2b0ffb08387058ed82ff814dd0ec7ec3bc310933aaf72e15",
+          "size": 123596,
+          "produced_by": "repro/bootstrap_cache.py (3-way BPE vocabulary intersection)"
+        },
+        "qwen25_05b_emb_16384.npy": {
+          "sha256": "c780077856e31aed151fb13c633ec0da2a419a8430059282bdeb6c639c88affc",
+          "size": 58720384,
+          "produced_by": "repro/bootstrap_cache.py (first 16,384 BF16 rows of Qwen2.5-0.5B embeddings)"
+        },
+        "smollm2_135m_emb_16384.npy": {
+          "sha256": "4796f4c879058fdba093452d6914cb12a1f5e5cb40c1b5d473fd6c708033611f",
+          "size": 37748864,
+          "produced_by": "repro/bootstrap_cache.py (first 16,384 BF16 rows of SmolLM2-135M embeddings)"
+        },
+        "gpt2_768d_f32_16384.npy": {
+          "sha256": "3bf32b185f5c80fb17db36e3f59b5e99cd595dd9c0a1265033f1af5410843df0",
+          "size": 50331776,
+          "produced_by": "repro/bootstrap_cache.py (first 16,384 F32 rows of GPT-2 wte)"
+        }
+      }
+    }
+  },
+  "expected": {
+    "seeds": [
+      24101,
+      24102,
+      24103,
+      24104,
+      24105
+    ],
+    "thresholds": {
+      "H1": 1.0,
+      "H2": 0.3,
+      "H3": 0.5,
+      "H4": 1.0
+    },
+    "hypotheses": {
+      "H1": {
+        "aggregate_key": "H1_ctx_anc_S18_Q12_minus_Q20_dsym",
+        "mean": 2.684169,
+        "ci95_low": 2.537794,
+        "ci95_high": 2.830544,
+        "positive_seeds": 5,
+        "supported": true
+      },
+      "H2": {
+        "aggregate_key": "H2_neg_pol_S18_Q12_minus_Q20_dsym",
+        "mean": 0.344603,
+        "ci95_low": 0.177162,
+        "ci95_high": 0.512044,
+        "positive_seeds": 5,
+        "supported": true
+      },
+      "H3": {
+        "aggregate_key": "H3_v2_S12_orth_Q12_dsym",
+        "mean": 1.464513,
+        "ci95_low": 1.248774,
+        "ci95_high": 1.680251,
+        "positive_seeds": 5,
+        "supported": true
+      },
+      "H4": {
+        "aggregate_key": "H4_v2_S18_Q12_minus_nosnd_logp",
+        "mean": 6.868652,
+        "ci95_low": 6.561944,
+        "ci95_high": 7.17536,
+        "positive_seeds": 5,
+        "supported": true
+      }
+    },
+    "known_limits": {
+      "EXP_oot_S18_Q12_minus_Q20_dsym": -0.264362,
+      "EXP_oot_S18_Q12_minus_Q20_logp": -0.402178
+    },
+    "reference_files": {
+      "report": {
+        "path": "bench/causal_relay_21_report.json",
+        "sha256": "090c7d942cde61318cea90b07056208067d7c42983ba19904f527a3b792cd483",
+        "size": 40456
+      },
+      "figure": {
+        "path": "assets/causal_relay_21_sq_depth_restoration.png",
+        "sha256": "3495b7c33bd55c4a20fa7d22bb6532eacae59b963544e37adc75454cdc76548b",
+        "size": 115168
+      }
+    }
+  },
+  "tolerances": {
+    "abs_mean_tol": {
+      "H1": 0.3,
+      "H2": 0.2,
+      "H3": 0.3,
+      "H4": 0.4
+    }
+  },
+  "producers": [
+    {
+      "id": "prestage_qwen25_05b",
+      "command": "download https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/model.safetensors and https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/tokenizer.json and inferred https://huggingface.co/Qwen/Qwen2.5-0.5B/resolve/060db6499f32faf8b98477b0a26969ef7d8b9987/config.json into $TMPDIR/qwen25_05b_safetensors_cache/ and verify sha256/size against hf.Qwen/Qwen2.5-0.5B.files and EXPECTED_QWEN_SHAS in bench/run_causal_relay02.py",
+      "outputs": [
+        "qwen25_05b_safetensors_cache/config.json",
+        "qwen25_05b_safetensors_cache/tokenizer.json",
+        "qwen25_05b_safetensors_cache/model.safetensors"
+      ]
+    },
+    {
+      "id": "prestage_smollm2_135m",
+      "command": "download https://huggingface.co/HuggingFaceTB/SmolLM2-135M/resolve/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/model.safetensors and https://huggingface.co/HuggingFaceTB/SmolLM2-135M/resolve/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/tokenizer.json into $TMPDIR/smollm2_safetensors_cache/ and verify sha256/size against hf.HuggingFaceTB/SmolLM2-135M.files",
+      "outputs": [
+        "smollm2_safetensors_cache/model.safetensors",
+        "smollm2_safetensors_cache/tokenizer.json"
+      ]
+    },
+    {
+      "id": "bootstrap_bridge_cache",
+      "command": "python3 repro/bootstrap_cache.py --jko-dir <jko> --stego-dir <stego> --cache-dir <tmp_root> --config repro/baseline_v5_metrics.json",
+      "outputs": [
+        "cross_family_safetensors_v2/matched3_16384.json",
+        "cross_family_safetensors_v2/qwen25_05b_emb_16384.npy",
+        "cross_family_safetensors_v2/smollm2_135m_emb_16384.npy"
+      ]
+    },
+    {
+      "id": "extract_qwen_neutral_l24",
+      "command": "python3 bench/run_causal_relay06_residual_stitch.py --extract-qwen-only",
+      "outputs": [
+        "causal_relay_06_cache/qwen_neutral_L24.npz"
+      ]
+    },
+    {
+      "id": "extract_qwen_recv_bounds",
+      "command": "python3 bench/run_causal_relay08_reverse_w2s.py --extract",
+      "outputs": [
+        "causal_relay_08_cache/qwen_recv_bounds.npz"
+      ]
+    },
+    {
+      "id": "extract_relay15_neutral_maps",
+      "command": "python3 bench/extract_causal_relay15_neutral_maps.py",
+      "outputs": [
+        "causal_relay_15_cache/w_ctx_rev_mid_maps.npz"
+      ]
+    },
+    {
+      "id": "extract_relay21_sq_l12_maps",
+      "command": "python3 bench/extract_causal_relay21_sq_l12_maps.py",
+      "outputs": [
+        "causal_relay_21_cache/sq_l12_prefix_and_maps.npz"
+      ]
+    },
+    {
+      "id": "runner_check_grads",
+      "command": "python3 bench/run_causal_relay21_sq_depth_restoration.py --check-grads",
+      "outputs": []
+    },
+    {
+      "id": "runner_causal_relay21",
+      "command": "python3 bench/run_causal_relay21_sq_depth_restoration.py",
+      "outputs": [
+        "bench/causal_relay_21_report.json",
+        "assets/causal_relay_21_sq_depth_restoration.png"
+      ]
+    }
+  ],
+  "limits": [
+    "H2 margin is narrow: expected H2 mean 0.344603 sits only +0.044603 above its 0.30 nats threshold, so a rerun can flip threshold_met while staying within abs_mean_tol.",
+    "Negative OOT trade-off is a known limit, not a failure: EXP_oot_S18_Q12_minus_Q20_dsym=-0.264362 and EXP_oot_S18_Q12_minus_Q20_logp=-0.402178 (see expected.known_limits).",
+    "Validator pass against the checked-in report is a reference comparison only and does not upgrade C44 evidence; evidence_class stays internal_self_reported.",
+    "Pack must pre-stage and verify pinned HF files itself and export TMPDIR=<tmp_root> for every producer/runner invocation so ensure_cached never downloads from resolve/main (audit sections 1 and 4).",
+    "Qwen config.json URL under hf is inferred from the pinned-revision URL pattern (inferred_url) and is SHA-pinned; it has no URL in repro/baseline_v5_metrics.json.",
+    "Report and figure pins under expected.reference_files are reference-only and are not gated by verify_pack.",
+    "Bridge bootstrap also produces cross_family_safetensors_v2/gpt2_768d_f32_16384.npy, which is unused by C44."
+  ],
+  "runtime_reference_seconds": 2577.05
+}
