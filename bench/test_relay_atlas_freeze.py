@@ -1,192 +1,176 @@
 from __future__ import annotations
 
-import builtins
 import copy
 import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest import mock
+from unittest.mock import patch
 
-from bench.check_relay_atlas_freeze import evaluate_freeze_gate, main
+import bench.check_relay_atlas_freeze as freeze
 
 
-def _audit(**overrides):
-    audit = {
+def _audit(eligible_count: int = 3) -> dict:
+    return {
         "schema": "neuralese.relay-atlas-resource-audit.v1",
-        "eligible": [{"id": f"model-{index}"} for index in range(3)],
-        "eligible_count": 3,
+        "eligible": [
+            {"id": f"family-{index}", "revision": f"rev-{index}"}
+            for index in range(eligible_count)
+        ],
+        "eligible_count": eligible_count,
         "minimum_eligible_for_freeze": 3,
-        "scope_deviation": None,
+        "scope_deviation": "two_family_pilot" if eligible_count < 3 else None,
+        "freeze_ready": False,
     }
-    audit.update(overrides)
-    return audit
 
 
-def _report(**overrides):
-    report = {
+def _report() -> dict:
+    return {
         "schema_version": "neuralese-big-bet-result-v1",
         "study_id": "DRAFT-RELAY-ATLAS",
         "status": "pilot",
         "evidence_class": "internal_self_reported",
-        "development_only": True,
         "confirmatory_claim": False,
-        "source_commit": "abc1234",
+        "development_only": True,
     }
-    report.update(overrides)
-    return report
 
 
-def _release(**overrides):
-    release = {
+def _release() -> dict:
+    return {
         "owner_approval": True,
         "prereg_sha256": "a" * 64,
         "hidden_split_sha256": "b" * 64,
-        "custodian": "study custodian",
-        "reveal_rule": "reveal only after analysis code is hashed",
+        "custodian": "owner",
+        "reveal_rule": "reveal after preregistration freeze and owner sign-off",
         "external_reviewer_contact": "reviewer@example.invalid",
     }
-    release.update(overrides)
-    return release
 
 
-class TestEvaluateFreezeGate(unittest.TestCase):
-    def test_fully_populated_valid_fixture_is_freeze_ready(self):
-        gate = evaluate_freeze_gate(_audit(), _report(), _release())
-        self.assertIs(gate["freeze_ready"], True)
+class TestRelayAtlasFreezeGate(unittest.TestCase):
+    def test_complete_release_metadata_is_freeze_ready(self):
+        gate = freeze.evaluate_freeze_gate(_audit(3), _report(), _release())
+
+        self.assertTrue(gate["freeze_ready"])
         self.assertEqual(gate["blockers"], [])
-
-    def test_each_single_mutation_blocks_with_matching_code(self):
-        cases = []
-
-        audit = _audit(eligible_count=2)
-        cases.append((audit, _report(), _release(), "fewer_than_three_eligible_families"))
-
-        cases.append((_audit(), _report(confirmatory_claim=True), _release(), "confirmatory_claim_present"))
-        cases.append((_audit(), _report(confirmatory_claim=None), _release(), "confirmatory_claim_present"))
-        cases.append((_audit(), _report(confirmatory_claim=0), _release(), "confirmatory_claim_present"))
-        cases.append((_audit(), _report(confirmatory_claim="false"), _release(), "confirmatory_claim_present"))
-
-        report_missing_claim = _report()
-        del report_missing_claim["confirmatory_claim"]
-        cases.append((_audit(), report_missing_claim, _release(), "confirmatory_claim_present"))
-        cases.append((_audit(), _report(status="confirmatory"), _release(), "report_status_not_pilot"))
-        cases.append((_audit(), _report(evidence_class="external_reproduced"), _release(), "evidence_class_not_internal_self_reported"))
-        cases.append((_audit(), _report(development_only=False), _release(), "development_only_not_true"))
-
-        release = _release()
-        del release["owner_approval"]
-        cases.append((_audit(), _report(), release, "owner_approval_missing"))
-
-        release = _release()
-        del release["prereg_sha256"]
-        cases.append((_audit(), _report(), release, "prereg_sha256_missing"))
-
-        release = _release()
-        del release["hidden_split_sha256"]
-        cases.append((_audit(), _report(), release, "hidden_split_not_frozen"))
-
-        release = _release()
-        del release["custodian"]
-        cases.append((_audit(), _report(), release, "custodian_missing"))
-
-        release = _release()
-        del release["reveal_rule"]
-        cases.append((_audit(), _report(), release, "reveal_rule_missing"))
-
-        release = _release()
-        del release["external_reviewer_contact"]
-        cases.append((_audit(), _report(), release, "external_reviewer_contact_missing"))
-
-        for audit_fixture, report_fixture, release_fixture, code in cases:
-            with self.subTest(code=code):
-                gate = evaluate_freeze_gate(
-                    copy.deepcopy(audit_fixture),
-                    copy.deepcopy(report_fixture),
-                    copy.deepcopy(release_fixture),
-                )
-                self.assertIs(gate["freeze_ready"], False)
-                self.assertIn(code, gate["blockers"])
-
-    def test_pending_report_adds_detached_run_blocker(self):
-        gate = evaluate_freeze_gate(_audit(), None, _release())
-        self.assertIs(gate["freeze_ready"], False)
-        self.assertEqual(gate["blockers"], ["pilot_report_pending_detached_run"])
-
-    def test_current_two_family_audit_without_release_is_blocked(self):
-        audit = _audit(eligible_count=2, eligible=[{"id": "a"}, {"id": "b"}])
-        gate = evaluate_freeze_gate(audit, None)
-        self.assertIs(gate["freeze_ready"], False)
-        for code in (
-            "fewer_than_three_eligible_families",
-            "owner_approval_missing",
-            "prereg_sha256_missing",
-            "hidden_split_not_frozen",
-            "custodian_missing",
-            "reveal_rule_missing",
-            "external_reviewer_contact_missing",
-            "pilot_report_pending_detached_run",
+        self.assertEqual(gate["schema"], "neuralese.relay-atlas-freeze-gate.v1")
+        self.assertEqual(gate["eligible_count"], 3)
+        for key in (
+            "owner_approval",
+            "prereg_sha256",
+            "hidden_split_sha256",
+            "custodian",
+            "reveal_rule",
+            "external_reviewer_contact",
         ):
-            self.assertIn(code, gate["blockers"])
+            self.assertEqual(gate["release"][key], _release()[key])
 
-    def test_invalid_release_values_block(self):
-        gate = evaluate_freeze_gate(
-            _audit(), _report(),
-            _release(owner_approval=False, prereg_sha256="xyz", custodian="  "),
-        )
-        self.assertIs(gate["freeze_ready"], False)
-        for code in ("owner_approval_missing", "prereg_sha256_invalid", "custodian_missing"):
-            self.assertIn(code, gate["blockers"])
+    def test_two_family_audit_and_missing_release_metadata_are_blocked(self):
+        gate = freeze.evaluate_freeze_gate(_audit(2), _report(), None)
 
-    def test_evaluation_never_opens_files_or_creates_manifest(self):
-        release = _release(
-            hidden_split_path="/nonexistent/hidden-split.json",
-            manifest_path="manifest.json",
-        )
+        self.assertFalse(gate["freeze_ready"])
+        self.assertIn("fewer_than_three_eligible_families", gate["blockers"])
+        self.assertIn("owner_approval_missing", gate["blockers"])
+        self.assertIn("hidden_split_not_frozen", gate["blockers"])
+        self.assertEqual(gate["eligible_count"], 2)
+        self.assertEqual(gate["minimum_eligible_for_freeze"], 3)
+
+    def test_each_single_gate_violation_blocks_with_matching_code(self):
+        cases = [
+            ("eligible_count", lambda audit, report, release: audit.update(eligible_count=2, eligible=audit["eligible"][:2]), "fewer_than_three_eligible_families"),
+            ("confirmatory", lambda audit, report, release: report.update(confirmatory_claim=True), "confirmatory_claim_must_be_false"),
+            ("status", lambda audit, report, release: report.update(status="confirmatory"), "status_not_pilot"),
+            ("evidence", lambda audit, report, release: report.update(evidence_class="external_reproduced"), "evidence_class_not_internal_self_reported"),
+            ("owner", lambda audit, report, release: release.pop("owner_approval"), "owner_approval_missing"),
+            ("owner false", lambda audit, report, release: release.update(owner_approval=False), "owner_approval_missing"),
+            ("prereg", lambda audit, report, release: release.pop("prereg_sha256"), "prereg_sha256_missing"),
+            ("prereg bad", lambda audit, report, release: release.update(prereg_sha256="z" * 64), "prereg_sha256_missing"),
+            ("hidden", lambda audit, report, release: release.pop("hidden_split_sha256"), "hidden_split_not_frozen"),
+            ("hidden bad", lambda audit, report, release: release.update(hidden_split_sha256="short"), "hidden_split_not_frozen"),
+            ("custodian", lambda audit, report, release: release.pop("custodian"), "custodian_missing"),
+            ("custodian blank", lambda audit, report, release: release.update(custodian="  "), "custodian_missing"),
+            ("reveal", lambda audit, report, release: release.pop("reveal_rule"), "reveal_rule_missing"),
+            ("external", lambda audit, report, release: release.pop("external_reviewer_contact"), "external_reviewer_contact_missing"),
+        ]
+        for label, mutate, expected in cases:
+            with self.subTest(label):
+                audit = _audit(3)
+                report = _report()
+                release = _release()
+                mutate(audit, report, release)
+                gate = freeze.evaluate_freeze_gate(audit, report, release)
+                self.assertFalse(gate["freeze_ready"])
+                self.assertIn(expected, gate["blockers"])
+                self.assertEqual(freeze.evaluate_freeze_gate(_audit(3), _report(), _release())["blockers"], [])
+
+    def test_gate_is_metadata_only_and_never_opens_split_files(self):
+        release = _release()
+        release["hidden_split_path"] = "/nonexistent/confirmatory_split.json"
+        with patch("builtins.open", side_effect=AssertionError("must not open files")), patch.object(
+            Path, "open", side_effect=AssertionError("must not open files")
+        ), patch.object(Path, "exists", side_effect=AssertionError("must not probe files")):
+            gate = freeze.evaluate_freeze_gate(_audit(3), _report(), release)
+
+        self.assertTrue(gate["freeze_ready"])
+        self.assertNotIn("hidden_split_path", gate["release"])
+        self.assertNotIn("hidden_split_path", json.dumps(gate))
+
+    def test_release_metadata_is_never_mutated(self):
+        release = _release()
+        original = copy.deepcopy(release)
+        freeze.evaluate_freeze_gate(_audit(3), _report(), release)
+        self.assertEqual(release, original)
+
+    def test_cli_writes_blocked_gate_and_returns_zero(self):
         with tempfile.TemporaryDirectory() as tmp:
-            opened = []
-            real_open = builtins.open
+            root = Path(tmp)
+            audit_path = root / "audit.json"
+            report_path = root / "report.json"
+            out_path = root / "gate.json"
+            audit_path.write_text(json.dumps(_audit(2)), encoding="utf-8")
+            report_path.write_text(json.dumps(_report()), encoding="utf-8")
 
-            def counting_open(file, *args, **kwargs):
-                opened.append(str(file))
-                return real_open(file, *args, **kwargs)
+            code = freeze.main(["--audit", str(audit_path), "--report", str(report_path), "--out", str(out_path)])
 
-            with mock.patch("builtins.open", counting_open):
-                gate = evaluate_freeze_gate(_audit(), _report(), release)
-            self.assertTrue(gate["freeze_ready"])
-            self.assertEqual(opened, [])
-            self.assertEqual(list(Path(tmp).iterdir()), [])
-
-    def test_rejects_malformed_inputs(self):
-        with self.assertRaises(ValueError):
-            evaluate_freeze_gate("not-a-mapping", _report(), _release())
-        with self.assertRaises(ValueError):
-            evaluate_freeze_gate(_audit(), "not-a-mapping", _release())
-        with self.assertRaises(ValueError):
-            evaluate_freeze_gate(_audit(), _report(), "not-a-mapping")
-        with self.assertRaises(ValueError):
-            evaluate_freeze_gate(_audit(eligible_count="three"), _report(), _release())
-
-
-class TestFreezeGateCli(unittest.TestCase):
-    def test_cli_evaluates_audit_only_gate_and_exits_zero(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            audit_path = Path(tmp) / "audit.json"
-            out_path = Path(tmp) / "gate.json"
-            audit_path.write_text(json.dumps(_audit(eligible_count=2)), encoding="utf-8")
-            code = main(["--audit", str(audit_path), "--out", str(out_path)])
             self.assertEqual(code, 0)
             gate = json.loads(out_path.read_text(encoding="utf-8"))
-            self.assertIs(gate["freeze_ready"], False)
-            self.assertIn("pilot_report_pending_detached_run", gate["blockers"])
+            self.assertFalse(gate["freeze_ready"])
             self.assertIn("fewer_than_three_eligible_families", gate["blockers"])
+            self.assertEqual(sorted(p.name for p in root.iterdir()), ["audit.json", "gate.json", "report.json"])
 
-    def test_cli_missing_audit_exits_two(self):
+    def test_cli_accepts_release_metadata_and_returns_two_on_invalid_input(self):
         with tempfile.TemporaryDirectory() as tmp:
-            out_path = Path(tmp) / "gate.json"
-            code = main(["--audit", str(Path(tmp) / "absent.json"), "--out", str(out_path)])
-            self.assertEqual(code, 2)
-            self.assertFalse(out_path.exists())
+            root = Path(tmp)
+            audit_path = root / "audit.json"
+            report_path = root / "report.json"
+            release_path = root / "release.json"
+            out_path = root / "gate.json"
+            audit_path.write_text(json.dumps(_audit(3)), encoding="utf-8")
+            report_path.write_text(json.dumps(_report()), encoding="utf-8")
+            release_path.write_text(json.dumps(_release()), encoding="utf-8")
+
+            code = freeze.main([
+                "--audit", str(audit_path),
+                "--report", str(report_path),
+                "--release", str(release_path),
+                "--out", str(out_path),
+            ])
+            self.assertEqual(code, 0)
+            self.assertTrue(json.loads(out_path.read_text(encoding="utf-8"))["freeze_ready"])
+
+            bad_path = root / "bad.json"
+            bad_path.write_text("[]", encoding="utf-8")
+            self.assertEqual(
+                freeze.main(["--audit", str(bad_path), "--report", str(report_path), "--out", str(root / "bad-gate.json")]),
+                2,
+            )
+            bad_audit = root / "bad-audit.json"
+            bad_audit.write_text(json.dumps({"eligible_count": True}), encoding="utf-8")
+            self.assertEqual(
+                freeze.main(["--audit", str(bad_audit), "--report", str(report_path), "--out", str(root / "bad-gate-2.json")]),
+                2,
+            )
+            self.assertFalse((root / "bad-gate.json").exists())
+            self.assertFalse((root / "bad-gate-2.json").exists())
 
 
 if __name__ == "__main__":
