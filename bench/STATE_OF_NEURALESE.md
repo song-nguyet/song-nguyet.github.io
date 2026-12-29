@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 12
-- Valid big-bet envelopes: 4
+- JSON files scanned: 13
+- Valid big-bet envelopes: 5
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 8
 
@@ -19,6 +19,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `memory_os_cpu_pilot_v2.json` | `DRAFT-MEMORY-OS` | pilot | internal_self_reported | true | false | 29 | `82d3456` |
 | `relay_atlas_dev_pilot_neutral_v1.json` | `DRAFT-RELAY-ATLAS` | pilot | internal_self_reported | true | false | 216 | `4a22287` |
 | `geometry_probe_neutral_pilot_v1.json` | `U2-GEOMETRY-PROBE` | pilot | internal_self_reported | true | false | 12 | `193d13e` |
+| `transport_pilot_neutral_v1.json` | `U3-ANCHOR-FREE-TRANSPORT` | pilot | internal_self_reported | true | false | 180 | `7bae185` |
 
 ## Invalid big-bet envelopes
 

@@ -29,3 +29,7 @@ python3 -m unittest bench.test_transport_maps -v
 
 Tests cover axis-scaling recovery on anisotropic data, covariance matching under a rotated target,
 unpaired permutation invariance, validation errors, and Sinkhorn marginal constraints.
+
+A real neutral-cell development pilot comparing anchor-free Gaussian OT with paired baselines is
+documented in [`TRANSPORT_PILOT.md`](TRANSPORT_PILOT.md): it is a negative result for anchor-free
+transport in this setup (result `bench/results/transport_pilot_neutral_v1.json`).
