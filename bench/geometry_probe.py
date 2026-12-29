@@ -157,21 +157,33 @@ def evaluate_feature_predictions(rows: Sequence[Mapping[str, Any]], *, outcome_k
     n = len(rows)
     predictions_by_feature: Dict[str, List[float]] = {name: [] for name in feature_names}
     multivariate_pred: List[float] = []
+    required_cells = len(feature_names) + 2
+    multivariate_supported = n >= required_cells
     for i in range(n):
         train_rows = [j for j in range(n) if j != i]
         train_y = [outcomes[j] for j in train_rows]
-        all_train = [[features[j][name] for name in feature_names] for j in train_rows]
-        multivariate_pred.append(_fit_predict_loo(all_train, train_y, [features[i][name] for name in feature_names]))
+        if multivariate_supported:
+            all_train = [[features[j][name] for name in feature_names] for j in train_rows]
+            multivariate_pred.append(_fit_predict_loo(all_train, train_y, [features[i][name] for name in feature_names]))
         for name in feature_names:
             x_train = [[features[j][name]] for j in train_rows]
             predictions_by_feature[name].append(_fit_predict_loo(x_train, train_y, [features[i][name]]))
+    if multivariate_supported:
+        multivariate_out: Dict[str, Any] = evaluate_prediction(multivariate_pred, outcomes)
+    else:
+        multivariate_out = {
+            "n": n,
+            "status": "insufficient_cells",
+            "required_cells": required_cells,
+            "note": "skip multivariate LOO OLS to avoid underdetermined overfitting; per-feature predictions remain available",
+        }
     return {
         "n": n,
         "features": {
             name: evaluate_prediction(predictions_by_feature[name], outcomes)
             for name in feature_names
         },
-        "multivariate_linear": evaluate_prediction(multivariate_pred, outcomes),
+        "multivariate_linear": multivariate_out,
     }
 
 

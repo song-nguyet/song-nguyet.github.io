@@ -51,6 +51,17 @@ class TestGeometryPrediction(unittest.TestCase):
         with self.assertRaises(ValueError):
             gp.evaluate_feature_predictions(rows[:2])
 
+    def test_multivariate_requires_enough_cells(self):
+        rows = [
+            {"cell_id": f"c{i}", "features": {"a": float(i), "b": float(i * i), "c": float((i * 3) % 5)}, "outcome": float(i + 1)}
+            for i in range(4)
+        ]
+        out = gp.evaluate_feature_predictions(rows)
+        self.assertEqual(out["multivariate_linear"]["status"], "insufficient_cells")
+        self.assertIn("required_cells", out["multivariate_linear"])
+        self.assertEqual(out["multivariate_linear"]["required_cells"], 5)
+        self.assertIn("a", out["features"])
+
     def test_run_geometry_probe_emits_valid_envelope(self):
         rng = np.random.default_rng(3)
         cells = []

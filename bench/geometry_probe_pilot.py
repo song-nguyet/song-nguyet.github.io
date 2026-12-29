@@ -144,12 +144,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     digest = write_strict_json(args.out_result, report)
     preds = report["metrics"]["predictions"]
+    mv = preds["multivariate_linear"]
     print(json.dumps({
         "out_result": str(args.out_result),
         "sha256": digest,
         "rows": report["metrics"]["row_count"],
-        "multivariate_mae": preds["multivariate_linear"]["mae"],
-        "multivariate_spearman": preds["multivariate_linear"]["spearman_rho"],
+        "multivariate_status": mv.get("status", "computed"),
+        "multivariate_mae": mv.get("mae"),
+        "multivariate_spearman": mv.get("spearman_rho"),
     }))
     return 0
 
