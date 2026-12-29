@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -85,7 +86,9 @@ def _canonical_json_sha256(obj: Any) -> str:
 
 
 def _is_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return isinstance(value, int) or math.isfinite(value)
 
 
 def _normalize_split_key(key: str) -> str:
@@ -273,15 +276,21 @@ def verify_pack(
             continue
         revision = entry.get("revision")
         files_map = entry.get("files")
-        if revision is not None:
-            baseline_entry = baseline_revisions.get(model)
-            if not isinstance(baseline_entry, Mapping):
-                error(f"hf.{model}.revision: model not in baseline hf_revisions")
-            elif baseline_entry.get("revision") != revision:
+        if model in EXPECTED_HF_MODELS or revision is not None:
+            if not isinstance(revision, str) or not revision:
                 error(
-                    f"hf.{model}.revision: manifest {revision!r} != "
-                    f"baseline {baseline_entry.get('revision')!r}"
+                    f"hf.{model}.revision: expected a non-empty revision "
+                    f"string, got {revision!r}"
                 )
+            else:
+                baseline_entry = baseline_revisions.get(model)
+                if not isinstance(baseline_entry, Mapping):
+                    error(f"hf.{model}.revision: model not in baseline hf_revisions")
+                elif baseline_entry.get("revision") != revision:
+                    error(
+                        f"hf.{model}.revision: manifest {revision!r} != "
+                        f"baseline {baseline_entry.get('revision')!r}"
+                    )
             if not isinstance(files_map, Mapping) or not files_map:
                 error(f"hf.{model}.files: expected a non-empty mapping")
                 files_map = {}
@@ -413,8 +422,10 @@ def verify_pack(
         if not report_path.is_file():
             error(f"report: missing report file {report_path}")
         else:
+            report_parsed = False
             try:
                 report = json.loads(report_path.read_text(encoding="utf-8"))
+                report_parsed = True
             except (OSError, ValueError) as exc:
                 error(f"report: cannot parse report JSON: {exc}")
                 report = None
@@ -573,6 +584,11 @@ def verify_pack(
                                 f"report.hypotheses.{h}.supported: "
                                 f"{hyp_entry.get('supported')!r} != expected {exp_supported!r}"
                             )
+            elif report_parsed:
+                error(
+                    f"report: expected a JSON object (mapping), "
+                    f"got {type(report).__name__}"
+                )
 
     verdict = "fail" if errors else "pass"
     return {

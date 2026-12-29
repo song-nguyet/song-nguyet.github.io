@@ -340,6 +340,64 @@ class VerifyC44PackTests(unittest.TestCase):
         self.assertEqual(result["verdict"], "pass", result)
         self.assertTrue(result["warnings"], result)
 
+    def test_missing_model_revision_fails(self) -> None:
+        for mutate in ("missing", "null"):
+            with self.subTest(mutate=mutate):
+                manifest = copy.deepcopy(self.manifest)
+                entry = manifest["hf"]["Qwen/Qwen2.5-0.5B"]
+                if mutate == "missing":
+                    del entry["revision"]
+                else:
+                    entry["revision"] = None
+                result = verify_pack(
+                    manifest, hub_root=self.hub, report_path=self.report_path
+                )
+                self.assertEqual(result["verdict"], "fail", result)
+                self.assertTrue(
+                    any(
+                        "hf.Qwen/Qwen2.5-0.5B.revision" in error
+                        for error in result["errors"]
+                    ),
+                    result,
+                )
+
+    def test_non_mapping_report_fails(self) -> None:
+        self.report_path.write_text("[]\n", encoding="utf-8")
+        result = verify_pack(
+            self.manifest, hub_root=self.hub, report_path=self.report_path
+        )
+        self.assertEqual(result["verdict"], "fail", result)
+        self.assertTrue(
+            any("report" in error for error in result["errors"]), result
+        )
+
+    def test_nan_mean_report_fails(self) -> None:
+        report = _make_report()
+        key = AGGREGATE_KEYS["H2"]
+        report["aggregates"][key]["seed_t_ci95"]["mean"] = float("nan")
+        result = verify_pack(
+            self.manifest,
+            hub_root=self.hub,
+            report_path=self._write_report(report),
+        )
+        self.assertEqual(result["verdict"], "fail", result)
+        self.assertTrue(any("H2" in error for error in result["errors"]), result)
+
+    def test_nan_tolerance_fails(self) -> None:
+        manifest = copy.deepcopy(self.manifest)
+        manifest["tolerances"]["abs_mean_tol"]["H2"] = float("nan")
+        result = verify_pack(
+            manifest, hub_root=self.hub, report_path=self.report_path
+        )
+        self.assertEqual(result["verdict"], "fail", result)
+        self.assertTrue(
+            any(
+                "tolerances.abs_mean_tol.H2" in error
+                for error in result["errors"]
+            ),
+            result,
+        )
+
     def test_cli_exit_codes(self) -> None:
         manifest_path = self.hub / "repro" / "c44" / "manifest.json"
         _write_json(manifest_path, self.manifest)
