@@ -1,0 +1,88 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U1-INFORMATION-SCALING",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "f016863",
+  "split": {
+    "split_id": "u1-scaling-synthetic-pilot-v1",
+    "split_sha256": "21b40ee0dcfff0afc7637a33fef6655e747682611c7128a3d9a106d2edd0a2d4"
+  },
+  "model_manifest": [
+    {
+      "id": "wave5-synthetic-development-pilot",
+      "revision": "0.1-dev",
+      "note": "deterministic synthetic fixtures only; no pretrained model"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 3,
+    "fitted_scalar": 2.0,
+    "formulas": {
+      "mi": "-0.5*log2(1-rho^2)",
+      "capacity": "0.5*log2(1+SNR)",
+      "rate_distortion": "variance*2^(-2R)"
+    },
+    "heldout": {
+      "mi_scalar": {
+        "n": 3,
+        "mae": 0.0,
+        "constant_baseline_mae": 0.25881362584799955,
+        "mae_improvement_vs_constant": 0.25881362584799955,
+        "spearman_rho": 0.9999999999999998
+      },
+      "linear_rho": {
+        "n": 3,
+        "mae": 0.14085138931911018,
+        "constant_baseline_mae": 0.25881362584799955,
+        "mae_improvement_vs_constant": 0.11796223652888937,
+        "spearman_rho": 0.9999999999999998
+      },
+      "constant_pilot_mean": {
+        "n": 3,
+        "mae": 0.2668952299596354,
+        "constant_baseline_mae": 0.25881362584799955,
+        "mae_improvement_vs_constant": -0.008081604111635832,
+        "spearman_rho": 0.0
+      }
+    },
+    "rows": [
+      {
+        "pair_id": "rho-0",
+        "rho": 0.25,
+        "observed_delta_sym": 0.09310940439148147,
+        "mi_scalar_prediction": 0.09310940439148147,
+        "linear_rho_baseline": 0.25
+      },
+      {
+        "pair_id": "rho-1",
+        "rho": 0.45,
+        "observed_delta_sym": 0.32644357600985535,
+        "mi_scalar_prediction": 0.32644357600985535,
+        "linear_rho_baseline": 0.45
+      },
+      {
+        "pair_id": "rho-2",
+        "rho": 0.65,
+        "observed_delta_sym": 0.7921071483586674,
+        "mi_scalar_prediction": 0.7921071483586674,
+        "linear_rho_baseline": 0.65
+      }
+    ]
+  },
+  "uncertainties": {
+    "method": "one scalar fitted on pilot MI only; held-out point/rank metrics",
+    "note": "no confidence interval, hidden split, or confirmatory claim"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/scaling_law.py",
+    "bench/SCALING_LAW.md"
+  ],
+  "limits": "Development-only formal-definition + synthetic pilot-scalar scaffold: synthetic rows only; not empirical neuralese evidence, entanglement/physics evidence, or a security proof.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U6-COUNTERFACTUAL-WORLD-MODEL",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "f016863",
+  "split": {
+    "split_id": "cross-modal-counterfactual-dev-v1-seed20261229",
+    "split_sha256": "1c23ebf18d3189cbdbfc6a3435ad28d666062c074fc229369be91efc192ddf43"
+  },
+  "model_manifest": [
+    {
+      "id": "wave5-synthetic-development-pilot",
+      "revision": "0.1-dev",
+      "note": "deterministic synthetic fixtures only; no pretrained model"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 12,
+    "rows": [
+      {
+        "family": "occluded_path",
+        "mode": "oracle_latent",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ]
+      },
+      {
+        "family": "occluded_path",
+        "mode": "latent_relay",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ]
+      },
+      {
+        "family": "occluded_path",
+        "mode": "text_caption",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ]
+      },
+      {
+        "family": "occluded_path",
+        "mode": "no_sender",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ]
+      },
+      {
+        "family": "key_route",
+        "mode": "oracle_latent",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ]
+      },
+      {
+        "family": "key_route",
+        "mode": "latent_relay",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ]
+      },
+      {
+        "family": "key_route",
+        "mode": "text_caption",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ]
+      },
+      {
+        "family": "key_route",
+        "mode": "no_sender",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ]
+      },
+      {
+        "family": "detour_choice",
+        "mode": "oracle_latent",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ]
+      },
+      {
+        "family": "detour_choice",
+        "mode": "latent_relay",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ]
+      },
+      {
+        "family": "detour_choice",
+        "mode": "text_caption",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ]
+      },
+      {
+        "family": "detour_choice",
+        "mode": "no_sender",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ]
+      }
+    ],
+    "aggregate": {
+      "oracle_latent": {
+        "successes": 12,
+        "n": 12,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "latent_relay": {
+        "successes": 12,
+        "n": 12,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "text_caption": {
+        "successes": 0,
+        "n": 12,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ]
+      },
+      "no_sender": {
+        "successes": 0,
+        "n": 12,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ]
+      }
+    }
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI per family/mode/seed success row and mode aggregate",
+    "note": "development-only synthetic grid harness; text_caption uses coarse count-only captions; no pretrained encoder/planner run"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/counterfactual_cross_modal.py",
+    "bench/COUNTERFACTUAL_CROSS_MODAL.md"
+  ],
+  "limits": "Development-only counterfactual visual-grid scaffold: latent_relay simulates exact grid state, caption baseline ignores positions by construction; no multimodal/robotics claim, JEPA synthetic track separate, no hidden split or confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false,
+  "jepa_track_separate": true
+}
