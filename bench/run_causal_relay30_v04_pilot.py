@@ -308,9 +308,10 @@ def render_chart_30(rep: dict, out_png: Path) -> str:
     mfy = lambda v: fy1 - (v - vmin) / (vmax - vmin) * (fy1 - fy0)  # noqa: E731
     d.rectangle([fx0, fy0, fx1, fy1], outline=(48, 66, 108), width=1)
     d.line([fx0, mfy(0), fx1, mfy(0)], fill=(120, 140, 175), width=1)
+    leg_lbl = {"K4_chunks": "K4_chunks", "K1_mean_repeat4": "K1_mean_rep4", "K1_mean_single": "K1_mean_1x", "K4_shuffle": "K4_shuffle"}
     for lx, (ak, col) in enumerate(pf_arms):
-        d.rectangle([48 + lx * 165, 526, 60 + lx * 165, 538], fill=col)
-        d.text((66 + lx * 165, 525), f"{short_lbl[ak]} ({ak})", fill=(210, 220, 240), font=fms)
+        d.rectangle([48 + lx * 170, 526, 60 + lx * 170, 538], fill=col)
+        d.text((66 + lx * 170, 525), f"{short_lbl[ak]} ({leg_lbl[ak]})", fill=(210, 220, 240), font=fms)
     gw = (fx1 - fx0) / 4.0
     for fi, fam in enumerate(C53_FAMILIES):
         cx = fx0 + fi * gw + 14
