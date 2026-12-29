@@ -56,6 +56,9 @@ body:
         - C39 — CAUSAL-RELAY-16 symmetric Q→S mid-layer blind K=4 (Q12/Q18→S L24)
         - C40 — CAUSAL-RELAY-17 blind OOT generalization & copy-head audit
         - C41 — CAUSAL-RELAY-18 same-family Q12→Q20 ceiling & 2-hop round-trip
+        - C42 — CAUSAL-RELAY-19 depth restoration
+        - C43 — CAUSAL-RELAY-20 regularized L12
+        - C44 — CAUSAL-RELAY-21 cross-family depth restoration (clean-room pack)
         - Other / not listed
     validations:
       required: true

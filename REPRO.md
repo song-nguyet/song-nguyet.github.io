@@ -175,6 +175,10 @@ We are openly asking for outside reruns and challenges: **[Issue #2](https://git
 > - **`C50` / `CAUSAL-RELAY-27`** (pre-registered `42a8ea5` committed before extract/eval, pre-eval fixes `73181cc`/`5c61e8f`, executed checkpoints `sig=fcf8d44b2560deb7`; post-train chart-only label polish → `sig=bce4d6fd3c044ff9`, runner SHA-256 `8293355d54dc7fcbe6198cc6a7ffce96be322972c8cbbc946c6e5115667df16f`, zero retraining; pinned `EleutherAI/pythia-70m` @ `a39f36b100fe8a5377810d56c3f4789b9c53ac42`): resume checkpoints with `--resume-sig fcf8d44b2560deb7`.
 > - **`C51` / `CAUSAL-RELAY-28` (`C48b`)** (dev-only shared-codebook 2-family pilot; pre-registered `42a8ea5`, pre-eval FD step fix `a5bcec4`, executed checkpoints `sig=ec75c82aede36531`; post-train chart-only label polish → `sig=98407c85db4aa798`, runner SHA-256 `1f1aea03f199f546868681a4c3f15c53ff6d018c3f71349b0f7e894df72042a9`, zero retraining): resume checkpoints with `--resume-sig ec75c82aede36531`.
 
+### C44 clean-room pack
+
+For **C44** (`CAUSAL-RELAY-21`, cross-family depth restoration), the frozen clean-room pack and one-command runner are documented in [`docs/research/C44_CLEANROOM_REPRO.md`](docs/research/C44_CLEANROOM_REPRO.md); evidence remains `internal_self_reported` with 0 external reproductions.
+
 A clean “did not reproduce” is a valid row in the external ledger; every current row is author-run, and there is no payment — only public credit.
 
 ## Report a result
