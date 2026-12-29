@@ -1,0 +1,21 @@
+{
+  "schema": "pythia70m-checkpoint-manifest/1.0",
+  "repo_id": "EleutherAI/pythia-70m",
+  "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+  "files": {
+    "config.json": {
+      "sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+      "bytes": 567
+    },
+    "tokenizer.json": {
+      "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+      "bytes": 2113710
+    },
+    "model.safetensors": {
+      "sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+      "bytes": 166029852
+    }
+  },
+  "usage": "python3 jko-neuralese/python/check_pythia70m_parity.py --model-dir /path/to/pythia_70m --manifest bench/dev/pythia70m_checkpoint_manifest.json",
+  "parity_status": "NOT_RUN_ON_ANDROID_TERMUX_NO_PYTORCH"
+}
