@@ -4,7 +4,6 @@
   "freeze_ready": false,
   "blockers": [
     "fewer_than_three_eligible_families",
-    "pilot_report_pending_detached_run",
     "owner_approval_missing",
     "prereg_sha256_missing",
     "hidden_split_not_frozen",
@@ -22,7 +21,14 @@
     "scope_deviation": "two_family_pilot",
     "resource_gate_ready": false
   },
-  "report": null,
+  "report": {
+    "status": "pilot",
+    "evidence_class": "internal_self_reported",
+    "development_only": true,
+    "confirmatory_claim": false,
+    "source_commit": "1a64cecd99c6e5ae5b54b3de6086ffe5d7d86fd4",
+    "split_id": "relay-atlas-dev-v1"
+  },
   "release": {
     "owner_approval": false,
     "prereg_sha256": null,

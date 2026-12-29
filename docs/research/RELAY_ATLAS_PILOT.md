@@ -1,6 +1,6 @@
 # DRAFT-RELAY-ATLAS — Development Pilot Note
 
-**Status (2026-12-28):** development pilot **pending** — the real two-family pilot run is executing as a detached process (`bench/run_relay_atlas_pilot.py`); `bench/relay_atlas_pilot_report.json` does not exist yet. This note records everything known before the run lands. No pilot metrics are quoted here because none exist yet; nothing below fabricates a result. When the report lands, the controller regenerates `bench/relay_atlas_freeze_gate.json` (dropping the pending blocker) and updates the prediction section of this note with the actual values.
+**Status (2026-12-29):** development pilot **complete on a reduced grid**; not frozen; confirmatory blocked. The real two-family pilot ran (`bench/relay_atlas_pilot_report.json`, 120 rows, `validate_result` PASS) with a recorded deviation `reduced_grid_first_run`: source layers `(18, 22)` x destination layer `(22,)`, all 6 map classes, 5 seeds, because the full 4x4 grid exceeded this device/harness runtime bound and remains pending. `bench/relay_atlas_freeze_gate.json` was regenerated from the audit + report (pending blocker dropped).
 
 **Evidence class:** development-exploratory only (`status: pilot`, `evidence_class: internal_self_reported`, `development_only: true`, `confirmatory_claim: false`). There is no hidden or confirmatory split for this study. Hypotheses in `bench/prereg/DRAFT-RELAY-ATLAS.md` are unchanged; no scaling law is claimed.
 
@@ -11,8 +11,8 @@
 | Dev suite file `bench/relay_atlas_dev_suite_v1.json` | `28f2d687670bf73dca3fa294be8d36bbf29548ba309c08f277022ec190d459bc` |
 | Dev suite canonical (`canonical_json_sha256`, as recorded in report artifacts) | `6248cf790b1baf6afdacadde88abfa43d2577773262de47cd063ba4b9956c57b` |
 | Resource audit `bench/relay_atlas_resource_audit.json` | `2d5e86515eda2a489f0a6335e10bc3c7aa065bc2160582560cfe55c95ff02927` |
-| Pilot report `bench/relay_atlas_pilot_report.json` | **pending — detached run in progress, no file yet** |
-| Freeze gate `bench/relay_atlas_freeze_gate.json` | generated audit-only; see blockers below |
+| Pilot report `bench/relay_atlas_pilot_report.json` | `5e1f694e639ab5cd5fab444482e52e06d8bc70631f90adcbec99964a01c0221f` (file SHA-256; `validate_result` PASS, 120 rows, reduced grid) |
+| Freeze gate `bench/relay_atlas_freeze_gate.json` | regenerated from audit + report; see blockers below |
 
 Suite history note: weekday answer words were capitalized (`monday`→`Monday`, etc.) in the Task 2 generator under controller ruling, because lowercase forms are not single tokens in either tokenizer while Capitalized forms are (verified in both cached tokenizers; regression tests in `bench/test_relay_atlas_dev_data.py`). Prompts, counts, and pair structure were unchanged by that fix.
 
@@ -38,18 +38,17 @@ Zero-shot measurement controls (committed `relay_atlas_measure`): `text` (receiv
 
 ## Held-out pair prediction
 
-**Pending.** The report will contain `metrics["pair_prediction"]` built from the 32 ordered model/layer-pair keys: `split_model_pairs` (24 fit / 8 holdout keys), predictor fitted on `fit` observations only, evaluated on `holdout` observations across five bootstrap seeds (MAE and Spearman ρ versus the constant-mean baseline, with per-seed bootstrap intervals). Those actual numbers — MAE, constant-baseline MAE, Spearman ρ, and bootstrap uncertainty — will be transcribed here verbatim when the detached run lands; until then no prediction performance is claimed.
+**Measured on the reduced grid (4 ordered model/layer-pair keys: 3 fit / 1 holdout; heldout key `HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B|L22->L22`; n=6 heldout observations):** MAE `0.011173`, constant-mean baseline MAE `0.008943`, MAE improvement vs constant `-0.002229` (worse than constant), Spearman rho `-0.028571`. Bootstrap 95% intervals (2000 resamples, per seed): MAE mean `0.011065`–`0.011347` with low `0.003141`–`0.003539` / high `0.021493`–`0.021924`; Spearman rho interval `[-1.0, 1.0]` at every seed. With only one held-out pair key the rank correlation is uninformative; the predictor does **not** beat the constant baseline in this pilot, and the full 16-cell grid is required before any freeze decision.
 
 ## Freeze gate — complete blocker list
 
-`bench/check_relay_atlas_freeze.py` evaluates metadata only (it never opens a split file and never creates a manifest). Current gate output against the 2-family audit with no release metadata and no pilot report yet:
+`bench/check_relay_atlas_freeze.py` evaluates metadata only (it never opens a split file and never creates a manifest). Current gate output against the 2-family audit + reduced-grid report with no release metadata:
 
 ```json
 {
   "freeze_ready": false,
   "blockers": [
     "fewer_than_three_eligible_families",
-    "pilot_report_pending_detached_run",
     "owner_approval_missing",
     "prereg_sha256_missing",
     "hidden_split_not_frozen",
@@ -60,7 +59,7 @@ Zero-shot measurement controls (committed `relay_atlas_measure`): `text` (receiv
 }
 ```
 
-The study is **not frozen** and no confirmatory claim is authorized. `pilot_report_pending_detached_run` drops out once the report exists and the gate is regenerated; every other blocker requires new evidence or owner action (a third eligible family, owner approval, preregistration and hidden-split hashes, a named custodian, a recorded reveal rule, and an external reviewer contact).
+The study is **not frozen** and no confirmatory claim is authorized. Every blocker requires new evidence or owner action (a third eligible family, owner approval, preregistration and hidden-split hashes, a named custodian, a recorded reveal rule, and an external reviewer contact). The `reduced_grid_first_run` deviation and the worse-than-constant predictor mean freeze stays blocked.
 
 ## Reproduce
 
