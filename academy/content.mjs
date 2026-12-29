@@ -6,13 +6,16 @@ const sdk = 'https://github.com/song-nguyet/neuralese-sdk/blob/v4.2.0/README.md'
 const pocketLab = 'https://github.com/song-nguyet/neuralese-pocket-lab/releases/tag/v4.0.2';
 const stepKinds = ['concept', 'experiment', 'evidence', 'check'];
 
-function lesson(id, title, summary, text, evidence) {
+function lesson(id, title, summary, text, evidence, experimentId = id, resultKey = 'complete') {
+  const steps = stepKinds.map(kind => ({ id: `${id}-${kind}`, kind, text: text[kind] }));
+  steps.find(step => step.kind === 'experiment').experimentId = experimentId;
+  steps.find(step => step.kind === 'check').check = { experimentId, resultKey, expected: true };
   return {
     id,
     version: 1,
     title,
     summary,
-    steps: stepKinds.map(kind => ({ id: `${id}-${kind}`, kind, text: text[kind] })),
+    steps,
     evidence,
     completion: { stepIds: [`${id}-check`] },
   };
@@ -48,7 +51,7 @@ export const LESSON_MANIFEST = [
         vi: 'Các tọa độ minh họa không lấy từ trạng thái của một mô hình thật.',
         en: 'The example coordinates are not taken from a real model state.',
       },
-    }]),
+    }], 'vector'),
   lesson('relay',
     { vi: 'Tiếp sức trạng thái ẩn', en: 'Latent relay' },
     { vi: 'Trạng thái của mô hình này có thể hỗ trợ mô hình khác không?', en: 'Can one model’s state guide another?' },
@@ -210,7 +213,7 @@ export const LESSON_MANIFEST = [
           en: 'The rerun checks pinned inputs. Whether independent groups obtain the same results remains an open question.',
         },
       },
-    ]),
+    ], 'evidence', 'matches'),
 ];
 
 function nonEmptyText(value) {
