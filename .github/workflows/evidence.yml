@@ -67,5 +67,12 @@ jobs:
       - name: Run C44 pack validator tests
         run: python3 -m unittest bench.test_verify_c44_pack bench.test_run_c44_cleanroom -v
 
+      - name: Check out pinned neuralese-sdk (read-only NTP oracle)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: song-nguyet/neuralese-sdk
+          ref: 9e7152227d3e9853cf91ab1bfdff01fe100ec78a
+          path: ../neuralese-sdk
+
       - name: Run NTP vector and fuzz tests
         run: python3 -m unittest bench.test_ntp_vectors bench.test_ntp_fuzz -v
