@@ -49,9 +49,9 @@ Freeze only after: resource/model audit complete; pilot calibrates threshold/pow
 
 ## J. Development pilot status (not frozen; exploratory only)
 
-- **Pilot report:** `bench/relay_atlas_pilot_report.json` — file SHA-256 `867d9620790861f10536216a292af210ea6f8ffa48951eebc1404de608ea9dfe`; valid `neuralese-big-bet-result-v1`; source commit `755476b`; 240 rows, all `development_exploratory`; no confirmatory claim.
-- **Scope/deviations:** `two_family_pilot` (2 eligible: SmolLM2-135M, Qwen2.5-0.5B; Pythia-70M reserved; GPT-2 unavailable) and `reduced_grid_dev_fallback` (`source_layers=[6]`, `dest_layers=[6,12,18,22]`, 5 seeds, 6 map classes). Full 4×4 layer grid was not completed.
-- **Negative result kept:** held-out prediction (n=12 observations, 2 held-out pair keys) MAE `0.015304` vs constant baseline `0.008520` (worse by `0.006784` nats), Spearman ρ `-0.566434`; no predictive/scaling law claim is supported.
+- **Pilot report:** `bench/relay_atlas_pilot_report.json` — file SHA-256 `29c1d6bbceb345e7dc1084537ab71cc4faaa2464b3067a41b0d260dc95e1ef9a`; valid `neuralese-big-bet-result-v1`; source commit `db0c908`; 960 rows (full 32-cell × 5 seeds × 6 map classes grid), all `development_exploratory`; no confirmatory claim.
+- **Scope/deviations:** `two_family_pilot` (2 eligible: SmolLM2-135M, Qwen2.5-0.5B; Pythia-70M reserved; GPT-2 unavailable). Full 4×4 source/destination layer grid completed; no reduced-grid deviation in the final report.
+- **Negative result kept:** held-out prediction (n=48 observations, 8 held-out pair keys) MAE `0.024769` vs constant baseline `0.019217` (worse by `0.005553` nats), Spearman ρ `-0.159792`; no predictive/scaling law claim is supported.
 - **Freeze gate:** `bench/relay_atlas_freeze_gate.json` — SHA-256 `7bbdca731abcae2630cd92661110a1a8b1b379d2f322d593ec42b7a6dbe39e5f`; `freeze_ready: false`, `metadata_only: true`.
 - **Blockers:** `fewer_than_three_eligible_families`, `owner_approval_missing`, `prereg_sha256_missing`, `hidden_split_not_frozen`, `custodian_missing`, `reveal_rule_missing`, `external_reviewer_contact_missing`.
 - **Non-claim:** hypotheses above are unchanged; this pilot does not freeze the design, open a hidden split, or authorize confirmatory evaluation.
