@@ -1,0 +1,35 @@
+# Privacy–Utility–Detectability Frontier — U8 development scaffold
+
+`bench/privacy_frontier.py` contains pure-NumPy primitives for a frozen threat-model benchmark:
+separately reporting utility, leakage, and detectability instead of collapsing them into one score.
+
+Development-only: synthetic scores only; no production-security, cryptographic, or privacy proof;
+no hidden split; no confirmatory claim.
+
+## Primitives
+
+- `roc_auc(positive_scores, negative_scores)` — tie-aware pairwise ROC AUC;
+- `tpr_at_fpr(positive_scores, negative_scores, max_fpr=0.05)` — best TPR at or below a target
+  false-positive rate;
+- `attribute_inference_auc(train_x, train_y, test_x, test_y)` — nearest-centroid Gaussian attacker
+  score evaluated by ROC AUC on held-out labelled rows;
+- `pareto_frontier(rows, maximize=..., minimize=...)` — non-dominated frontier over explicit
+  objectives;
+- `build_privacy_report(points, split_id=..., source_commit=..., model_manifest=..., seeds=...)` —
+  validator-clean `neuralese-big-bet-result-v1` envelope (`study_id = "U8-PRIVACY-FRONTIER"`).
+
+## Threat-model limits
+
+This scaffold does not define attacker capabilities, adaptive red-team sweeps, calibration
+intervals, or responsible-release review. Those remain prerequisites in `DRAFT-LATENT-SAFETY`
+before any empirical safety/security study. Utility, leakage, detectability, and bytes must stay
+separate claims; passing this scaffold is not a security result.
+
+## Tests
+
+```bash
+python3 -m unittest bench.test_privacy_frontier -v
+```
+
+Four tests cover ROC AUC/fixed-FPR TPR, separable attribute-inference AUC, dominance/frontier
+logic, and validator-clean envelope output.

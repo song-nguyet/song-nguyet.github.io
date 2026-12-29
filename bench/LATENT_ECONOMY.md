@@ -1,0 +1,38 @@
+# Multi-Agent Latent Economy — U4 development scaffold
+
+`bench/latent_economy.py` provides deterministic multi-sender tasks where each sender fragment is
+insufficient alone, a simulated exact latent bus combines sender slots at small payload accounting,
+and a text-concatenation baseline pays the full text bytes.
+
+Development-only: synthetic fragments and simulated decoding; no model/latent encoder run, no
+hidden split, and no confirmatory claim.
+
+## Task families
+
+1. `sum_chain` — two senders hold integers; answer is their sum.
+2. `role_permutation` — three senders hold `name -> role` pairs; answer is the queried role.
+3. `set_intersection` — two senders hold token sets; answer is the single common token.
+
+`generate_economy_split(seed, items_per_family)` emits `neuralese.latent-economy.split.v1`.
+`oracle_answer` and `verify_answer` provide exact JSON `{\"value\": ...}` checking.
+
+## Modes and envelope
+
+`evaluate_economy_split(...)` compares:
+- `latent_bus` — simulated exact slot combination (payload = 8 bytes/sender in this scaffold);
+- `text_concat` — deterministic parse of concatenated fragment text (full text bytes);
+- `single_sender_0`, `single_sender_1` — fragment-only ablations;
+- `random_slots`, `no_sender` — negative controls.
+
+It emits a `neuralese-big-bet-result-v1` envelope with `study_id = "U4-LATENT-ECONOMY"`, per-family/
+mode/seed success rows and Wilson CI, mode aggregate, and `metrics.synergy` contrasts. Payload bytes
+are synthetic accounting, not a protocol measurement; no multi-agent synergy claim is made.
+
+## Tests
+
+```bash
+python3 -m unittest bench.test_latent_economy -v
+```
+
+Two tests cover deterministic split generation/families/verifiers and validator-clean envelope
+output with synergy and payload contrasts.
