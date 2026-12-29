@@ -1,0 +1,181 @@
+{
+  "big_bet_invalid": [],
+  "big_bet_valid": 4,
+  "by_study": {
+    "DRAFT-MEMORY-OS": {
+      "all_development_only": true,
+      "any_confirmatory_claim": false,
+      "count": 2,
+      "evidence_classes": [
+        "internal_self_reported"
+      ],
+      "files": [
+        "memory_os_cpu_pilot_v1.json",
+        "memory_os_cpu_pilot_v2.json"
+      ],
+      "statuses": [
+        "pilot"
+      ]
+    },
+    "DRAFT-RELAY-ATLAS": {
+      "all_development_only": true,
+      "any_confirmatory_claim": false,
+      "count": 1,
+      "evidence_classes": [
+        "internal_self_reported"
+      ],
+      "files": [
+        "relay_atlas_dev_pilot_neutral_v1.json"
+      ],
+      "statuses": [
+        "pilot"
+      ]
+    },
+    "U2-GEOMETRY-PROBE": {
+      "all_development_only": true,
+      "any_confirmatory_claim": false,
+      "count": 1,
+      "evidence_classes": [
+        "internal_self_reported"
+      ],
+      "files": [
+        "geometry_probe_neutral_pilot_v1.json"
+      ],
+      "statuses": [
+        "pilot"
+      ]
+    }
+  },
+  "confirmatory_claim": false,
+  "development_only": true,
+  "draft_bets": [
+    {
+      "file": "DRAFT-BENCH-AGENT.md",
+      "has_result": false,
+      "slug": "DRAFT-BENCH-AGENT",
+      "status": "draft_only",
+      "study_ids": []
+    },
+    {
+      "file": "DRAFT-CROSS-MODAL.md",
+      "has_result": false,
+      "slug": "DRAFT-CROSS-MODAL",
+      "status": "draft_only",
+      "study_ids": []
+    },
+    {
+      "file": "DRAFT-INFO-THEORY.md",
+      "has_result": false,
+      "slug": "DRAFT-INFO-THEORY",
+      "status": "draft_only",
+      "study_ids": []
+    },
+    {
+      "file": "DRAFT-LATENT-SAFETY.md",
+      "has_result": false,
+      "slug": "DRAFT-LATENT-SAFETY",
+      "status": "draft_only",
+      "study_ids": []
+    },
+    {
+      "file": "DRAFT-MEMORY-OS.md",
+      "has_result": true,
+      "slug": "DRAFT-MEMORY-OS",
+      "status": "pilot_result_present",
+      "study_ids": [
+        "DRAFT-MEMORY-OS"
+      ]
+    },
+    {
+      "file": "DRAFT-NTP-INTEROP.md",
+      "has_result": false,
+      "slug": "DRAFT-NTP-INTEROP",
+      "status": "draft_only",
+      "study_ids": []
+    },
+    {
+      "file": "DRAFT-RELAY-ATLAS.md",
+      "has_result": true,
+      "slug": "DRAFT-RELAY-ATLAS",
+      "status": "pilot_result_present",
+      "study_ids": [
+        "DRAFT-RELAY-ATLAS"
+      ]
+    },
+    {
+      "file": "DRAFT-UNIVERSAL-TRANSLATOR.md",
+      "has_result": false,
+      "slug": "DRAFT-UNIVERSAL-TRANSLATOR",
+      "status": "draft_only",
+      "study_ids": []
+    }
+  ],
+  "envelopes": [
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "memory_os_cpu_pilot_v1.json",
+      "limits": "Development-only pure-Python CPU/phone resource pilot: synthetic split, no neural embeddings or model run, no physical device RSS/energy/thermal measurement, single device, noisy wall-clock timing, and no confirmatory claim. Accuracy covers deterministic oracle-style records only.",
+      "row_count": 29,
+      "source_commit": "eff1073",
+      "split_id": "memory-os-dev-v1-seed20261226",
+      "split_sha256": "db1d2ab7006c447bd9f3b284f236eb4222ef2d5b468b08e2257386c0d14cff9d",
+      "status": "pilot",
+      "study_id": "DRAFT-MEMORY-OS"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "memory_os_cpu_pilot_v2.json",
+      "limits": "Development-only pure-Python CPU/phone resource pilot: synthetic split, no neural embeddings or model run, no physical device RSS/energy/thermal measurement, single device, noisy wall-clock timing, and no confirmatory claim. Accuracy covers deterministic oracle-style records only.",
+      "row_count": 29,
+      "source_commit": "82d3456",
+      "split_id": "memory-os-dev-v1-seed20261226",
+      "split_sha256": "db1d2ab7006c447bd9f3b284f236eb4222ef2d5b468b08e2257386c0d14cff9d",
+      "status": "pilot",
+      "study_id": "DRAFT-MEMORY-OS"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "relay_atlas_dev_pilot_neutral_v1.json",
+      "limits": "Development-only alignment sweep scaffold: does not run model inference or receiver logP evaluation; observed_delta_sym values must come from a separate development-only receiver run; no confirmatory split or claim is authorized.",
+      "row_count": 216,
+      "source_commit": "4a22287",
+      "split_id": "relay-atlas-dev-neutral-884a52a97be0",
+      "split_sha256": "748a3086a6384d06533eef36c549cc0d5dafa4665076a79aca1cf3e5b9dad5b9",
+      "status": "pilot",
+      "study_id": "DRAFT-RELAY-ATLAS"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "geometry_probe_neutral_pilot_v1.json",
+      "limits": "Development-only geometry-prediction scaffold: leave-one-cell-out on synthetic/dev cells, no task utility, no hidden split, no confirmatory claim. Geometry metrics are classical covariance/subspace proxies, not physical or causal evidence.",
+      "row_count": 12,
+      "source_commit": "193d13e",
+      "split_id": "geometry-probe-relay-neutral-dev-v1",
+      "split_sha256": "a98c7d139e6ae473d5eb414034f0f7b035031b521d01dbc657c06408bd4e6734",
+      "status": "pilot",
+      "study_id": "U2-GEOMETRY-PROBE"
+    }
+  ],
+  "limits": "Structural consolidation only: validates big-bet result envelopes and maps DRAFT files; does not rerun experiments, verify external reproductions, or create confirmatory claims.",
+  "non_big_bet_files": [
+    "nb2-internal-c03-adapter.json",
+    "nb2-internal-t01-qwen-smollm2-5seed.json",
+    "nb2-internal-t02-multihop-5seed.json",
+    "nb2-internal-t04-adaptive-redteam-5seed.json",
+    "nb2-internal-t04b-shadow-scrub-5seed.json",
+    "nb2-internal-t05-superposition-5seed.json",
+    "nb2-internal-t05b-multislot-k2-5seed.json",
+    "nb2-internal-t06-bridge-matrix-8model-5seed.json"
+  ],
+  "results_dir": "results",
+  "schema": "neuralese.state-of-neuralese.v1",
+  "total_json_files": 12
+}
