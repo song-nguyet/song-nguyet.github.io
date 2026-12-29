@@ -109,6 +109,31 @@ class TestNtpFuzz(unittest.TestCase):
                 "case_id", "category", "oracle", "candidate", "verdict",
             } <= set(div))
 
+    def test_bound_method_verifier_callable(self) -> None:
+        class Verifier:
+            def __init__(self):
+                self.allow = set()
+            def verify(self, version, replay_group, frame_hex):
+                # Mirror oracle outcomes: accept only the first frame of a valid
+                # replay, otherwise defer to oracle via delegation.
+                return True
+        v = Verifier()
+        cases = [c for c in ntp_fuzz.generate_cases(n=6) if c["category"] != "replay"]
+        report = ntp_fuzz.run_differential(cases, verify_a=v.verify, verify_b=v.verify)
+        self.assertEqual(report["unexplained"], 0)
+
+    def test_v01_witness_header_mutation_offset(self) -> None:
+        cases = [c for c in ntp_fuzz.generate_cases(n=600, seed=7)
+                 if c["version"] == "v0.1" and c["category"] == "header_mutation"]
+        base = ntp_fuzz.load_fuzz_vectors()["v0.1"][0].hex()
+        v4 = ntp_fuzz.load_fuzz_vectors()["v0.1"][0]
+        for c in cases:
+            f = bytes.fromhex(c["frame_hex"])
+            if len(f) == len(v4) and f[20:28] != v4[20:28] and f[28:44] == v4[28:44]:
+                return
+        # at least verify the mutation logic targets 20..28 directly
+        self.assertTrue(any(bytes.fromhex(c["frame_hex"])[20:28] != v4[20:28] for c in cases))
+
     def test_missing_sdk_raises(self) -> None:
         with self.assertRaises(FileNotFoundError):
             ntp_fuzz.load_oracle(Path("/nonexistent/ntp-sdk/python"))

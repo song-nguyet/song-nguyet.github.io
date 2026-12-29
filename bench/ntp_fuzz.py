@@ -10,11 +10,11 @@ Missing SDK paths fail loudly with FileNotFoundError.
 from __future__ import annotations
 
 import argparse
-import inspect
 import json
 import random
 import sys
 from pathlib import Path
+from typing import Sequence
 
 BENCH_DIR = Path(__file__).resolve().parent
 if str(BENCH_DIR) not in sys.path:
@@ -128,8 +128,9 @@ def generate_cases(*, seed: int = SEED, n: int = N_DEFAULT,
                 else:
                     buf[8 + rng.randrange(4)] = rng.getrandbits(8)
             elif field == 4:
-                w = int.from_bytes(buf[36:44], "little") | (1 << 10)
-                buf[36:44] = w.to_bytes(8, "little")
+                w_off = 20 if version == "v0.1" else 36
+                w = int.from_bytes(buf[w_off:w_off + 8], "little") | (1 << 10)
+                buf[w_off:w_off + 8] = w.to_bytes(8, "little")
             else:
                 buf[rng.randrange(size)] = rng.getrandbits(8)
             frame = bytes(buf)
@@ -221,13 +222,72 @@ def load_oracle(sdk_python: Path = DEFAULT_SDK_PYTHON):
 
 
 def _call(fn, version: str, replay_group: str | None, frame_hex: str) -> bool:
-    """Call a verifier `(version, replay_group, frame_hex) -> bool`."""
+    """Call a verifier `(version, replay_group, frame_hex) -> bool`.
+
+    Supports plain functions, callables, and bound methods. When a function
+    that only declares the 3 verification parameters is stored on a class and
+    accessed through an instance (Python binds the instance as the first
+    parameter), the underlying 3-arg function is called directly.
+    """
+    import inspect
     try:
-        return bool(fn.__func__(version, replay_group, frame_hex) if inspect.isfunction(getattr(fn, '__func__', None)) else fn(version, replay_group, frame_hex))
+        if inspect.ismethod(fn) and getattr(fn, "__self__", None) is not None:
+            raw = inspect.signature(fn.__func__)
+            rparams = [p for p in raw.parameters.values()
+                       if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
+            if len(rparams) == 3:
+                return bool(fn.__func__(version, replay_group, frame_hex))
+            if len(rparams) >= 4:
+                return bool(fn.__func__(fn.__self__, version, replay_group, frame_hex))
+            return bool(fn(version, replay_group, frame_hex))
+        return bool(fn(version, replay_group, frame_hex))
     except TypeError as exc:
         raise TypeError(
             f"verifier {fn!r} must accept (version, replay_group, frame_hex): {exc}"
         ) from exc
+
+
+def load_candidate_from_module(module_path: Path):
+    """Load `verify(version: str, frame: bytes) -> bool` from a candidate module.
+
+    The 2-arg candidate contract is wrapped into the harness 3-arg callable;
+    replay state is tracked by the candidate itself if it exposes `verify`;
+    each call passes the decoded frame bytes.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ntp_candidate", str(module_path))
+    if spec is None or spec.loader is None:
+        raise FileNotFoundError(f"cannot load candidate module {module_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    verify = getattr(mod, "verify", None)
+    if verify is None:
+        raise AttributeError(f"candidate module {module_path} has no verify(version, frame)")
+    def wrapped(version: str, replay_group: str | None, frame_hex: str) -> bool:
+        return bool(verify(version, bytes.fromhex(frame_hex)))
+    return wrapped
+
+
+def load_candidate_from_cli(argv: Sequence[str]):
+    """Candidate command: JSON lines {"version","frame_hex"} on stdin -> {"accept": bool} lines."""
+    import subprocess
+    def wrapped(version: str, replay_group: str | None, frame_hex: str) -> bool:
+        payload = json.dumps({"version": version, "frame_hex": frame_hex, "replay_group": replay_group}) + "\n"
+        proc = subprocess.run(list(argv), input=payload, text=True, capture_output=True, timeout=10)
+        if proc.returncode != 0:
+            return False
+        for line in proc.stdout.splitlines():
+            line=line.strip()
+            if not line:
+                continue
+            try:
+                obj=json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if "accept" in obj:
+                return bool(obj["accept"])
+        return False
+    return wrapped
 
 
 def run_differential(cases, *, verify_a, verify_b) -> dict:
@@ -285,15 +345,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--vectors", type=Path, default=DEFAULT_VECTORS)
     parser.add_argument("--json-out", type=Path, default=None)
     parser.add_argument("--sdk-python", type=Path, default=DEFAULT_SDK_PYTHON)
+    parser.add_argument("--candidate-module", type=Path, default=None,
+                        help="optional Python module with verify(version, frame)->bool")
+    parser.add_argument("--candidate-cmd", nargs="+", default=None,
+                        help="optional command: JSON lines stdin -> {accept: bool} stdout")
     args = parser.parse_args(argv)
     try:
         cases = generate_cases(seed=args.seed, n=args.n, vectors_path=args.vectors)
         oracle = load_oracle(args.sdk_python)
-        report = run_differential(cases, verify_a=oracle, verify_b=oracle)
+        if args.candidate_module is not None:
+            cand = load_candidate_from_module(args.candidate_module)
+        elif args.candidate_cmd:
+            cand = load_candidate_from_cli(args.candidate_cmd)
+        else:
+            cand = oracle
+        report = run_differential(cases, verify_a=oracle, verify_b=cand)
         report.update({
             "seed": args.seed,
             "n": args.n,
-            "mode": "readiness_only",
+            "mode": "readiness_only" if cand is oracle else "differential",
             "vectors": str(args.vectors),
         })
         if report["unexplained"] == 0:
