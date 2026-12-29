@@ -52,3 +52,6 @@ oracle/verifier correctness, ablation behavior, and validator-clean envelope out
 A subsequent real-device pure-Python CPU resource + accuracy pilot is documented in
 [`MEMORY_OS_PILOT.md`](MEMORY_OS_PILOT.md) with result artifact
 `bench/results/memory_os_cpu_pilot_v1.json` (still no neural model or confirmatory claim).
+The indexed-repair follow-up (`_by_key`) is documented in
+[`MEMORY_OS_PILOT_V2.md`](MEMORY_OS_PILOT_V2.md) with result
+`bench/results/memory_os_cpu_pilot_v2.json`.
