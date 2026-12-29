@@ -134,17 +134,32 @@ class TestNtpFuzz(unittest.TestCase):
         # at least verify the mutation logic targets 20..28 directly
         self.assertTrue(any(bytes.fromhex(c["frame_hex"])[20:28] != v4[20:28] for c in cases))
 
-    def test_bound_method_with_self_plus_two_args_shape(self) -> None:
-        # Natural 2-arg candidate bound as a class method: (self, version, frame)
-        # style where self is bound and raw has 3 params including self.
+    def test_bound_method_three_arg_contract(self) -> None:
         class C:
+            def __init__(self):
+                self.seen = []
+            def verify(self, version, replay_group, frame_hex):
+                self.seen.append((version, replay_group, frame_hex))
+                return True
+        c = C()
+        ok = ntp_fuzz._call(c.verify, "v0.4", None, "4e545032")
+        self.assertTrue(ok)
+        # 3-param bound method receives (version, replay_group, frame_hex)
+        self.assertEqual(c.seen[-1][0], "v0.4")
+        self.assertEqual(c.seen[-1][2], "4e545032")
+
+    def test_bound_two_arg_version_frame_method(self) -> None:
+        class A:
             def __init__(self): self.calls = []
             def verify(self, version, frame):
-                self.calls.append(version); return True
-        # wrapped as class attribute accessed via instance: raw params (self, version, frame)=3
-        c = C()
-        # direct bound call works; harness 3-arg contract with raw 3-param bound method is ambiguous;
-        # ensure calling through a 4-param bound method (self, version, replay_group, frame_hex) works:
+                self.calls.append((version, frame)); return True
+        a = A()
+        ok = ntp_fuzz._call(a.verify, "v0.4", None, "4e545032")
+        self.assertTrue(ok)
+        self.assertEqual(a.calls[-1][0], "v0.4")
+        self.assertEqual(a.calls[-1][1], bytes.fromhex("4e545032"))
+
+    def test_bound_method_four_arg_self_shape(self) -> None:
         class D:
             def verify(self, version, replay_group, frame_hex):
                 return True

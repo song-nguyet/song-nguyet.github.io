@@ -222,32 +222,37 @@ def load_oracle(sdk_python: Path = DEFAULT_SDK_PYTHON):
 
 
 def _call(fn, version: str, replay_group: str | None, frame_hex: str) -> bool:
-    """Call a verifier `(version, replay_group, frame_hex) -> bool`.
+    """Call a verifier with one of the supported shapes.
 
-    Supports plain functions, callables, and bound methods. A function that is
-    stored on a class and accessed through an instance (Python binds the
-    instance as first parameter) is called through the underlying 3-argument
-    function when its raw signature expects exactly the three verification
-    parameters. Truly unbound 4-parameter methods `(self, version,
-    replay_group, frame_hex)` receive the instance explicitly.
+    1. Plain function / callable / bound method taking (version, replay_group, frame_hex).
+    2. Bound 2-argument method (self, version, frame) whose raw signature names its
+       parameters (version, frame): frame is passed as bytes.
+    3. Truly unbound 4-parameter method (self, version, replay_group, frame_hex).
+    4. A 3-parameter function stored on a class and accessed through an instance
+       (Python binds the instance as first parameter even though the raw function
+       declares the 3 verification parameters): the underlying function is called
+       directly so the instance is not passed as `version`. The oracle's own
+       `oracle(version, replay_group, frame_hex)` is exactly this shape.
     """
     import inspect
     try:
         if inspect.ismethod(fn) and getattr(fn, "__self__", None) is not None:
             raw_sig = inspect.signature(fn.__func__)
-            rparams = [p for p in raw_sig.parameters.values()
-                       if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
-            if len(rparams) >= 4:
-                return bool(fn.__func__(fn.__self__, version, replay_group, frame_hex))
-            # Either a 3-param function bound as a class attribute (self is the
-            # instance, not a verification arg) or a bound method whose raw
-            # function already includes self but exposes 2 params after binding.
+            rparams = list(raw_sig.parameters.values())
+            rpos = [p for p in rparams if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
             bound_sig = inspect.signature(fn)
-            bparams = [p for p in bound_sig.parameters.values()
-                       if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
-            if len(rparams) == 3 and len(bparams) == 2:
+            bpos = [p for p in bound_sig.parameters.values()
+                    if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
+            if len(rpos) >= 4:
+                return bool(fn.__func__(fn.__self__, version, replay_group, frame_hex))
+            # Bound method whose raw params are (self, version, frame) - a 2-arg
+            # verifier contract where the second argument is decoded frame bytes.
+            if len(rpos) == 3 and len(bpos) == 2 and rpos[1].name == "version" and rpos[2].name in ("frame", "frame_bytes"):
+                return bool(fn.__func__(fn.__self__, version, bytes.fromhex(frame_hex) if isinstance(frame_hex, str) else frame_hex))
+            if len(rpos) == 3:
                 return bool(fn.__func__(version, replay_group, frame_hex))
-            return bool(fn(version, replay_group, frame_hex))
+            if len(rpos) == 2:
+                return bool(fn.__func__(version, bytes.fromhex(frame_hex) if isinstance(frame_hex, str) else frame_hex))
         return bool(fn(version, replay_group, frame_hex))
     except TypeError as exc:
         raise TypeError(
