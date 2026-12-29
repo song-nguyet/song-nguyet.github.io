@@ -76,6 +76,27 @@ class TestRunRelayAtlasPilot(unittest.TestCase):
         with self.assertRaises(ValueError):
             self._run(audit=audit)
 
+    def test_parse_int_csv_accepts_layer_and_seed_overrides(self):
+        self.assertEqual(runner._parse_int_csv("6,12,18,22"), (6, 12, 18, 22))
+        self.assertEqual(runner._parse_int_csv(" 20261227 "), (20261227,))
+        with self.assertRaises(ValueError):
+            runner._parse_int_csv("")
+        with self.assertRaises(ValueError):
+            runner._parse_int_csv("6,oops")
+
+    def test_custom_grid_records_reduced_grid_deviation(self):
+        with patch.object(measure, "SOURCE_LAYERS", (1, 2)), patch.object(measure, "DEST_LAYERS", (2,)):
+            report = runner.run_pilot(
+                audit=_audit(),
+                suite=_suite(),
+                models=_models(),
+                seeds=(20261227, 20261228),
+                source_commit="9b61929",
+                source_layers=(1,),
+                dest_layers=(2,),
+            )
+        self.assertTrue(any(item.startswith("reduced_grid_dev_fallback") for item in report["deviations"]))
+
 
 if __name__ == "__main__":
     unittest.main()

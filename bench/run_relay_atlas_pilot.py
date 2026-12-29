@@ -46,6 +46,18 @@ def _layers(value: Optional[Sequence[int]], default: Sequence[int], name: str) -
     return resolved
 
 
+def _parse_int_csv(value: str) -> tuple[int, ...]:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("expected a comma-separated list of integers")
+    parts = [part.strip() for part in value.split(",")]
+    if any(not part for part in parts):
+        raise ValueError(f"invalid integer list: {value!r}")
+    try:
+        return tuple(int(part, 10) for part in parts)
+    except ValueError as exc:
+        raise ValueError(f"invalid integer list: {value!r}") from exc
+
+
 def _eligible_ids(audit: Mapping[str, Any]) -> list[str]:
     if not isinstance(audit, Mapping):
         raise ValueError("audit must be a mapping")
@@ -289,6 +301,17 @@ def run_pilot(
         "Controls are descriptive mean target log-probabilities and margins only.",
     ]
 
+    deviations = _deviations(audit, sweep)
+    if tuple(layers_src) != tuple(measure.SOURCE_LAYERS) or tuple(layers_dst) != tuple(measure.DEST_LAYERS):
+        deviations.append(
+            "reduced_grid_dev_fallback: source_layers="
+            + repr(list(layers_src))
+            + ", dest_layers="
+            + repr(list(layers_dst))
+        )
+    if seed_values != list(measure.PILOT_SEEDS):
+        deviations.append(f"reduced_seeds_dev_fallback: seeds={seed_values!r}")
+
     report = {
         "schema_version": sweep["schema_version"],
         "study_id": STUDY_ID,
@@ -300,7 +323,7 @@ def run_pilot(
         "seeds": seed_values,
         "metrics": metrics,
         "uncertainties": uncertainties,
-        "deviations": _deviations(audit, sweep),
+        "deviations": deviations,
         "artifacts": artifacts,
         "limits": limits,
         "development_only": True,
@@ -357,6 +380,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         default=None,
         help="optional directory for resumable per-cell measurement checkpoints",
     )
+    parser.add_argument(
+        "--source-layers",
+        type=_parse_int_csv,
+        default=None,
+        help="optional comma-separated source layer override; recorded as reduced_grid_dev_fallback",
+    )
+    parser.add_argument(
+        "--dest-layers",
+        type=_parse_int_csv,
+        default=None,
+        help="optional comma-separated destination layer override; recorded as reduced_grid_dev_fallback",
+    )
+    parser.add_argument(
+        "--seeds",
+        type=_parse_int_csv,
+        default=None,
+        help="optional comma-separated seed override; recorded as reduced_seeds_dev_fallback",
+    )
     parser.add_argument("--source-commit", default=None)
     parser.add_argument("--allow-dirty-unrelated", action="store_true")
     args = parser.parse_args(argv)
@@ -380,7 +421,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     tmp_root = args.tmp_root.expanduser().resolve()
     models = _load_models(audit, tmp_root)
     cache_dir = tmp_root / "measure_arrays"
-    report = run_pilot(
+    pilot_kwargs: dict[str, Any] = dict(
         audit=audit,
         suite=suite,
         models=models,
@@ -388,6 +429,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         cache_dir=cache_dir,
         checkpoint_dir=args.checkpoint_dir,
     )
+    if args.source_layers is not None:
+        pilot_kwargs["source_layers"] = args.source_layers
+    if args.dest_layers is not None:
+        pilot_kwargs["dest_layers"] = args.dest_layers
+    if args.seeds is not None:
+        pilot_kwargs["seeds"] = args.seeds
+    report = run_pilot(**pilot_kwargs)
     digest = write_strict_json(args.out, report)
     print(json.dumps({
         "out": str(args.out),
