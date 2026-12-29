@@ -1,0 +1,348 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U4-LATENT-ECONOMY",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "f016863",
+  "split": {
+    "split_id": "latent-economy-dev-v1-seed20261229",
+    "split_sha256": "6757957c0bc846e4e9131ab0fd2a31b81c5173e23503fd05c011ffd145698210"
+  },
+  "model_manifest": [
+    {
+      "id": "wave5-synthetic-development-pilot",
+      "revision": "0.1-dev",
+      "note": "deterministic synthetic fixtures only; no pretrained model"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 18,
+    "rows": [
+      {
+        "family": "sum_chain",
+        "mode": "latent_bus",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "mean_payload_bytes": 16.0
+      },
+      {
+        "family": "sum_chain",
+        "mode": "text_concat",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "mean_payload_bytes": 34.0
+      },
+      {
+        "family": "sum_chain",
+        "mode": "single_sender_0",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 8.0
+      },
+      {
+        "family": "sum_chain",
+        "mode": "single_sender_1",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 8.0
+      },
+      {
+        "family": "sum_chain",
+        "mode": "random_slots",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 16.0
+      },
+      {
+        "family": "sum_chain",
+        "mode": "no_sender",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 0.0
+      },
+      {
+        "family": "role_permutation",
+        "mode": "latent_bus",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "mean_payload_bytes": 24.0
+      },
+      {
+        "family": "role_permutation",
+        "mode": "text_concat",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "mean_payload_bytes": 48.5
+      },
+      {
+        "family": "role_permutation",
+        "mode": "single_sender_0",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 8.0
+      },
+      {
+        "family": "role_permutation",
+        "mode": "single_sender_1",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 8.0
+      },
+      {
+        "family": "role_permutation",
+        "mode": "random_slots",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 24.0
+      },
+      {
+        "family": "role_permutation",
+        "mode": "no_sender",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 0.0
+      },
+      {
+        "family": "set_intersection",
+        "mode": "latent_bus",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "mean_payload_bytes": 16.0
+      },
+      {
+        "family": "set_intersection",
+        "mode": "text_concat",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "mean_payload_bytes": 49.5
+      },
+      {
+        "family": "set_intersection",
+        "mode": "single_sender_0",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 8.0
+      },
+      {
+        "family": "set_intersection",
+        "mode": "single_sender_1",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 8.0
+      },
+      {
+        "family": "set_intersection",
+        "mode": "random_slots",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 16.0
+      },
+      {
+        "family": "set_intersection",
+        "mode": "no_sender",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "mean_payload_bytes": 0.0
+      }
+    ],
+    "aggregate": {
+      "latent_bus": {
+        "successes": 12,
+        "n": 12,
+        "payload_total": 224,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "mean_payload_bytes": 18.666666666666668
+      },
+      "text_concat": {
+        "successes": 12,
+        "n": 12,
+        "payload_total": 528,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "mean_payload_bytes": 44.0
+      },
+      "single_sender_0": {
+        "successes": 0,
+        "n": 12,
+        "payload_total": 96,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "mean_payload_bytes": 8.0
+      },
+      "single_sender_1": {
+        "successes": 0,
+        "n": 12,
+        "payload_total": 96,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "mean_payload_bytes": 8.0
+      },
+      "random_slots": {
+        "successes": 0,
+        "n": 12,
+        "payload_total": 224,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "mean_payload_bytes": 18.666666666666668
+      },
+      "no_sender": {
+        "successes": 0,
+        "n": 12,
+        "payload_total": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "mean_payload_bytes": 0.0
+      }
+    },
+    "synergy": {
+      "latent_bus_success_rate": 1.0,
+      "text_concat_success_rate": 1.0,
+      "best_single_sender_success_rate": 0.0,
+      "latent_minus_best_single": 1.0,
+      "latent_minus_text": 0.0
+    },
+    "latent_bytes_per_sender": 8
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI per family/mode/seed success row and mode aggregate",
+    "note": "development-only synthetic sender-fragment harness; no model/latent encoder run or confirmatory claim"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/latent_economy.py",
+    "bench/LATENT_ECONOMY.md"
+  ],
+  "limits": "Development-only synthetic multi-sender scaffold: latent_bus simulates exact slot decoding, text_concat parses fragments deterministically, payload bytes are synthetic accounting, and no multi-sender synergy is claimed for real models. No hidden split or confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

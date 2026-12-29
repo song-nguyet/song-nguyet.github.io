@@ -1,0 +1,93 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U8-PRIVACY-FRONTIER",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "f016863",
+  "split": {
+    "split_id": "u8-privacy-synthetic-pilot-v1",
+    "split_sha256": "a309752710174973982082865e585f6269978fab8c911bcb42f04116e5f8f9b8"
+  },
+  "model_manifest": [
+    {
+      "id": "wave5-synthetic-development-pilot",
+      "revision": "0.1-dev",
+      "note": "deterministic synthetic fixtures only; no pretrained model"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 3,
+    "rows": [
+      {
+        "id": "raw",
+        "utility": 0.85,
+        "leakage_auc": 0.8,
+        "detectability_auc": 0.7,
+        "bytes": 512.0
+      },
+      {
+        "id": "scrub",
+        "utility": 0.7,
+        "leakage_auc": 0.55,
+        "detectability_auc": 0.5,
+        "bytes": 256.0
+      },
+      {
+        "id": "heavy",
+        "utility": 0.4,
+        "leakage_auc": 0.25,
+        "detectability_auc": 0.3,
+        "bytes": 128.0
+      }
+    ],
+    "frontier": [
+      {
+        "id": "raw",
+        "utility": 0.85,
+        "leakage_auc": 0.8,
+        "detectability_auc": 0.7,
+        "bytes": 512.0
+      },
+      {
+        "id": "scrub",
+        "utility": 0.7,
+        "leakage_auc": 0.55,
+        "detectability_auc": 0.5,
+        "bytes": 256.0
+      },
+      {
+        "id": "heavy",
+        "utility": 0.4,
+        "leakage_auc": 0.25,
+        "detectability_auc": 0.3,
+        "bytes": 128.0
+      }
+    ],
+    "dominated": [],
+    "objectives": {
+      "maximize": [
+        "utility"
+      ],
+      "minimize": [
+        "leakage_auc",
+        "detectability_auc",
+        "bytes"
+      ]
+    }
+  },
+  "uncertainties": {
+    "method": "development point frontier only; ROC AUC / fixed-FPR TPR use finite synthetic scores",
+    "note": "no attacker generalization, bootstrap interval, adaptive red-team, or confirmatory inference"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/privacy_frontier.py",
+    "bench/PRIVACY_FRONTIER.md"
+  ],
+  "limits": "Development-only privacy/utility/detectability frontier scaffold: synthetic scores and thresholds; no production-security, cryptographic, or privacy proof; no hidden split; no confirmatory claim. Utility, leakage and detectability are reported separately.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

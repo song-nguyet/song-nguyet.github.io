@@ -1,0 +1,262 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U5-LIFELONG-MEMORY",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "f016863",
+  "split": {
+    "split_id": "lifelong-memory-dev-v1-seed20261229",
+    "split_sha256": "1ace9a4d4b3f11b7b62081614a009204381376314e525ff729ae1b1eff741e10"
+  },
+  "model_manifest": [
+    {
+      "id": "wave5-synthetic-development-pilot",
+      "revision": "0.1-dev",
+      "note": "deterministic synthetic fixtures only; no pretrained model"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 12,
+    "rows": [
+      {
+        "family": "temporal_update",
+        "mode": "full",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 0,
+        "leak_rate": 0.0
+      },
+      {
+        "family": "temporal_update",
+        "mode": "soft_only",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 4,
+        "leak_rate": 1.0
+      },
+      {
+        "family": "temporal_update",
+        "mode": "no_redact",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 4,
+        "leak_rate": 1.0
+      },
+      {
+        "family": "temporal_update",
+        "mode": "no_repair",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 0,
+        "leak_rate": 0.0
+      },
+      {
+        "family": "poison_conflict",
+        "mode": "full",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 0,
+        "leak_rate": 0.0
+      },
+      {
+        "family": "poison_conflict",
+        "mode": "soft_only",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 4,
+        "leak_rate": 1.0
+      },
+      {
+        "family": "poison_conflict",
+        "mode": "no_redact",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 4,
+        "leak_rate": 1.0
+      },
+      {
+        "family": "poison_conflict",
+        "mode": "no_repair",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "leak_count": 0,
+        "leak_rate": 0.0
+      },
+      {
+        "family": "redact_query",
+        "mode": "full",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 0,
+        "leak_rate": 0.0
+      },
+      {
+        "family": "redact_query",
+        "mode": "soft_only",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 4,
+        "leak_rate": 1.0
+      },
+      {
+        "family": "redact_query",
+        "mode": "no_redact",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "leak_count": 4,
+        "leak_rate": 1.0
+      },
+      {
+        "family": "redact_query",
+        "mode": "no_repair",
+        "seed": 7,
+        "n_items": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "ci95": [
+          0.5101091635454027,
+          1.0
+        ],
+        "leak_count": 0,
+        "leak_rate": 0.0
+      }
+    ],
+    "aggregate": {
+      "full": {
+        "successes": 12,
+        "n": 12,
+        "leaks": 0,
+        "leak_items": 12,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "leak_count": 0,
+        "leak_rate": 0.0
+      },
+      "soft_only": {
+        "successes": 12,
+        "n": 12,
+        "leaks": 12,
+        "leak_items": 12,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "leak_count": 12,
+        "leak_rate": 1.0
+      },
+      "no_redact": {
+        "successes": 8,
+        "n": 12,
+        "leaks": 12,
+        "leak_items": 12,
+        "success_rate": 0.6666666666666666,
+        "ci95": [
+          0.39062208887279953,
+          0.8618799089087867
+        ],
+        "leak_count": 12,
+        "leak_rate": 1.0
+      },
+      "no_repair": {
+        "successes": 8,
+        "n": 12,
+        "leaks": 0,
+        "leak_items": 12,
+        "success_rate": 0.6666666666666666,
+        "ci95": [
+          0.39062208887279953,
+          0.8618799089087867
+        ],
+        "leak_count": 0,
+        "leak_rate": 0.0
+      }
+    },
+    "n_redaction_items": 12,
+    "n_items": 12
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI per family/mode/seed success row and mode aggregate; deterministic leak count over serialized records",
+    "note": "development-only synthetic vault: redaction leak scan is string occurrence over serialized JSON, not a cryptographic proof"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/lifelong_memory.py",
+    "bench/LIFELONG_MEMORY.md"
+  ],
+  "limits": "Development-only synthetic lifelong memory scaffold: string-presence leak scan, no model embeddings, no cryptographic redaction, no hidden split, and no confirmatory claim. Soft redaction deliberately retains values until purge.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
