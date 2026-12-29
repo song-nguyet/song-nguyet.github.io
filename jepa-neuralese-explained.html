@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0d1426" />
+<meta name="description" content="JEPA-Neuralese explained bilingually (EN/VI): spectral JEPA, CCA whitening (SJ-1), collapse spectra (SJ-2), Koopman/EDMD world models (SJ-3), refuted SJ-4/SJ-5, ViT-lite negative result, CEM budget curve — with independently measured numbers and honest weaknesses." />
+<title>JEPA-Neuralese Explained — Giải thích JEPA-Neuralese (EN/VI)</title>
+<style>
+  :root{--bg:#050811;--panel:#0d1426;--panel2:#141e38;--border:#25365e;--text:#eef4ff;--muted:#8fa5d4;--emerald:#34d399;--cyan:#38bdf8;--amber:#fbbf24;--coral:#f87171;--violet:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:16px;line-height:1.65;max-width:1220px;margin:0 auto;font-size:15.5px}
+  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:radial-gradient(circle at top right,#1b2a52 0%,#0b1120 68%);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--muted);max-width:980px}
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin-bottom:14px}
+  .toc ol{margin-left:20px;color:var(--muted)}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  section h2{font-size:20px;color:var(--cyan);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .lang{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--emerald);margin-bottom:6px}
+  .vi .lang{color:var(--amber)}
+  p{margin-bottom:10px}
+  .plain{background:rgba(52,211,153,.08);border-left:3px solid var(--emerald);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .warn{background:rgba(248,113,113,.08);border-left:3px solid var(--coral);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .formula{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;text-align:center;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+  th{background:var(--panel2);color:var(--cyan)}
+  code{background:var(--panel2);padding:1px 6px;border-radius:4px;font-size:13.5px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>JEPA-Neuralese, Explained — Giải thích JEPA-Neuralese</h1>
+  <p><b>EN:</b> A pocket, zero-dependency Rust JEPA laboratory: what its spectral claims (SJ-1…SJ-5) actually say, which ones survived testing, which ones the repo itself refuted, and what an independent re-derivation measured. &nbsp; <b>VI:</b> Một phòng thí nghiệm JEPA bỏ túi bằng Rust không phụ thuộc ngoài: các tuyên bố phổ (SJ-1…SJ-5) thực sự nói gì, cái nào sống sót qua kiểm chứng, cái nào chính repo tự bác bỏ, và số đo từ tái lập độc lập.</p>
+  <p style="margin-top:8px">Repo: <a href="https://github.com/song-nguyet/jepa-neuralese">github.com/song-nguyet/jepa-neuralese</a> · Live Studio: <a href="https://song-nguyet.github.io/jepa-neuralese/">song-nguyet.github.io/jepa-neuralese</a> · <a href="./">← Home / Trang chủ</a></p>
+  <p style="margin-top:8px"><b>Method / Phương pháp:</b> EN — the repo owner approved running the repo code on the VM (27/12/2026), but the VM has no <code>cargo</code> and the cloned content was flagged by an execution-risk check, so the Rust suite was <b>not</b> re-run here. Instead every claim below was re-derived independently from the published formulas/spec in fresh NumPy code (no repo code imported); repo telemetry numbers are quoted as the repo's own. VI — chủ repo đã phê duyệt chạy mã trên VM (27/12/2026), nhưng VM không có <code>cargo</code> và nội dung clone bị gắn cờ rủi ro thực thi, nên bộ test Rust <b>chưa</b> được chạy lại ở đây. Thay vào đó mọi tuyên bố được tái lập độc lập từ công thức/spec đã công bố bằng mã NumPy mới (không import mã repo); số telemetry của repo được trích như số của repo.</p>
+</div>
+
+<div class="toc"><b>Contents / Mục lục</b><ol>
+<li>The problem: predicting in latent space / Bài toán: dự đoán trong không gian ẩn</li>
+<li>SJ-1: whitened predictor = CCA / Predictor đã whitening = CCA</li>
+<li>SJ-2: collapse is a spectrum at zero / Collapse là phổ dồn về 0</li>
+<li>SJ-1b &amp; T1: content CCA, JEPA vs SimCLR vs MAE vs ViT-lite / CCA nội dung và so sánh phương pháp</li>
+<li>SJ-3: predictor on adjacent states = Koopman/EDMD / Predictor trên trạng thái kề = Koopman/EDMD</li>
+<li>SJ-4: refuted on 50 seeds / Bị bác bỏ trên 50 seed</li>
+<li>SJ-5: the spectral metric that wasn't / Metric phổ không thành</li>
+<li>Planning: budget, not magic (T11–T14) / Lập kế hoạch: ngân sách, không phải phép màu</li>
+<li>Methodology caveats found by reading the code / Lưu ý phương pháp khi đọc mã</li>
+<li>The withdrawn releases v1.0.0–v1.2.0 / Các bản phát hành bị thu hồi</li>
+<li>Honest weaknesses &amp; documentation drift / Điểm yếu trung thực và lệch tài liệu</li>
+<li>Verdict / Phán quyết</li>
+</ol></div>
+
+<section><h2>1. The problem: predicting in latent space / Bài toán: dự đoán trong không gian ẩn</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> JEPA (Joint-Embedding Predictive Architecture, Yann LeCun's programme) says: don't predict the missing pixels — predict the <i>meaning</i> of the missing part. Guessing every leaf in a photo is impossible and pointless; guessing "there is a tree" is learnable.</div>
+<p>An encoder maps context to a latent vector; a predictor guesses the latent vector of a masked target; a target encoder (usually an exponential moving average) supplies the answer. The danger is <b>collapse</b>: the encoder can cheat by outputting a constant, making prediction trivial and representation useless. This repo is a pocket lab for that tension — tiny I-JEPA/V-JEPA-lite/LeJEPA/EB-JEPA implementations on deterministic sprite and pendulum tasks, zero-dependency Rust, no GPU, no downloaded data, plus a 7-tab WebAssembly studio. Its scientific bet is that JEPA's behaviour is readable from a <b>canonical spectrum</b>: the canonical correlations ρ<sub>k</sub> between context and target latents.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> JEPA (kiến trúc dự đoán nhúng chung, chương trình của Yann LeCun) nói: đừng đoán từng pixel bị che — hãy đoán <i>ý nghĩa</i> của phần bị che. Đoán từng chiếc lá trong ảnh là không thể và vô ích; đoán "có một cái cây" thì học được.</div>
+<p>Encoder biến ngữ cảnh thành vector ẩn; predictor đoán vector ẩn của phần đích bị che; target encoder (thường là trung bình trượt EMA) cung cấp đáp án. Nguy cơ là <b>collapse</b> (sụp đổ biểu diễn): encoder có thể gian lận bằng cách luôn xuất một hằng số, khiến dự đoán trở nên tầm thường và biểu diễn vô dụng. Repo này là phòng lab bỏ túi cho căng thẳng đó — các bản I-JEPA/V-JEPA-lite/LeJEPA/EB-JEPA tí hon trên bài sprite và con lắc tất định, Rust không phụ thuộc ngoài, không GPU, không tải dữ liệu, kèm studio WebAssembly 7 tab. Cược khoa học của nó: hành vi JEPA đọc được từ <b>phổ canonical</b> — các tương quan canonical ρ<sub>k</sub> giữa latent ngữ cảnh và latent đích.</p></div>
+</div></section>
+
+<section><h2>2. SJ-1: whitened predictor = CCA / Predictor đã whitening = CCA</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> whitening is like converting two currencies to a common unit before comparing prices. Once both latent spaces are whitened (each direction rescaled to unit variance), the linear predictor's singular values <i>are</i> the canonical correlations — the per-direction "how predictable is this component" scores.</div>
+<div class="formula">K = C<sub>xx</sub><sup>−1/2</sup> C<sub>xy</sub> C<sub>yy</sub><sup>−1/2</sup>, &nbsp; σ<sub>k</sub>(K) = ρ<sub>k</sub></div>
+<p><b>Independent check:</b> with n=4000, d=6, Y = XA + noise, singular values of the two-sided whitened cross-covariance matched canonical correlations to max |diff| = 0.0 (machine precision), and the first canonical variates actually correlated at 0.953598 = ρ<sub>1</sub>. The raw unwhitened OLS predictor's singular values (0.940, 0.793, 0.605, …) did <b>not</b> equal ρ (0.954, 0.934, 0.896, …) — both-sided whitening is essential, exactly as claimed. An independent pair gave ρ<sub>max</sub>=0.071, the chance level at this n,d.</p>
+<div class="warn"><b>Honest framing:</b> SJ-1 is true but near-definitional — canonical correlations are <i>defined</i> as those singular values in classical CCA (Hotelling, 1936). Its value here is as an organizing lens for JEPA, not as a new theorem. The repo grades it "verified numerically", which is fair.</div></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> whitening giống đổi hai loại tiền về một đơn vị chung trước khi so giá. Khi cả hai không gian ẩn đã được whitening (mỗi hướng co giãn về phương sai đơn vị), các giá trị kỳ dị của predictor tuyến tính <i>chính là</i> các tương quan canonical — điểm "thành phần này dự đoán được đến đâu" theo từng hướng.</div>
+<div class="formula">K = C<sub>xx</sub><sup>−1/2</sup> C<sub>xy</sub> C<sub>yy</sub><sup>−1/2</sup>, &nbsp; σ<sub>k</sub>(K) = ρ<sub>k</sub></div>
+<p><b>Kiểm chứng độc lập:</b> với n=4000, d=6, Y = XA + nhiễu, giá trị kỳ dị của hiệp phương sai chéo đã whitening hai phía khớp tương quan canonical với sai lệch tối đa = 0.0 (độ chính xác máy), và cặp biến canonical đầu tiên tương quan thật ở 0.953598 = ρ<sub>1</sub>. Giá trị kỳ dị của predictor OLS thô chưa whitening (0.940, 0.793, 0.605, …) <b>không</b> bằng ρ (0.954, 0.934, 0.896, …) — whitening hai phía là thiết yếu, đúng như tuyên bố. Cặp độc lập cho ρ<sub>max</sub>=0.071, mức ngẫu nhiên ở n,d này.</p>
+<div class="warn"><b>Nói thẳng:</b> SJ-1 đúng nhưng gần như định nghĩa — tương quan canonical được <i>định nghĩa</i> là các giá trị kỳ dị đó trong CCA cổ điển (Hotelling, 1936). Giá trị ở đây là lăng kính tổ chức cho JEPA, không phải định lý mới. Repo chấm "verified numerically" là công bằng.</div></div>
+</div></section>
+
+<section><h2>3. SJ-2: collapse is a spectrum at zero / Collapse là phổ dồn về 0</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a healthy representation uses many directions, like a choir with many voices. Collapse is the choir shrinking to one voice, then silence. The canonical spectrum shows it directly: ρ<sub>k</sub> piling up at zero, and the <b>effective rank</b> (exp of the entropy of normalized singular values) falling toward 1.</div>
+<p><b>Independent check:</b> zeroing dimensions of a 16-d representation: effective rank 15.99 → 8.00 → 4.00 → 2.00 → 1.00 as 16/8/4/2/1 dims survive, and the killed directions' ρ drop to exactly 0 while survivors stay ≈0.995. Repo telemetry: MLP-JEPA effective rank 4.99 (d=16, collapse entropy 1.60), while ViT-lite sits at 1.351 ± 0.388 — near collapse, measured, not hidden (§4).</p>
+<p>Like SJ-1 this is largely a diagnostic identity, but a useful one: it turns "did it collapse?" into a spectrum you can plot — which the studio's spectrum tab does.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> biểu diễn khỏe dùng nhiều hướng, như dàn hợp xướng nhiều giọng. Collapse là dàn hợp xướng teo còn một giọng, rồi im lặng. Phổ canonical cho thấy trực tiếp: ρ<sub>k</sub> dồn về 0, và <b>effective rank</b> (exp của entropy các giá trị kỳ dị đã chuẩn hóa) rơi về 1.</div>
+<p><b>Kiểm chứng độc lập:</b> triệt tiêu dần các chiều của biểu diễn 16-d: effective rank 15.99 → 8.00 → 4.00 → 2.00 → 1.00 khi còn 16/8/4/2/1 chiều, và ρ của các hướng bị giết rơi đúng về 0 trong khi hướng sống sót giữ ≈0.995. Telemetry của repo: MLP-JEPA effective rank 4.99 (d=16, entropy collapse 1.60), còn ViT-lite ở 1.351 ± 0.388 — gần collapse, được đo và công bố, không giấu (§4).</p>
+<p>Như SJ-1, đây phần lớn là đồng nhất thức chẩn đoán, nhưng hữu ích: nó biến câu hỏi "có collapse không?" thành một phổ vẽ được — tab spectrum của studio làm đúng việc đó.</p></div>
+</div></section>
+
+<section><h2>4. SJ-1b &amp; T1: content CCA, JEPA vs SimCLR vs MAE vs ViT-lite</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> if the encoder really learns "what and where", its latent directions should line up with the true content variables (class + position). SJ-1b measures that alignment with CCA against ground truth the encoder never sees as labels.</div>
+<p>Repo numbers (5 seeds, sprite toy): learned ρ-sum (top-4) 3.954 vs oracle 3.988, gap 0.035/4 ≈ 0.9% — graded <b>weakly supported on toy</b>, correctly. Caveat from reading the protocol: the encoder is evaluated by CCA on the same batch it trained on (in-sample), and the oracle sits near the ceiling 4.0 because content is a deterministic function of the sprite, so the gap is a soft measure.</p>
+<table><tr><th>T1 (repo)</th><th>probe</th><th>invariance</th></tr>
+<tr><td>JEPA</td><td>0.890 ± 0.136</td><td>0.713</td></tr>
+<tr><td>SimCLR (InfoNCE)</td><td>0.885 ± 0.109</td><td><b>0.725</b></td></tr>
+<tr><td>MAE</td><td>0.821</td><td>0.717</td></tr>
+<tr><td>ViT-lite I-JEPA</td><td>0.339 ± 0.061</td><td>0.383</td></tr></table>
+<p>JEPA does <b>not</b> win on invariance — SimCLR does; the repo says so in the README. ViT-lite with multi-block masking on a 4×4 patch grid is a genuine negative result: probe 0.339 vs chance 0.25, effective rank 1.351. Masking that works at ImageNet scale removes too much signal at pocket scale. Probe std ±0.136 over 5 seeds also means JEPA-vs-SimCLR probe ordering (0.890 vs 0.885) is statistically meaningless — a tie.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> nếu encoder thật sự học "cái gì và ở đâu", các hướng ẩn của nó phải thẳng hàng với biến nội dung thật (lớp + vị trí). SJ-1b đo độ thẳng hàng đó bằng CCA với đáp án gốc mà encoder không bao giờ thấy dạng nhãn.</div>
+<p>Số của repo (5 seed, toy sprite): tổng ρ học được (top-4) 3.954 so với oracle 3.988, cách 0.035/4 ≈ 0.9% — chấm <b>ủng hộ yếu trên toy</b>, đúng mức. Lưu ý khi đọc giao thức: encoder được đánh giá CCA trên chính batch đã huấn luyện (in-sample), và oracle gần trần 4.0 vì nội dung là hàm tất định của sprite, nên khoảng cách này là thước đo mềm.</p>
+<table><tr><th>T1 (repo)</th><th>probe</th><th>invariance</th></tr>
+<tr><td>JEPA</td><td>0.890 ± 0.136</td><td>0.713</td></tr>
+<tr><td>SimCLR (InfoNCE)</td><td>0.885 ± 0.109</td><td><b>0.725</b></td></tr>
+<tr><td>MAE</td><td>0.821</td><td>0.717</td></tr>
+<tr><td>ViT-lite I-JEPA</td><td>0.339 ± 0.061</td><td>0.383</td></tr></table>
+<p>JEPA <b>không</b> thắng về invariance — SimCLR thắng; repo nói rõ trong README. ViT-lite với multi-block masking trên lưới patch 4×4 là kết quả tiêu cực thật: probe 0.339 so với ngẫu nhiên 0.25, effective rank 1.351. Masking hiệu quả ở quy mô ImageNet loại bỏ quá nhiều tín hiệu ở quy mô bỏ túi. Độ lệch probe ±0.136 trên 5 seed cũng nghĩa là thứ hạng probe JEPA-vs-SimCLR (0.890 vs 0.885) vô nghĩa thống kê — hòa.</p></div>
+</div></section>
+
+<section><h2>5. SJ-3: predictor on adjacent states = Koopman/EDMD</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> Koopman's trick: a nonlinear system becomes linear if you watch the right <i>functions</i> of its state instead of the state itself — like tracking a pendulum through sin, cos and their products. EDMD fits that linear operator by least squares. SJ-3 says a JEPA predictor trained on time-adjacent latents is secretly doing exactly this.</div>
+<div class="formula">φ = [sinθ, cosθ, ω, sinθcosθ, sin²θ, cos²θ, ω², sinθ·ω, cosθ·ω, 1], &nbsp; φ<sub>t+1</sub> ≈ K φ<sub>t</sub> + B a<sub>t</sub></div>
+<p><b>Independent check</b> (own EDMD fit, 400 random-action transitions, held-out): canonical correlations between obs<sub>t</sub> and obs<sub>t+1</sub> are ρ ≈ [0.9999, 0.9946, 0.9363] — adjacent states are almost perfectly linearly predictable in the leading directions, consistent with the repo's ρ<sub>leading</sub>=0.9991 and its 5% SJ-3 gate (relative error 0.00416). But held-out rollout error is much larger than the repo's headline RMSE: my 1-step RMSE 0.034 and 25-step 1.06 (repo dynamics) vs repo T12's 0.0058 / 0.0424 — because T12 evaluates on the <i>last 25 transitions of its own training trajectory</i> (in-sample). Replicating that in-sample protocol I get 0.0018 / 0.065, same order. The model is good; the quoted RMSE is an in-sample number and should be labelled as such.</p>
+<div class="warn">Again near-definitional: a linear predictor on (h<sub>t</sub>, h<sub>t+1</sub>) <i>is</i> EDMD with identity dictionary. The non-trivial content is empirical — that the 10-observable lifted model is accurate enough to plan with (§8).</div></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> mẹo Koopman: hệ phi tuyến trở thành tuyến tính nếu theo dõi đúng các <i>hàm</i> của trạng thái thay vì chính trạng thái — như theo dõi con lắc qua sin, cos và tích của chúng. EDMD khớp toán tử tuyến tính đó bằng bình phương tối thiểu. SJ-3 nói predictor JEPA huấn luyện trên latent kề thời gian thực chất đang làm đúng việc này.</div>
+<div class="formula">φ = [sinθ, cosθ, ω, sinθcosθ, sin²θ, cos²θ, ω², sinθ·ω, cosθ·ω, 1], &nbsp; φ<sub>t+1</sub> ≈ K φ<sub>t</sub> + B a<sub>t</sub></div>
+<p><b>Kiểm chứng độc lập</b> (tự khớp EDMD, 400 transition hành động ngẫu nhiên, held-out): tương quan canonical giữa obs<sub>t</sub> và obs<sub>t+1</sub> là ρ ≈ [0.9999, 0.9946, 0.9363] — trạng thái kề gần như dự đoán tuyến tính hoàn hảo ở các hướng dẫn đầu, khớp ρ<sub>leading</sub>=0.9991 của repo và cổng SJ-3 5% (sai số tương đối 0.00416). Nhưng sai số rollout held-out lớn hơn nhiều số RMSE headline của repo: RMSE 1 bước của tôi 0.034 và 25 bước 1.06 (động học repo) so với 0.0058 / 0.0424 của T12 — vì T12 đánh giá trên <i>25 transition cuối của chính quỹ đạo huấn luyện</i> (in-sample). Lặp lại giao thức in-sample đó tôi được 0.0018 / 0.065, cùng bậc. Model tốt; nhưng RMSE được trích là số in-sample và nên ghi nhãn như vậy.</p>
+<div class="warn">Lại gần định nghĩa: predictor tuyến tính trên (h<sub>t</sub>, h<sub>t+1</sub>) <i>là</i> EDMD với từ điển đồng nhất. Nội dung không tầm thường nằm ở thực nghiệm — model lifted 10 observable đủ chính xác để lập kế hoạch (§8).</div></div>
+</div></section>
+
+<section><h2>6. SJ-4: refuted on 50 seeds / Bị bác bỏ trên 50 seed</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> EB-JEPA adds a residual latent z for "whatever the predictor can't explain". SJ-4 guessed z would live in the low-ρ subspace — the directions context can't predict. It doesn't.</div>
+<p>Repo T13 (50 seeds, 2000 bootstrap resamples, random-direction null): angle(z, low-ρ direction) = 0.829 rad, 95% CI [0.717, 0.942], null = 0.795, z beats null in only 44% of seeds. <b>Independent check of the null:</b> the test space is 2-D (residual_dim=2), so a random direction's principal angle is uniform on [0, π/2] with mean π/4 = 0.785 — my simulation: mean 0.786, std 0.454, matching the repo's null 0.795 ± 0.463. The measured z angle 0.829 sits <i>above</i> the chance mean. The refutation is statistically sound, and the repo withdrew its earlier "inconclusive" (0.526 ± 0.343 on 5 seeds) in favour of "refuted". This is the repo at its best: a pre-registered-looking claim, killed by its own bigger test.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> EB-JEPA thêm latent dư z cho "phần predictor không giải thích được". SJ-4 đoán z sẽ nằm trong không gian con ρ thấp — các hướng ngữ cảnh không dự đoán được. Không phải vậy.</div>
+<p>T13 của repo (50 seed, 2000 bootstrap, null hướng ngẫu nhiên): góc(z, hướng ρ thấp) = 0.829 rad, CI 95% [0.717, 0.942], null = 0.795, z thắng null chỉ ở 44% seed. <b>Kiểm chứng độc lập null:</b> không gian kiểm định là 2 chiều (residual_dim=2), nên góc chính của hướng ngẫu nhiên đều trên [0, π/2] với trung bình π/4 = 0.785 — mô phỏng của tôi: trung bình 0.786, độ lệch 0.454, khớp null của repo 0.795 ± 0.463. Góc z đo được 0.829 nằm <i>trên</i> trung bình ngẫu nhiên. Việc bác bỏ vững về thống kê, và repo đã rút trạng thái "không kết luận" trước đó (0.526 ± 0.343 trên 5 seed) để thay bằng "bị bác bỏ". Đây là repo ở dạng tốt nhất: một tuyên bố được giết bởi chính kiểm định lớn hơn của nó.</p></div>
+</div></section>
+
+<section><h2>7. SJ-5: the spectral metric that wasn't / Metric phổ không thành</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> SJ-5 proposed planning with a distance that weights each direction by (1−ρ<sub>k</sub>) — care more about directions the model predicts poorly. Four attempts (T5–T8) tied or lost; a fifth (T10) seemed to win 0.4 vs 0.2, until T11 graded plans on the <i>true</i> environment instead of the model's own cost and the advantage vanished: all learned planners 0.6, oracle 1.0.</div>
+<p>The salvageable mathematics: ρ<sub>k</sub> = 1 − c·σ<sub>k</sub>² + o(σ<sub>k</sub>²), so 1−ρ weighting ≈ precision (inverse-variance) weighting for small noise. <b>Independent check:</b> y = x + σε gives (1−ρ)/σ² = 0.501, 0.496, 0.487, 0.446, 0.344 at σ = 0.05…0.8 — converging to c=½ as σ→0, exactly the proposition, and visibly only a small-noise approximation. Two code-level caveats found by reading: <code>SpectralModel</code> computes a whitener it never uses in prediction (scalar shrinkage by ρ<sub>1</sub> only), and <code>EigenModel</code> pairs CCA ρ values with <i>covariance</i> eigenvectors by index — canonical directions and covariance eigenvectors are different bases in general, so that pairing is not the SJ-5 metric as written on paper.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> SJ-5 đề xuất lập kế hoạch bằng khoảng cách trọng số (1−ρ<sub>k</sub>) cho mỗi hướng — quan tâm hơn các hướng model dự đoán kém. Bốn lần thử (T5–T8) hòa hoặc thua; lần thứ năm (T10) tưởng thắng 0.4 vs 0.2, cho đến khi T11 chấm kế hoạch trên môi trường <i>thật</i> thay vì chi phí nội bộ của model và lợi thế biến mất: mọi planner học được 0.6, oracle 1.0.</div>
+<p>Phần toán cứu được: ρ<sub>k</sub> = 1 − c·σ<sub>k</sub>² + o(σ<sub>k</sub>²), nên trọng số 1−ρ ≈ trọng số precision (nghịch đảo phương sai) khi nhiễu nhỏ. <b>Kiểm chứng độc lập:</b> y = x + σε cho (1−ρ)/σ² = 0.501, 0.496, 0.487, 0.446, 0.344 tại σ = 0.05…0.8 — hội tụ về c=½ khi σ→0, đúng mệnh đề, và rõ ràng chỉ là xấp xỉ nhiễu nhỏ. Hai lưu ý mức mã khi đọc: <code>SpectralModel</code> tính whitener nhưng không bao giờ dùng khi dự đoán (chỉ co giãn vô hướng theo ρ<sub>1</sub>), và <code>EigenModel</code> ghép giá trị ρ của CCA với vector riêng <i>hiệp phương sai</i> theo chỉ số — hướng canonical và vector riêng hiệp phương sai nói chung là hai cơ sở khác nhau, nên phép ghép đó không phải metric SJ-5 như viết trên giấy.</p></div>
+</div></section>
+
+<section><h2>8. Planning: budget, not magic (T11–T14) / Lập kế hoạch: ngân sách, không phải phép màu</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the planner (CEM — sample many action sequences, keep the best, resample around them) was starved, not stupid. Give it more samples and the same world model reaches the goal.</div>
+<p>Repo T14 (5 seeds, true-environment grading, EDMD lifted model, horizon 25): open-loop success 0.6 (24×3) → 0.8 (96×6) → <b>1.0 (192×10)</b> = oracle; receding-horizon MPC stuck at 0.8. <b>Independent check</b> (own CEM + EDMD, repo protocol incl. re-lifting each step, 20 trials instead of 5): repo dynamics 0.55 → 0.55 → 0.65 (repo-start) and 0.45 → 0.65 → 0.60 (fresh starts); true pendulum dynamics 0.40 → 0.45 → 0.55. So the <i>direction</i> — more budget helps, model is sufficient-ish — reproduces, but 1.0 does not: with 5 seeds, "1.0" is 5/5, Wilson 95% CI [0.57, 1.00]; "0.6" is 3/5, CI [0.23, 0.88]. The whole curve 0.6→0.8→1.0 is within small-sample noise of a flat ~0.6. Also note the "oracle" is only 64 random-shooting samples, not an optimizer — that it scores 1.0 says the 5 start states were easy (success = goal_dist &lt; 0.2, i.e. roughly |θ−1| ≲ 0.46 rad at rest).</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> planner (CEM — lấy mẫu nhiều chuỗi hành động, giữ chuỗi tốt nhất, lấy mẫu lại quanh chúng) bị đói ngân sách chứ không ngu. Cho thêm mẫu, cùng world model đó chạm được đích.</div>
+<p>T14 của repo (5 seed, chấm trên môi trường thật, model EDMD lifted, horizon 25): success open-loop 0.6 (24×3) → 0.8 (96×6) → <b>1.0 (192×10)</b> = oracle; MPC receding-horizon kẹt ở 0.8. <b>Kiểm chứng độc lập</b> (tự viết CEM + EDMD, giao thức repo gồm lift lại mỗi bước, 20 lượt thay vì 5): động học repo 0.55 → 0.55 → 0.65 (điểm bắt đầu kiểu repo) và 0.45 → 0.65 → 0.60 (điểm bắt đầu mới); động học con lắc thật 0.40 → 0.45 → 0.55. Vậy <i>hướng</i> — thêm ngân sách có ích, model đủ dùng — tái lập được, nhưng 1.0 thì không: với 5 seed, "1.0" là 5/5, CI Wilson 95% [0.57, 1.00]; "0.6" là 3/5, CI [0.23, 0.88]. Toàn đường cong 0.6→0.8→1.0 nằm trong nhiễu mẫu nhỏ của một mức phẳng ~0.6. Cũng lưu ý "oracle" chỉ là 64 mẫu random-shooting, không phải bộ tối ưu — việc nó đạt 1.0 nói rằng 5 trạng thái bắt đầu dễ (success = goal_dist &lt; 0.2, tức khoảng |θ−1| ≲ 0.46 rad khi đứng yên).</p></div>
+</div></section>
+
+<section><h2>9. Methodology caveats found by reading the code / Lưu ý phương pháp khi đọc mã</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="warn"><b>The pendulum has no gravity.</b> In <code>envs.rs</code>, angular acceleration is <code>a − 0.5·sin(ω)</code> — a function of angular <i>velocity</i> ω, not angle θ. A real pendulum is <code>a − g·sin(θ)</code>. As written, θ never influences the dynamics: the system is a double integrator with nonlinear damping, considerably easier than swing-up, and "pendulum" results (SJ-3 gate, T5–T14 planning) do not transfer to a physical pendulum without re-testing. My true-pendulum variant above scored lower across the board (CEM 0.40–0.55 vs 0.45–0.65).</div>
+<p>More protocol notes: planning start states in T11/T12/T14 are wherever the 400-step random training trajectory ended (the env is not reset before planning; <code>collect_transitions</code> also silently re-resets with a different seed than the caller set). T12's RMSE is in-sample (§5). SJ-1b's CCA is in-sample (§4). Success rates everywhere rest on 5 seeds except T13's 50. None of this is hidden — the code is short and readable — but the README's headline numbers don't carry these caveats.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="warn"><b>Con lắc không có trọng lực.</b> Trong <code>envs.rs</code>, gia tốc góc là <code>a − 0.5·sin(ω)</code> — hàm của vận tốc góc ω, không phải góc θ. Con lắc thật là <code>a − g·sin(θ)</code>. Như đã viết, θ không bao giờ ảnh hưởng động học: hệ là bộ tích phân kép với giảm chấn phi tuyến, dễ hơn swing-up đáng kể, và các kết quả "con lắc" (cổng SJ-3, planning T5–T14) không chuyển sang con lắc vật lý nếu không kiểm lại. Biến thể con lắc thật của tôi ở trên điểm thấp hơn mọi mặt (CEM 0.40–0.55 so với 0.45–0.65).</div>
+<p>Thêm ghi chú giao thức: trạng thái bắt đầu planning ở T11/T12/T14 là nơi quỹ đạo huấn luyện ngẫu nhiên 400 bước kết thúc (env không reset trước planning; <code>collect_transitions</code> cũng âm thầm reset lại với seed khác seed caller đặt). RMSE của T12 là in-sample (§5). CCA của SJ-1b là in-sample (§4). Mọi tỉ lệ success dựa trên 5 seed trừ T13 có 50. Không điều nào bị giấu — mã ngắn và đọc được — nhưng các số headline trong README không kèm các lưu ý này.</p></div>
+</div></section>
+
+<section><h2>10. The withdrawn releases v1.0.0–v1.2.0 / Các bản phát hành bị thu hồi</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> for three releases the "training" trained nothing — the optimizer updated copies of the weights while the layers kept the originals, like editing a photocopy. Every learning-based number from those versions came from random encoders. The repo found it, said so in the README, CLAIMS.md and NEGATIVE_RESULTS.md, withdrew the numbers, fixed it with <code>RefCell</code>-backed leaves, and pinned a regression test (<code>adamw_updates_through_rc_clone</code>).</div>
+<p>This is the strongest credibility signal in the repo — stronger than any single result. The same pattern repeats at smaller scale: SJ-4 refuted by its own 50-seed test, SJ-5's T10 win reclassified as a measurement artifact by T11, ViT-lite's failure published with numbers. A reader can trust that what remains standing was at least attacked by its own author. What remains is mostly definitional mathematics (SJ-1/2/3) plus honest toy-scale empirics.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> trong ba bản phát hành, "huấn luyện" không huấn luyện gì cả — optimizer cập nhật bản sao của trọng số trong khi các layer giữ bản gốc, như sửa trên bản photocopy. Mọi số dựa trên học từ các bản đó đến từ encoder ngẫu nhiên. Repo tìm ra, nói rõ trong README, CLAIMS.md và NEGATIVE_RESULTS.md, thu hồi các số, sửa bằng leaf <code>RefCell</code>, và ghim test hồi quy (<code>adamw_updates_through_rc_clone</code>).</div>
+<p>Đây là tín hiệu uy tín mạnh nhất của repo — mạnh hơn bất kỳ kết quả đơn lẻ nào. Cùng một mẫu lặp lại ở quy mô nhỏ hơn: SJ-4 bị bác bỏ bởi chính kiểm định 50 seed, chiến thắng T10 của SJ-5 bị T11 phân loại lại thành artifact đo lường, thất bại ViT-lite được công bố kèm số. Người đọc có thể tin rằng những gì còn đứng vững ít nhất đã bị chính tác giả tấn công. Phần còn lại chủ yếu là toán định nghĩa (SJ-1/2/3) cộng thực nghiệm toy trung thực.</p></div>
+</div></section>
+
+<section><h2>11. Honest weaknesses &amp; documentation drift / Điểm yếu trung thực và lệch tài liệu</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<ul style="margin-left:18px">
+<li><b>Scale:</b> sprites 4×4–8×8, d=16, 200 images/seed, 5 seeds. Nothing here is evidence about real JEPA, real video, or "neuralese" — the repo itself says "formal-model studio on synthetic systems", external reproductions 0. This page is an independent re-derivation of the formulas, not a re-run of the Rust suite (no cargo on the VM; cloned content execution-flagged despite owner approval).</li>
+<li><b>Definitional core:</b> SJ-1, SJ-2, SJ-3 are classical CCA/Koopman identities reframed for JEPA — correct and clarifying, not discoveries.</li>
+<li><b>Physics:</b> pendulum gravity term uses sin(ω) (§9); planning/RMSE/CCA evaluations partly in-sample; 5-seed success rates have ±0.3-wide CIs (§8).</li>
+<li><b>Doc drift (verified by static reading):</b> REPRO.md says 26 Rust tests vs README 27 (static count: 27 <code>#[test]</code> — README right); both say 9 Python tests, static count is 10; REPRO.md requires "Rust 1.100+" (no such release line; presumably a typo) and is titled v8.0.0 vs release v8.0.2; <code>pyproject.toml</code> version stuck at 1.4.0; T4b telemetry metadata says "12 GD steps" while code config and docs say 16; external-reproduction date 2026-12-19 (README/CLAIMS) vs 2026-12-21 (NEGATIVE_RESULTS).</li>
+<li><b>Unused/mismatched machinery:</b> SpectralModel's whitener unused; EigenModel basis pairing (§7).</li>
+</ul></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<ul style="margin-left:18px">
+<li><b>Quy mô:</b> sprite 4×4–8×8, d=16, 200 ảnh/seed, 5 seed. Không gì ở đây là bằng chứng về JEPA thật, video thật hay "neuralese" — chính repo nói "formal-model studio trên hệ tổng hợp", tái lập bên ngoài 0. Trang này là tái lập độc lập từ công thức, không phải chạy lại bộ Rust (VM không có cargo; nội dung clone bị gắn cờ thực thi dù chủ repo đã phê duyệt).</li>
+<li><b>Lõi định nghĩa:</b> SJ-1, SJ-2, SJ-3 là các đồng nhất thức CCA/Koopman cổ điển đóng khung lại cho JEPA — đúng và sáng tỏ, không phải phát kiến.</li>
+<li><b>Vật lý:</b> số hạng trọng lực con lắc dùng sin(ω) (§9); đánh giá planning/RMSE/CCA một phần in-sample; tỉ lệ success 5 seed có CI rộng ±0.3 (§8).</li>
+<li><b>Lệch tài liệu (kiểm bằng đọc tĩnh):</b> REPRO.md nói 26 test Rust so với README 27 (đếm tĩnh: 27 <code>#[test]</code> — README đúng); cả hai nói 9 test Python, đếm tĩnh là 10; REPRO.md đòi "Rust 1.100+" (không có dòng phát hành đó; chắc lỗi gõ) và tiêu đề v8.0.0 so với bản v8.0.2; version trong <code>pyproject.toml</code> kẹt ở 1.4.0; metadata telemetry T4b nói "12 GD steps" trong khi cấu hình mã và tài liệu nói 16; ngày tái lập bên ngoài 2026-12-19 (README/CLAIMS) so với 2026-12-21 (NEGATIVE_RESULTS).</li>
+<li><b>Máy móc thừa/lệch:</b> whitener của SpectralModel không dùng; phép ghép cơ sở của EigenModel (§7).</li>
+</ul></div>
+</div></section>
+
+<section><h2>12. Verdict / Phán quyết</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a well-kept pocket laboratory whose main scientific product is disciplined negative results. The spectral lens (SJ-1/2/3) is correct classical mathematics usefully applied; SJ-4 and SJ-5 were tested properly and died properly; ViT-lite's collapse is measured, not hidden; three broken releases were publicly withdrawn. The planning "1.0 = oracle" headline is a 5-seed number my 20-trial re-derivation puts nearer 0.6, on a pendulum without gravity.</div>
+<table><tr><th>Claim</th><th>Verdict</th></tr>
+<tr><td>SJ-1 whitened predictor = CCA</td><td>✅ true (definitional), diff 0.0 in re-derivation</td></tr>
+<tr><td>SJ-2 collapse spectrum / ER</td><td>✅ true diagnostic, ER 16→1 reproduced</td></tr>
+<tr><td>SJ-1b content CCA</td><td>🟢 weak toy support, in-sample caveat</td></tr>
+<tr><td>SJ-3 EDMD/Koopman predictor</td><td>✅ identity + usable model; RMSE quoted in-sample</td></tr>
+<tr><td>SJ-4 residual z alignment</td><td>❌ refuted, null π/4 reproduced (0.786 vs 0.795)</td></tr>
+<tr><td>SJ-5 spectral planner metric</td><td>❌ not supported; ρ=1−σ²/2 proposition ✅</td></tr>
+<tr><td>T1-ViT I-JEPA-lite</td><td>❌ negative result, honestly reported</td></tr>
+<tr><td>T14 budget curve to 1.0</td><td>⚠️ direction reproduces, 1.0 is 5/5 noise (mine: ~0.6/20 trials)</td></tr></table>
+<p>Use it as: a teaching studio for JEPA/CCA/Koopman and a template for claims discipline (CLAIMS.md + NEGATIVE_RESULTS.md + telemetry). Don't cite it as evidence about real-world JEPA or agent communication.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> một phòng lab bỏ túi được chăm sóc tốt mà sản phẩm khoa học chính là các kết quả tiêu cực có kỷ luật. Lăng kính phổ (SJ-1/2/3) là toán cổ điển đúng, áp dụng hữu ích; SJ-4 và SJ-5 được kiểm định đàng hoàng và chết đàng hoàng; collapse của ViT-lite được đo, không giấu; ba bản hỏng bị thu hồi công khai. Headline planning "1.0 = oracle" là số 5 seed mà tái lập 20 lượt của tôi đặt gần 0.6 hơn, trên con lắc không trọng lực.</div>
+<table><tr><th>Tuyên bố</th><th>Phán quyết</th></tr>
+<tr><td>SJ-1 predictor whitening = CCA</td><td>✅ đúng (định nghĩa), sai lệch 0.0 khi tái lập</td></tr>
+<tr><td>SJ-2 phổ collapse / ER</td><td>✅ chẩn đoán đúng, ER 16→1 tái lập được</td></tr>
+<tr><td>SJ-1b CCA nội dung</td><td>🟢 ủng hộ yếu trên toy, lưu ý in-sample</td></tr>
+<tr><td>SJ-3 predictor EDMD/Koopman</td><td>✅ đồng nhất thức + model dùng được; RMSE trích là in-sample</td></tr>
+<tr><td>SJ-4 căn chỉnh z dư</td><td>❌ bị bác bỏ, null π/4 tái lập (0.786 vs 0.795)</td></tr>
+<tr><td>SJ-5 metric planner phổ</td><td>❌ không được ủng hộ; mệnh đề ρ=1−σ²/2 ✅</td></tr>
+<tr><td>T1-ViT I-JEPA-lite</td><td>❌ kết quả tiêu cực, báo cáo trung thực</td></tr>
+<tr><td>T14 đường ngân sách tới 1.0</td><td>⚠️ hướng tái lập được, 1.0 là nhiễu 5/5 (của tôi: ~0.6/20 lượt)</td></tr></table>
+<p>Dùng nó như: studio giảng dạy JEPA/CCA/Koopman và mẫu kỷ luật tuyên bố (CLAIMS.md + NEGATIVE_RESULTS.md + telemetry). Đừng trích nó làm bằng chứng về JEPA ngoài đời hay giao tiếp agent.</p></div>
+</div></section>
+
+<footer>JEPA-Neuralese Explained (EN/VI) · Independent re-derivation 2026-12-27 · Repo: <a href="https://github.com/song-nguyet/jepa-neuralese">song-nguyet/jepa-neuralese</a> · <a href="./">Home / Trang chủ</a></footer>
+</body>
+</html>

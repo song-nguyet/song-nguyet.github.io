@@ -58,5 +58,19 @@ jobs:
       - name: Run signature/doc drift tests
         run: python3 bench/test_verify_signature_docs.py -v
 
+      - name: Install NumPy for Relay Atlas tests
+        run: python3 -m pip install --disable-pip-version-check -q numpy==2.5.5
+
       - name: Run Relay Atlas pilot tests
         run: python3 -m unittest bench.test_relay_atlas bench.test_relay_atlas_audit bench.test_relay_atlas_dev_data bench.test_relay_atlas_prediction bench.test_relay_atlas_probe bench.test_relay_atlas_measure bench.test_run_relay_atlas_pilot bench.test_relay_atlas_freeze -v
+
+      - name: Run C44 pack validator tests
+        run: python3 -m unittest bench.test_verify_c44_pack bench.test_run_c44_cleanroom -v
+
+      - name: Fetch pinned neuralese-sdk sibling (read-only NTP oracle)
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/song-nguyet/neuralese-sdk.git ../neuralese-sdk
+          git -C ../neuralese-sdk checkout 9e7152227d3e9853cf91ab1bfdff01fe100ec78a
+
+      - name: Run NTP vector and fuzz tests
+        run: python3 -m unittest bench.test_ntp_vectors bench.test_ntp_fuzz -v

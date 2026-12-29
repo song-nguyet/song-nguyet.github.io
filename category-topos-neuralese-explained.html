@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0d1426" />
+<meta name="description" content="Category-Topos-Neuralese explained bilingually (EN/VI): Grothendieck presheaf topos, Heyting truth values, excluded-middle failure, Lawvere–Tierney sheafification, Kan horn filling, tensor–hom adjunction — with independently re-measured numbers and honest weaknesses." />
+<title>Category-Topos-Neuralese Explained — Giải thích Category-Topos-Neuralese (EN/VI)</title>
+<style>
+  :root{--bg:#050811;--panel:#0d1426;--panel2:#141e38;--border:#25365e;--text:#eef4ff;--muted:#8fa5d4;--emerald:#34d399;--cyan:#38bdf8;--amber:#fbbf24;--coral:#f87171;--violet:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:16px;line-height:1.65;max-width:1220px;margin:0 auto;font-size:15.5px}
+  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:radial-gradient(circle at top right,#241b4e 0%,#0b1120 68%);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--muted);max-width:980px}
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin-bottom:14px}
+  .toc ol{margin-left:20px;color:var(--muted)}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  section h2{font-size:20px;color:var(--cyan);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .lang{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--emerald);margin-bottom:6px}
+  .vi .lang{color:var(--amber)}
+  p{margin-bottom:10px}
+  .plain{background:rgba(52,211,153,.08);border-left:3px solid var(--emerald);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .warn{background:rgba(248,113,113,.08);border-left:3px solid var(--coral);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .formula{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;text-align:center;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+  th{background:var(--panel2);color:var(--cyan)}
+  code{background:var(--panel2);padding:1px 6px;border-radius:4px;font-size:13.5px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Category-Topos-Neuralese, Explained — Giải thích Category-Topos-Neuralese</h1>
+  <p><b>EN:</b> What happens to logic when several AIs each see only part of the world, and their shared statements are neither simply true nor simply false? This repo builds a small, exactly checkable model of that situation from category theory — a Grothendieck topos with intuitionistic (Heyting) truth values — plus Kan horn-filling for multi-hop latent chains. Below: the mathematics in plain words, independently re-measured numbers, and the places where the naming outruns the code.</p>
+  <p style="margin-top:6px"><b>VI:</b> Điều gì xảy ra với logic khi nhiều AI mỗi con chỉ thấy một phần thế giới, và phát biểu chung của chúng không đơn giản là đúng hay sai? Repo này dựng một mô hình nhỏ, kiểm tra chính xác được, cho tình huống đó bằng lý thuyết phạm trù — một topos Grothendieck với giá trị chân lý trực giác (Heyting) — cộng phép lấp sừng Kan cho chuỗi latent nhiều bước. Dưới đây: toán học nói dễ hiểu, số đo lại độc lập, và những chỗ tên gọi chạy trước mã.</p>
+  <p style="margin-top:8px">Repo: <a href="https://github.com/song-nguyet/category-topos-neuralese">github.com/song-nguyet/category-topos-neuralese</a> · DOI: <a href="https://doi.org/10.5281/zenodo.25467711">10.5281/zenodo.25467711</a> · Studio: <a href="https://song-nguyet.github.io/category-topos-neuralese/">song-nguyet.github.io/category-topos-neuralese</a> · <a href="https://song-nguyet.github.io/">← Home / Trang chủ</a></p>
+  <p style="margin-top:8px"><b>Method / Phương pháp:</b> EN — read the full source (2 Rust core files, CLI, WASM C kernel, docs page, paper) via the GitHub API on 2026-12-27; the VM has no <code>cargo</code>, so every formula was re-implemented independently in Python/NumPy (including a naive-loop replica matching Rust's summation order) and the shipped WASM binary was executed under Node. Rust runtime was <b>not</b> re-measured. VI — đọc toàn bộ mã nguồn qua GitHub API ngày 27/12/2026; máy ảo không có <code>cargo</code> nên mọi công thức được tái lập độc lập bằng Python/NumPy (gồm bản vòng lặp naive khớp thứ tự cộng của Rust) và file WASM đóng gói được chạy thật bằng Node. Thời gian chạy Rust <b>chưa</b> đo lại.</p>
+</div>
+
+<div class="toc">
+  <b>Contents / Mục lục</b>
+  <ol>
+    <li>The problem: partial observation breaks two-valued logic / Bài toán: quan sát một phần phá logic hai giá trị</li>
+    <li>The 5-world site and its 9 truth values / Site 5 thế giới và 9 giá trị chân lý</li>
+    <li>Heyting implication and the 729-triple adjunction / Kéo theo Heyting và liên hợp 729 bộ ba</li>
+    <li>Excluded middle fails 7/9; Glivenko saves double negation / Loại trừ trung gian sai 7/9; Glivenko cứu phủ định kép</li>
+    <li>Lawvere–Tierney j = ¬¬ and the 4-element Boolean core / Lawvere–Tierney và lõi Boolean 4 phần tử</li>
+    <li>Kan horn-filling: composition as filler / Lấp sừng Kan: hợp thành là miếng lấp</li>
+    <li>The rogue π₂ twist and the projection / Xoắn π₂ bất hảo và phép chiếu</li>
+    <li>Tensor–hom adjunction and interchange / Liên hợp tensor–hom và luật giao hoán</li>
+    <li>The WASM studio, audited / Studio WASM dưới kính kiểm chứng</li>
+    <li>Honest weaknesses / Điểm yếu trung thực</li>
+    <li>Verdict / Phán quyết</li>
+  </ol>
+</div>
+
+<section><h2>1. The problem: partial observation breaks two-valued logic / Bài toán: quan sát một phần phá logic hai giá trị</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> imagine several scouts on different hills, each seeing part of a valley. "The bridge is intact" may be confirmed from one hill, unknown from another, and refuted from none. Classical logic forces every statement to be already true or false; here the honest answer is "true <i>from these viewpoints onward</i>". A topos is a mathematical universe where logic itself can take such graded truth values, and still be fully rigorous.</div>
+<p>Neuralese — AIs exchanging continuous latent vectors instead of text — raises the same issue between agents with asynchronous, partial observations. The repo's proposal is not an experiment on real models; its own README states it is a <b>formal-model studio on synthetic systems, not empirical neuralese evidence</b>, with 0 external independent reproductions (2026-12-16). That framing is accurate, and this page judges it on those terms: is the formal model correct, and does the code do what the names claim?</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> hãy tưởng tượng nhiều trinh sát trên các ngọn đồi khác nhau, mỗi người thấy một phần thung lũng. "Cầu còn nguyên" có thể đã xác nhận từ đồi này, chưa biết từ đồi kia, và chưa bị bác bỏ ở đâu cả. Logic cổ điển ép mọi phát biểu phải đã đúng hoặc đã sai; ở đây câu trả lời trung thực là "đúng <i>từ những góc nhìn này trở đi</i>". Topos là một vũ trụ toán học nơi chính logic nhận các giá trị chân lý phân cấp như vậy mà vẫn hoàn toàn chặt chẽ.</div>
+<p>Neuralese — AI trao đổi vector latent liên tục thay vì văn bản — đặt cùng vấn đề giữa các agent quan sát bất đồng bộ, một phần. Đề xuất của repo không phải thí nghiệm trên model thật; chính README ghi đây là <b>studio mô hình hình thức trên hệ tổng hợp, không phải bằng chứng neuralese thực nghiệm</b>, với 0 lần tái lập độc lập từ bên ngoài (16/12/2026). Khung đó là chính xác, và trang này đánh giá theo đúng khung ấy: mô hình hình thức có đúng không, và mã có làm đúng điều tên gọi tuyên bố không?</p></div>
+</div></section>
+
+<section><h2>2. The 5-world site and its 9 truth values / Site 5 thế giới và 9 giá trị chân lý</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a "world" is a knowledge state; an arrow u ≤ v means "v knows everything u knows, and more". A proposition is the set of worlds where it has become true — and once true it must stay true in every refinement, like ink that cannot un-spread. Such upward-closed sets are called upsets (here: sieves).</div>
+<div class="formula">0 ≤ 1, &nbsp; 0 ≤ 2, &nbsp; 1 ≤ 3, &nbsp; 2 ≤ 3, &nbsp; 2 ≤ 4 &nbsp; (fork–join + divergence)</div>
+<p>Enumerating all 2⁵ subsets and keeping the upward-closed ones gives exactly <b>9 truth values</b>, re-measured: ∅, {3}, {1,3}, {4}, {3,4}, {1,3,4}, {2,3,4}, {1,2,3,4}, {0,1,2,3,4}. Note the shape: world 0 (knows nothing yet) appears only in ⊤, the fully-true value; the two terminal worlds 3 and 4 can become true independently — that fork is what makes the logic non-Boolean.</p>
+<div class="warn"><b>Naming correction:</b> the repo calls this 9-element set "the subobject classifier Ω". Strictly, the 9 upsets are the <i>global</i> truth values (subobjects of the terminal object, Sub(1)). The classifier object Ω itself has a component per world, Ω(c) = sieves on c, of sizes <b>2, 3, 3, 6, 4</b> (18 elements in total, re-measured). The algebra computed is the right Heyting algebra; the label "|Ω| = 9" is a common abuse of language, and the paper also writes both Set<sup>𝒞<sup>op</sup></sup> and Set<sup>𝒞</sup> in different places.</div></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> "thế giới" là một trạng thái tri thức; mũi tên u ≤ v nghĩa là "v biết mọi thứ u biết, và hơn nữa". Một mệnh đề là tập các thế giới nơi nó đã thành đúng — và đã đúng thì phải đúng tiếp ở mọi bước tinh chỉnh, như mực không thể rút lại. Tập đóng lên như vậy gọi là upset (ở đây: sieve).</div>
+<div class="formula">0 ≤ 1, &nbsp; 0 ≤ 2, &nbsp; 1 ≤ 3, &nbsp; 2 ≤ 3, &nbsp; 2 ≤ 4 &nbsp; (rẽ nhánh–hợp nhất + phân kỳ)</div>
+<p>Liệt kê cả 2⁵ tập con và giữ các tập đóng lên cho đúng <b>9 giá trị chân lý</b>, đo lại: ∅, {3}, {1,3}, {4}, {3,4}, {1,3,4}, {2,3,4}, {1,2,3,4}, {0,1,2,3,4}. Để ý hình dạng: thế giới 0 (chưa biết gì) chỉ xuất hiện trong ⊤, giá trị đúng hoàn toàn; hai thế giới cuối 3 và 4 thành đúng độc lập được — chính ngã rẽ đó làm logic phi-Boolean.</p>
+<div class="warn"><b>Chỉnh tên gọi:</b> repo gọi tập 9 phần tử này là "subobject classifier Ω". Chặt chẽ mà nói, 9 upset là các giá trị chân lý <i>toàn cục</i> (subobject của vật cuối, Sub(1)). Bản thân vật classifier Ω có một thành phần cho mỗi thế giới, Ω(c) = các sieve trên c, kích thước <b>2, 3, 3, 6, 4</b> (tổng 18 phần tử, đo lại). Đại số tính ra là đại số Heyting đúng; nhãn "|Ω| = 9" là cách nói tắt thường gặp, và bài báo còn viết cả Set<sup>𝒞<sup>op</sup></sup> lẫn Set<sup>𝒞</sup> ở hai chỗ khác nhau.</div></div>
+</div></section>
+
+<section><h2>3. Heyting implication and the 729-triple adjunction / Kéo theo Heyting và liên hợp 729 bộ ba</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> "A implies B" at world u means: in every future refinement of u, whenever A becomes true, B is already true there too. Implication is a promise about all futures, not just the present. An adjunction is a perfect two-way dictionary between two ways of stating the same constraint.</div>
+<div class="formula">(A ⇒ B) = { u | ∀v ≥ u, v ∈ A ⟹ v ∈ B }, &nbsp; ¬A = (A ⇒ ⊥)</div>
+<div class="formula">(S₁ ∩ S₂ ⊆ S₃) ⟺ (S₁ ⊆ (S₂ ⇒ S₃))</div>
+<p>The second line is the defining law of a Heyting algebra (exponential adjunction): assuming S₂ is the same as implying from S₂. The code checks it exhaustively over all 9³ = <b>729 triples: 0 violations</b> — reproduced exactly. To check this is the theorem and not an accident of one poset, I re-ran the same definitions on <b>200 random posets</b> (n = 6, |upsets| from 7 to 64): 0 adjunction violations, 0 Glivenko violations. That is expected — upsets of any poset form a Heyting algebra; this is classical mathematics (Kripke semantics), correctly implemented, not a new result.</p>
+<p>Scaling caveat: exhaustive triple-checking costs |Ω|³. On an antichain (no world refines another) |Ω| = 2<sup>n</sup>: n = 8 already means 16.8 million triples, n = 10 means 1.07 billion. The code also hardcodes 5 worlds (loops over <code>0..5</code>, masks in <code>u8</code>), so it is a fixed demonstration site, not a general engine for arbitrary observation graphs.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> "A kéo theo B" tại thế giới u nghĩa là: ở mọi tinh chỉnh tương lai của u, hễ A thành đúng thì B cũng đã đúng ở đó. Kéo theo là lời hứa về mọi tương lai, không chỉ hiện tại. Liên hợp (adjunction) là từ điển hai chiều hoàn hảo giữa hai cách phát biểu cùng một ràng buộc.</div>
+<div class="formula">(A ⇒ B) = { u | ∀v ≥ u, v ∈ A ⟹ v ∈ B }, &nbsp; ¬A = (A ⇒ ⊥)</div>
+<div class="formula">(S₁ ∩ S₂ ⊆ S₃) ⟺ (S₁ ⊆ (S₂ ⇒ S₃))</div>
+<p>Dòng thứ hai là luật định nghĩa đại số Heyting (liên hợp hàm mũ): giả định S₂ cũng như kéo theo từ S₂. Mã kiểm tra toàn bộ 9³ = <b>729 bộ ba: 0 vi phạm</b> — tái lập khớp tuyệt đối. Để chắc đây là định lý chứ không phải trùng hợp của một poset, tôi chạy lại cùng định nghĩa trên <b>200 poset ngẫu nhiên</b> (n = 6, |upset| từ 7 đến 64): 0 vi phạm liên hợp, 0 vi phạm Glivenko. Điều này đúng kỳ vọng — upset của bất kỳ poset nào cũng tạo đại số Heyting; đây là toán cổ điển (ngữ nghĩa Kripke) được cài đặt đúng, không phải kết quả mới.</p>
+<p>Lưu ý quy mô: kiểm tra toàn bộ bộ ba tốn |Ω|³. Trên antichain (không thế giới nào tinh chỉnh thế giới nào) |Ω| = 2<sup>n</sup>: n = 8 đã là 16,8 triệu bộ ba, n = 10 là 1,07 tỷ. Mã cũng đóng cứng 5 thế giới (vòng lặp <code>0..5</code>, mask kiểu <code>u8</code>), nên đây là site trình diễn cố định, không phải engine tổng quát cho đồ thị quan sát tùy ý.</p></div>
+</div></section>
+
+<section><h2>4. Excluded middle fails 7/9; Glivenko saves double negation / Loại trừ trung gian sai 7/9; Glivenko cứu phủ định kép</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> excluded middle says "P or not-P" is always fully true. With partial knowledge that fails: "the bridge is intact" is not yet confirmed, but its negation — "in no future will it be confirmed" — is also not true. The gap between S ∪ ¬S and ⊤ is exactly the region of honest "not yet known".</div>
+<p>Re-measured: S ∪ ¬S ≠ ⊤ for <b>7 of the 9</b> truth values (all except ∅ and ⊤). The negation table shows why: ¬{3} = {4} and ¬{4} = {1,3} — each branch negates into the other branch — while five values ({3,4}, {1,3,4}, {2,3,4}, {1,2,3,4}, ⊤) all negate to ∅, because once both terminal worlds are covered, no future escapes. Negation here destroys information, many-to-one.</p>
+<div class="formula">¬¬(S ∪ ¬S) = ⊤ &nbsp; for all 9 sieves — 0 violations (Glivenko)</div>
+<p>Glivenko's theorem says double negation restores classical behaviour: "it is not the case that (P or not-P) fails" is always fully true, even when "P or not-P" is not. Verified exhaustively, and on the 200 random posets above. Again: classical intuitionistic logic, faithfully reproduced.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> loại trừ trung gian nói "P hoặc không-P" luôn đúng hoàn toàn. Với tri thức một phần điều đó sai: "cầu còn nguyên" chưa được xác nhận, nhưng phủ định của nó — "không tương lai nào xác nhận được" — cũng không đúng. Khoảng hở giữa S ∪ ¬S và ⊤ chính là vùng "chưa biết" trung thực.</div>
+<p>Đo lại: S ∪ ¬S ≠ ⊤ ở <b>7 trong 9</b> giá trị chân lý (trừ ∅ và ⊤). Bảng phủ định cho thấy lý do: ¬{3} = {4} và ¬{4} = {1,3} — mỗi nhánh phủ định thành nhánh kia — trong khi năm giá trị ({3,4}, {1,3,4}, {2,3,4}, {1,2,3,4}, ⊤) đều phủ định thành ∅, vì khi cả hai thế giới cuối đã phủ thì không tương lai nào thoát được. Phủ định ở đây phá thông tin, nhiều-về-một.</p>
+<div class="formula">¬¬(S ∪ ¬S) = ⊤ &nbsp; với cả 9 sieve — 0 vi phạm (Glivenko)</div>
+<p>Định lý Glivenko nói phủ định kép khôi phục hành vi cổ điển: "không phải là (P hoặc không-P) sai" luôn đúng hoàn toàn, ngay cả khi "P hoặc không-P" thì không. Kiểm chứng toàn bộ, và trên 200 poset ngẫu nhiên ở trên. Lại là logic trực giác cổ điển, tái lập trung thực.</p></div>
+</div></section>
+
+<section><h2>5. Lawvere–Tierney j = ¬¬ and the 4-element Boolean core / Lawvere–Tierney và lõi Boolean 4 phần tử</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> sheafification is a "consensus filter": keep only statements stable under double negation ("not-not-true" = true), and redefine "or" through that filter. What survives behaves classically again — at the price of throwing away the fine-grained intermediate states.</div>
+<div class="formula">j(S) = ¬¬S, &nbsp; Ω<sub>j</sub> = { S | j(S) = S } = { ∅, {1,3}, {4}, ⊤ }, &nbsp; S ∨<sub>j</sub> ¬S = j(S ∪ ¬S) = ⊤</div>
+<p>Re-measured: the Lawvere–Tierney axioms (j(⊤) = ⊤, j∘j = j, j preserves ∩) hold with <b>0 violations</b>; the regular core has exactly <b>4 elements</b> — ∅, {1,3}, {4}, ⊤ — and I additionally verified full Boolean laws on it (closure, complement, distributivity): 0 violations. Notice the two atoms {1,3} and {4} are disjoint but their plain union {1,3,4} is not ⊤; only after applying j does it close to ⊤. That is the whole mechanism in one example: consensus is bought by identifying "true on both branches" with "true, period", erasing the difference between 9 states and 4. Whether that erasure is acceptable for real multi-agent reasoning is a modelling question the repo does not test — there are no agents, statements, or tasks attached to the site.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> sheafification là "bộ lọc đồng thuận": chỉ giữ các phát biểu ổn định dưới phủ định kép ("không-không-đúng" = đúng), và định nghĩa lại "hoặc" qua bộ lọc đó. Phần còn lại hành xử cổ điển trở lại — với cái giá là vứt bỏ các trạng thái trung gian tinh vi.</div>
+<div class="formula">j(S) = ¬¬S, &nbsp; Ω<sub>j</sub> = { S | j(S) = S } = { ∅, {1,3}, {4}, ⊤ }, &nbsp; S ∨<sub>j</sub> ¬S = j(S ∪ ¬S) = ⊤</div>
+<p>Đo lại: các tiên đề Lawvere–Tierney (j(⊤) = ⊤, j∘j = j, j bảo toàn ∩) đúng với <b>0 vi phạm</b>; lõi regular có đúng <b>4 phần tử</b> — ∅, {1,3}, {4}, ⊤ — và tôi kiểm thêm toàn bộ luật Boolean trên đó (đóng, bù, phân phối): 0 vi phạm. Để ý hai nguyên tử {1,3} và {4} rời nhau nhưng hợp thường {1,3,4} không phải ⊤; chỉ sau khi áp j nó mới đóng thành ⊤. Đó là toàn bộ cơ chế trong một ví dụ: đồng thuận được mua bằng cách đồng nhất "đúng trên cả hai nhánh" với "đúng, chấm hết", xóa khác biệt giữa 9 trạng thái và 4. Việc xóa đó có chấp nhận được cho suy luận đa-agent thật hay không là câu hỏi mô hình hóa mà repo không kiểm tra — không có agent, phát biểu hay nhiệm vụ nào gắn với site này.</p></div>
+</div></section>
+
+<section><h2>6. Kan horn-filling: composition as filler / Lấp sừng Kan: hợp thành là miếng lấp</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a simplex is a triangle (or tetrahedron) of related states; a "horn" is that shape with one face missing, like a tent missing one wall. A Kan complex is a space where every such missing wall can always be filled in consistently. For chains of transformations, the filler is simply: compose the steps.</div>
+<div class="formula">(U<sub>jk</sub>, δ<sub>jk</sub>) ∘ (U<sub>ij</sub>, δ<sub>ij</sub>) = (U<sub>jk</sub>U<sub>ij</sub>, &nbsp; U<sub>jk</sub>δ<sub>ij</sub> + δ<sub>jk</sub>)</div>
+<p>Latent hops are modelled as affine-orthogonal maps (rotation U plus shift δ) in d = 32. The Λ²₁ filler is the composed hop 0→2; the Λ³₁ "associator" defect measures (U₂₃U₁₂)U₀₁ vs U₂₃(U₁₂U₀₁). Re-measured with a naive-loop replica of the Rust arithmetic:</p>
+<table><tr><th>quantity</th><th>repo telemetry</th><th>re-measured</th></tr>
+<tr><td>Λ²₁ filler defect</td><td>3.726e-16</td><td>3.866e-16</td></tr>
+<tr><td>Λ³₁ associator defect</td><td>8.381e-16</td><td>8.271e-16</td></tr>
+<tr><td>rogue π₂ obstruction</td><td>5.898098</td><td>5.898098</td></tr>
+<tr><td>post-projection defect</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>tensor–hom triangles</td><td>0.0 / 0.0</td><td>0.0 (see §8)</td></tr>
+<tr><td>interchange error</td><td>2.402e-15</td><td>2.453e-15</td></tr>
+<tr><td>runtime</td><td>0.357 ms</td><td>not re-measured (no cargo)</td></tr></table>
+<p>Same magnitudes, last digits differ (libm sin/cos and summation order) — the numbers are honest floating-point rounding residuals, not fabricated. But understand what they prove: matrix composition is associative up to rounding. The nerve of any groupoid is automatically a Kan complex, and here the "horn" is never given as input — the code generates three hardcoded-seed rotations itself, composes them, and compares the two bracketings. There is no simplicial set, no face/degeneracy maps, no compatibility check of a presented horn; if a claimed 0→2 face disagreed with the composition (in my test the gap was 7.6269), the code has no path that would ever notice. The Λ²₁ defect is also evaluated at a single point x₀, not as an operator norm, and the third hop's shift δ₂₃ is computed and discarded (<code>_d23</code>), so affine coherence of the tetrahedron is only half-checked. For scale: with random orthogonal matrices (QR) the associativity residual at d = 32 averages 2.2e-15, growing to 1.7e-14 at d = 256 — the repo's small defects partly reflect its gentle Givens-chain matrices.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> simplex là tam giác (hay tứ diện) các trạng thái liên quan; "sừng" là hình đó thiếu một mặt, như lều thiếu một vách. Phức Kan là không gian nơi mọi vách thiếu như vậy luôn lấp được nhất quán. Với chuỗi biến đổi, miếng lấp đơn giản là: hợp thành các bước.</div>
+<div class="formula">(U<sub>jk</sub>, δ<sub>jk</sub>) ∘ (U<sub>ij</sub>, δ<sub>ij</sub>) = (U<sub>jk</sub>U<sub>ij</sub>, &nbsp; U<sub>jk</sub>δ<sub>ij</sub> + δ<sub>jk</sub>)</div>
+<p>Bước nhảy latent được mô hình là ánh xạ affine-trực giao (xoay U cộng dịch δ) ở d = 32. Miếng lấp Λ²₁ là bước hợp thành 0→2; khuyết "associator" Λ³₁ đo (U₂₃U₁₂)U₀₁ so với U₂₃(U₁₂U₀₁). Đo lại bằng bản sao vòng lặp naive của số học Rust:</p>
+<table><tr><th>đại lượng</th><th>telemetry repo</th><th>đo lại</th></tr>
+<tr><td>khuyết lấp Λ²₁</td><td>3,726e-16</td><td>3,866e-16</td></tr>
+<tr><td>khuyết associator Λ³₁</td><td>8,381e-16</td><td>8,271e-16</td></tr>
+<tr><td>cản trở π₂ bất hảo</td><td>5,898098</td><td>5,898098</td></tr>
+<tr><td>khuyết sau chiếu</td><td>0,0</td><td>0,0</td></tr>
+<tr><td>tam giác tensor–hom</td><td>0,0 / 0,0</td><td>0,0 (xem §8)</td></tr>
+<tr><td>lỗi interchange</td><td>2,402e-15</td><td>2,453e-15</td></tr>
+<tr><td>thời gian chạy</td><td>0,357 ms</td><td>chưa đo lại (không cargo)</td></tr></table>
+<p>Cùng bậc độ lớn, chữ số cuối khác nhau (sin/cos của libm và thứ tự cộng) — các số là dư làm tròn dấu phẩy động trung thực, không bịa. Nhưng hãy hiểu chúng chứng minh điều gì: hợp thành ma trận có tính kết hợp tới mức làm tròn. Nerve của bất kỳ groupoid nào cũng tự động là phức Kan, và ở đây "sừng" không bao giờ được đưa vào làm đầu vào — mã tự sinh ba phép xoay hạt giống đóng cứng, hợp thành chúng, rồi so hai cách đóng ngoặc. Không có tập simplicial, không ánh xạ mặt/suy biến, không kiểm tra tương thích của sừng được trình ra; nếu mặt 0→2 được tuyên bố lệch khỏi hợp thành (trong test của tôi khoảng cách là 7,6269), mã không có đường nào nhận ra. Khuyết Λ²₁ cũng chỉ đánh giá tại một điểm x₀, không phải chuẩn toán tử, và độ dịch δ₂₃ của bước thứ ba được tính rồi bỏ đi (<code>_d23</code>), nên tính nhất quán affine của tứ diện chỉ kiểm một nửa. Để có thang đo: với ma trận trực giao ngẫu nhiên (QR), dư kết hợp ở d = 32 trung bình 2,2e-15, tăng tới 1,7e-14 ở d = 256 — khuyết nhỏ của repo một phần nhờ ma trận chuỗi Givens hiền lành của nó.</p></div>
+</div></section>
+
+<section><h2>7. The rogue π₂ twist and the projection / Xoắn π₂ bất hảo và phép chiếu</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> π₂ measures "holes" of dimension two — a hollow sphere surface that cannot be filled. The repo simulates one by secretly twisting one face of the tetrahedron with an extra rotation, then "projects" it back. The question is whether the measured number is a topological invariant or just the size of the twist that was injected.</div>
+<p>It is the latter, exactly: the obstruction ‖U₀₃ − R·U₀₃‖<sub>F</sub> equals ‖I − R‖<sub>F</sub> (orthogonal invariance), re-measured digit-for-digit at 5.898098. Vary the injected twist seed and the "obstruction" varies continuously: seed 0.001 → 0.025, 0.01 → 0.250, 0.1 → 2.428, 0.5 → 6.286, 0.95 → 5.898. A genuine π₂ class is discrete — present or absent — not a dial. And the "projection" recomputes U₂₃(U₁₂U₀₁) from the known-good faces and compares it with the identical expression, so the post-projection defect is 0.0 by construction: it discards the corrupted face rather than repairing it from corrupted data. As an anomaly <i>detector</i> the distance is fine; as π₂ obstruction theory it is a metaphor, since the nerve of a groupoid has trivial π₂ to begin with.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> π₂ đo các "lỗ" hai chiều — mặt cầu rỗng không lấp được. Repo mô phỏng một lỗ bằng cách bí mật xoắn một mặt tứ diện bằng phép xoay phụ, rồi "chiếu" nó trở lại. Câu hỏi là con số đo được là bất biến tôpô hay chỉ là độ lớn của cú xoắn đã tiêm vào.</div>
+<p>Là vế sau, chính xác: cản trở ‖U₀₃ − R·U₀₃‖<sub>F</sub> bằng ‖I − R‖<sub>F</sub> (bất biến trực giao), đo lại khớp từng chữ số ở 5,898098. Thay hạt giống xoắn tiêm vào thì "cản trở" thay đổi liên tục: hạt giống 0,001 → 0,025; 0,01 → 0,250; 0,1 → 2,428; 0,5 → 6,286; 0,95 → 5,898. Lớp π₂ thật là rời rạc — có hoặc không — không phải núm vặn. Và "phép chiếu" tính lại U₂₃(U₁₂U₀₁) từ các mặt tốt đã biết rồi so với chính biểu thức đó, nên khuyết sau chiếu bằng 0,0 theo cấu trúc: nó vứt mặt hỏng đi chứ không sửa từ dữ liệu hỏng. Làm bộ <i>phát hiện</i> bất thường thì khoảng cách này ổn; làm lý thuyết cản trở π₂ thì nó là ẩn dụ, vì nerve của groupoid vốn có π₂ tầm thường ngay từ đầu.</p></div>
+</div></section>
+
+<section><h2>8. Tensor–hom adjunction and interchange / Liên hợp tensor–hom và luật giao hoán</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> tensor ⊗ glues two spaces into one bigger space of combined states; hom(A, −) is the space of maps out of A. The adjunction says gluing-then-mapping equals mapping-into-functions — the linear-algebra version of currying in programming: f(x, a) versus f(x)(a).</div>
+<div class="formula">Hom(X ⊗ A, Y) ≅ Hom(X, Hom(A, Y)), &nbsp; (f₂ ⊗ g₂)∘(f₁ ⊗ g₁) = (f₂∘f₁) ⊗ (g₂∘g₁)</div>
+<p>The interchange law is the Kronecker mixed-product property; re-measured error 2.453e-15 at the repo's tiny dimensions, and ≤ 8.5e-14 over 100 random larger instances — a true identity, correctly computed. The triangle identities, however, are checked in a way that cannot fail: triangle 2 "recovers" the matrix H by copying it element-by-element into the output buffer, so the 0.0 error is tautological; triangle 1 builds the basis mapping by hand. I verified both triangles properly on 1,000 random vectors/matrices through the actual unit/counit maps: max error exactly 0.0 — the mathematics is right, the repo's check of it is theatre. Also unchecked: naturality, the braiding (despite "symmetric" in the name), pentagon/hexagon coherence. And the CLI's <code>all_theorems_certified</code> gate does not even include the triangle errors, the rogue norm, or the excluded-middle count — those could break without failing certification. The test suite is 2 tests with loose inequalities (Ω ≥ 8 rather than = 9; horns tested at d = 16, telemetry at d = 32).</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> tensor ⊗ dán hai không gian thành một không gian lớn hơn chứa trạng thái kết hợp; hom(A, −) là không gian các ánh xạ ra khỏi A. Liên hợp nói dán-rồi-ánh-xạ bằng ánh-xạ-vào-hàm — phiên bản đại số tuyến tính của currying trong lập trình: f(x, a) so với f(x)(a).</div>
+<div class="formula">Hom(X ⊗ A, Y) ≅ Hom(X, Hom(A, Y)), &nbsp; (f₂ ⊗ g₂)∘(f₁ ⊗ g₁) = (f₂∘f₁) ⊗ (g₂∘g₁)</div>
+<p>Luật interchange là tính chất tích hỗn hợp Kronecker; lỗi đo lại 2,453e-15 ở chiều nhỏ của repo, và ≤ 8,5e-14 trên 100 trường hợp ngẫu nhiên lớn hơn — đẳng thức đúng, tính đúng. Nhưng các đẳng thức tam giác được kiểm theo cách không thể sai: tam giác 2 "khôi phục" ma trận H bằng cách sao chép từng phần tử vào bộ đệm ra, nên lỗi 0,0 là hiển nhiên theo cấu trúc; tam giác 1 dựng ánh xạ cơ sở bằng tay. Tôi kiểm cả hai tam giác đúng cách trên 1.000 vector/ma trận ngẫu nhiên qua ánh xạ unit/counit thật: lỗi tối đa đúng 0,0 — toán thì đúng, cách repo kiểm nó là diễn. Cũng chưa kiểm: tính tự nhiên (naturality), braiding (dù tên có "symmetric"), nhất quán pentagon/hexagon. Và cổng <code>all_theorems_certified</code> của CLI thậm chí không gồm lỗi tam giác, chuẩn rogue, hay số đếm loại trừ trung gian — chúng hỏng cũng không làm rớt chứng nhận. Bộ test là 2 test với bất đẳng thức lỏng (Ω ≥ 8 thay vì = 9; sừng test ở d = 16, telemetry ở d = 32).</p></div>
+</div></section>
+
+<section><h2>9. The WASM studio, audited / Studio WASM dưới kính kiểm chứng</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the live page runs a small WebAssembly kernel in your browser. The honest question for any "live proof" page: which numbers on screen are computed live, and which are printed from a script?</div>
+<p>I executed the shipped <code>topos_kernels.wasm</code> (2,211 bytes) under Node: <code>heyting_glivenko_check()</code> returns <b>729</b> — a genuine exhaustive check in C — and <code>kan_horn_simd128_defect(4096)</code> returns <b>8.868e-12</b>, matching my float32 replica exactly. But that kernel only measures (x·s + d₀₁) + d₁₂ versus x·s + (d₀₁ + d₁₂): associativity of vector addition in 4 lanes, no matrices, no horn. Everything else on the studio page — 7/9, |Ω<sub>j</sub>| = 4, both horn defects, 5.898098, triangle errors — is hardcoded text; if WASM fails to load, the page still displays the same numbers under the label "JS Algebraic Mirror" without computing them. The C comment also claims the check "returns 1728"; it returns 729. There is no build script or CI job for the WASM/C side, so the binary's provenance rests on trust, though its behaviour matches the source.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> trang live chạy một kernel WebAssembly nhỏ trong trình duyệt của bạn. Câu hỏi trung thực cho mọi trang "chứng minh live": số nào trên màn hình được tính trực tiếp, số nào in sẵn từ kịch bản?</div>
+<p>Tôi chạy file <code>topos_kernels.wasm</code> đóng gói (2.211 byte) bằng Node: <code>heyting_glivenko_check()</code> trả <b>729</b> — kiểm tra toàn bộ thật bằng C — và <code>kan_horn_simd128_defect(4096)</code> trả <b>8,868e-12</b>, khớp tuyệt đối bản sao float32 của tôi. Nhưng kernel đó chỉ đo (x·s + d₀₁) + d₁₂ so với x·s + (d₀₁ + d₁₂): tính kết hợp của phép cộng vector 4 làn, không ma trận, không sừng. Mọi thứ còn lại trên trang studio — 7/9, |Ω<sub>j</sub>| = 4, cả hai khuyết sừng, 5,898098, lỗi tam giác — là văn bản đóng cứng; nếu WASM tải thất bại, trang vẫn hiển thị cùng các số dưới nhãn "JS Algebraic Mirror" mà không tính chúng. Chú thích C còn ghi kiểm tra "trả về 1728"; nó trả 729. Không có script build hay job CI cho phía WASM/C, nên nguồn gốc file nhị phân dựa vào niềm tin, dù hành vi của nó khớp mã nguồn.</p></div>
+</div></section>
+
+<section><h2>10. Honest weaknesses / Điểm yếu trung thực</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="warn"><b>Classical theorems, verified — not new mathematics, not AI evidence.</b> Heyting algebra of upsets, Glivenko, ¬¬-sheafification, Kan nerve of a groupoid, tensor–hom in finite-dimensional vector spaces, Kronecker mixed product: all textbook. Exhaustive checking on one 5-world site confirms the implementation, and my 200-random-poset run confirms the general theorem — neither says anything about real agents or latents. No presheaf objects, restriction maps, Grothendieck topology/coverage, simplicial sets, or model data exist in the code; the "site" is a hardcoded poset and the "hops" are hardcoded-seed rotations.</div>
+<div class="warn"><b>Several headline numbers are tautologies or dials.</b> Post-projection 0.0 (recompute from known-good faces), triangle-2 0.0 (elementwise copy), rogue "π₂ obstruction" = ‖I − R‖<sub>F</sub> set by the injected seed, WASM "horn defect" = float32 addition associativity, studio numbers hardcoded with a fake-computing fallback, C comment 1728 vs actual 729.</div>
+<p><b>Scope and rigour gaps:</b> |Ω| = 9 conflates global truth values with the classifier object (true components 2,3,3,6,4); Set<sup>𝒞</sup> vs Set<sup>𝒞<sup>op</sup></sup> inconsistent in the paper; exhaustive verification explodes combinatorially (antichain n = 10 → 1.07 billion triples) and the code is fixed at 5 worlds; certification gate omits triangles/rogue/EM; 2 loose tests; runtime 0.357 ms is a single run, not re-measured here (no cargo on this VM) and not a benchmark with repeats. The 9 → 4 consensus collapse discards distinctions with no measured task cost.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="warn"><b>Định lý cổ điển, được kiểm chứng — không phải toán mới, không phải bằng chứng AI.</b> Đại số Heyting của upset, Glivenko, sheafification ¬¬, nerve Kan của groupoid, tensor–hom trong không gian vector hữu hạn chiều, tích hỗn hợp Kronecker: tất cả đều sách giáo khoa. Kiểm tra toàn bộ trên một site 5 thế giới xác nhận cài đặt, và lần chạy 200 poset ngẫu nhiên của tôi xác nhận định lý tổng quát — cả hai không nói gì về agent hay latent thật. Không có vật presheaf, ánh xạ hạn chế, tôpô Grothendieck/coverage, tập simplicial, hay dữ liệu model trong mã; "site" là poset đóng cứng và "bước nhảy" là phép xoay hạt giống đóng cứng.</div>
+<div class="warn"><b>Nhiều số headline là hiển nhiên theo cấu trúc hoặc núm vặn.</b> Sau chiếu 0,0 (tính lại từ mặt tốt đã biết), tam giác-2 0,0 (sao chép từng phần tử), "cản trở π₂" rogue = ‖I − R‖<sub>F</sub> do hạt giống tiêm vào quyết định, "khuyết sừng" WASM = tính kết hợp cộng float32, số trên studio đóng cứng với fallback giả vờ tính, chú thích C 1728 so với thực tế 729.</div>
+<p><b>Khoảng trống phạm vi và chặt chẽ:</b> |Ω| = 9 trộn giá trị chân lý toàn cục với vật classifier (thành phần thật 2,3,3,6,4); Set<sup>𝒞</sup> so với Set<sup>𝒞<sup>op</sup></sup> không nhất quán trong bài báo; kiểm chứng toàn bộ nổ tổ hợp (antichain n = 10 → 1,07 tỷ bộ ba) và mã cố định 5 thế giới; cổng chứng nhận bỏ qua tam giác/rogue/EM; 2 test lỏng; thời gian 0,357 ms là một lần chạy duy nhất, chưa đo lại ở đây (máy ảo này không có cargo) và không phải benchmark có lặp. Sự sụp đổ đồng thuận 9 → 4 vứt bỏ phân biệt mà không đo chi phí nhiệm vụ.</p></div>
+</div></section>
+
+<section><h2>11. Verdict / Phán quyết</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<p>Every combinatorial claim reproduces exactly — 9 truth values, 729/729 adjunction triples, 7 excluded-middle witnesses, Glivenko and Lawvere–Tierney with 0 violations, 4-element Boolean core — and every float claim reproduces to the same magnitude (~1e-16 horn defects, rogue norm 5.898098 digit-for-digit, WASM returning 729 live). There are no fabricated numbers. What there is, is <b>inflated naming over a correct small core</b>: a finite Heyting algebra and groupoid composition, dressed as a Grothendieck topos and Kan ∞-groupoid engine, with a few tautological checks and a hardcoded studio page. Judged as what its README honestly says — a formal-model studio, layer X, synthetic, 0 external reproductions — it is a clean, executable illustration of why partial-observation logic is intuitionistic and what double-negation consensus costs. Judged as evidence about neuralese or multi-agent AI, it contains none, and does not claim to. The most valuable next step would be attaching the site to real agent observations and measuring whether Heyting-valued statements predict anything Boolean ones miss.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<p>Mọi claim tổ hợp tái lập chính xác — 9 giá trị chân lý, 729/729 bộ ba liên hợp, 7 chứng nhân loại trừ trung gian, Glivenko và Lawvere–Tierney 0 vi phạm, lõi Boolean 4 phần tử — và mọi claim dấu phẩy động tái lập cùng bậc độ lớn (khuyết sừng ~1e-16, chuẩn rogue 5,898098 khớp từng chữ số, WASM trả 729 trực tiếp). Không có con số bịa đặt. Cái có là <b>tên gọi phồng trên một lõi nhỏ đúng</b>: một đại số Heyting hữu hạn và hợp thành groupoid, khoác áo engine topos Grothendieck và ∞-groupoid Kan, với vài kiểm tra hiển nhiên và trang studio đóng cứng. Đánh giá theo đúng điều README trung thực ghi — studio mô hình hình thức, lớp X, tổng hợp, 0 tái lập bên ngoài — đây là minh họa sạch, chạy được, về vì sao logic quan sát một phần mang tính trực giác và đồng thuận phủ định kép tốn gì. Đánh giá như bằng chứng về neuralese hay AI đa-agent, nó không chứa chút nào, và cũng không tuyên bố có. Bước tiếp theo giá trị nhất là gắn site vào quan sát agent thật và đo xem phát biểu giá trị Heyting có dự đoán được điều gì mà Boolean bỏ sót không.</p></div>
+</div></section>
+
+<footer>Category-Topos-Neuralese · @song-nguyet · Independent re-measurement 2026-12-27 (Python/NumPy + Node WASM; Rust not re-run, no cargo) · <a href="https://song-nguyet.github.io/">Home / Trang chủ</a></footer>
+</body>
+</html>

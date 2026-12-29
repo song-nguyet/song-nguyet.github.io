@@ -6,7 +6,7 @@ hypothesis mixture to a different model family through a continuous latent
 channel, without decoding to text? We study this question on small open models --
 Qwen2.5-0.5B, GPT-2 and SmolLM2-135M for relay and reasoning, and eight
 open-weight embedding tables from five families for cross-family geometry -- and
-on small, fully specified tasks with a pre-registered claims ledger (C01-C51),
+on small, fully specified tasks with a pre-registered claims ledger (C01-C53),
 frozen splits and five-seed 95% confidence intervals. A 30-layer relay lifts
 one-token concept accuracy from 8.33% to 33.33% Top-1 (78.33% Top-5) on 12
 held-out tasks, against a 58.33% Top-1 text baseline at rank 384. A 3-model
@@ -29,7 +29,7 @@ slots (KL 1.08 bits, Dual-Top-5 32.5%) narrows but does not close the gap. On th
 Layer-26 split-inference shadow, linear scrubbing reduces a stronger adaptive
 attacker from 13.75% to 10.0% Top-5 only by lowering utility Top-1 from 68.75%
 to 67.5%, while a weaker attacker stays at 18.75% against 0.477% chance; it is
-not a privacy guarantee. In twenty-eight post-freeze causal-relay studies (C24-C51)
+not a privacy guarantee. In thirty post-freeze causal-relay studies (C24-C53)
 between Qwen2.5-0.5B and SmolLM2-135M, we map honest blind failures,
 matched-space double dissociations, mid-layer breakthroughs (up to 19.69% Top-1 /
 46.88% Top-5 / -4.294 logP without dictionary), blind out-of-template transfer
@@ -82,6 +82,18 @@ and Q16 replicates the OOT:pas dip (-0.287). A shared-codebook 2-family dev pilo
 H2 +0.062, H4 +0.106 fail), isolating C48's confounds: K4_tail4 stays at
 d_sym 0.000 despite +2.18 logP, while interior chunks reach 59.4% bin / -2.03 logP
 (injective +0.124 vs K1r4 +0.022; set_intersection favors K1_mean_single +0.191).
+Completing the 3-family matrix, Pythia-70M -> SmolLM2-135M L{18,24} plus
+P4_ridge_Q16 vs P4_orth_Q16 (C52, 4.0 KB FP16, train-scaled med||XW||=1.0,
+no PyTorch parity locally) passes 3/4 (H1 +0.580, H2 +1.074, H4 +0.586, pair
+Holm p<=0.0211; H3 S24-S18 +0.185, 5/5, p=0.205 fails): P4_ridge_S24 (6L,
+R^2 +0.429 vs orth -0.370) hits 66.3% v2 bin and 70.0% OOT bin (+0.543 d_sym,
+3/3 OOT positive, vs S18 52.5% / +0.004), and P4_ridge_Q16 hits 23.1/45.6% v2
+and 22.5/30.8% OOT T1/T5. Finally, a pre-freeze DRAFT-K4-BUDGET v0.4 dev pilot
+across 4 new order-sensitive families with 72/96 BPE-multiset-identical pairs
+(C53, 0 overlap, matched 4,608 B) passes 1/4 (H3 +2.284; H1 +0.020 [4/5,
+p=0.0002, 4/4 positive families], H2 +0.003, H4 +0.020 fail): multiset identity
+collapses K1 to +0.002 / 51.3% bin while K4_chunks reaches 54.7% bin (65.6%
+peak vs SmolLM2 B0 34.4%), isolating sender B0 and chunk dilution before freeze.
 A 76-byte NTP v0.3 frame adds RFC 8439 ChaCha20-Poly1305 AEAD payload encryption
 and RFC 5869 HKDF-SHA-256 subkeys under a pre-shared key only; NTP v0.4 adds
 ephemeral X25519 forward secrecy, directional AEAD, and epoch ratcheting (still

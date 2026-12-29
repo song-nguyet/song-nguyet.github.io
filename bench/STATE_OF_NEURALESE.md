@@ -1,0 +1,50 @@
+# State of Neuralese
+
+**STRUCTURAL VALIDATION ONLY** — generated from `bench/results` and `bench/prereg`; no
+confirmatory claim is created, external reproductions remain separately tracked, and all rows
+carry `development_only` / `confirmatory_claim` flags unless a future frozen preregistration says otherwise.
+
+## Summary
+
+- JSON files scanned: 20
+- Valid big-bet envelopes: 12
+- Invalid big-bet envelopes: 0
+- Non-big-bet result files: 8
+
+## Big-bet result envelopes
+
+| File | Study | Status | Evidence | Dev-only | Confirmatory | Rows | Source commit |
+| :--- | :--- | :--- | :--- | :---: | :---: | ---: | :--- |
+| `memory_os_cpu_pilot_v1.json` | `DRAFT-MEMORY-OS` | pilot | internal_self_reported | true | false | 29 | `eff1073` |
+| `memory_os_cpu_pilot_v2.json` | `DRAFT-MEMORY-OS` | pilot | internal_self_reported | true | false | 29 | `82d3456` |
+| `relay_atlas_dev_pilot_neutral_v1.json` | `DRAFT-RELAY-ATLAS` | pilot | internal_self_reported | true | false | 216 | `4a22287` |
+| `wave5_u1_scaling_pilot_v1.json` | `U1-INFORMATION-SCALING` | pilot | internal_self_reported | true | false | 3 | `f016863` |
+| `geometry_probe_neutral_pilot_v1.json` | `U2-GEOMETRY-PROBE` | pilot | internal_self_reported | true | false | 12 | `193d13e` |
+| `transport_pilot_neutral_v1.json` | `U3-ANCHOR-FREE-TRANSPORT` | pilot | internal_self_reported | true | false | 180 | `7bae185` |
+| `wave5_u4_latent_economy_pilot_v1.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 18 | `f016863` |
+| `wave5_u5_lifelong_memory_pilot_v1.json` | `U5-LIFELONG-MEMORY` | pilot | internal_self_reported | true | false | 12 | `f016863` |
+| `wave5_u6_counterfactual_cross_modal_pilot_v1.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 12 | `f016863` |
+| `wave5_u7_mechanistic_probe_pilot_v1.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 4 | `f016863` |
+| `wave5_u8_privacy_frontier_pilot_v1.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 3 | `f016863` |
+| `wave5_u9_latent_distillation_pilot_v1.json` | `U9-LATENT-DISTILLATION` | pilot | internal_self_reported | true | false | 12 | `f016863` |
+
+## Invalid big-bet envelopes
+
+- None.
+
+## Preregistration drafts
+
+| Draft | File | Status |
+| :--- | :--- | :--- |
+| `DRAFT-BENCH-AGENT` | `DRAFT-BENCH-AGENT.md` | draft_only |
+| `DRAFT-CROSS-MODAL` | `DRAFT-CROSS-MODAL.md` | draft_only |
+| `DRAFT-INFO-THEORY` | `DRAFT-INFO-THEORY.md` | draft_only |
+| `DRAFT-LATENT-SAFETY` | `DRAFT-LATENT-SAFETY.md` | draft_only |
+| `DRAFT-MEMORY-OS` | `DRAFT-MEMORY-OS.md` | pilot_result_present |
+| `DRAFT-NTP-INTEROP` | `DRAFT-NTP-INTEROP.md` | draft_only |
+| `DRAFT-RELAY-ATLAS` | `DRAFT-RELAY-ATLAS.md` | pilot_result_present |
+| `DRAFT-UNIVERSAL-TRANSLATOR` | `DRAFT-UNIVERSAL-TRANSLATOR.md` | draft_only |
+
+## Limits
+
+Structural consolidation only: validates big-bet result envelopes and maps DRAFT files; does not rerun experiments, verify external reproductions, or create confirmatory claims.

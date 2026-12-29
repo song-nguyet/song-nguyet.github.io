@@ -35,6 +35,17 @@ def find_split(split_id: str) -> Path | None:
     return None
 
 
+def _validate_big_bet(path: Path) -> list[str]:
+    """Validate a Big-Bet result envelope with the Big-Bet result validator."""
+    try:
+        from .big_bets.validate_result import validate_result as _validate_big_bet_payload
+    except ImportError:  # executed as a script: python bench/validate_result.py
+        from big_bets.validate_result import validate_result as _validate_big_bet_payload
+
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return list(_validate_big_bet_payload(payload))
+
+
 def validate(path: Path, schema: dict) -> list[str]:
     try:
         import jsonschema
@@ -42,6 +53,8 @@ def validate(path: Path, schema: dict) -> list[str]:
         return ["jsonschema is not installed: python3 -m pip install jsonschema"]
 
     result = json.loads(path.read_text(encoding="utf-8"))
+    if result.get("schema_version") == "neuralese-big-bet-result-v1":
+        return _validate_big_bet(path)
     errors: list[str] = []
     try:
         jsonschema.validate(result, schema)

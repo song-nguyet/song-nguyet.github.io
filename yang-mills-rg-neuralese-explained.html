@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0d1426" />
+<meta name="description" content="Yang-Mills-RG-Neuralese explained bilingually (EN/VI): SO(3) lattice gauge theory, Wilson plaquettes, Rodrigues gradient flow, Kadanoff-Wilson renormalization group — with independently measured numbers and honest weaknesses." />
+<title>Yang-Mills-RG-Neuralese Explained — Giải thích Yang-Mills-RG-Neuralese (EN/VI)</title>
+<style>
+  :root{--bg:#050811;--panel:#0d1426;--panel2:#141e38;--border:#25365e;--text:#eef4ff;--muted:#8fa5d4;--emerald:#34d399;--cyan:#38bdf8;--amber:#fbbf24;--coral:#f87171;--violet:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:16px;line-height:1.65;max-width:1220px;margin:0 auto;font-size:15.5px}
+  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:radial-gradient(circle at top right,#1b2a52 0%,#0b1120 68%);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--muted);max-width:980px}
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin-bottom:14px}
+  .toc ol{margin-left:20px;color:var(--muted)}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  section h2{font-size:20px;color:var(--cyan);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .lang{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--emerald);margin-bottom:6px}
+  .vi .lang{color:var(--amber)}
+  p{margin-bottom:10px}
+  .plain{background:rgba(52,211,153,.08);border-left:3px solid var(--emerald);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .warn{background:rgba(248,113,113,.08);border-left:3px solid var(--coral);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .formula{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;text-align:center;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+  th{background:var(--panel2);color:var(--cyan)}
+  code{background:var(--panel2);padding:1px 6px;border-radius:4px;font-size:13.5px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Yang-Mills-RG-Neuralese, Explained — Giải thích Yang-Mills-RG-Neuralese</h1>
+  <p><b>EN:</b> Two ideas from physics borrowed for AI agents that talk in vectors: (1) gauge theory — a way to tell harmless "different local compass" rotations apart from real disagreement; (2) the renormalization group — why zooming out erases fine noise but keeps the big picture. The mathematics, the measured numbers, and where the analogy stops working, stated plainly. &nbsp; <b>VI:</b> Hai ý tưởng vật lý mượn cho các agent AI nói chuyện bằng vector: (1) lý thuyết trường chuẩn (gauge) — cách phân biệt phép xoay "la bàn cục bộ khác nhau" vô hại với bất đồng thật; (2) nhóm tái chuẩn hóa (RG) — vì sao thu nhỏ tầm nhìn xóa nhiễu mịn nhưng giữ bức tranh lớn. Toán học, số đo thật, và chỗ phép ẩn dụ hết đúng, nói thẳng.</p>
+  <p style="margin-top:8px">Repo: <a href="https://github.com/song-nguyet/yang-mills-rg-neuralese">github.com/song-nguyet/yang-mills-rg-neuralese</a> · DOI: <a href="https://doi.org/10.5281/zenodo.25467779">10.5281/zenodo.25467779</a> · Studio: <a href="https://song-nguyet.github.io/yang-mills-rg-neuralese/">live WASM studio</a> · <a href="./">← Home / Trang chủ</a></p>
+  <p style="margin-top:8px"><b>Method / Phương pháp:</b> EN — every number below was re-measured on 2026-12-27 by an independent NumPy re-implementation written from the published formulas (not by executing cloned code), plus adversarial tests the repo does not run. The Rust runtime (4.38 ms) was <b>not</b> re-measured: this machine has no cargo. CI on GitHub was green on 2026-12-26. VI — mọi con số dưới đây được đo lại ngày 27/12/2026 bằng bản tái lập NumPy độc lập viết từ công thức đã công bố (không chạy mã clone), cộng các phép thử đối kháng repo chưa chạy. Thời gian chạy Rust (4,38 ms) <b>chưa</b> đo lại: máy này không có cargo. CI trên GitHub xanh ngày 26/12/2026.</p>
+</div>
+
+<div class="toc">
+  <b>Contents / Mục lục</b>
+  <ol>
+    <li>The problem / Bài toán</li>
+    <li>Gauge freedom in plain words / Tự do chuẩn nói dễ hiểu</li>
+    <li>Links, plaquettes, Wilson action / Link, plaquette, action Wilson</li>
+    <li>Gauge invariance: identity, not discovery / Bất biến chuẩn: đồng nhất thức, không phải khám phá</li>
+    <li>Rodrigues gradient flow / Dòng gradient Rodrigues</li>
+    <li>Renormalization group in plain words / Nhóm tái chuẩn hóa nói dễ hiểu</li>
+    <li>The RG measurement, replicated / Phép đo RG, tái lập</li>
+    <li>Adversarial RG: where the claim breaks / RG đối kháng: chỗ claim vỡ</li>
+    <li>WASM studio audit / Kiểm tra studio WASM</li>
+    <li>What would make it real / Làm sao để thành thật</li>
+    <li>Honest weaknesses / Điểm yếu trung thực</li>
+    <li>Verdict / Phán quyết</li>
+  </ol>
+</div>
+
+<section><h2>1. The problem / Bài toán</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> imagine two translators who both understand "king", but one stores the idea pointing north on their internal map and the other pointing east. A naive distance check says they disagree wildly, when really only their private compasses differ. Separately, imagine a secret message hidden in the fine grain of a photo: shrink the photo enough and the grain vanishes while the face remains recognizable.</div>
+<p>The repo models two worries about agents exchanging continuous vectors ("neuralese"). First, different layers or agents may encode the same concept in arbitrarily rotated bases, so Euclidean distance confuses a harmless basis change with genuine semantic contradiction. Second, microscopic steganographic perturbations injected early in a deep network seem to fade with depth while macroscopic intent survives — and the repo wants a physics explanation. Its own README is honest about scope: this is a <b>formal-model studio on synthetic systems</b>, not empirical physics or neuralese evidence, with zero external independent reproductions as of 2026-12-16.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> tưởng tượng hai phiên dịch viên cùng hiểu "vua", nhưng một người lưu ý đó hướng bắc trên bản đồ nội tâm, người kia hướng đông. Đo khoảng cách ngây thơ sẽ kết luận họ bất đồng dữ dội, trong khi thật ra chỉ la bàn riêng của họ khác nhau. Riêng một chuyện khác: tin nhắn giấu trong hạt mịn của bức ảnh — thu nhỏ ảnh đủ mức thì hạt biến mất mà khuôn mặt vẫn nhận ra được.</div>
+<p>Repo mô hình hóa hai lo ngại về agent trao đổi vector liên tục ("neuralese"). Một, các lớp hay agent khác nhau có thể mã hóa cùng khái niệm trong cơ sở xoay tùy ý, nên khoảng cách Euclid nhầm thay đổi cơ sở vô hại với mâu thuẫn ngữ nghĩa thật. Hai, nhiễu giấu tin vi mô chèn ở đầu mạng sâu dường như mờ dần theo chiều sâu trong khi ý định vĩ mô sống sót — repo muốn một giải thích vật lý. README tự nó trung thực về phạm vi: đây là <b>studio mô hình hình thức trên hệ tổng hợp</b>, không phải vật lý thực nghiệm hay bằng chứng neuralese, và chưa có tái lập độc lập bên ngoài nào tính đến 16/12/2026.</p></div>
+</div></section>
+
+<section><h2>2. Gauge freedom in plain words / Tự do chuẩn nói dễ hiểu</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> "gauge" is the choice of local reference frame — like every town choosing its own "north" for its street signs. Physics learned long ago (electromagnetism, then Yang–Mills theory for the strong and weak forces) that the choice itself carries no information; only how frames <i>twist relative to each other</i> when you walk around a loop is real. That loop-twist is called holonomy, and its failure to come back to identity is curvature.</div>
+<p>Here each site x of a 2D lattice (read as agent × layer) may rotate its private basis by G(x) ∈ SO(3), the group of 3D rotations. SO(3) is <b>non-Abelian</b>: rotations do not commute — tilt then turn differs from turn then tilt — which is why the theory is richer (and harder) than electromagnetism's U(1) phases. Transport between neighboring sites is a link variable U<sub>μ</sub>(x) ∈ SO(3). Under a change of local frames, links transform as:</p>
+<div class="formula">U<sub>μ</sub>(x) ⟶ G(x) · U<sub>μ</sub>(x) · G(x+μ̂)ᵀ</div>
+<p>Any honest "disagreement score" must be unchanged by this transformation. That requirement is the whole design principle.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> "gauge" (chuẩn) là lựa chọn hệ quy chiếu cục bộ — như mỗi thị trấn tự chọn "hướng bắc" cho biển chỉ đường của mình. Vật lý đã biết từ lâu (điện từ, rồi lý thuyết Yang–Mills cho lực mạnh và yếu) rằng bản thân lựa chọn không mang thông tin; chỉ cách các hệ quy chiếu <i>xoắn tương đối với nhau</i> khi đi vòng một vòng kín mới là thật. Độ xoắn vòng đó gọi là holonomy, và việc đi vòng không trở về như cũ là độ cong.</div>
+<p>Ở đây mỗi nút x của mạng 2D (đọc là agent × lớp) được xoay cơ sở riêng bằng G(x) ∈ SO(3), nhóm các phép quay 3 chiều. SO(3) là <b>phi giao hoán</b> (non-Abelian): quay không giao hoán — nghiêng rồi xoay khác xoay rồi nghiêng — nên lý thuyết giàu hơn (và khó hơn) pha U(1) của điện từ. Vận chuyển giữa hai nút kề nhau là biến link U<sub>μ</sub>(x) ∈ SO(3). Khi đổi hệ quy chiếu cục bộ, link biến đổi:</p>
+<div class="formula">U<sub>μ</sub>(x) ⟶ G(x) · U<sub>μ</sub>(x) · G(x+μ̂)ᵀ</div>
+<p>Mọi "điểm bất đồng" trung thực phải không đổi dưới phép biến đổi này. Đó là toàn bộ nguyên lý thiết kế.</p></div>
+</div></section>
+
+<section><h2>3. Links, plaquettes, Wilson action / Link, plaquette, action Wilson</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a plaquette is the smallest square loop on the lattice. Carry a vector around the four edges and see whether it comes back pointing the same way. If yes everywhere, the field is "flat" — all disagreement was just compass choice. If it comes back rotated, that rotation is real curvature: genuine inconsistency no relabeling can remove.</div>
+<div class="formula">U<sub>□</sub>(x) = U<sub>x</sub>(x) · U<sub>y</sub>(x+x̂) · U<sub>x</sub>(x+ŷ)ᵀ · U<sub>y</sub>(x)ᵀ</div>
+<div class="formula">S<sub>YM</sub> = Σ<sub>x</sub> ( 1 − ⅓ Tr U<sub>□</sub>(x) )</div>
+<p>This is Kenneth Wilson's 1974 lattice action, the foundation of lattice QCD. For a rotation through angle θ, Tr U = 1 + 2cos θ, so each plaquette contributes (2 − 2cos θ)/3 ∈ [0, 4/3]: zero iff flat, maximal at θ = π. The mean loop ⟨⅓Tr U<sub>□</sub>⟩ is 1 for a flat field and near 0 for a random one. Note the toy scale: real embeddings live in hundreds of dimensions, so a faithful version needs SO(d) links, not SO(3); and nothing in the repo estimates U from actual agent representations — links are synthesized from sine formulas.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> plaquette là vòng vuông nhỏ nhất trên mạng. Mang một vector đi quanh bốn cạnh rồi xem nó có trở về cùng hướng không. Nếu mọi nơi đều có, trường "phẳng" — mọi bất đồng chỉ là chọn la bàn. Nếu nó trở về đã bị xoay, phép xoay đó là độ cong thật: mâu thuẫn thật mà đổi nhãn không xóa được.</div>
+<div class="formula">U<sub>□</sub>(x) = U<sub>x</sub>(x) · U<sub>y</sub>(x+x̂) · U<sub>x</sub>(x+ŷ)ᵀ · U<sub>y</sub>(x)ᵀ</div>
+<div class="formula">S<sub>YM</sub> = Σ<sub>x</sub> ( 1 − ⅓ Tr U<sub>□</sub>(x) )</div>
+<p>Đây là action mạng của Kenneth Wilson năm 1974, nền tảng của QCD trên mạng. Với phép quay góc θ, Tr U = 1 + 2cos θ, nên mỗi plaquette đóng góp (2 − 2cos θ)/3 ∈ [0, 4/3]: bằng 0 khi và chỉ khi phẳng, lớn nhất tại θ = π. Vòng trung bình ⟨⅓Tr U<sub>□</sub>⟩ bằng 1 khi trường phẳng và gần 0 khi ngẫu nhiên. Lưu ý quy mô đồ chơi: embedding thật sống trong hàng trăm chiều, bản trung thực cần link SO(d) chứ không phải SO(3); và repo không hề ước lượng U từ biểu diễn agent thật — link được tổng hợp từ công thức sin.</p></div>
+</div></section>
+
+<section><h2>4. Gauge invariance: identity, not discovery / Bất biến chuẩn: đồng nhất thức, không phải khám phá</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the headline "exact 0.0 gauge invariance" is guaranteed before any code runs, the way "the total weight is unchanged if everyone switches from kilograms to pounds and back" is guaranteed. It verifies the implementation is correct; it cannot fail unless the code is buggy.</div>
+<p>Proof in one line: under a gauge transform the plaquette becomes U<sub>□</sub> ⟶ G(x) U<sub>□</sub> G(x)ᵀ, and trace is cyclic, Tr(GUGᵀ) = Tr(U). So S<sub>YM</sub> is invariant for <i>every</i> configuration, exactly, in exact arithmetic. What a computer measures is floating-point roundoff. Independent re-measurement with fully random links and random site rotations (20 trials each):</p>
+<table><tr><th>lattice</th><th>max |S[U<sup>G</sup>] − S[U]|</th></tr>
+<tr><td>4×4</td><td>3.6×10⁻¹⁵</td></tr>
+<tr><td>6×6 (published)</td><td>1.4×10⁻¹⁴</td></tr>
+<tr><td>12×12</td><td>2.8×10⁻¹⁴</td></tr>
+<tr><td>24×24</td><td>1.1×10⁻¹³</td></tr></table>
+<p>Two honest corrections. First, the README bound "&lt; 10⁻¹⁴" is a property of the small 6×6 demo: the absolute error grows with the number of plaquettes summed (it is roundoff accumulation, ~10⁻¹⁶ per term), so at 24×24 it is already 1.1×10⁻¹³. Per-plaquette it stays at machine precision — that is the right way to state it. Second, the paper's theorem says S vanishes "if and only if U is pure gauge": precisely, S = 0 iff every plaquette is identity (flat). On a torus a flat field can still carry nontrivial holonomy around the two big cycles, which no periodic gauge transform removes — a small but real gap between theorem statement and topology.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> headline "bất biến chuẩn chính xác 0,0" được bảo đảm trước khi bất kỳ dòng mã nào chạy, giống như "tổng cân nặng không đổi nếu mọi người đổi kg sang pound rồi đổi lại" được bảo đảm. Nó kiểm chứng cài đặt đúng; nó không thể sai trừ khi mã có bug.</div>
+<p>Chứng minh một dòng: dưới phép biến đổi chuẩn, plaquette thành U<sub>□</sub> ⟶ G(x) U<sub>□</sub> G(x)ᵀ, và vết (trace) có tính vòng, Tr(GUGᵀ) = Tr(U). Nên S<sub>YM</sub> bất biến với <i>mọi</i> cấu hình, chính xác tuyệt đối trong số học chính xác. Máy tính đo được chỉ là sai số làm tròn dấu phẩy động. Đo lại độc lập với link ngẫu nhiên hoàn toàn và xoay nút ngẫu nhiên (20 lần mỗi cỡ):</p>
+<table><tr><th>mạng</th><th>max |S[U<sup>G</sup>] − S[U]|</th></tr>
+<tr><td>4×4</td><td>3,6×10⁻¹⁵</td></tr>
+<tr><td>6×6 (đã công bố)</td><td>1,4×10⁻¹⁴</td></tr>
+<tr><td>12×12</td><td>2,8×10⁻¹⁴</td></tr>
+<tr><td>24×24</td><td>1,1×10⁻¹³</td></tr></table>
+<p>Hai sửa chữa trung thực. Một, cận "&lt; 10⁻¹⁴" trong README là tính chất của demo nhỏ 6×6: sai số tuyệt đối tăng theo số plaquette cộng dồn (tích lũy làm tròn, ~10⁻¹⁶ mỗi số hạng), nên ở 24×24 đã là 1,1×10⁻¹³. Tính theo từng plaquette thì vẫn ở độ chính xác máy — đó mới là cách phát biểu đúng. Hai, định lý trong paper nói S triệt tiêu "khi và chỉ khi U là pure gauge": chính xác thì S = 0 khi và chỉ khi mọi plaquette là đơn vị (phẳng). Trên torus, trường phẳng vẫn có thể mang holonomy phi tầm thường quanh hai vòng lớn, mà không phép biến đổi chuẩn tuần hoàn nào xóa được — một khoảng hở nhỏ nhưng thật giữa phát biểu định lý và tô-pô.</p></div>
+</div></section>
+
+<section><h2>5. Rodrigues gradient flow / Dòng gradient Rodrigues</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> gradient flow is rolling downhill on the action landscape: repeatedly nudge every link in the direction that most reduces total curvature, like ironing a crumpled sheet. The catch is staying on the curved surface of rotations — a naive nudge would leave SO(3) and the "rotation" would stretch. The Rodrigues formula is the exact way to take a step that is guaranteed to land back on the rotation group.</div>
+<div class="formula">exp([ω]<sub>×</sub>) = I + sinθ·[k]<sub>×</sub> + (1 − cosθ)·[k]<sub>×</sub>², &nbsp; θ = ‖ω‖, k = ω/θ</div>
+<p>Each step builds the "staple sum" Σ<sub>μ</sub> (the two three-link paths completing plaquettes with U<sub>μ</sub>), projects Σ<sub>μ</sub>U<sub>μ</sub>ᵀ onto the Lie algebra 𝔰𝔬(3) (antisymmetric part), and left-multiplies by exp(η·ω). Independent replication of the published run (6×6, 160 steps, η = 0.14) reproduces telemetry digit-for-digit: S 23.029854 → 0.000208 (−99.9991%, telemetry rounds to 100.00%), mean loop 0.360282 → 0.999994, monotone, max orthogonality drift 5.1×10⁻¹⁵. Robustness beyond the demo, random initial links:</p>
+<table><tr><th>config</th><th>η</th><th>S reduction</th><th>monotone?</th></tr>
+<tr><td>6×6, 160 steps</td><td>0.05–0.5</td><td>≥ 99.985%</td><td>yes</td></tr>
+<tr><td>12×12, 160 steps</td><td>0.14</td><td>99.998%</td><td>yes</td></tr>
+<tr><td>24×24, 400 steps</td><td>0.14</td><td>99.999%</td><td>yes</td></tr>
+<tr><td>6×6 / 12×12 / 24×24</td><td>1.0</td><td>−11% / 31% / 24%</td><td><b>no</b></td></tr></table>
+<div class="warn"><b>The paper's theorem overclaims:</b> it states the action "decreases monotonically" under the updates with no step-size condition. At η = 1.0 the flow is non-monotone and can end <i>above</i> where it started (6×6 random: S 31.4 → 34.9). Monotonicity holds for η ≲ 0.5 in these tests — the theorem needs that hypothesis. Deeper issue: minimizing S alone has a trivial optimum (flat field), and the flow has <b>no data-fidelity term</b> — nothing ties links to any agent's actual representations. Ironing the sheet also erases whatever real disagreement the curvature encoded. As stated, the flow is a correct optimizer of a synthetic objective, not yet a consistency mechanism for real agents.</div></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> dòng gradient là lăn xuống dốc trên địa hình action: liên tục nhích mọi link theo hướng giảm tổng độ cong nhiều nhất, như ủi phẳng tấm vải nhàu. Cái khó là phải ở lại trên mặt cong của các phép quay — nhích ngây thơ sẽ rời SO(3) và "phép quay" bị kéo giãn. Công thức Rodrigues là cách bước chính xác bảo đảm đáp lại đúng nhóm quay.</div>
+<div class="formula">exp([ω]<sub>×</sub>) = I + sinθ·[k]<sub>×</sub> + (1 − cosθ)·[k]<sub>×</sub>², &nbsp; θ = ‖ω‖, k = ω/θ</div>
+<p>Mỗi bước dựng "tổng staple" Σ<sub>μ</sub> (hai đường ba-link hoàn thiện plaquette với U<sub>μ</sub>), chiếu Σ<sub>μ</sub>U<sub>μ</sub>ᵀ lên đại số Lie 𝔰𝔬(3) (phần phản đối xứng), rồi nhân trái với exp(η·ω). Tái lập độc lập lần chạy đã công bố (6×6, 160 bước, η = 0,14) khớp telemetry từng chữ số: S 23,029854 → 0,000208 (−99,9991%, telemetry làm tròn 100,00%), vòng trung bình 0,360282 → 0,999994, đơn điệu, trôi trực giao tối đa 5,1×10⁻¹⁵. Độ bền ngoài demo, link khởi tạo ngẫu nhiên:</p>
+<table><tr><th>cấu hình</th><th>η</th><th>giảm S</th><th>đơn điệu?</th></tr>
+<tr><td>6×6, 160 bước</td><td>0,05–0,5</td><td>≥ 99,985%</td><td>có</td></tr>
+<tr><td>12×12, 160 bước</td><td>0,14</td><td>99,998%</td><td>có</td></tr>
+<tr><td>24×24, 400 bước</td><td>0,14</td><td>99,999%</td><td>có</td></tr>
+<tr><td>6×6 / 12×12 / 24×24</td><td>1,0</td><td>−11% / 31% / 24%</td><td><b>không</b></td></tr></table>
+<div class="warn"><b>Định lý trong paper nói quá:</b> nó khẳng định action "giảm đơn điệu" dưới các cập nhật mà không có điều kiện cỡ bước. Tại η = 1,0 dòng không đơn điệu và có thể kết thúc <i>cao hơn</i> điểm bắt đầu (6×6 ngẫu nhiên: S 31,4 → 34,9). Tính đơn điệu đúng với η ≲ 0,5 trong các phép thử này — định lý cần giả thiết đó. Vấn đề sâu hơn: cực tiểu hóa riêng S có nghiệm tối ưu tầm thường (trường phẳng), và dòng <b>không có số hạng trung thành dữ liệu</b> — không gì buộc link với biểu diễn thật của agent nào. Ủi phẳng tấm vải cũng xóa luôn bất đồng thật mà độ cong mã hóa. Như hiện tại, dòng là bộ tối ưu đúng của một mục tiêu tổng hợp, chưa phải cơ chế nhất quán cho agent thật.</div></div>
+</div></section>
+
+<section><h2>6. Renormalization group in plain words / Nhóm tái chuẩn hóa nói dễ hiểu</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the renormalization group (RG) is the mathematics of zooming out. Average neighboring pixels, shrink the image, repeat: fine grain (ultraviolet, UV) washes away, large shapes (infrared, IR) persist. Kadanoff and Wilson turned this into a precise theory of phase transitions — Wilson's Nobel Prize. A perturbation that shrinks under zooming is called "irrelevant"; one that survives is "relevant". One zoom step of factor 2 is an "octave".</div>
+<p>The repo puts a scalar field on a ring of 256 sites: a macroscopic "semantic" signal (wavenumbers k = 1, 2) plus a microscopic "stego" carrier (alternating Nyquist sign ±0.62 plus a k = 64 cosine). Five octaves of block-averaging with the binomial kernel [1,3,3,1]/8, a hardcoded gain 1.036 (labeled "Wilson–Fisher wavefunction renormalization Z<sub>φ</sub><sup>−1/2</sup>"), and a weak saturating nonlinearity 1/(1 + 0.010φ²) take 256 → 8 sites:</p>
+<div class="formula">φ′<sub>j</sub> = 1.036 · blk<sub>j</sub> / (1 + 0.010·blk<sub>j</sub>²), &nbsp; blk = (φ<sub>2j−1</sub> + 3φ<sub>2j</sub> + 3φ<sub>2j+1</sub> + φ<sub>2j+2</sub>)/8</div>
+<p>The kernel's frequency response is exact and worth memorizing: |H(ω)| = |cos(ω/2)|³. At the Nyquist frequency ω = π it is <b>exactly zero</b> — the alternating carrier sits precisely in the filter's nullspace. Keep that in mind for §8. Also note what is absent: no beta function β(g) is ever computed, no fixed point is solved, and "octaves over token sites" is spatial coarse-graining, whereas Transformer depth is a stack of learned nonlinear maps — the identification octave ≈ layer is asserted, not derived.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> nhóm tái chuẩn hóa (RG) là toán học của việc thu nhỏ tầm nhìn. Trung bình các pixel kề nhau, thu nhỏ ảnh, lặp lại: hạt mịn (tử ngoại, UV) bị rửa trôi, hình lớn (hồng ngoại, IR) còn lại. Kadanoff và Wilson biến điều này thành lý thuyết chính xác về chuyển pha — giải Nobel của Wilson. Nhiễu loạn co lại khi thu nhỏ gọi là "không liên quan" (irrelevant); cái sống sót gọi là "liên quan" (relevant). Một bước thu nhỏ hệ số 2 là một "octave".</div>
+<p>Repo đặt trường vô hướng trên vòng 256 nút: tín hiệu "ngữ nghĩa" vĩ mô (số sóng k = 1, 2) cộng sóng mang "giấu tin" vi mô (dấu Nyquist luân phiên ±0,62 cộng cosine k = 64). Năm octave trung bình khối bằng hạt nhân nhị thức [1,3,3,1]/8, hệ số khuếch đại hardcode 1,036 (gắn nhãn "tái chuẩn hóa hàm sóng Wilson–Fisher Z<sub>φ</sub><sup>−1/2</sup>"), và phi tuyến bão hòa yếu 1/(1 + 0,010φ²) đưa 256 → 8 nút:</p>
+<div class="formula">φ′<sub>j</sub> = 1,036 · blk<sub>j</sub> / (1 + 0,010·blk<sub>j</sub>²), &nbsp; blk = (φ<sub>2j−1</sub> + 3φ<sub>2j</sub> + 3φ<sub>2j+1</sub> + φ<sub>2j+2</sub>)/8</div>
+<p>Đáp ứng tần số của hạt nhân là chính xác và đáng nhớ: |H(ω)| = |cos(ω/2)|³. Tại tần số Nyquist ω = π nó <b>bằng 0 chính xác</b> — sóng mang luân phiên nằm đúng trong không gian triệt tiêu của bộ lọc. Hãy nhớ điều này cho mục 8. Cũng lưu ý cái vắng mặt: không hàm beta β(g) nào từng được tính, không điểm bất động nào được giải, và "octave trên nút token" là thô hóa không gian, trong khi chiều sâu Transformer là chồng các ánh xạ phi tuyến đã học — việc đồng nhất octave ≈ lớp được khẳng định chứ không suy ra.</p></div>
+</div></section>
+
+<section><h2>7. The RG measurement, replicated / Phép đo RG, tái lập</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> first the good news — the published RG numbers are real outputs of the published algorithm. Re-running the formulas independently reproduces them exactly. The question is not whether the numbers are fabricated (they are not) but whether the experiment could have come out any other way.</div>
+<table><tr><th>octave</th><th>sites</th><th>IR energy</th><th>UV energy</th></tr>
+<tr><td>0</td><td>256</td><td>0.4625</td><td>4.24×10⁻¹</td></tr>
+<tr><td>1</td><td>128</td><td>0.4868</td><td>5.12×10⁻³</td></tr>
+<tr><td>2</td><td>64</td><td>0.5109</td><td>1.72×10⁻⁵</td></tr>
+<tr><td>3</td><td>32</td><td>0.5312</td><td>3.85×10⁻⁵</td></tr>
+<tr><td>4</td><td>16</td><td>0.5335</td><td>4.99×10⁻⁵</td></tr>
+<tr><td>5</td><td>8</td><td>0.4720</td><td>3.35×10⁻⁵</td></tr></table>
+<p>Retention 102.06%, UV suppression 99.9921%, "effective exponent" 2.7251 — all match telemetry digit-for-digit. Three observations the headline hides. (1) Retention above 100% is not preservation, it is amplification by the hardcoded 1.036 gain applied five times; the code even caps the reported value at 105%. (2) UV energy is <b>non-monotone</b>: it bottoms at octave 2 then grows ~3×, fed by harmonics the nonlinearity generates — the flow does not simply erase UV. (3) The exponent 2.7251 is not a measured scaling dimension; it is defined as −ln(UV<sub>final</sub>/UV<sub>initial</sub>)/(5 ln 2), a re-parameterization of the suppression ratio itself. Calling it Δ<sub>uv</sub> &gt; 2 adds no independent evidence.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> trước hết tin tốt — các con số RG đã công bố là đầu ra thật của thuật toán đã công bố. Chạy lại công thức độc lập tái lập chúng chính xác. Câu hỏi không phải số có bịa không (không bịa) mà là thí nghiệm có thể cho kết quả khác được không.</div>
+<table><tr><th>octave</th><th>nút</th><th>năng lượng IR</th><th>năng lượng UV</th></tr>
+<tr><td>0</td><td>256</td><td>0,4625</td><td>4,24×10⁻¹</td></tr>
+<tr><td>1</td><td>128</td><td>0,4868</td><td>5,12×10⁻³</td></tr>
+<tr><td>2</td><td>64</td><td>0,5109</td><td>1,72×10⁻⁵</td></tr>
+<tr><td>3</td><td>32</td><td>0,5312</td><td>3,85×10⁻⁵</td></tr>
+<tr><td>4</td><td>16</td><td>0,5335</td><td>4,99×10⁻⁵</td></tr>
+<tr><td>5</td><td>8</td><td>0,4720</td><td>3,35×10⁻⁵</td></tr></table>
+<p>Giữ lại 102,06%, triệt tiêu UV 99,9921%, "số mũ hiệu dụng" 2,7251 — tất cả khớp telemetry từng chữ số. Ba quan sát headline che giấu. (1) Giữ lại trên 100% không phải bảo toàn, là khuếch đại bởi hệ số hardcode 1,036 áp năm lần; mã còn chặn giá trị báo cáo ở 105%. (2) Năng lượng UV <b>không đơn điệu</b>: chạm đáy ở octave 2 rồi tăng ~3 lần, nuôi bởi sóng hài phi tuyến sinh ra — dòng không đơn giản xóa UV. (3) Số mũ 2,7251 không phải chiều scaling đo được; nó được định nghĩa là −ln(UV<sub>cuối</sub>/UV<sub>đầu</sub>)/(5 ln 2), một cách viết lại của chính tỉ lệ triệt tiêu. Gọi nó Δ<sub>uv</sub> &gt; 2 không thêm bằng chứng độc lập nào.</p></div>
+</div></section>
+
+<section><h2>8. Adversarial RG: where the claim breaks / RG đối kháng: chỗ claim vỡ</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a low-pass filter removes high frequencies — that is what it is for. Testing it only on a signal whose "secret" is placed exactly at the frequency the filter annihilates, and whose "meaning" is placed exactly where the filter passes, cannot distinguish "physics of depth decoherence" from "filter doing filter things". The adversarial question: what if the secret hides at low frequency, or the meaning has fine detail?</div>
+<p>Ablations and adversarial placements, measured independently (5 octaves, same algorithm):</p>
+<table><tr><th>test</th><th>result</th></tr>
+<tr><td>Pure Nyquist carrier, 1 octave</td><td>energy 0.3844 → 2×10⁻³⁴ (exact null)</td></tr>
+<tr><td>Gain 1.036 removed</td><td>retention 102.06% → <b>72.47%</b></td></tr>
+<tr><td>Pure linear decimation (no gain, no nonlinearity)</td><td>retention 78.57%, suppression 100.0000%</td></tr>
+<tr><td>Stego mode at k = 1 (inside semantic band)</td><td>energy <b>118.2%</b> retained — amplified</td></tr>
+<tr><td>Stego mode at k = 2 / k = 3</td><td>73.9% / 32.4% retained</td></tr>
+<tr><td>White-noise stego</td><td>suppression 98.83% (not 99.99%)</td></tr>
+<tr><td>"Semantic detail" at k = 4 / k = 8</td><td>0.045% / ~0% retained — destroyed</td></tr></table>
+<div class="warn"><b>Verdict on the RG claim:</b> separation is by frequency alone, by construction. A covert channel that encodes in low-frequency, semantic-looking modes — precisely the dangerous kind — passes through amplified and is even <i>counted as semantics</i> by the repo's own IR/UV measurement (which defines IR as k = 1, 2 of the current lattice). Conversely, genuine fine semantic detail at k ≥ 4 is erased as thoroughly as stego. The docstring also describes a different nonlinearity (tanh/(1+αφ²)) than the code implements. None of this makes the code wrong as a filter demo; it makes "proves deep Transformer steganographic decoherence" (README) unsupported. No Transformer, no residual stream, and no layer appears anywhere in the experiment.</div></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> bộ lọc thông thấp loại bỏ tần số cao — đó là việc của nó. Thử nó chỉ trên tín hiệu mà "bí mật" đặt đúng tần số bộ lọc triệt tiêu, còn "ý nghĩa" đặt đúng chỗ bộ lọc cho qua, thì không phân biệt được "vật lý suy giảm theo chiều sâu" với "bộ lọc làm việc bộ lọc". Câu hỏi đối kháng: nếu bí mật giấu ở tần số thấp, hoặc ý nghĩa có chi tiết mịn thì sao?</div>
+<p>Phép cắt bỏ và đặt đối kháng, đo độc lập (5 octave, cùng thuật toán):</p>
+<table><tr><th>phép thử</th><th>kết quả</th></tr>
+<tr><td>Sóng mang Nyquist thuần, 1 octave</td><td>năng lượng 0,3844 → 2×10⁻³⁴ (triệt tiêu chính xác)</td></tr>
+<tr><td>Bỏ hệ số khuếch đại 1,036</td><td>giữ lại 102,06% → <b>72,47%</b></td></tr>
+<tr><td>Thô hóa tuyến tính thuần (không gain, không phi tuyến)</td><td>giữ lại 78,57%, triệt tiêu 100,0000%</td></tr>
+<tr><td>Mode giấu tin ở k = 1 (trong băng ngữ nghĩa)</td><td>năng lượng giữ <b>118,2%</b> — bị khuếch đại</td></tr>
+<tr><td>Mode giấu tin ở k = 2 / k = 3</td><td>giữ 73,9% / 32,4%</td></tr>
+<tr><td>Giấu tin nhiễu trắng</td><td>triệt tiêu 98,83% (không phải 99,99%)</td></tr>
+<tr><td>"Chi tiết ngữ nghĩa" ở k = 4 / k = 8</td><td>giữ 0,045% / ~0% — bị phá hủy</td></tr></table>
+<div class="warn"><b>Phán quyết về claim RG:</b> sự tách biệt chỉ theo tần số, do xây dựng mà có. Kênh giấu mã hóa ở mode tần thấp, trông như ngữ nghĩa — đúng loại nguy hiểm — đi qua còn được khuếch đại và thậm chí bị phép đo IR/UV của chính repo <i>đếm là ngữ nghĩa</i> (nó định nghĩa IR là k = 1, 2 của mạng hiện tại). Ngược lại, chi tiết ngữ nghĩa mịn thật ở k ≥ 4 bị xóa kỹ như giấu tin. Docstring còn mô tả phi tuyến khác (tanh/(1+αφ²)) với mã cài đặt. Tất cả không làm mã sai với tư cách demo bộ lọc; nó làm câu "chứng minh suy giảm giấu tin trong Transformer sâu" (README) không có căn cứ. Không Transformer, không residual stream, không lớp nào xuất hiện trong thí nghiệm.</div></div>
+</div></section>
+
+<section><h2>9. WASM studio audit / Kiểm tra studio WASM</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the live studio page looks like it runs the physics in your browser. Reading its source: it loads the WASM module, checks that it loaded, and then never calls it. The picture and the numbers are drawn from a sine formula and hardcoded text.</div>
+<table><tr><th>studio displays</th><th>telemetry / measured</th></tr>
+<tr><td>gauge diff 1.78×10⁻¹⁵</td><td>0.0 (6×6 config)</td></tr>
+<tr><td>loop ⟨TrU/3⟩ = 0.9994</td><td>0.999994</td></tr>
+<tr><td>IR retention 97.84%</td><td>102.06%</td></tr>
+<tr><td>UV suppression 99.89%, Δ = 2.46</td><td>99.9921%, 2.7251</td></tr>
+<tr><td>orthogonality 2.41×10⁻¹⁴</td><td>5×10⁻¹⁵</td></tr></table>
+<p>The canvas "curvature" is 0.42 + 0.35·sin²(·) per cell, summed — not a plaquette computation; the annealed view is 0.002·sin²(·). The C kernel itself is real but modest: the RG decimation function is scalar (no SIMD), and the one SIMD128 function computes a 9-element inner product, not a plaquette trace as its comment claims. Similarly, the telemetry banner image draws synthetic exponential curves (exp(−5.2u), exp(−2.8k)) between endpoints rather than measured trajectories. These are presentation-layer hardcodes: the Rust core numbers are genuine, the shop window is painted. The zero-dependency claim, by contrast, checks out — both Cargo manifests declare no external crates — and CI runs the tests plus a telemetry-drift gate on every push.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> trang studio trực tiếp trông như chạy vật lý trong trình duyệt của bạn. Đọc mã nguồn của nó: nó tải module WASM, kiểm tra đã tải, rồi không bao giờ gọi nó. Hình vẽ và con số được vẽ từ công thức sin và văn bản hardcode.</div>
+<table><tr><th>studio hiển thị</th><th>telemetry / đo được</th></tr>
+<tr><td>chênh lệch chuẩn 1,78×10⁻¹⁵</td><td>0,0 (cấu hình 6×6)</td></tr>
+<tr><td>vòng ⟨TrU/3⟩ = 0,9994</td><td>0,999994</td></tr>
+<tr><td>giữ IR 97,84%</td><td>102,06%</td></tr>
+<tr><td>triệt UV 99,89%, Δ = 2,46</td><td>99,9921%, 2,7251</td></tr>
+<tr><td>trực giao 2,41×10⁻¹⁴</td><td>5×10⁻¹⁵</td></tr></table>
+<p>"Độ cong" trên canvas là 0,42 + 0,35·sin²(·) mỗi ô, cộng lại — không phải tính plaquette; chế độ đã ủ là 0,002·sin²(·). Kernel C tự nó là thật nhưng khiêm tốn: hàm thô hóa RG là vô hướng (không SIMD), và hàm SIMD128 duy nhất tính tích trong 9 phần tử, không phải vết plaquette như chú thích khẳng định. Tương tự, ảnh banner telemetry vẽ đường cong mũ tổng hợp (exp(−5,2u), exp(−2,8k)) giữa hai đầu mút thay vì quỹ đạo đo được. Đây là hardcode ở tầng trình bày: số của lõi Rust là thật, cửa kính trưng bày là vẽ. Ngược lại, claim không phụ thuộc kiểm chứng được — cả hai Cargo manifest đều không khai crate ngoài — và CI chạy test cộng cổng chống trôi telemetry mỗi lần push.</p></div>
+</div></section>
+
+<section><h2>10. What would make it real / Làm sao để thành thật</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> none of the gaps above require new physics — they require contact with real data. Each item below converts one analogy into a testable claim.</div>
+<p><b>Gauge side:</b> estimate links U from real embedding pairs (orthogonal Procrustes between layers/agents, SO(d) with d = actual width), then test whether plaquette curvature predicts genuine semantic disagreement better than raw Euclidean distance. Add a data-fidelity term so flattening cannot erase signal for free. State the η bound in the theorem. <b>RG side:</b> inject a covert perturbation into a real residual stream at layer 0, measure its decodability layer by layer, and compare against the RG prediction — including a low-frequency, semantic-band encoding, which §8 shows is the case that matters. Derive or fit the gain instead of hardcoding 1.036; compute an actual beta function or drop β language. <b>Studio:</b> call the WASM exports (or delete them) and print measured values, so the page shows the same numbers as telemetry.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> không khoảng hở nào ở trên cần vật lý mới — chúng cần tiếp xúc dữ liệu thật. Mỗi mục dưới đây biến một phép ẩn dụ thành claim kiểm chứng được.</div>
+<p><b>Phía gauge:</b> ước lượng link U từ cặp embedding thật (Procrustes trực giao giữa các lớp/agent, SO(d) với d = chiều rộng thật), rồi thử xem độ cong plaquette dự đoán bất đồng ngữ nghĩa thật tốt hơn khoảng cách Euclid thô không. Thêm số hạng trung thành dữ liệu để làm phẳng không xóa tín hiệu miễn phí. Ghi cận η vào định lý. <b>Phía RG:</b> chèn nhiễu giấu vào residual stream thật ở lớp 0, đo khả năng giải mã từng lớp, so với dự đoán RG — gồm mã hóa tần thấp trong băng ngữ nghĩa, trường hợp mục 8 cho thấy là trường hợp quan trọng. Suy ra hoặc khớp hệ số khuếch đại thay vì hardcode 1,036; tính hàm beta thật hoặc bỏ ngôn ngữ β. <b>Studio:</b> gọi các export WASM (hoặc xóa chúng) và in giá trị đo được, để trang hiển thị cùng số với telemetry.</p></div>
+</div></section>
+
+<section><h2>11. Honest weaknesses / Điểm yếu trung thực</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="warn"><b>Gauge invariance is an identity.</b> Tr(GUGᵀ) = Tr(U) guarantees the headline before any experiment; the "&lt; 10⁻¹⁴" bound is 6×6-specific roundoff (1.1×10⁻¹³ at 24×24). The theorem also omits the η ≲ 0.5 condition (η = 1.0 diverges) and the torus-holonomy subtlety.</div>
+<div class="warn"><b>RG separation is engineered, not discovered.</b> The stego carrier sits in the kernel's exact nullspace (one octave: energy → 10⁻³⁴); retention &gt; 100% comes from hardcoded gain 1.036 (without it: 72.47%); low-frequency stego is amplified to 118% and counted as semantics; fine semantic detail (k ≥ 4) is destroyed. The exponent 2.7251 is a re-labeling of the suppression ratio; no beta function or fixed point is computed.</div>
+<div class="warn"><b>The studio page is painted.</b> WASM is loaded and never called; canvas and log numbers are sine formulas and hardcoded text that disagree with telemetry. The banner curves are synthetic exponentials.</div>
+<p><b>Unproven:</b> any connection to real Transformers, agents, or embeddings (SO(3) toy vs SO(d); links synthesized, never estimated; no data-fidelity term, so flattening erases real disagreement too); Rust runtime 4.38 ms (no cargo here — not re-measured); downstream benefit of curvature as a consistency score.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="warn"><b>Bất biến chuẩn là đồng nhất thức.</b> Tr(GUGᵀ) = Tr(U) bảo đảm headline trước mọi thí nghiệm; cận "&lt; 10⁻¹⁴" là làm tròn riêng của 6×6 (1,1×10⁻¹³ ở 24×24). Định lý cũng bỏ điều kiện η ≲ 0,5 (η = 1,0 phân kỳ) và điểm tinh tế holonomy trên torus.</div>
+<div class="warn"><b>Tách biệt RG là do thiết kế, không phải khám phá.</b> Sóng mang giấu tin nằm trong không gian triệt tiêu chính xác của hạt nhân (một octave: năng lượng → 10⁻³⁴); giữ lại &gt; 100% đến từ gain hardcode 1,036 (không có nó: 72,47%); giấu tin tần thấp bị khuếch đại lên 118% và đếm là ngữ nghĩa; chi tiết ngữ nghĩa mịn (k ≥ 4) bị phá hủy. Số mũ 2,7251 là viết lại tỉ lệ triệt tiêu; không hàm beta hay điểm bất động nào được tính.</div>
+<div class="warn"><b>Trang studio là vẽ.</b> WASM được tải và không bao giờ gọi; số trên canvas và log là công thức sin và văn bản hardcode không khớp telemetry. Đường cong banner là mũ tổng hợp.</div>
+<p><b>Chưa chứng minh:</b> bất kỳ liên hệ nào với Transformer, agent hay embedding thật (đồ chơi SO(3) so với SO(d); link tổng hợp, không bao giờ ước lượng; không số hạng trung thành dữ liệu nên làm phẳng xóa cả bất đồng thật); thời gian chạy Rust 4,38 ms (máy này không cargo — chưa đo lại); lợi ích downstream của độ cong như điểm nhất quán.</p></div>
+</div></section>
+
+<section><h2>12. Verdict / Phán quyết</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<p>The core arithmetic is sound and reproducible: independent re-implementation matches every telemetry digit (S 23.029854 → 0.000208, loop 0.999994, drift ~5×10⁻¹⁵, RG 102.06% / 99.9921% / 2.7251), the flow is robust across lattice sizes for η ≲ 0.5, the code is genuinely zero-dependency Rust with CI and a telemetry-drift gate, and the README correctly labels itself a formal-model studio. But the two headline results are weaker than their framing: gauge invariance is a trace identity whose error bound does not scale as stated, and RG "suppression" is a low-pass filter tested on signals placed in its passband and nullspace — adversarial placement (low-frequency stego at 118% retention, semantic detail erased) breaks the interpretation, not the arithmetic. The WASM studio displays hardcoded numbers that disagree with the repo's own telemetry. Verdict: a correct, well-engineered physics toy with claim scope exceeding its evidence — valuable as a formal scaffold, not yet evidence about neuralese, Transformers, or steganography.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<p>Số học cốt lõi đúng và tái lập được: tái lập độc lập khớp mọi chữ số telemetry (S 23,029854 → 0,000208, vòng 0,999994, trôi ~5×10⁻¹⁵, RG 102,06% / 99,9921% / 2,7251), dòng bền qua các cỡ mạng với η ≲ 0,5, mã thật sự là Rust không phụ thuộc với CI và cổng chống trôi telemetry, và README tự ghi đúng là studio mô hình hình thức. Nhưng hai kết quả headline yếu hơn cách đóng khung: bất biến chuẩn là đồng nhất thức vết mà cận sai số không scale như đã nêu, và "triệt tiêu" RG là bộ lọc thông thấp được thử trên tín hiệu đặt trong băng thông và không gian triệt tiêu của nó — đặt đối kháng (giấu tin tần thấp giữ 118%, chi tiết ngữ nghĩa bị xóa) phá vỡ cách diễn giải, không phá số học. Studio WASM hiển thị số hardcode không khớp telemetry của chính repo. Phán quyết: một đồ chơi vật lý đúng, kỹ thuật tốt, với phạm vi claim vượt bằng chứng — có giá trị như giàn giáo hình thức, chưa phải bằng chứng về neuralese, Transformer hay giấu tin.</p></div>
+</div></section>
+
+<footer>Yang-Mills-RG-Neuralese · @song-nguyet · Independent measurements 2026-12-27 (NumPy re-implementation from published formulas; Rust runtime not re-measured — no cargo) · <a href="./">Home / Trang chủ</a></footer>
+</body>
+</html>

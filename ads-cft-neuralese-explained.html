@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0d1426" />
+<meta name="description" content="ads-cft-neuralese explained bilingually (EN/VI): Poincaré disk geometry, PSU(1,1) isometries, Ryu–Takayanagi / Calabrese–Cardy entropy, strong subadditivity, and exact Givens+Haar MERA decomposition — with independently measured numbers and honest weaknesses." />
+<title>ads-cft-neuralese Explained — Giải thích ads-cft-neuralese (EN/VI)</title>
+<style>
+  :root{--bg:#050811;--panel:#0d1426;--panel2:#141e38;--border:#25365e;--text:#eef4ff;--muted:#8fa5d4;--emerald:#34d399;--cyan:#38bdf8;--amber:#fbbf24;--coral:#f87171;--violet:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:16px;line-height:1.65;max-width:1220px;margin:0 auto;font-size:15.5px}
+  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:radial-gradient(circle at top right,#1b2a52 0%,#0b1120 68%);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--muted);max-width:980px}
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin-bottom:14px}
+  .toc ol{margin-left:20px;color:var(--muted)}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  section h2{font-size:20px;color:var(--cyan);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .lang{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--emerald);margin-bottom:6px}
+  .vi .lang{color:var(--amber)}
+  p{margin-bottom:10px}
+  .plain{background:rgba(52,211,153,.08);border-left:3px solid var(--emerald);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .warn{background:rgba(248,113,113,.08);border-left:3px solid var(--coral);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .formula{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;text-align:center;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+  th{background:var(--panel2);color:var(--cyan)}
+  code{background:var(--panel2);padding:1px 6px;border-radius:4px;font-size:13.5px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>ads-cft-neuralese, Explained — Giải thích ads-cft-neuralese</h1>
+  <p><b>EN:</b> Holographic compression for AI thought vectors, borrowed from physics — Poincaré bulk geometry, Ryu–Takayanagi entanglement entropy and an exact MERA decomposition, checked with independent measurements and stated weaknesses. &nbsp; <b>VI:</b> Nén toàn ảnh cho vector tư duy AI, mượn ý tưởng từ vật lý — hình học bulk Poincaré, entropy rối Ryu–Takayanagi và phân tách MERA chính xác, kèm số đo kiểm chứng độc lập và điểm yếu nói thẳng.</p>
+  <p style="margin-top:8px">Repo: <a href="https://github.com/song-nguyet/ads-cft-neuralese">github.com/song-nguyet/ads-cft-neuralese</a> · DOI: <a href="https://doi.org/10.5281/zenodo.25467782">10.5281/zenodo.25467782</a> · Studio: <a href="https://song-nguyet.github.io/ads-cft-neuralese/">song-nguyet.github.io/ads-cft-neuralese</a> · <a href="./">← Home / Trang chủ</a></p>
+</div>
+
+<div class="toc">
+  <b>Contents / Mục lục</b>
+  <ol>
+    <li>The idea, and what is actually in the box / Ý tưởng, và trong hộp thật có gì</li>
+    <li>The Poincaré disk: a map where the edge is infinitely far / Đĩa Poincaré: bản đồ mà mép xa vô hạn</li>
+    <li>PSU(1,1) isometries: moving without distorting / Đẳng cự PSU(1,1): di chuyển không bóp méo</li>
+    <li>Ryu–Takayanagi meets Calabrese–Cardy / Ryu–Takayanagi gặp Calabrese–Cardy</li>
+    <li>Strong subadditivity / Tính dưới cộng tính mạnh</li>
+    <li>MERA: exact decomposition, 64 = 4 + 60 / MERA: phân tách chính xác, 64 = 4 + 60</li>
+    <li>The 4-node bottleneck, measured honestly / Nút thắt 4 nút, đo trung thực</li>
+    <li>The WASM studio: two wrong hard-coded numbers / Studio WASM: hai số hard-code sai</li>
+    <li>Honest weaknesses / Điểm yếu trung thực</li>
+    <li>Verdict / Phán quyết</li>
+  </ol>
+</div>
+
+<section><h2>1. The idea, and what is actually in the box / Ý tưởng, và trong hộp thật có gì</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> holography in physics says the information inside a volume can be encoded on its surface — like a 3D scene stored on a 2D photographic plate. This repo borrows that picture for AI: token agents sit on the boundary circle of a curved disk, and a hierarchical transform (MERA) folds the boundary inward, layer by layer, into a small “bulk” core.</div>
+<p>What is actually implemented is small and precise: a zero-external-dependency Rust core (two modules, ~15 KB of source) plus a C-to-WASM kernel and a browser studio. Module one computes hyperbolic distances on the Poincaré disk, checks that Möbius isometries preserve them, evaluates the Ryu–Takayanagi / Calabrese–Cardy entropy formula, and checks strong subadditivity for one interval triple. Module two runs a fixed Givens-rotation + Haar-wavelet transform on one hard-coded 64-number signal. There is <b>no code that embeds real tokens or thought vectors into the disk</b>, no attention, no KV cache, and the MERA entry point takes no input at all. The README itself says this plainly: a <b>formal-model studio</b> on synthetic systems, not empirical physics or neuralese evidence, with 0 external independent reproductions as of 2026-12-16. That claim discipline is the right frame for everything below.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> toàn ảnh (holography) trong vật lý nói thông tin trong một thể tích có thể mã hóa trên bề mặt của nó — như cảnh 3D lưu trên tấm kính ảnh 2D. Repo này mượn hình ảnh đó cho AI: các agent token nằm trên vòng tròn biên của một đĩa cong, và một phép biến đổi phân cấp (MERA) gấp biên vào trong, từng lớp, thành một lõi “bulk” nhỏ.</div>
+<p>Thứ thật sự được cài đặt thì nhỏ và chính xác: một lõi Rust không phụ thuộc crate ngoài (hai module, ~15 KB mã nguồn), cộng một kernel C biên dịch WASM và một studio trên trình duyệt. Module một tính khoảng cách hyperbolic trên đĩa Poincaré, kiểm tra đẳng cự Möbius giữ nguyên khoảng cách, tính công thức entropy Ryu–Takayanagi / Calabrese–Cardy, và kiểm tra tính dưới cộng tính mạnh cho một bộ ba khoảng. Module hai chạy một phép biến đổi cố định gồm xoay Givens + wavelet Haar trên một tín hiệu 64 số hard-code. <b>Không có mã nào nhúng token hay vector tư duy thật vào đĩa</b>, không attention, không KV cache, và hàm MERA không nhận đầu vào nào cả. README tự nói rõ: đây là <b>studio mô hình hình thức</b> trên hệ tổng hợp, không phải bằng chứng vật lý hay neuralese thực nghiệm, với 0 lần tái lập độc lập từ bên ngoài tính tới 16/12/2026. Kỷ luật claim đó là khung đúng cho mọi điều dưới đây.</p></div>
+</div></section>
+
+<section><h2>2. The Poincaré disk: a map where the edge is infinitely far / Đĩa Poincaré: bản đồ mà mép xa vô hạn</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> imagine a map of an infinite plane squeezed into a dinner plate. The center is drawn normally, but the closer you get to the rim, the more the map is compressed — a one-centimeter step near the rim crosses a huge real distance. The rim itself is infinitely far away, so the plate holds an infinite world. That is negative curvature: space that keeps opening up, like a saddle extended forever.</div>
+<p>AdS<sub>3</sub> is a (2+1)-dimensional spacetime with constant negative curvature; its constant-time slice is the hyperbolic plane ℍ², drawn here as the Poincaré disk 𝔻 = {z ∈ ℂ : |z| &lt; 1} with metric and distance</p>
+<div class="formula">ds² = 4|dz|² / (1 − |z|²)², &nbsp; d<sub>ℍ</sub>(u,v) = arccosh( 1 + 2|u−v|² / ((1−|u|²)(1−|v|²)) )</div>
+<p>The boundary circle |z| = 1 is where the dual CFT<sub>2</sub> lives — infinitely far in bulk distance, which is why a cutoff ε is needed later. Geodesics (shortest paths) are circular arcs meeting the rim at right angles, not straight chords. The code implements the distance formula exactly as written; we re-implemented it independently in NumPy and it agrees digit-for-digit on the repo's own test points.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> hãy tưởng tượng bản đồ của một mặt phẳng vô hạn bị ép vào một chiếc đĩa ăn. Tâm đĩa vẽ bình thường, nhưng càng gần vành, bản đồ càng bị nén — một bước một xăng-ti-mét gần vành băng qua một khoảng cách thật khổng lồ. Bản thân vành đĩa xa vô hạn, nên chiếc đĩa chứa cả một thế giới vô hạn. Đó là độ cong âm: không gian cứ mở ra mãi, như mặt yên ngựa kéo dài vô tận.</div>
+<p>AdS<sub>3</sub> là không-thời gian (2+1) chiều có độ cong âm hằng số; lát cắt thời gian hằng của nó là mặt phẳng hyperbolic ℍ², vẽ ở đây thành đĩa Poincaré 𝔻 = {z ∈ ℂ : |z| &lt; 1} với metric và khoảng cách</p>
+<div class="formula">ds² = 4|dz|² / (1 − |z|²)², &nbsp; d<sub>ℍ</sub>(u,v) = arccosh( 1 + 2|u−v|² / ((1−|u|²)(1−|v|²)) )</div>
+<p>Vòng tròn biên |z| = 1 là nơi CFT<sub>2</sub> đối ngẫu sống — xa vô hạn theo khoảng cách bulk, đó là lý do sau này cần một ngưỡng cắt ε. Geodesic (đường ngắn nhất) là cung tròn gặp vành đĩa vuông góc, không phải dây cung thẳng. Mã cài đặt đúng công thức khoảng cách như đã viết; chúng tôi tái lập độc lập bằng NumPy và nó khớp từng chữ số trên chính các điểm kiểm tra của repo.</p></div>
+</div></section>
+
+<section><h2>3. PSU(1,1) isometries: moving without distorting / Đẳng cự PSU(1,1): di chuyển không bóp méo</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> an isometry is a rigid motion — slide and rotate the whole map without stretching it, so every pairwise distance stays identical. On the Poincaré disk these motions are Möbius transformations: they can shove the center of the map anywhere, and the rim stays the rim.</div>
+<div class="formula">T(z) = e<sup>iφ</sup> (z − a) / (1 − ā z), &nbsp; |a| &lt; 1, &nbsp; d<sub>ℍ</sub>(T(u), T(v)) = d<sub>ℍ</sub>(u, v)</div>
+<p>The repo checks 6 pairs from 4 hard-coded points under 1 hard-coded motion (a = 0.42 − 0.31i, φ = 1.17): max error <b>1.3×10⁻¹⁵</b> in our re-implementation, matching the committed telemetry (1×10⁻¹⁵). We then stressed it far beyond the hard-coded case — 20,000 random point pairs and random motions per radius band:</p>
+<table><tr><th>points within radius</th><th>max distance drift</th></tr>
+<tr><td>0.9</td><td>3.9×10⁻¹⁴</td></tr>
+<tr><td>0.99</td><td>5.3×10⁻¹³</td></tr>
+<tr><td>0.999</td><td>1.4×10⁻¹¹</td></tr></table>
+<p>So the “&lt; 10⁻¹³” claim holds comfortably in the interior and only degrades near the rim, where float64 itself runs out of resolution — a property of the formula, correctly implemented. This is textbook geometry verified correctly, not a new result.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> đẳng cự là phép dời hình cứng — trượt và xoay toàn bộ bản đồ mà không kéo giãn, nên mọi khoảng cách từng cặp giữ nguyên. Trên đĩa Poincaré, các phép dời này là biến đổi Möbius: chúng đẩy được tâm bản đồ đi bất cứ đâu, và vành đĩa vẫn là vành đĩa.</div>
+<div class="formula">T(z) = e<sup>iφ</sup> (z − a) / (1 − ā z), &nbsp; |a| &lt; 1, &nbsp; d<sub>ℍ</sub>(T(u), T(v)) = d<sub>ℍ</sub>(u, v)</div>
+<p>Repo kiểm tra 6 cặp từ 4 điểm hard-code dưới 1 phép dời hard-code (a = 0,42 − 0,31i, φ = 1,17): sai số lớn nhất <b>1,3×10⁻¹⁵</b> trong bản tái lập của chúng tôi, khớp telemetry đã commit (1×10⁻¹⁵). Sau đó chúng tôi ép nó xa hơn trường hợp hard-code — 20.000 cặp điểm ngẫu nhiên và phép dời ngẫu nhiên cho mỗi dải bán kính:</p>
+<table><tr><th>điểm trong bán kính</th><th>độ trôi khoảng cách lớn nhất</th></tr>
+<tr><td>0,9</td><td>3,9×10⁻¹⁴</td></tr>
+<tr><td>0,99</td><td>5,3×10⁻¹³</td></tr>
+<tr><td>0,999</td><td>1,4×10⁻¹¹</td></tr></table>
+<p>Vậy claim “&lt; 10⁻¹³” đứng vững thoải mái ở vùng trong và chỉ suy giảm gần vành, nơi chính float64 hết độ phân giải — tính chất của công thức, được cài đặt đúng. Đây là hình học sách giáo khoa được kiểm chứng đúng, không phải kết quả mới.</p></div>
+</div></section>
+
+<section><h2>4. Ryu–Takayanagi meets Calabrese–Cardy / Ryu–Takayanagi gặp Calabrese–Cardy</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> entanglement entropy measures how much a region is quantum-mechanically intertwined with the rest — how much you cannot know about one part without the other. Ryu and Takayanagi found that in a holographic universe this entropy equals the length of the shortest curve hanging into the bulk between the region's endpoints, like a soap film anchored on a wire. Calabrese and Cardy had computed the same entropy from the boundary theory: it grows only logarithmically with region size.</div>
+<div class="formula">S<sub>RT</sub>(θ) = L(γ<sub>A</sub>) / 4G<sub>N</sub> = (c/3) · ln( (2/ε) · sin(θ/2) ), &nbsp; c = 3L/2G<sub>N</sub></div>
+<p>Here θ is the angular span of a boundary interval, ε = 10⁻⁴ the UV cutoff (how close to the rim the curve is anchored), and c = 6 the central charge — both hard-coded. The code “integrates” the geodesic by first applying a Möbius motion that sends one endpoint to the center, which reduces the curve to a radius; the remaining 1-D integral ∫2dr/(1−r²) is done by midpoint quadrature on an exponentially clustered grid. That is legitimate, but it is quadrature of a radial integral after an exact reduction, not numerical integration along a curve in the disk.</p>
+<p>Measured independently (8 angles θ = kπ/9, as coded): max |S<sub>geo</sub> − S<sub>CC</sub>| = <b>1.37×10⁻⁴</b>, matching the committed telemetry 0.00013658. Decomposed: ~1.0×10⁻⁴ is the O(ε) cutoff-convention difference between the exact cutoff distance and the asymptotic log formula (it does not vanish by adding quadrature steps), and ~3.7×10⁻⁵ is quadrature error. So the module docstring's “&lt; 10⁻⁶ error” is <b>wrong by two orders of magnitude</b>; the unit test actually asserts &lt; 2×10⁻³ and the paper says &lt; 10⁻³, both consistent with the measured 1.37×10⁻⁴. At ε = 10⁻² the gap grows to 9.9×10⁻³, exactly as an O(ε) effect should. One more wart: the entropy function clamps its logarithm's argument at 1, so for θ ≲ 10⁻⁴ it silently returns 0 instead of the formula's negative value — a floor that hides the formula's breakdown at tiny intervals rather than flagging it.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> entropy rối đo mức một vùng bị vướng lượng tử với phần còn lại — mức bạn không thể biết về một phần mà thiếu phần kia. Ryu và Takayanagi phát hiện trong vũ trụ toàn ảnh, entropy này bằng độ dài đường cong ngắn nhất buông vào bulk giữa hai đầu mút của vùng, như màng xà phòng căng trên một sợi dây. Calabrese và Cardy đã tính cùng entropy đó từ lý thuyết biên: nó chỉ tăng logarit theo kích thước vùng.</div>
+<div class="formula">S<sub>RT</sub>(θ) = L(γ<sub>A</sub>) / 4G<sub>N</sub> = (c/3) · ln( (2/ε) · sin(θ/2) ), &nbsp; c = 3L/2G<sub>N</sub></div>
+<p>Ở đây θ là góc mở của một khoảng trên biên, ε = 10⁻⁴ là ngưỡng cắt UV (đường cong neo gần vành tới đâu), và c = 6 là điện tích trung tâm — cả hai đều hard-code. Mã “tích phân” geodesic bằng cách trước hết áp một phép Möbius đưa một đầu mút về tâm, rút đường cong thành một bán kính; tích phân 1 chiều còn lại ∫2dr/(1−r²) được tính bằng cầu phương điểm giữa trên lưới dồn mũ. Điều đó hợp lệ, nhưng nó là cầu phương của một tích phân hướng kính sau một phép rút gọn chính xác, không phải tích phân số dọc theo đường cong trong đĩa.</p>
+<p>Đo độc lập (8 góc θ = kπ/9, đúng như mã): max |S<sub>geo</sub> − S<sub>CC</sub>| = <b>1,37×10⁻⁴</b>, khớp telemetry đã commit 0,00013658. Tách ra: ~1,0×10⁻⁴ là chênh lệch quy ước cắt O(ε) giữa khoảng cách cắt chính xác và công thức log tiệm cận (thêm bước cầu phương cũng không hết), và ~3,7×10⁻⁵ là sai số cầu phương. Vậy dòng docstring “sai số &lt; 10⁻⁶” <b>sai hai bậc độ lớn</b>; unit test thật ra khẳng định &lt; 2×10⁻³ và bài báo nói &lt; 10⁻³, cả hai đều nhất quán với số đo 1,37×10⁻⁴. Ở ε = 10⁻² khoảng cách tăng lên 9,9×10⁻³, đúng như một hiệu ứng O(ε) phải thế. Một vết nữa: hàm entropy kẹp đối số của logarit ở 1, nên với θ ≲ 10⁻⁴ nó lặng lẽ trả về 0 thay vì giá trị âm của công thức — một cái sàn che đi chỗ công thức vỡ ở khoảng cực nhỏ thay vì báo lỗi.</p></div>
+</div></section>
+
+<section><h2>5. Strong subadditivity / Tính dưới cộng tính mạnh</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> strong subadditivity says overlapping regions share information in a disciplined way: what AB and BC know together is at least what ABC and B know. It is a law every quantum entropy must obey, and in holography it falls out of geometry — two hanging curves can be cut and re-glued into the other pair without getting longer.</div>
+<div class="formula">S(AB) + S(BC) ≥ S(ABC) + S(B)</div>
+<p>The code checks exactly one triple (θ<sub>A</sub>, θ<sub>B</sub>, θ<sub>C</sub>) = (0.45, 0.55, 0.65): S(AB) = 18.336642, S(BC) = 18.663850, S(ABC) = 19.189975, S(B) = 17.199735, margin <b>+0.610783</b> — all reproduced exactly. The docstring's “across all multi-agent coalition partitions” and the Vietnamese README's “for every agent coalition” overstate one triple. We checked the underlying function properly: the margin simplifies to (c/3)·ln[ sin((a+b)/2)·sin((b+c)/2) / (sin((a+b+c)/2)·sin(b/2)) ] — ε cancels — and over 200,000 random triples with total span ≤ 2π there were <b>zero violations</b>, minimum margin → 0 as an outer interval shrinks. So the inequality genuinely holds for this entropy function; the code just doesn't demonstrate that breadth. Note also what this is not: no agents, coalitions, or density matrices exist in the code — it is an inequality about a log-sine function. The coded holographic mutual information I(A:C) for the same triple is exactly 0 (disconnected saddle wins) and is never reported or tested.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> tính dưới cộng tính mạnh nói các vùng chồng lấp chia sẻ thông tin có kỷ luật: điều AB và BC biết cùng nhau ít nhất bằng điều ABC và B biết. Đây là định luật mọi entropy lượng tử phải tuân, và trong toàn ảnh nó rơi ra từ hình học — hai đường cong buông có thể cắt và dán lại thành cặp kia mà không dài hơn.</div>
+<div class="formula">S(AB) + S(BC) ≥ S(ABC) + S(B)</div>
+<p>Mã kiểm tra đúng một bộ ba (θ<sub>A</sub>, θ<sub>B</sub>, θ<sub>C</sub>) = (0,45; 0,55; 0,65): S(AB) = 18,336642; S(BC) = 18,663850; S(ABC) = 19,189975; S(B) = 17,199735; biên <b>+0,610783</b> — tái lập khớp toàn bộ. Cụm “across all multi-agent coalition partitions” trong docstring và “cho mọi liên minh agent” trong README tiếng Việt nói quá một bộ ba duy nhất. Chúng tôi kiểm tra hàm nền cho đàng hoàng: biên rút gọn thành (c/3)·ln[ sin((a+b)/2)·sin((b+c)/2) / (sin((a+b+c)/2)·sin(b/2)) ] — ε triệt tiêu — và trên 200.000 bộ ba ngẫu nhiên với tổng góc ≤ 2π có <b>0 vi phạm</b>, biên nhỏ nhất → 0 khi một khoảng ngoài co lại. Vậy bất đẳng thức thật sự đúng cho hàm entropy này; chỉ là mã không chứng minh được độ rộng đó. Cũng cần nói rõ đây không phải là gì: trong mã không có agent, liên minh hay ma trận mật độ nào — đây là bất đẳng thức về một hàm log-sin. Thông tin tương hỗ toàn ảnh I(A:C) trong mã cho cùng bộ ba bằng đúng 0 (nhánh rời thắng) và không bao giờ được báo cáo hay kiểm tra.</p></div>
+</div></section>
+
+<section><h2>6. MERA: exact decomposition, 64 = 4 + 60 / MERA: phân tách chính xác, 64 = 4 + 60</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> MERA is a renormalization machine: repeatedly untangle neighboring sites (disentanglers), then merge pairs into coarser sites (isometries), like summarizing a book into chapters, then into a paragraph — while keeping the discarded detail in a side pile so nothing is lost. In physics it builds the bulk geometry layer by layer from the boundary.</div>
+<div class="formula">64 UV sites →(Givens G(θ<sub>l</sub>) + Haar W)×4 layers→ 4 IR sites + 60 detail scalars = 64 coefficients</div>
+<p>Each layer applies 2×2 Givens rotations G(θ<sub>l</sub>) to shifted adjacent pairs (θ = 0.62, −0.41, 0.78, −0.35, hard-coded), then a Haar split: coarse = (x₀+x₁)/√2 kept, detail = (x₀−x₁)/√2 stored. Every step is orthogonal, so the whole 64×64 transform is orthogonal — we verified ‖MᵀM − I‖<sub>F</sub> = 2.3×10⁻¹⁵ for the full matrix (the repo only checks the 2×2 blocks) — and reconstruction from 4 IR + 60 details is exact: error <b>6.9×10⁻¹⁶</b> on the repo's synthetic signal (telemetry: 8×10⁻¹⁶), worst 6.4×10⁻¹⁶ over 1,000 random inputs in our test. The repo is commendably explicit about the accounting: 16× is a <i>shape</i> ratio (64→4 nodes), storage compression is <b>1.0×</b>, and a claim-scope test even asserts the telemetry never says “kv_cache_compression”. That honesty is real and unusual.</p>
+<p>What it is not: a trained MERA tensor network. Sites are single scalars (bond dimension χ = 1), disentangler angles are fixed constants never optimized against any state or Hamiltonian, and the input is one smooth 3-Fourier-mode signal. “Causal-cone bond cuts” [7, 6, 5, 4] are produced by the formula ⌈log₂(half)⌉ + 2, not measured from any network contraction.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> MERA là một cỗ máy tái chuẩn hóa: lặp lại việc gỡ rối các nút kề nhau (disentangler), rồi gộp từng cặp thành nút thô hơn (isometry), như tóm tắt một cuốn sách thành chương, rồi thành một đoạn — trong khi giữ phần chi tiết bị loại sang một đống bên cạnh để không mất gì. Trong vật lý, nó dựng hình học bulk từng lớp từ biên.</div>
+<div class="formula">64 nút UV →(Givens G(θ<sub>l</sub>) + Haar W)×4 lớp→ 4 nút IR + 60 hệ số chi tiết = 64 hệ số</div>
+<p>Mỗi lớp áp xoay Givens 2×2 G(θ<sub>l</sub>) lên các cặp kề dịch chuyển (θ = 0,62; −0,41; 0,78; −0,35, hard-code), rồi tách Haar: phần thô = (x₀+x₁)/√2 giữ lại, phần chi tiết = (x₀−x₁)/√2 lưu trữ. Mọi bước đều trực giao, nên toàn bộ phép biến đổi 64×64 trực giao — chúng tôi kiểm chứng ‖MᵀM − I‖<sub>F</sub> = 2,3×10⁻¹⁵ cho ma trận đầy đủ (repo chỉ kiểm tra các khối 2×2) — và tái tạo từ 4 IR + 60 chi tiết là chính xác: sai số <b>6,9×10⁻¹⁶</b> trên tín hiệu tổng hợp của repo (telemetry: 8×10⁻¹⁶), tệ nhất 6,4×10⁻¹⁶ trên 1.000 đầu vào ngẫu nhiên trong bài kiểm tra của chúng tôi. Repo minh bạch đáng khen về sổ sách: 16× là tỉ lệ <i>hình dạng</i> (64→4 nút), nén lưu trữ là <b>1,0×</b>, và một test claim-scope còn khẳng định telemetry không bao giờ nói “kv_cache_compression”. Sự trung thực đó là thật và hiếm.</p>
+<p>Điều nó không phải: một mạng tensor MERA đã huấn luyện. Mỗi nút là một số vô hướng đơn (chiều liên kết χ = 1), góc disentangler là hằng số cố định không bao giờ được tối ưu theo trạng thái hay Hamiltonian nào, và đầu vào là một tín hiệu trơn 3 mode Fourier duy nhất. “Causal-cone bond cuts” [7, 6, 5, 4] được sinh bằng công thức ⌈log₂(half)⌉ + 2, không đo từ phép co mạng nào.</p></div>
+</div></section>
+
+<section><h2>7. The 4-node bottleneck, measured honestly / Nút thắt 4 nút, đo trung thực</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> exact reconstruction with all 64 coefficients kept proves the transform is reversible — like a zip file that stores everything. The interesting question for “holographic compression” is the opposite: if you keep only the 4 bulk nodes and throw the 60 details away, how much of the signal survives? The repo never measures this. We did.</div>
+<table><tr><th>input (unit norm)</th><th>energy in 4 IR</th><th>IR-only recon. error</th><th>cosine</th></tr>
+<tr><td>repo's smooth synthetic signal</td><td>30.6%</td><td>0.833</td><td>0.553</td></tr>
+<tr><td>random smooth (5 low modes, mean of 2,000)</td><td>18.1%</td><td>0.903</td><td>0.409</td></tr>
+<tr><td>random Gaussian (mean of 2,000)</td><td>6.2%</td><td>0.968</td><td>0.235</td></tr></table>
+<p>Random input retains 6.2% ≈ 4/64 — exactly chance. Worse, the fixed Givens disentanglers actively <i>hurt</i> energy compaction on the repo's own signal: pure Haar (all θ = 0) keeps <b>66.0%</b> of the energy in the IR with cosine 0.812, versus 30.6% / 0.553 with the coded angles. Untrained rotations scramble a smooth signal into the detail pile. Even oracle top-k truncation of the coded transform needs 32 of 64 coefficients to reach error 0.21. None of this contradicts the repo's stated 1.0× storage claim — but it does mean the 4-node “bulk” currently summarizes almost nothing, and any future compression story must start by optimizing the disentanglers (or dropping them) and reporting a truncation-error curve.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> tái tạo chính xác khi giữ cả 64 hệ số chứng minh phép biến đổi khả nghịch — như file zip lưu mọi thứ. Câu hỏi thú vị cho “nén toàn ảnh” là chiều ngược lại: nếu chỉ giữ 4 nút bulk và vứt 60 hệ số chi tiết, bao nhiêu tín hiệu còn sống? Repo không bao giờ đo điều này. Chúng tôi đã đo.</div>
+<table><tr><th>đầu vào (chuẩn đơn vị)</th><th>năng lượng trong 4 IR</th><th>sai số tái tạo chỉ-IR</th><th>cosine</th></tr>
+<tr><td>tín hiệu trơn tổng hợp của repo</td><td>30,6%</td><td>0,833</td><td>0,553</td></tr>
+<tr><td>trơn ngẫu nhiên (5 mode thấp, trung bình 2.000)</td><td>18,1%</td><td>0,903</td><td>0,409</td></tr>
+<tr><td>Gaussian ngẫu nhiên (trung bình 2.000)</td><td>6,2%</td><td>0,968</td><td>0,235</td></tr></table>
+<p>Đầu vào ngẫu nhiên giữ 6,2% ≈ 4/64 — đúng mức ngẫu nhiên. Tệ hơn, các disentangler Givens cố định chủ động <i>làm hại</i> việc dồn năng lượng trên chính tín hiệu của repo: Haar thuần (mọi θ = 0) giữ <b>66,0%</b> năng lượng trong IR với cosine 0,812, so với 30,6% / 0,553 với các góc đã mã hóa. Xoay không huấn luyện xáo trộn tín hiệu trơn vào đống chi tiết. Ngay cả cắt top-k oracle của phép biến đổi đã mã hóa cũng cần 32 trên 64 hệ số để đạt sai số 0,21. Không điều nào mâu thuẫn claim lưu trữ 1,0× đã nêu của repo — nhưng nó nghĩa là “bulk” 4 nút hiện tóm tắt gần như không gì cả, và mọi câu chuyện nén trong tương lai phải bắt đầu bằng việc tối ưu disentangler (hoặc bỏ chúng) và báo cáo đường cong sai số cắt cụt.</p></div>
+</div></section>
+
+<section><h2>8. The WASM studio: two wrong hard-coded numbers / Studio WASM: hai số hard-code sai</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the browser studio draws the disk and prints a log panel. Two numbers in that panel are typed in by hand rather than computed — and both are wrong.</div>
+<div class="warn"><b>Fallback distance 2.385412 is wrong.</b> If the WASM module fails to load, the studio prints d<sub>ℍ</sub>((0.42,−0.31), (−0.55,0.34)) = 2.385412. The exact value is <b>2.695644</b>. <b>SSA margin “+2.13” is wrong.</b> The studio log claims a strong-subadditivity margin of +2.13; the computed margin (telemetry, and our reproduction) is <b>+0.610783</b>. The drawn “geodesic” is also an ad-hoc sag curve (factor 0.72·sin), not the true circular arc orthogonal to the rim; the telemetry banner script uses a similar approximation (0.58).</div>
+<p>The WASM kernel itself (C source in <code>wasm/adscft_kernels.c</code>) uses a truncated-series <code>fast_ln</code> (max error 1.2×10⁻⁵ on its reduced range) and an 8-iteration Newton <code>fast_sqrt</code> started at g = x, which does not converge for large arguments: emulating the C code exactly, the distance error reaches <b>3.23</b> for near-rim opposite points (r &lt; 0.99, worst of 20,000 random pairs), though it is ~4.5×10⁻⁶ for the studio's sample points. The Haar coarsening loop contains no SIMD intrinsics despite the SIMD128 branding — it includes <code>wasm_simd128.h</code> and writes scalar code; whether the compiler auto-vectorized the shipped 1,630-byte binary was not verified. None of this touches the Rust core's numbers, but the studio should not be quoted as evidence.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> studio trên trình duyệt vẽ đĩa và in một bảng log. Hai con số trong bảng đó được gõ tay thay vì tính — và cả hai đều sai.</div>
+<div class="warn"><b>Khoảng cách fallback 2,385412 là sai.</b> Nếu module WASM không tải được, studio in d<sub>ℍ</sub>((0,42;−0,31), (−0,55;0,34)) = 2,385412. Giá trị chính xác là <b>2,695644</b>. <b>Biên SSA “+2,13” là sai.</b> Log studio claim biên dưới cộng tính mạnh +2,13; biên tính được (telemetry, và bản tái lập của chúng tôi) là <b>+0,610783</b>. “Geodesic” được vẽ cũng là đường võng tự chế (hệ số 0,72·sin), không phải cung tròn thật vuông góc với vành; script banner telemetry dùng xấp xỉ tương tự (0,58).</div>
+<p>Bản thân kernel WASM (mã C trong <code>wasm/adscft_kernels.c</code>) dùng <code>fast_ln</code> chuỗi cắt cụt (sai số lớn nhất 1,2×10⁻⁵ trên miền rút gọn) và <code>fast_sqrt</code> Newton 8 vòng bắt đầu tại g = x, không hội tụ với đối số lớn: mô phỏng đúng mã C, sai số khoảng cách lên tới <b>3,23</b> với các điểm đối diện gần vành (r &lt; 0,99, tệ nhất trong 20.000 cặp ngẫu nhiên), dù chỉ ~4,5×10⁻⁶ với điểm mẫu của studio. Vòng lặp co Haar không chứa intrinsic SIMD nào bất chấp thương hiệu SIMD128 — nó include <code>wasm_simd128.h</code> và viết mã vô hướng; trình biên dịch có tự vector hóa binary 1.630 byte đã ship hay không thì chưa kiểm chứng. Không điều nào chạm tới số của lõi Rust, nhưng studio không nên được trích làm bằng chứng.</p></div>
+</div></section>
+
+<section><h2>9. Honest weaknesses / Điểm yếu trung thực</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="warn"><b>Everything is hard-coded.</b> c = 6, ε = 10⁻⁴, 4 isometry points, 1 motion, 1 SSA triple, 4 Givens angles, 1 synthetic signal, N = 64. The MERA function takes no input; there is no API that accepts a user's vector, no token embedding, no learned parameters anywhere.</div>
+<div class="warn"><b>The bottleneck summarizes almost nothing</b> (Section 7): 30.6% energy on its own signal, 6.2% (≈ chance) on random input, and the untrained disentanglers underperform plain Haar 66.0% → 30.6%.</div>
+<p><b>Claim-scope slips:</b> docstring “RT error &lt; 10⁻⁶” vs measured 1.37×10⁻⁴; “SSA across all partitions” vs one triple (the inequality itself holds — we verified 200,000 triples); studio hard-codes 2.385412 and +2.13, both wrong; “exact” WASM distance with error up to 3.23 near the rim. <b>Unmeasured here:</b> the Rust runtime 0.83 ms (this VM has no cargo, so Rust numbers were re-derived from the formulas in NumPy, not re-run); WASM SIMD128 codegen. <b>Credit where due:</b> zero external crates is true, CI runs the tests plus a telemetry-drift gate, the 1.0× storage accounting is explicit in README, paper, telemetry and a dedicated test, and the README labels the work a formal-model studio with 0 external reproductions. The physics formulas themselves (distance, isometry, RT/CC, SSA) are the correct textbook ones.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="warn"><b>Mọi thứ đều hard-code.</b> c = 6, ε = 10⁻⁴, 4 điểm đẳng cự, 1 phép dời, 1 bộ ba SSA, 4 góc Givens, 1 tín hiệu tổng hợp, N = 64. Hàm MERA không nhận đầu vào; không có API nào nhận vector của người dùng, không nhúng token, không tham số học ở bất cứ đâu.</div>
+<div class="warn"><b>Nút thắt tóm tắt gần như không gì cả</b> (mục 7): 30,6% năng lượng trên chính tín hiệu của nó, 6,2% (≈ ngẫu nhiên) trên đầu vào ngẫu nhiên, và disentangler không huấn luyện thua Haar thuần 66,0% → 30,6%.</div>
+<p><b>Trượt phạm vi claim:</b> docstring “sai số RT &lt; 10⁻⁶” so với đo được 1,37×10⁻⁴; “SSA across all partitions” so với một bộ ba (bản thân bất đẳng thức đúng — chúng tôi đã kiểm chứng 200.000 bộ ba); studio hard-code 2,385412 và +2,13, cả hai sai; khoảng cách WASM “exact” với sai số tới 3,23 gần vành. <b>Chưa đo ở đây:</b> thời gian chạy Rust 0,83 ms (VM này không có cargo, nên số Rust được suy lại từ công thức bằng NumPy, không chạy lại); codegen SIMD128 của WASM. <b>Ghi nhận xứng đáng:</b> không crate ngoài là thật, CI chạy test cộng cổng chống trôi telemetry, sổ sách lưu trữ 1,0× minh bạch trong README, bài báo, telemetry và một test riêng, và README ghi rõ đây là studio mô hình hình thức với 0 tái lập bên ngoài. Bản thân các công thức vật lý (khoảng cách, đẳng cự, RT/CC, SSA) là công thức sách giáo khoa đúng.</p></div>
+</div></section>
+
+<section><h2>10. Verdict / Phán quyết</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<p>Every committed telemetry number reproduces from the formulas: isometry drift 1.3×10⁻¹⁵, RT-vs-CC gap 1.37×10⁻⁴, SSA margin +0.610783, MERA reconstruction ~7×10⁻¹⁶ at 1.0× storage. No fabricated numbers in the core. But what is verified is textbook hyperbolic geometry plus an orthogonal wavelet-style transform with fixed, untrained rotations — the “holographic compression for thought vectors” framing has no measured content yet: no vectors are embedded, and the 4-node bulk retains 30.6% of its own signal's energy (6.2%, chance level, on random input), worse than plain Haar. The studio layer additionally ships two wrong hard-coded numbers. Verdict: <b>a correct, honestly-scoped formal-model toy; not evidence about AI memory or compression.</b> The shortest path to substance: accept real embedding vectors as input, optimize or remove the disentanglers, and publish the truncation-error curve of the 4-node bottleneck against Haar/DCT baselines.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<p>Mọi số telemetry đã commit đều tái lập được từ công thức: trôi đẳng cự 1,3×10⁻¹⁵, khoảng cách RT-so-CC 1,37×10⁻⁴, biên SSA +0,610783, tái tạo MERA ~7×10⁻¹⁶ ở lưu trữ 1,0×. Không có số bịa trong lõi. Nhưng thứ được kiểm chứng là hình học hyperbolic sách giáo khoa cộng một phép biến đổi kiểu wavelet trực giao với các phép xoay cố định, không huấn luyện — khung “nén toàn ảnh cho vector tư duy” chưa có nội dung đo được: không vector nào được nhúng, và bulk 4 nút giữ 30,6% năng lượng của chính tín hiệu của nó (6,2%, mức ngẫu nhiên, trên đầu vào ngẫu nhiên), tệ hơn Haar thuần. Lớp studio còn ship hai số hard-code sai. Phán quyết: <b>một món đồ chơi mô hình hình thức đúng và phạm vi trung thực; không phải bằng chứng về bộ nhớ hay nén cho AI.</b> Đường ngắn nhất tới thực chất: nhận vector embedding thật làm đầu vào, tối ưu hoặc bỏ disentangler, và công bố đường cong sai số cắt cụt của nút thắt 4 nút so với baseline Haar/DCT.</p></div>
+</div></section>
+
+<footer>ads-cft-neuralese · @song-nguyet · Independent measurements 2026-12-27 (NumPy re-implementation from the published formulas; Rust not re-run — no cargo on the measuring VM) · <a href="./">Home / Trang chủ</a></footer>
+</body>
+</html>

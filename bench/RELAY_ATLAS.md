@@ -82,4 +82,8 @@ python3 -m unittest bench.test_relay_atlas -v
 
 Eight synthetic tests cover orthogonal recovery, all map classes, prediction metrics, observed-metric
 joining, multi-seed rows/random-map variation, split+array hash binding and `.npz` tamper detection,
-`.npz` loading, and CLI roundtrip. No empirical results are included.
+`.npz` loading, and CLI roundtrip. No empirical results are included in the scaffold tests.
+
+A subsequent real-model development-only alignment pilot on fresh neutral-corpus activations is
+documented in [`RELAY_ATLAS_DEV_PILOT.md`](RELAY_ATLAS_DEV_PILOT.md) with result artifact
+`bench/results/relay_atlas_dev_pilot_neutral_v1.json` (still no task/receiver logP claim).
