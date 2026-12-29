@@ -19,6 +19,11 @@ except ImportError:
     import qwen25_streaming
 
 
+def _rotate_half(x: np.ndarray) -> np.ndarray:
+    half = x.shape[-1] // 2
+    return np.concatenate([-x[..., half:], x[..., :half]], axis=-1)
+
+
 def require_single_token(tokenizer: Any, word: str) -> int:
     if not isinstance(word, str) or not word or word != word.strip() or any(char.isspace() for char in word):
         raise ValueError("answer word must be one non-empty token candidate without whitespace")
@@ -222,52 +227,9 @@ class AtlasFamilyModel:
             raise ValueError(f"prefix_slots must be finite with shape (4, {self.hidden_dim})")
         return np.concatenate((h[:1], slots, h[1:]), axis=0).astype(np.float32)
 
-    def last_token_states(self, texts: Sequence[str], layers: Sequence[int]) -> dict[int, np.ndarray]:
-        inputs = list(texts)
-        if not inputs:
-            raise ValueError("texts must not be empty")
-        requested = self._validate_layers(layers)
-        if self.engine_kind == "smollm2":
-            hook = self.helpers["forward_hooked"]
-            output = {layer: [] for layer in requested}
-            for text in inputs:
-                token_ids = self._token_ids(text)
-                embeddings = self.engine.embed_tokens[np.asarray(token_ids, dtype=np.int64)].astype(np.float32)
-                _, _, boundaries = hook(self.engine, embeddings, capture_boundaries=True)
-                for layer in requested:
-                    state = np.asarray(boundaries[layer][-1], dtype=np.float32)
-                    if state.shape != (self.hidden_dim,) or not np.isfinite(state).all():
-                        raise ValueError(f"invalid SmolLM2 state at boundary {layer}")
-                    output[layer].append(state.copy())
-            return {layer: np.stack(rows, axis=0) for layer, rows in output.items()}
-        if self.engine_kind == "qwen25_streaming":
-            states = [self._qwen_embed(self._token_ids(text)) for text in inputs]
-            wanted = set(requested)
-            captured: dict[int, np.ndarray] = {}
-            if 0 in wanted:
-                captured[0] = np.stack([state[-1] for state in states]).astype(np.float32)
-            streaming = self.helpers["streaming"]
-            max_layer = max(requested)
-            for layer_index in range(max_layer):
-                layer_weights = streaming._load_qwen_layer(
-                    self.engine["header"], self.engine["base_offset"], self.engine["raw_mm"], layer_index,
-                )
-                config = self.engine["config"]
-                states = [streaming._layer_forward_single(
-                    state,
-                    layer_weights,
-                    self._cos_cache()[0],
-                    self._cos_cache()[1],
-                    int(config["num_attention_heads"]),
-                    int(config["num_key_value_heads"]),
-                    int(config["hidden_size"]) // int(config["num_attention_heads"]),
-                    float(config["rms_norm_eps"]),
-                ) for state in states]
-                del layer_weights
-                if layer_index + 1 in wanted:
-                    captured[layer_index + 1] = np.stack([state[-1] for state in states]).astype(np.float32)
-            return {layer: captured[layer] for layer in requested}
-        raise ValueError(f"unsupported engine kind: {self.engine_kind}")
+    _LAYER_CHUNK = 64
+    _VOCAB_CHUNK = 16384
+    _LOGIT_CHUNK = 128
 
     def _cos_cache(self) -> tuple[np.ndarray, np.ndarray]:
         if self.engine["cos_cache"] is None:
@@ -289,50 +251,291 @@ class AtlasFamilyModel:
             token_ids,
         ).astype(np.float32)
 
-    def boundary(self, text: str, layer: int) -> np.ndarray:
-        self._validate_layers([layer])
+    def _embed_batch(self, token_id_lists: Sequence[Sequence[int]]) -> np.ndarray:
         if self.engine_kind == "smollm2":
-            token_ids = self._token_ids(text)
-            embeddings = self.engine.embed_tokens[np.asarray(token_ids, dtype=np.int64)].astype(np.float32)
-            _, _, boundaries = self.helpers["forward_hooked"](self.engine, embeddings, capture_boundaries=True)
-            result = np.asarray(boundaries[layer], dtype=np.float32)
+            rows = [
+                self.engine.embed_tokens[np.asarray(ids, dtype=np.int64)].astype(np.float32)
+                for ids in token_id_lists
+            ]
         elif self.engine_kind == "qwen25_streaming":
-            states = self.last_token_states([text], [layer])
-            state = states[layer][0]
-            token_ids = self._token_ids(text)
-            if layer == 0:
-                result = self._qwen_embed(token_ids)
-            else:
-                result = self._qwen_boundary_full(text, layer)
-            if result.shape[-1] != state.shape[-1]:
-                raise ValueError("Qwen boundary width does not match captured state")
+            rows = [self._qwen_embed(ids) for ids in token_id_lists]
         else:
             raise ValueError(f"unsupported engine kind: {self.engine_kind}")
-        if result.ndim != 2 or result.shape[1] != self.hidden_dim or not np.isfinite(result).all():
-            raise ValueError(f"invalid full-token boundary at layer {layer}")
-        return result.copy()
+        states = np.stack(rows, axis=0).astype(np.float32, copy=False)
+        if states.ndim != 3 or states.shape[2] != self.hidden_dim or not np.isfinite(states).all():
+            raise ValueError("invalid batched prompt embeddings")
+        return states
 
-    def _qwen_boundary_full(self, text: str, layer: int) -> np.ndarray:
-        state = self._qwen_embed(self._token_ids(text))
+    def _smol_layer_batch(self, states: np.ndarray, lw: Mapping[str, np.ndarray]) -> np.ndarray:
+        engine = self.engine
+        batch, seq_len, dim = states.shape
+        heads, kv_heads, head_dim = engine.num_heads, engine.num_kv_heads, engine.head_dim
+        flat_dim = batch * seq_len
+        scale = np.float32(1.0 / math.sqrt(head_dim))
+        cos = engine.cos_cache[:seq_len, None, :]
+        sin = engine.sin_cache[:seq_len, None, :]
+        causal = np.triu(np.full((seq_len, seq_len), -np.inf, dtype=np.float32), k=1)
+
+        xn = engine._rmsnorm(states, lw["in_norm"], engine.eps)
+        q = (xn.reshape(flat_dim, dim) @ lw["q"].T).reshape(batch, seq_len, heads, head_dim)
+        k = (xn.reshape(flat_dim, dim) @ lw["k"].T).reshape(batch, seq_len, kv_heads, head_dim)
+        v = (xn.reshape(flat_dim, dim) @ lw["v"].T).reshape(batch, seq_len, kv_heads, head_dim)
+        q = q * cos + _rotate_half(q) * sin
+        k = k * cos + _rotate_half(k) * sin
+        k = np.repeat(k, engine.kv_groups, axis=2)
+        v = np.repeat(v, engine.kv_groups, axis=2)
+        qt = np.transpose(q, (0, 2, 1, 3))
+        kt = np.transpose(k, (0, 2, 3, 1))
+        vt = np.transpose(v, (0, 2, 1, 3))
+        scores = (qt @ kt) * scale + causal[None, None, :, :]
+        scores -= np.max(scores, axis=-1, keepdims=True)
+        probs = np.exp(scores)
+        probs /= np.sum(probs, axis=-1, keepdims=True)
+        ctx = np.transpose(probs @ vt, (0, 2, 1, 3)).reshape(batch, seq_len, heads * head_dim)
+        h = states + (ctx.reshape(flat_dim, dim) @ lw["o"].T).reshape(batch, seq_len, dim)
+        mn = engine._rmsnorm(h, lw["post_norm"], engine.eps)
+        gate = (mn.reshape(flat_dim, dim) @ lw["gate"].T).reshape(batch, seq_len, -1)
+        silu = gate / (np.float32(1.0) + np.exp(-np.clip(gate, -20.0, 20.0)))
+        up = (mn.reshape(flat_dim, dim) @ lw["up"].T).reshape(batch, seq_len, -1)
+        return h + ((silu * up).reshape(flat_dim, -1) @ lw["down"].T).reshape(batch, seq_len, dim)
+
+    def _qwen_layer_batch(self, states: np.ndarray, lw: Mapping[str, np.ndarray]) -> np.ndarray:
         streaming = self.helpers["streaming"]
         config = self.engine["config"]
+        batch, seq_len, dim = states.shape
+        heads = int(config["num_attention_heads"])
+        kv_heads = int(config["num_key_value_heads"])
+        head_dim = dim // heads
+        kv_groups = heads // kv_heads
+        eps = float(config["rms_norm_eps"])
+        flat_dim = batch * seq_len
+        scale = np.float32(1.0 / math.sqrt(head_dim))
         cos, sin = self._cos_cache()
-        for layer_index in range(layer):
-            weights = streaming._load_qwen_layer(
-                self.engine["header"], self.engine["base_offset"], self.engine["raw_mm"], layer_index,
+        c = cos[:seq_len, None, :]
+        s = sin[:seq_len, None, :]
+        causal = np.triu(np.full((seq_len, seq_len), -np.inf, dtype=np.float32), k=1)
+
+        xn = streaming.rmsnorm(states, lw["in_norm"], eps)
+        flat = xn.reshape(flat_dim, dim)
+        q = (flat @ lw["q"].T + lw["qb"]).reshape(batch, seq_len, heads, head_dim)
+        k = (flat @ lw["k"].T + lw["kb"]).reshape(batch, seq_len, kv_heads, head_dim)
+        v = (flat @ lw["v"].T + lw["vb"]).reshape(batch, seq_len, kv_heads, head_dim)
+        q = q * c + _rotate_half(q) * s
+        k = k * c + _rotate_half(k) * s
+        k = np.repeat(k, kv_groups, axis=2)
+        v = np.repeat(v, kv_groups, axis=2)
+        qt = np.transpose(q, (0, 2, 1, 3))
+        kt = np.transpose(k, (0, 2, 3, 1))
+        vt = np.transpose(v, (0, 2, 1, 3))
+        scores = (qt @ kt) * scale + causal[None, None, :, :]
+        scores -= np.max(scores, axis=-1, keepdims=True)
+        probs = np.exp(scores)
+        probs /= np.sum(probs, axis=-1, keepdims=True)
+        ctx = np.transpose(probs @ vt, (0, 2, 1, 3)).reshape(batch, seq_len, heads * head_dim)
+        h = states + (ctx.reshape(flat_dim, dim) @ lw["o"].T).reshape(batch, seq_len, dim)
+        mn = streaming.rmsnorm(h, lw["post_norm"], eps)
+        gate = mn.reshape(flat_dim, dim) @ lw["gate"].T
+        silu = gate / (np.float32(1.0) + np.exp(-np.clip(gate, -20.0, 20.0)))
+        up = mn.reshape(flat_dim, dim) @ lw["up"].T
+        return h + ((silu * up) @ lw["down"].T).reshape(batch, seq_len, dim)
+
+    def _advance_batch_layer(self, states: np.ndarray, layer_index: int) -> None:
+        batch = states.shape[0]
+        chunk = self._LAYER_CHUNK
+        if self.engine_kind == "smollm2":
+            lw = self.engine.layers[layer_index]
+            for first in range(0, batch, chunk):
+                last = min(batch, first + chunk)
+                states[first:last] = self._smol_layer_batch(states[first:last], lw)
+            return
+        if self.engine_kind == "qwen25_streaming":
+            streaming = self.helpers["streaming"]
+            engine = self.engine
+            lw = streaming._load_qwen_layer(engine["header"], engine["base_offset"], engine["raw_mm"], layer_index)
+            try:
+                for first in range(0, batch, chunk):
+                    last = min(batch, first + chunk)
+                    states[first:last] = self._qwen_layer_batch(states[first:last], lw)
+            finally:
+                del lw
+            return
+        raise ValueError(f"unsupported engine kind: {self.engine_kind}")
+
+    def _run_layer_range_batch(
+        self,
+        states: np.ndarray,
+        start_layer: int,
+        end_layer: int,
+        capture_layers: Sequence[int],
+        *,
+        full: bool,
+    ) -> dict[int, np.ndarray]:
+        wanted = set(int(layer) for layer in capture_layers)
+        captures: dict[int, np.ndarray] = {}
+
+        def record(layer: int) -> None:
+            if layer in wanted:
+                captures[layer] = states.copy() if full else states[:, -1, :].copy()
+
+        record(start_layer)
+        for layer_index in range(start_layer, end_layer):
+            self._advance_batch_layer(states, layer_index)
+            record(layer_index + 1)
+        return captures
+
+    def last_token_states(self, texts: Sequence[str], layers: Sequence[int]) -> dict[int, np.ndarray]:
+        inputs = list(texts)
+        if not inputs:
+            raise ValueError("texts must not be empty")
+        requested = self._validate_layers(layers)
+        tokenized = [self._token_ids(text) for text in inputs]
+        groups: dict[int, list[tuple[int, list[int]]]] = {}
+        for index, ids in enumerate(tokenized):
+            groups.setdefault(len(ids), []).append((index, ids))
+        output = {layer: [None] * len(inputs) for layer in requested}
+        max_layer = max(requested)
+        for length in sorted(groups):
+            members = groups[length]
+            states = self._embed_batch([ids for _, ids in members])
+            captured = self._run_layer_range_batch(states, 0, max_layer, requested, full=False)
+            for layer in requested:
+                rows = captured[layer]
+                for row_index, (original_index, _) in enumerate(members):
+                    state = np.asarray(rows[row_index], dtype=np.float32)
+                    if state.shape != (self.hidden_dim,) or not np.isfinite(state).all():
+                        raise ValueError(f"invalid batched state at boundary {layer}")
+                    output[layer][original_index] = state.copy()
+        return {layer: np.stack(rows, axis=0).astype(np.float32) for layer, rows in output.items()}
+
+    def boundaries_batch(self, texts: Sequence[str], layers: Sequence[int]) -> list[dict[int, np.ndarray]]:
+        inputs = list(texts)
+        if not inputs or any(not isinstance(text, str) or not text.strip() for text in inputs):
+            raise ValueError("texts must be a non-empty list of non-empty strings")
+        requested = self._validate_layers(layers)
+        tokenized = [self._token_ids(text) for text in inputs]
+        result: list[dict[int, np.ndarray]] = [{} for _ in inputs]
+        groups: dict[int, list[tuple[int, list[int]]]] = {}
+        for index, ids in enumerate(tokenized):
+            groups.setdefault(len(ids), []).append((index, ids))
+        max_layer = max(requested)
+        for length in sorted(groups):
+            members = groups[length]
+            states = self._embed_batch([ids for _, ids in members])
+            captured = self._run_layer_range_batch(states, 0, max_layer, requested, full=True)
+            for layer in requested:
+                rows = captured[layer]
+                for row_index, (original_index, _) in enumerate(members):
+                    boundary = np.asarray(rows[row_index], dtype=np.float32).copy()
+                    if boundary.ndim != 2 or boundary.shape != (length, self.hidden_dim) or not np.isfinite(boundary).all():
+                        raise ValueError(f"invalid full-token boundary at layer {layer}")
+                    result[original_index][layer] = boundary
+        for layer in requested:
+            for entry in result:
+                if layer not in entry:
+                    raise ValueError(f"missing full-token boundary at layer {layer}")
+        return result
+
+    def boundary(self, text: str, layer: int) -> np.ndarray:
+        requested = self._validate_layers([layer])
+        return self.boundaries_batch([text], requested)[0][requested[0]]
+
+    def _vocab_weight_matrix(self) -> np.ndarray:
+        if self.engine_kind == "smollm2":
+            return self.engine.embed_tokens
+        if self.engine_kind == "qwen25_streaming":
+            return self.engine["embedding"]
+        raise ValueError(f"unsupported engine kind: {self.engine_kind}")
+
+    def _final_norm_batch(self, hidden: np.ndarray) -> np.ndarray:
+        if self.engine_kind == "smollm2":
+            engine = self.engine
+            return np.asarray(engine._rmsnorm(hidden, engine.final_norm, engine.eps), dtype=np.float32)
+        if self.engine_kind == "qwen25_streaming":
+            streaming = self.helpers["streaming"]
+            eps = float(self.engine["config"]["rms_norm_eps"])
+            return np.asarray(streaming.rmsnorm(hidden, self.engine["final_norm"], eps), dtype=np.float32)
+        raise ValueError(f"unsupported engine kind: {self.engine_kind}")
+
+    def _logprob_pairs_from_hidden(
+        self,
+        hidden: np.ndarray,
+        target_ids: Sequence[int],
+        alternate_ids: Sequence[int],
+    ) -> list[tuple[float, float]]:
+        vocab_weight = self._vocab_weight_matrix()
+        vocab_size, dim = vocab_weight.shape
+        if dim != self.hidden_dim or hidden.shape[1] != dim:
+            raise ValueError("vocabulary projection dimension mismatch")
+        batch = hidden.shape[0]
+        targets = np.asarray(target_ids, dtype=np.int64)
+        alternates = np.asarray(alternate_ids, dtype=np.int64)
+        max_logit = np.full((batch,), -np.inf, dtype=np.float64)
+        sum_exp = np.zeros((batch,), dtype=np.float64)
+        target_logit = np.zeros((batch,), dtype=np.float64)
+        alternate_logit = np.zeros((batch,), dtype=np.float64)
+        for v_first in range(0, vocab_size, self._VOCAB_CHUNK):
+            v_last = min(vocab_size, v_first + self._VOCAB_CHUNK)
+            block = np.asarray(vocab_weight[v_first:v_last], dtype=np.float32)
+            for q_first in range(0, batch, self._LOGIT_CHUNK):
+                q_last = min(batch, q_first + self._LOGIT_CHUNK)
+                logits = (hidden[q_first:q_last] @ block.T).astype(np.float64)
+                chunk_max = np.max(logits, axis=1)
+                new_max = np.maximum(max_logit[q_first:q_last], chunk_max)
+                sum_exp[q_first:q_last] = (
+                    sum_exp[q_first:q_last] * np.exp(max_logit[q_first:q_last] - new_max)
+                    + np.exp(logits - new_max[:, None]).sum(axis=1)
+                )
+                max_logit[q_first:q_last] = new_max
+                for values, ids in ((target_logit, targets), (alternate_logit, alternates)):
+                    local_ids = ids[q_first:q_last]
+                    positions = np.nonzero((local_ids >= v_first) & (local_ids < v_last))[0]
+                    if positions.size:
+                        values[q_first + positions] = logits[positions, local_ids[positions] - v_first]
+        log_normalizer = max_logit + np.log(sum_exp)
+        if not np.isfinite(log_normalizer).all():
+            raise ValueError("model returned non-finite vocabulary normalization")
+        return [
+            (float(target_logit[i] - log_normalizer[i]), float(alternate_logit[i] - log_normalizer[i]))
+            for i in range(batch)
+        ]
+
+    def score_pairs_batch(
+        self,
+        cases: Sequence[tuple[np.ndarray, int, Optional[np.ndarray], int, int]],
+    ) -> list[tuple[float, float]]:
+        cases = list(cases)
+        if not cases:
+            return []
+        vocab_size = self._vocab_weight_matrix().shape[0]
+        results: list[Optional[tuple[float, float]]] = [None] * len(cases)
+        groups: dict[tuple[int, int], list[tuple[int, np.ndarray, int, int]]] = {}
+        for index, case in enumerate(cases):
+            if not isinstance(case, (tuple, list)) or len(case) != 5:
+                raise ValueError("score_pairs_batch case must be (boundary, layer, prefix_slots, target_id, alternate_id)")
+            boundary, layer, prefix_slots, target_id, alternate_id = case
+            layer = self._validate_layers([layer])[0]
+            inserted = self.insert_prefix(boundary, prefix_slots)
+            for token_id in (target_id, alternate_id):
+                if isinstance(token_id, bool) or not isinstance(token_id, (int, np.integer)) or not (0 <= int(token_id) < vocab_size):
+                    raise ValueError(f"answer token id out of range for {self.id}: {token_id!r}")
+            key = (layer, int(inserted.shape[0]))
+            groups.setdefault(key, []).append((index, inserted, int(target_id), int(alternate_id)))
+        for (layer, seq_len), rows in groups.items():
+            states = np.stack([row[1] for row in rows], axis=0).astype(np.float32, copy=False)
+            captures = self._run_layer_range_batch(
+                states, layer, self.num_layers, (self.num_layers,), full=False,
             )
-            state = streaming._layer_forward_single(
-                state,
-                weights,
-                cos,
-                sin,
-                int(config["num_attention_heads"]),
-                int(config["num_key_value_heads"]),
-                int(config["hidden_size"]) // int(config["num_attention_heads"]),
-                float(config["rms_norm_eps"]),
+            hidden = self._final_norm_batch(captures[self.num_layers])
+            pairs = self._logprob_pairs_from_hidden(
+                hidden,
+                [row[2] for row in rows],
+                [row[3] for row in rows],
             )
-            del weights
-        return state.astype(np.float32)
+            for (index, _, _, _), pair in zip(rows, pairs):
+                if not (math.isfinite(pair[0]) and math.isfinite(pair[1])):
+                    raise ValueError("model returned non-finite answer log-probabilities")
+                results[index] = pair
+        return [pair for pair in results if pair is not None]
 
     def logprobs_from_boundary(
         self,

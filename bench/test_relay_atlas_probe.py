@@ -8,6 +8,7 @@ from unittest.mock import patch
 import numpy as np
 
 from bench import relay_atlas_probe
+from bench import run_causal_relay_audit
 
 
 class _FakeTokenizer:
@@ -63,6 +64,107 @@ class TestRelayAtlasProbe(unittest.TestCase):
             model.insert_prefix(boundary, prefix)
         with self.assertRaises(ValueError):
             model.insert_prefix(np.full((5, 6), np.inf, dtype=np.float32), None)
+
+    def test_batched_boundaries_and_scoring_match_single_sequence_forward(self):
+        rng = np.random.default_rng(7)
+        hidden_dim, vocab, num_layers = 4, 12, 2
+        head_dim, num_heads, num_kv_heads = 2, 2, 1
+        intermediate = 8
+
+        def matrix(rows, cols):
+            return rng.normal(0.0, 0.15, size=(rows, cols)).astype(np.float32)
+
+        class TinySmolEngine:
+            pass
+
+        engine = TinySmolEngine()
+        engine.hidden_size = hidden_dim
+        engine.num_layers = num_layers
+        engine.num_heads = num_heads
+        engine.num_kv_heads = num_kv_heads
+        engine.head_dim = head_dim
+        engine.kv_groups = num_heads // num_kv_heads
+        engine.eps = 1e-5
+        engine.embed_tokens = matrix(vocab, hidden_dim)
+        engine.final_norm = np.ones(hidden_dim, dtype=np.float32)
+        engine.cos_cache = np.ones((64, head_dim), dtype=np.float32)
+        engine.sin_cache = np.zeros((64, head_dim), dtype=np.float32)
+
+        def rmsnorm(x, w, eps=1e-5):
+            rms = np.sqrt(np.mean(x * x, axis=-1, keepdims=True) + eps)
+            return (x / rms) * w
+
+        engine._rmsnorm = rmsnorm
+        engine.layers = [
+            {
+                "in_norm": np.ones(hidden_dim, dtype=np.float32),
+                "q": matrix(num_heads * head_dim, hidden_dim),
+                "k": matrix(num_kv_heads * head_dim, hidden_dim),
+                "v": matrix(num_kv_heads * head_dim, hidden_dim),
+                "o": matrix(hidden_dim, num_heads * head_dim),
+                "post_norm": np.ones(hidden_dim, dtype=np.float32),
+                "gate": matrix(intermediate, hidden_dim),
+                "up": matrix(intermediate, hidden_dim),
+                "down": matrix(hidden_dim, intermediate),
+            }
+            for _ in range(num_layers)
+        ]
+
+        model = relay_atlas_probe.AtlasFamilyModel(
+            model_id="tiny-smol",
+            revision="rev",
+            hidden_dim=hidden_dim,
+            num_layers=num_layers,
+            tokenizer=_FakeTokenizer(),
+            engine_kind="smollm2",
+            engine=engine,
+            helpers={
+                "forward_hooked": run_causal_relay_audit.forward_hooked,
+                "log_softmax_f64": run_causal_relay_audit.log_softmax_f64,
+            },
+        )
+
+        texts = ["alpha", "alpha", "alpha"]
+        # Integer token ids are not needed because boundaries_batch uses the tokenizer.
+        tokenized = {"a": [1], "bb": [2, 3, 4], "ccc": [5, 6]}
+        model._token_ids = lambda text: tokenized[text]
+        layers = [0, 1, 2]
+        batched_boundaries = model.boundaries_batch(["a", "bb", "ccc"], layers)
+        self.assertEqual(len(batched_boundaries), 3)
+        for text, result in zip(["a", "bb", "ccc"], batched_boundaries):
+            for layer in layers:
+                single = model.boundary(text, layer)
+                self.assertEqual(result[layer].shape, single.shape)
+                np.testing.assert_allclose(result[layer], single, atol=1e-5, rtol=1e-5)
+
+        cases = [
+            (
+                rng.normal(size=(5, hidden_dim)).astype(np.float32),
+                0,
+                None,
+                2,
+                5,
+            ),
+            (
+                rng.normal(size=(5, hidden_dim)).astype(np.float32),
+                1,
+                rng.normal(size=(4, hidden_dim)).astype(np.float32),
+                3,
+                7,
+            ),
+            (
+                rng.normal(size=(7, hidden_dim)).astype(np.float32),
+                2,
+                None,
+                1,
+                9,
+            ),
+        ]
+        pairs = model.score_pairs_batch(cases)
+        for (boundary, layer, prefix_slots, target, alternate), pair in zip(cases, pairs):
+            logprobs = model.logprobs_from_boundary(boundary, layer, prefix_slots)
+            self.assertAlmostEqual(pair[0], float(logprobs[target]), places=5)
+            self.assertAlmostEqual(pair[1], float(logprobs[alternate]), places=5)
 
 
 if __name__ == "__main__":

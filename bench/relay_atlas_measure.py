@@ -131,6 +131,117 @@ class _Context:
         result = receiver.logprobs_from_boundary(boundary, int(dst_layer), None)
         return self._score_result(receiver, result, target_id, alternate_id, item_id)
 
+    @staticmethod
+    def _slot_digest(receiver: Any, prefix_slots: Optional[np.ndarray]) -> str:
+        if prefix_slots is None:
+            return "none"
+        slots = np.asarray(prefix_slots, dtype=np.float32)
+        if slots.shape != (4, receiver.hidden_dim) or not np.isfinite(slots).all():
+            raise ValueError(f"invalid mapped prefix slots for {receiver.id}: {slots.shape}")
+        return hashlib.sha256(np.ascontiguousarray(slots, dtype="<f4").tobytes()).hexdigest()
+
+    def prefill_boundaries(self, model: Any, texts: Sequence[str], layers: Sequence[int]) -> None:
+        layer_values = [int(layer) for layer in layers]
+        unique_texts = list(dict.fromkeys(str(text) for text in texts))
+        todo = [
+            text for text in unique_texts
+            if any((model.id, layer, text) not in self._boundaries for layer in layer_values)
+        ]
+        if not todo:
+            return
+        batch_fn = getattr(model, "boundaries_batch", None)
+        if callable(batch_fn):
+            outputs = batch_fn(todo, layer_values)
+        else:
+            outputs = [
+                {layer: model.boundary(text, layer) for layer in layer_values}
+                for text in todo
+            ]
+        if len(outputs) != len(todo):
+            raise ValueError(f"batched boundary count mismatch for {model.id}")
+        for text, output in zip(todo, outputs):
+            for layer in layer_values:
+                key = (model.id, layer, text)
+                result = np.asarray(output[layer], dtype=np.float32)
+                if result.ndim != 2 or result.shape[1] != model.hidden_dim or not np.isfinite(result).all():
+                    raise ValueError(f"boundary width mismatch for {model.id} at layer {layer}")
+                existing = self._boundaries.get(key)
+                if existing is not None and not np.array_equal(existing, result):
+                    raise ValueError(f"conflicting cached boundary for {model.id} at layer {layer}")
+                self._boundaries[key] = result
+
+    def score_requests(
+        self,
+        requests: Sequence[Mapping[str, Any]],
+    ) -> list[tuple[float, float]]:
+        """Score many receiver requests, batching model calls and caching only scored pairs."""
+        results: list[Optional[tuple[float, float]]] = [None] * len(requests)
+        pending: dict[str, list[tuple[int, tuple[str, int, str, str], Mapping[str, Any], str]]] = {}
+        for index, request in enumerate(requests):
+            receiver = request["receiver"]
+            layer = int(request["dst_layer"])
+            item_id = str(request["item_id"])
+            slots = request.get("prefix_slots")
+            digest = self._slot_digest(receiver, slots)
+            key = (receiver.id, layer, item_id, digest)
+            cached = self._scores.get(key)
+            if cached is not None:
+                results[index] = cached
+                continue
+            pending.setdefault(receiver.id, []).append((index, key, request, digest))
+        for receiver_id, entries in pending.items():
+            receiver = entries[0][2]["receiver"]
+            unique_entries: dict[tuple[str, int, str, str], tuple[Mapping[str, Any], str]] = {}
+            positions: dict[tuple[str, int, str, str], list[int]] = {}
+            for index, key, request, digest in entries:
+                unique_entries[key] = (request, digest)
+                positions.setdefault(key, []).append(index)
+            cases = []
+            ordered_keys = list(unique_entries)
+            for key in ordered_keys:
+                request, _ = unique_entries[key]
+                boundary = self.boundary(
+                    receiver,
+                    str(request["prompt_text"]),
+                    int(request["dst_layer"]),
+                    min_rows=1,
+                )
+                cases.append((
+                    boundary,
+                    int(request["dst_layer"]),
+                    request.get("prefix_slots"),
+                    int(request["target_id"]),
+                    int(request["alternate_id"]),
+                ))
+            batch_fn = getattr(receiver, "score_pairs_batch", None)
+            if callable(batch_fn):
+                pairs = batch_fn(cases)
+            else:
+                pairs = []
+                for (boundary, layer, slots, target_id, alternate_id), key in zip(cases, ordered_keys):
+                    logprobs = receiver.logprobs_from_boundary(boundary, layer, slots)
+                    pairs.append(self._score_result(
+                        receiver,
+                        logprobs,
+                        target_id,
+                        alternate_id,
+                        str(unique_entries[key][0]["item_id"]),
+                    ))
+            if len(pairs) != len(cases):
+                raise ValueError(f"batched scoring count mismatch for {receiver_id}")
+            for key, pair in zip(ordered_keys, pairs):
+                if (
+                    not isinstance(pair, (tuple, list))
+                    or len(pair) != 2
+                    or not all(isinstance(value, (int, float, np.floating)) and not isinstance(value, bool) and math.isfinite(float(value)) for value in pair)
+                ):
+                    raise ValueError(f"invalid scored pair for {receiver_id}")
+                scored = (float(pair[0]), float(pair[1]))
+                self._scores[key] = scored
+                for index in positions[key]:
+                    results[index] = scored
+        return [pair for pair in results if pair is not None]
+
 
 def _validate_layers(values: Sequence[int], name: str) -> tuple[int, ...]:
     result = tuple(values)
@@ -272,45 +383,28 @@ def _mapped_slots(
     return slots
 
 
-def _evaluate_map(
-    ctx: _Context,
+def _score_request(
     receiver: Any,
-    items: Sequence[Mapping[str, Any]],
-    scenario_pairs: Sequence[tuple[Mapping[str, Any], Mapping[str, Any]]],
+    item: Mapping[str, Any],
+    receiver_id: str,
     dst_layer: int,
-    slots: Mapping[str, np.ndarray],
+    slots: Optional[np.ndarray],
     token_ids: Mapping[tuple[str, str], tuple[int, int]],
-    random_totals: Optional[_Totals] = None,
-) -> float:
-    own: dict[str, tuple[float, float]] = {}
-    for item in items:
-        item_id = str(item["id"])
-        target_id, alternate_id = token_ids[(receiver.id, item_id)]
-        scored = ctx.scored_pair(receiver, item, dst_layer, slots[item_id], target_id, alternate_id)
-        own[item_id] = scored
-        if random_totals is not None:
-            random_totals.add(*scored)
-    contrasts = []
-    for first, second in scenario_pairs:
-        first_id, second_id = str(first["id"]), str(second["id"])
-        first_target, first_alt = token_ids[(receiver.id, first_id)]
-        second_target, second_alt = token_ids[(receiver.id, second_id)]
-        swapped_first = ctx.scored_pair(
-            receiver, first, dst_layer, slots[second_id], first_target, first_alt,
-        )[0]
-        swapped_second = ctx.scored_pair(
-            receiver, second, dst_layer, slots[first_id], second_target, second_alt,
-        )[0]
-        contrasts.append(symmetric_swap_contrast(
-            own[first_id][0],
-            swapped_first,
-            own[second_id][0],
-            swapped_second,
-        ))
-    delta = float(np.mean(contrasts))
-    if not math.isfinite(delta):
-        raise ValueError("non-finite symmetric swap contrast")
-    return delta
+    *,
+    prompt_text: Optional[str] = None,
+    cache_id: Optional[str] = None,
+) -> dict[str, Any]:
+    item_id = str(item["id"])
+    target_id, alternate_id = token_ids[(receiver_id, item_id)]
+    return {
+        "receiver": receiver,
+        "prompt_text": str(item["receiver_prompt"]) if prompt_text is None else str(prompt_text),
+        "item_id": item_id if cache_id is None else str(cache_id),
+        "dst_layer": int(dst_layer),
+        "prefix_slots": slots,
+        "target_id": target_id,
+        "alternate_id": alternate_id,
+    }
 
 
 def _write_arrays(cache_dir: Path, key: str, fit_src, fit_tgt, val_src, val_tgt) -> str:
@@ -390,17 +484,24 @@ def measure_pilot(
 
     cache_root = Path(cache_dir).expanduser().resolve() if cache_dir is not None else None
     controls = {name: _Totals() for name in ("text", "no_sender", "shuffled_sender", "random_map")}
+    all_boundary_texts = list(dict.fromkeys(
+        [str(item["sender_prompt"]) for item in items]
+        + [str(item["receiver_prompt"]) for item in items]
+        + [f"{item['sender_prompt']}\n{item['receiver_prompt']}" for item in items]
+    ))
+    all_boundary_layers = sorted(set(src_layers) | set(dst_layers))
+    for model_id in ordered_models:
+        ctx.prefill_boundaries(models[model_id], all_boundary_texts, all_boundary_layers)
 
     # Sender-independent receiver control: no sender at all.
     for receiver_id in ordered_models:
         receiver = models[receiver_id]
-        for dst_layer in dst_layers:
-            for item in items:
-                target_id, alternate_id = token_ids[(receiver_id, str(item["id"]))]
-                target, alternate = ctx.scored_pair(
-                    receiver, item, dst_layer, None, target_id, alternate_id,
-                )
-                controls["no_sender"].add(target, alternate)
+        requests = [
+            _score_request(receiver, item, receiver_id, dst_layer, None, token_ids)
+            for dst_layer in dst_layers for item in items
+        ]
+        for target, alternate in ctx.score_requests(requests):
+            controls["no_sender"].add(target, alternate)
 
     # Deterministic cross-item permutation for the shuffled-sender control.
     item_ids = [str(item["id"]) for item in sorted(items, key=lambda row: str(row["id"]))]
@@ -429,59 +530,27 @@ def measure_pilot(
             }
             pair_id = f"{sender_id}->{receiver_id}"
             # Text control: receiver reads the sender clue text, no latent prefix.
-            for dst_layer in dst_layers:
-                for item in items:
-                    combined = f"{item['sender_prompt']}\n{item['receiver_prompt']}"
-                    target_id, alternate_id = token_ids[(receiver_id, str(item["id"]))]
-                    target, alternate = ctx.direct_scored_pair(
-                        receiver, combined, dst_layer, target_id, alternate_id, str(item["id"]),
-                    )
-                    controls["text"].add(target, alternate)
+            text_requests = [
+                _score_request(
+                    receiver, item, receiver_id, dst_layer, None, token_ids,
+                    prompt_text=f"{item['sender_prompt']}\n{item['receiver_prompt']}",
+                    cache_id=f"text:{item['id']}",
+                )
+                for dst_layer in dst_layers for item in items
+            ]
+            for target, alternate in ctx.score_requests(text_requests):
+                controls["text"].add(target, alternate)
 
             cells = []
             for src_layer in src_layers:
                 fit_src, val_src = alignment_cache[(sender_id, src_layer)]
-                src_slots: dict[int, dict[str, np.ndarray]] = {}
                 for dst_layer in dst_layers:
                     fit_tgt, val_tgt = alignment_cache[(receiver_id, dst_layer)]
-                    observed: dict[str, float] = {}
-                    seed_values_by_class: dict[str, list[float]] = {}
-
-                    def evaluate_fit(fit_obj: core.AtlasMap, *, collect_random: bool) -> tuple[float, dict[str, np.ndarray]]:
-                        slots = _mapped_slots(ctx, sender, receiver, items, src_layer, fit_obj)
-                        delta = _evaluate_map(
-                            ctx,
-                            receiver,
-                            items,
-                            scenario_pairs,
-                            dst_layer,
-                            slots,
-                            token_ids,
-                            random_totals=controls["random_map"] if collect_random else None,
-                        )
-                        return delta, slots
-
-                    reference_fit: Optional[core.AtlasMap] = None
+                    entries_by_class: dict[str, list[dict[str, Any]]] = {}
                     for map_class in classes:
-                        if map_class == "random_orthogonal":
-                            deltas = []
-                            for seed in seed_values:
-                                fit_obj = core.fit_atlas_map(
-                                    map_class,
-                                    fit_src,
-                                    fit_tgt,
-                                    val_source=val_src,
-                                    val_target=val_tgt,
-                                    ridge_grid=grid,
-                                    seed=core.cell_seed(seed, f"{pair_id}|{pair_id}|{src_layer}|{dst_layer}|{map_class}"),
-                                )
-                                delta, _ = evaluate_fit(fit_obj, collect_random=True)
-                                deltas.append(delta)
-                                if reference_fit is None:
-                                    reference_fit = fit_obj
-                            observed[map_class] = float(np.mean(deltas))
-                            seed_values_by_class[map_class] = deltas
-                        else:
+                        entries: list[dict[str, Any]] = []
+                        seeds_for_class = seed_values if map_class == "random_orthogonal" else (seed_values[0],)
+                        for seed in seeds_for_class:
                             fit_obj = core.fit_atlas_map(
                                 map_class,
                                 fit_src,
@@ -489,34 +558,11 @@ def measure_pilot(
                                 val_source=val_src,
                                 val_target=val_tgt,
                                 ridge_grid=grid,
-                                seed=core.cell_seed(seed_values[0], f"{pair_id}|{pair_id}|{src_layer}|{dst_layer}|{map_class}"),
+                                seed=core.cell_seed(seed, f"{pair_id}|{pair_id}|{src_layer}|{dst_layer}|{map_class}"),
                             )
-                            delta, slots = evaluate_fit(fit_obj, collect_random=False)
-                            observed[map_class] = delta
-                            seed_values_by_class[map_class] = [delta] * len(seed_values)
-                            if map_class == ref_class:
-                                reference_fit = fit_obj
-                                src_slots[(src_layer, dst_layer)] = slots
-                            elif reference_fit is None:
-                                reference_fit = fit_obj
-                                src_slots[(src_layer, dst_layer)] = slots
-
-                    # Shuffled sender control uses the same reference map with a deterministic
-                    # cross-item latent permutation. Evaluate it once per cell.
-                    if reference_fit is None:
-                        raise ValueError("no map classes available for shuffled control")
-                    if (src_layer, dst_layer) not in src_slots:
-                        ref_slots = _mapped_slots(ctx, sender, receiver, items, src_layer, reference_fit)
-                    else:
-                        ref_slots = src_slots[(src_layer, dst_layer)]
-                    for item in items:
-                        item_id = str(item["id"])
-                        target_id, alternate_id = token_ids[(receiver_id, item_id)]
-                        target, alternate = ctx.scored_pair(
-                            receiver, item, dst_layer, ref_slots[rotated[item_id]], target_id, alternate_id,
-                        )
-                        controls["shuffled_sender"].add(target, alternate)
-
+                            slots = _mapped_slots(ctx, sender, receiver, items, src_layer, fit_obj)
+                            entries.append({"map_class": map_class, "fit": fit_obj, "slots": slots, "control_only": False})
+                        entries_by_class[map_class] = entries
                     # random_map control must exist even if random_orthogonal is absent from map_classes.
                     if "random_orthogonal" not in classes:
                         random_fit = core.fit_atlas_map(
@@ -528,7 +574,80 @@ def measure_pilot(
                             ridge_grid=grid,
                             seed=core.cell_seed(seed_values[0], f"{pair_id}|{pair_id}|{src_layer}|{dst_layer}|random_orthogonal"),
                         )
-                        evaluate_fit(random_fit, collect_random=True)
+                        slots = _mapped_slots(ctx, sender, receiver, items, src_layer, random_fit)
+                        entries_by_class["random_orthogonal"] = [
+                            {"map_class": "random_orthogonal", "fit": random_fit, "slots": slots, "control_only": True}
+                        ]
+                    all_entries = [entry for map_class in classes for entry in entries_by_class[map_class]]
+                    if "random_orthogonal" not in classes:
+                        all_entries.extend(entries_by_class["random_orthogonal"])
+                    reference_slots = entries_by_class[ref_class][0]["slots"]
+
+                    requests: list[dict[str, Any]] = []
+                    entry_records: list[dict[str, Any]] = []
+                    for entry in all_entries:
+                        slots = entry["slots"]
+                        own: dict[str, int] = {}
+                        for item in items:
+                            item_id = str(item["id"])
+                            own[item_id] = len(requests)
+                            requests.append(_score_request(receiver, item, receiver_id, dst_layer, slots[item_id], token_ids))
+                        swaps: list[tuple[int, int]] = []
+                        if not entry["control_only"]:
+                            for first, second in scenario_pairs:
+                                first_id, second_id = str(first["id"]), str(second["id"])
+                                swaps.append((len(requests), len(requests) + 1))
+                                requests.append(_score_request(
+                                    receiver, first, receiver_id, dst_layer, slots[second_id], token_ids,
+                                ))
+                                requests.append(_score_request(
+                                    receiver, second, receiver_id, dst_layer, slots[first_id], token_ids,
+                                ))
+                        entry_records.append({"entry": entry, "own": own, "swaps": swaps})
+                    shuffled_indices: list[tuple[int, str]] = []
+                    for item in items:
+                        item_id = str(item["id"])
+                        shuffled_indices.append((len(requests), item_id))
+                        requests.append(_score_request(
+                            receiver, item, receiver_id, dst_layer,
+                            reference_slots[rotated[item_id]], token_ids,
+                        ))
+                    values = ctx.score_requests(requests)
+
+                    observed: dict[str, float] = {}
+                    seed_values_by_class: dict[str, list[float]] = {}
+                    deltas_by_class: dict[str, list[float]] = {map_class: [] for map_class in classes}
+                    for record in entry_records:
+                        entry = record["entry"]
+                        own = record["own"]
+                        if entry["map_class"] == "random_orthogonal":
+                            for item in items:
+                                controls["random_map"].add(*values[own[str(item["id"])]])
+                        if entry["control_only"]:
+                            continue
+                        contrasts = []
+                        for (first, second), (swap_first, swap_second) in zip(scenario_pairs, record["swaps"]):
+                            first_id, second_id = str(first["id"]), str(second["id"])
+                            contrasts.append(symmetric_swap_contrast(
+                                values[own[first_id]][0],
+                                values[swap_first][0],
+                                values[own[second_id]][0],
+                                values[swap_second][0],
+                            ))
+                        delta = float(np.mean(contrasts))
+                        if not math.isfinite(delta):
+                            raise ValueError("non-finite symmetric swap contrast")
+                        deltas_by_class[entry["map_class"]].append(delta)
+                    for map_class in classes:
+                        deltas = deltas_by_class[map_class]
+                        if map_class == "random_orthogonal":
+                            observed[map_class] = float(np.mean(deltas))
+                            seed_values_by_class[map_class] = deltas
+                        else:
+                            observed[map_class] = deltas[0]
+                            seed_values_by_class[map_class] = [deltas[0]] * len(seed_values)
+                    for index, _ in shuffled_indices:
+                        controls["shuffled_sender"].add(*values[index])
 
                     cell: dict[str, Any] = {
                         "src_layer": int(src_layer),
