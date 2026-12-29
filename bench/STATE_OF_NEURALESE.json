@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 4,
+  "big_bet_valid": 5,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -40,6 +40,20 @@
       ],
       "files": [
         "geometry_probe_neutral_pilot_v1.json"
+      ],
+      "statuses": [
+        "pilot"
+      ]
+    },
+    "U3-ANCHOR-FREE-TRANSPORT": {
+      "all_development_only": true,
+      "any_confirmatory_claim": false,
+      "count": 1,
+      "evidence_classes": [
+        "internal_self_reported"
+      ],
+      "files": [
+        "transport_pilot_neutral_v1.json"
       ],
       "statuses": [
         "pilot"
@@ -162,6 +176,19 @@
       "split_sha256": "a98c7d139e6ae473d5eb414034f0f7b035031b521d01dbc657c06408bd4e6734",
       "status": "pilot",
       "study_id": "U2-GEOMETRY-PROBE"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "transport_pilot_neutral_v1.json",
+      "limits": "Development-only anchor-free transport pilot on neutral activation cells from 2 models: PCA projection independently per side, paired validation evaluation only, no cross-tokenizer text/task claim, no hidden split, and no confirmatory claim.",
+      "row_count": 180,
+      "source_commit": "7bae185",
+      "split_id": "transport-pilot-relay-neutral-dev-v1",
+      "split_sha256": "ef4ac519c8724116ef5e6c3c730220378f92869c0f26df6d778ef2e5be8aadb4",
+      "status": "pilot",
+      "study_id": "U3-ANCHOR-FREE-TRANSPORT"
     }
   ],
   "limits": "Structural consolidation only: validates big-bet result envelopes and maps DRAFT files; does not rerun experiments, verify external reproductions, or create confirmatory claims.",
@@ -177,5 +204,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 12
+  "total_json_files": 13
 }
