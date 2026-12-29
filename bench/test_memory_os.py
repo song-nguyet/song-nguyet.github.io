@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import unittest
@@ -28,6 +29,21 @@ class TestMemoryOSApi(unittest.TestCase):
         self.assertIsNone(mem.query("missing"))
         with self.assertRaises(ValueError):
             mem.add("", "v", timestamp=1, session=1, source="auditor")
+
+    def test_conflicts_and_repair_scale_with_many_distinct_keys(self):
+        mem = mo.MemoryOS()
+        n = 3000
+        for i in range(n - 2):
+            mem.add(f"key.{i}", f"v{i}", timestamp=i + 1, session=0, source="courier")
+        mem.add("target.key", "loser", timestamp=n, session=0, source="courier")
+        mem.add("target.key", "winner", timestamp=n, session=0, source="auditor")
+        start = time.perf_counter()
+        self.assertEqual(mem.conflicts(), ["target.key"])
+        self.assertEqual(mem.repair(), ["target.key"])
+        elapsed = time.perf_counter() - start
+        self.assertEqual(mem.query("target.key"), "winner")
+        self.assertEqual(mem.conflicts(), [])
+        self.assertLess(elapsed, 0.5)
 
 
 class TestMemorySplitAndHarness(unittest.TestCase):
