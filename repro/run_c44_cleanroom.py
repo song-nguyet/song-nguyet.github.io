@@ -176,22 +176,37 @@ def _download_and_verify(url: str, dest: Path, expected_sha256: str,
     os.replace(part, dest)
 
 
-def _git_text(args: Sequence[str], *, timeout: int = 600) -> subprocess.CompletedProcess:
-    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+def _isolated_env(tmp_root: Path, jko_dir: Path) -> dict[str, str]:
+    """Environment for *every* subprocess (producers and internal git alike).
+
+    Parent ``NEURALESE_*`` overrides are stripped so nothing leaks in from
+    the author shell; only the isolated ``TMPDIR`` and ``NEURALESE_JKO_DIR``
+    are set (plus ``GIT_TERMINAL_PROMPT`` for git).
+    """
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith("NEURALESE_")}
+    env["TMPDIR"] = str(tmp_root)
+    env["NEURALESE_JKO_DIR"] = str(jko_dir)
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    return env
+
+
+def _git_text(args: Sequence[str], *, env: Mapping[str, str],
+              timeout: int = 600) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["git", *[str(a) for a in args]],
-        capture_output=True, text=True, timeout=timeout, env=env)
+        capture_output=True, text=True, timeout=timeout, env=dict(env))
 
 
-def _materialize_checkout(hub_root: Path, hub_ref: str, work_root: Path) -> None:
+def _materialize_checkout(hub_root: Path, hub_ref: str, work_root: Path,
+                            *, env: Mapping[str, str]) -> None:
     """Extract ``git archive <hub_ref>`` from ``hub_root`` into ``work_root``."""
     if not _HEX40.match(hub_ref or ""):
         raise _BlockedError(f"hub_ref is not a full 40-hex commit: {hub_ref!r}")
     work_root.mkdir(parents=True, exist_ok=True)
     proc = subprocess.run(
         ["git", "-C", str(hub_root), "archive", hub_ref],
-        capture_output=True, timeout=900,
-        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        capture_output=True, timeout=900, env=dict(env))
     if proc.returncode != 0:
         raise _BlockedError(
             f"git archive of {hub_ref} from {hub_root} failed "
@@ -224,23 +239,32 @@ def _sibling_sources(hub_root: Path, sibling_name: str,
     return sources
 
 
-def _ensure_pinned_clone(dest: Path, ref: str, sources: list[str], label: str) -> None:
+def _ensure_pinned_clone(dest: Path, ref: str, sources: list[str], label: str,
+                          *, env: Mapping[str, str],
+                          forbidden_root: Optional[Path] = None) -> None:
     """Clone ``label`` at ``ref`` into ``dest`` (or checkout ``ref`` in place).
 
     A pre-existing checkout must be clean; a dirty one is a hard refusal.
-    Sources are never modified: clones are read-only copies.
+    Sources are never modified: clones are read-only copies.  A destination
+    inside ``forbidden_root`` (the author hub checkout) is always refused,
+    so a clone/checkout can never be performed in the live author tree.
     """
     if not _HEX40.match(ref or ""):
         raise _BlockedError(f"{label} ref is not a full 40-hex commit: {ref!r}")
+    dest = Path(dest).resolve()
+    if forbidden_root is not None and _is_within(dest, Path(forbidden_root).resolve()):
+        raise _BlockedError(
+            f"{label} destination {dest} is inside forbidden root "
+            f"{Path(forbidden_root).resolve()}; refusing to clone/checkout there")
     if dest.exists():
         if not dest.is_dir():
             raise _BlockedError(
                 f"{label} destination exists and is not a directory: {dest}")
-        probe = _git_text(["-C", str(dest), "rev-parse", "--git-dir"])
+        probe = _git_text(["-C", str(dest), "rev-parse", "--git-dir"], env=env)
         if probe.returncode != 0:
             raise _BlockedError(
                 f"{label} destination exists but is not a git checkout: {dest}")
-        status = _git_text(["-C", str(dest), "status", "--porcelain"])
+        status = _git_text(["-C", str(dest), "status", "--porcelain"], env=env)
         if status.returncode != 0:
             raise _BlockedError(
                 f"cannot check {label} checkout cleanliness at {dest}: "
@@ -248,14 +272,14 @@ def _ensure_pinned_clone(dest: Path, ref: str, sources: list[str], label: str) -
         if status.stdout.strip():
             raise _BlockedError(
                 f"{label} checkout at {dest} is dirty; refusing to use it")
-        head = _git_text(["-C", str(dest), "rev-parse", "HEAD"]).stdout.strip()
+        head = _git_text(["-C", str(dest), "rev-parse", "HEAD"], env=env).stdout.strip()
         if head != ref:
-            checkout = _git_text(["-C", str(dest), "checkout", "--detach", ref])
+            checkout = _git_text(["-C", str(dest), "checkout", "--detach", ref], env=env)
             if checkout.returncode != 0:
                 raise _BlockedError(
                     f"cannot checkout {label} ref {ref} at {dest}: "
                     f"{_tail(checkout.stderr)}")
-            head = _git_text(["-C", str(dest), "rev-parse", "HEAD"]).stdout.strip()
+            head = _git_text(["-C", str(dest), "rev-parse", "HEAD"], env=env).stdout.strip()
         if head != ref:
             raise _BlockedError(
                 f"{label} checkout at {dest} is at {head}, expected {ref}")
@@ -267,7 +291,7 @@ def _ensure_pinned_clone(dest: Path, ref: str, sources: list[str], label: str) -
     for source in sources:
         proc = _git_text(
             ["clone", "--no-hardlinks", "--no-checkout", source, str(dest)],
-            timeout=3600)
+            env=env, timeout=3600)
         if proc.returncode == 0:
             cloned = True
             break
@@ -277,12 +301,12 @@ def _ensure_pinned_clone(dest: Path, ref: str, sources: list[str], label: str) -
     if not cloned:
         raise _BlockedError(
             f"failed to clone {label} into {dest} from {sources!r}: {last_error}")
-    checkout = _git_text(["-C", str(dest), "checkout", "--detach", ref])
+    checkout = _git_text(["-C", str(dest), "checkout", "--detach", ref], env=env)
     if checkout.returncode != 0:
         raise _BlockedError(
             f"failed to checkout {label} ref {ref} in {dest}: "
             f"{_tail(checkout.stderr)}")
-    head = _git_text(["-C", str(dest), "rev-parse", "HEAD"]).stdout.strip()
+    head = _git_text(["-C", str(dest), "rev-parse", "HEAD"], env=env).stdout.strip()
     if head != ref:
         raise _BlockedError(
             f"{label} clone at {dest} is at {head}, expected {ref}")
@@ -542,10 +566,15 @@ def run_cleanroom(
         "c44_report_path": None,
         "comparisons": {},
         "array_digests": {},
+        "tmp_cache_dirs_pre_run": {},
         "commands": [],
         "errors": [],
         "error": None,
     }
+    # Set by the refusal block when an explicit json_out destination is
+    # itself refused (inside the hub or overlapping another root): the
+    # result must then NOT be written there.
+    suppress_json_write = False
 
     def finish(*, materialized: bool) -> dict:
         # Record digests for whatever caches exist before any cleanup.
@@ -561,7 +590,7 @@ def run_cleanroom(
         # for executed runs, never for refusals/dry-runs that must not
         # create the work_root).
         wrote_path: Optional[Path] = None
-        if json_out_path is not None:
+        if json_out_path is not None and not suppress_json_write:
             _write_result(result, json_out_path)
             wrote_path = json_out_path
         elif materialized:
@@ -582,32 +611,89 @@ def run_cleanroom(
         return finish(materialized=materialized)
 
     # --- hard refusals (zero commands executed) ------------------------------
+    # Record pre-run state of the causal cache dirs: they must be absent or
+    # empty at start, otherwise a stale .npz from a prior run could satisfy
+    # a producer's output check without being produced in this run (I4).
+    pre_run_cache_dirs: dict[str, dict] = {}
+    for dirname in TMP_LAYOUT_DIRS:
+        if dirname.startswith("causal_relay_") and dirname.endswith("_cache"):
+            cache_dir = tmp_root / dirname
+            present = cache_dir.is_dir()
+            entries = sum(1 for _ in cache_dir.iterdir()) if present else 0
+            pre_run_cache_dirs[dirname] = {
+                "present": present, "empty": entries == 0, "entries": entries,
+            }
+    result["tmp_cache_dirs_pre_run"] = pre_run_cache_dirs
+
     refusal_reasons: list[str] = []
     if not manifest_path.is_file():
         refusal_reasons.append(f"manifest not found: {manifest_path}")
     if not hub_root.is_dir():
         refusal_reasons.append(f"hub_root not found: {hub_root}")
-    if _is_within(work_root, hub_root):
-        refusal_reasons.append(
-            f"work_root {work_root} is inside the author hub checkout {hub_root}")
+    for dirname, info in pre_run_cache_dirs.items():
+        if info["entries"]:
+            refusal_reasons.append(
+                f"tmp_root causal cache {tmp_root / dirname} is non-empty "
+                f"({info['entries']} entr{'y' if info['entries'] == 1 else 'ies'}); "
+                f"refusing to reuse stale cache outputs")
+    # Pairwise disjointness: destinations (work/tmp/jko/stego and an
+    # explicitly given json_out) must never lie inside the author hub
+    # checkout or inside/equal/contain another destination root.  Clone
+    # *sources* (siblings of the hub) are unaffected — only destinations.
+    destinations = {
+        "work_root": work_root,
+        "tmp_root": tmp_root,
+        "jko_dir": jko_dir,
+        "stego_dir": stego_dir,
+    }
+    for name, dest in destinations.items():
+        if _is_within(dest, hub_root) or _is_within(hub_root, dest):
+            refusal_reasons.append(
+                f"{name} {dest} overlaps the author hub checkout {hub_root}")
+    dest_items = list(destinations.items())
+    for idx, (name_a, path_a) in enumerate(dest_items):
+        for name_b, path_b in dest_items[idx + 1:]:
+            if _is_within(path_a, path_b) or _is_within(path_b, path_a):
+                refusal_reasons.append(
+                    f"{name_a} {path_a} and {name_b} {path_b} overlap")
+    if json_out_path is not None:
+        json_out_refused = False
+        if _is_within(json_out_path, hub_root) \
+                or _is_within(hub_root, json_out_path):
+            refusal_reasons.append(
+                f"json_out {json_out_path} overlaps the author hub checkout {hub_root}")
+            json_out_refused = True
+        for name, dest in destinations.items():
+            if _is_within(json_out_path, dest) or _is_within(dest, json_out_path):
+                refusal_reasons.append(
+                    f"json_out {json_out_path} overlaps {name} {dest}")
+                json_out_refused = True
+        if json_out_refused:
+            suppress_json_write = True
     author_tmp = Path(
         os.environ.get("TMPDIR") or tempfile.gettempdir()).resolve()
     if tmp_root == author_tmp:
         refusal_reasons.append(
             f"tmp_root {tmp_root} is the author TMPDIR itself")
     if author_tmp.is_dir():
-        for cache in sorted(author_tmp.glob("causal_relay_*_cache")):
+        author_caches = sorted(author_tmp.glob("causal_relay_*_cache"))
+        ckpt = author_tmp / "causal_relay_21_ckpt"
+        if ckpt.exists() and ckpt not in author_caches:
+            author_caches.append(ckpt)
+        for cache in author_caches:
             cache = cache.resolve()
             if tmp_root == cache or _is_within(tmp_root, cache) \
                     or _is_within(cache, tmp_root):
                 refusal_reasons.append(
                     f"tmp_root {tmp_root} overlaps existing author cache {cache}")
                 break
-    if _is_within(work_root, tmp_root) or _is_within(tmp_root, work_root):
-        refusal_reasons.append(
-            f"work_root {work_root} and tmp_root {tmp_root} overlap")
     if work_root.exists() and not work_root.is_dir():
         refusal_reasons.append(f"work_root exists and is not a directory: {work_root}")
+    prior_report = work_root / "bench" / "causal_relay_21_report.json"
+    if prior_report.is_file():
+        refusal_reasons.append(
+            f"work_root contains a prior C44 report {prior_report}; "
+            f"refusing to reuse it (stale-output risk)")
     elif work_root.is_dir() and any(work_root.iterdir()) and not keep_workdir:
         refusal_reasons.append(
             f"work_root {work_root} already exists and is non-empty "
@@ -693,9 +779,16 @@ def run_cleanroom(
             "bootstrap_cache.py needs it")
 
     # --- executed run ------------------------------------------------------------
+    iso_env = _isolated_env(tmp_root, jko_dir)
     materialized = False
     try:
-        _materialize_checkout(hub_root, str(manifest["hub_ref"]), work_root)
+        # tmp_root must exist before any git subprocess runs under it.
+        tmp_root.mkdir(parents=True, exist_ok=True)
+        for dirname in TMP_LAYOUT_DIRS:
+            (tmp_root / dirname).mkdir(parents=True, exist_ok=True)
+
+        _materialize_checkout(hub_root, str(manifest["hub_ref"]), work_root,
+                                env=iso_env)
         materialized = True
 
         verify_pack = _load_verify_pack()
@@ -707,18 +800,14 @@ def run_cleanroom(
                 "pack validation failed against temp checkout: "
                 + "; ".join(str(e) for e in errors[:10]))
 
-        tmp_root.mkdir(parents=True, exist_ok=True)
-        for dirname in TMP_LAYOUT_DIRS:
-            (tmp_root / dirname).mkdir(parents=True, exist_ok=True)
-
         _ensure_pinned_clone(
             jko_dir, str(manifest["jko_ref"]),
             _sibling_sources(hub_root, "jko-neuralese", "jko-neuralese"),
-            "jko-neuralese")
+            "jko-neuralese", env=iso_env, forbidden_root=hub_root)
         _ensure_pinned_clone(
             stego_dir, str(stego_ref),
             _sibling_sources(hub_root, "neuralese-stego-sspj", "neuralese-stego-sspj"),
-            "neuralese-stego-sspj")
+            "neuralese-stego-sspj", env=iso_env, forbidden_root=hub_root)
 
         # Pre-stage pinned HF files (manifest URLs only), verifying SHA-256
         # + size before use so ensure_cached never downloads resolve/main.
@@ -765,7 +854,7 @@ def run_cleanroom(
             })
 
         # Producer chain from the manifest (pre-stage steps already done).
-        env = {**os.environ, **env_overrides, "PYTHONUNBUFFERED": "1"}
+        env = {**iso_env, "PYTHONUNBUFFERED": "1"}
         for entry in manifest.get("producers") or []:
             if not isinstance(entry, Mapping):
                 continue
@@ -826,7 +915,7 @@ def run_cleanroom(
         try:
             result["verify_pack_report"] = verify_pack(
                 manifest, hub_root=work_root, report_path=c44_report)
-        except Exception as exc:  # informational only; mapping below gates
+        except Exception as exc:
             result["verify_pack_report"] = {
                 "verdict": "error", "errors": [str(exc)], "warnings": [],
                 "evidence_class": EVIDENCE_CLASS,
@@ -834,9 +923,19 @@ def run_cleanroom(
 
         comparisons = _compare_report(manifest, report)
         result["comparisons"] = comparisons
+        # Verdict mapping (fail-closed): a supported-flag mismatch is
+        # did_not_reproduce; otherwise any H mean outside tolerance is
+        # partial; otherwise confirmed additionally requires Task 2's
+        # verify_pack(report) to pass outright — any other failure there
+        # (CI non-overlap, signature/seeds/threshold/positive-seed checks,
+        # or a validator error) downgrades to partial, never confirmed.
+        verify_report_verdict = (
+            (result.get("verify_pack_report") or {}).get("verdict"))
         if any(not c["supported_match"] for c in comparisons.values()):
             result["verdict"] = "did_not_reproduce"
         elif any(not c["within_tolerance"] for c in comparisons.values()):
+            result["verdict"] = "partial"
+        elif verify_report_verdict != "pass":
             result["verdict"] = "partial"
         else:
             result["verdict"] = "confirmed"

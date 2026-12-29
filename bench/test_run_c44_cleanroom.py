@@ -29,7 +29,13 @@ REPO_ROOT = BENCH_DIR.parent
 if str(REPO_ROOT / "repro") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "repro"))
 
-from run_c44_cleanroom import main, run_cleanroom
+from run_c44_cleanroom import (  # noqa: E402
+    _BlockedError,
+    _ensure_pinned_clone,
+    _isolated_env,
+    main,
+    run_cleanroom,
+)
 
 QWEN_REVISION = "060db6499f32faf8b98477b0a26969ef7d8b9987"
 SMOLLM2_REVISION = "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
@@ -300,19 +306,22 @@ class Fixture:
 
 
 def make_report(manifest: dict, *, mean_offsets: dict[str, float] | None = None,
-                supported_overrides: dict[str, bool] | None = None) -> dict:
+                supported_overrides: dict[str, bool] | None = None,
+                ci_shifts: dict[str, float] | None = None) -> dict:
     mean_offsets = mean_offsets or {}
     supported_overrides = supported_overrides or {}
+    ci_shifts = ci_shifts or {}
     aggregates = {}
     hypotheses = {}
     for h in ("H1", "H2", "H3", "H4"):
         exp = manifest["expected"]["hypotheses"][h]
         offset = mean_offsets.get(h, 0.0)
+        ci_shift = ci_shifts.get(h, 0.0)
         aggregates[exp["aggregate_key"]] = {
             "seed_t_ci95": {
                 "mean": exp["mean"] + offset,
-                "low": exp["ci95_low"] + offset,
-                "high": exp["ci95_high"] + offset,
+                "low": exp["ci95_low"] + offset + ci_shift,
+                "high": exp["ci95_high"] + offset + ci_shift,
             },
             "positive_seeds": exp["positive_seeds"],
         }
@@ -498,6 +507,8 @@ class TestRunC44Cleanroom(unittest.TestCase):
             ("parent_of_cache", lambda author: author),
             ("equal_to_cache", lambda author: author / "causal_relay_06_cache"),
             ("inside_cache", lambda author: author / "causal_relay_08_cache" / "nested"),
+            ("equal_to_author_ckpt", lambda author: author / "causal_relay_21_ckpt"),
+            ("inside_author_ckpt", lambda author: author / "causal_relay_21_ckpt" / "nested"),
         ):
             with self.subTest(label=label):
                 paths = ConftestPaths(self)
@@ -505,6 +516,7 @@ class TestRunC44Cleanroom(unittest.TestCase):
                 self.addCleanup(shutil.rmtree, author_tmp, True)
                 (author_tmp / "causal_relay_06_cache").mkdir(parents=True)
                 (author_tmp / "causal_relay_08_cache").mkdir(parents=True)
+                (author_tmp / "causal_relay_21_ckpt").mkdir(parents=True)
                 paths.tmp_root = make_tmp(author_tmp)
                 runner = FakeRunner(make_report(self.fixture.manifest))
                 with mock.patch.dict(os.environ, {"TMPDIR": str(author_tmp)}):
@@ -722,6 +734,112 @@ class TestRunC44Cleanroom(unittest.TestCase):
         self.assertEqual(result["verdict"], "blocked")
         self.assertEqual(runner.calls, [])
         self.assertIn("pack validation", result["error"])
+
+    # Fix round 1: I2 verdict gating -------------------------------------------
+    def test_ci_nonoverlap_is_partial_not_confirmed(self):
+        paths = ConftestPaths(self)
+        self.fixture.preseed_prestage(paths.tmp_root)
+        # Means and supported flags all match expectations, but the H1 CI is
+        # shifted far away so it no longer overlaps the expected CI: Task 2
+        # verify_pack(report) must fail and the verdict must not be confirmed.
+        report = make_report(self.fixture.manifest, ci_shifts={"H1": 10.0})
+        runner = FakeRunner(report)
+        result = self._run(paths, runner,
+                           downloader=FakeDownloader(self.fixture.url_to_bytes()))
+        self.assertEqual(result["verdict"], "partial")
+        self.assertEqual(result["evidence_class"], "internal_self_reported")
+        self.assertTrue(result["comparisons"]["H1"]["within_tolerance"])
+        self.assertTrue(result["comparisons"]["H1"]["supported_match"])
+        self.assertFalse(result["comparisons"]["H1"]["ci_overlap"])
+        self.assertEqual(result["verify_pack_report"]["verdict"], "fail")
+
+    # Fix round 1: I3 overlapping destinations --------------------------------
+    def test_refusal_overlapping_destinations(self):
+        cases = {
+            "jko_inside_hub": lambda p: setattr(p, "jko_dir", self.fixture.hub / "jko"),
+            "stego_inside_hub": lambda p: setattr(p, "stego_dir", self.fixture.hub / "stego"),
+            "tmp_inside_hub": lambda p: setattr(p, "tmp_root", self.fixture.hub / "tmp-root"),
+            "json_out_inside_hub": lambda p: setattr(p, "json_out", self.fixture.hub / "result.json"),
+            "jko_equals_tmp": lambda p: setattr(p, "jko_dir", p.tmp_root),
+            "stego_inside_work": lambda p: setattr(p, "stego_dir", p.work_root / "stego"),
+            "work_inside_tmp": lambda p: setattr(p, "work_root", p.tmp_root / "work"),
+            "json_out_inside_jko": lambda p: setattr(p, "json_out", p.jko_dir / "result.json"),
+        }
+        for label, mutate in cases.items():
+            with self.subTest(label=label):
+                paths = ConftestPaths(self)
+                mutate(paths)
+                sentinel = self.fixture.hub / "sentinel.txt"
+                sentinel.write_text("hub must stay untouched\n", encoding="utf-8")
+                runner = FakeRunner(make_report(self.fixture.manifest))
+                result = self._run(paths, runner)
+                self.assertEqual(result["verdict"], "blocked", result.get("error"))
+                self.assertEqual(result["commands"], [])
+                self.assertEqual(runner.calls, [])
+                self.assertEqual(sentinel.read_text(encoding="utf-8"),
+                                 "hub must stay untouched\n")
+                for path in (paths.jko_dir, paths.stego_dir, paths.tmp_root):
+                    self.assertFalse(path.exists(), f"{path} was created")
+                if label in ("json_out_inside_hub", "json_out_inside_jko"):
+                    # A refused json_out destination is never written to.
+                    self.assertFalse(paths.json_out.exists())
+
+    def test_clone_destination_inside_hub_refused_directly(self):
+        env = _isolated_env(Path("/tmp/iso-tmp"), Path("/tmp/iso-jko"))
+        with self.assertRaises(_BlockedError):
+            _ensure_pinned_clone(
+                self.fixture.hub / "clone-inside-hub",
+                self.fixture.jko_ref,
+                [str(self.fixture.root / "jko-neuralese")],
+                "jko-neuralese", env=env, forbidden_root=self.fixture.hub)
+        self.assertFalse((self.fixture.hub / "clone-inside-hub").exists())
+
+    def test_isolated_env_strips_parent_neuralese_overrides(self):
+        with mock.patch.dict(os.environ, {
+            "TMPDIR": "/author-tmp",
+            "NEURALESE_JKO_DIR": "/evil-jko",
+            "NEURALESE_STEGO_DIR": "/evil-stego",
+            "NEURALESE_ANYTHING": "evil",
+        }):
+            env = _isolated_env(Path("/iso/tmp"), Path("/iso/jko"))
+        self.assertEqual(env["TMPDIR"], "/iso/tmp")
+        self.assertEqual(env["NEURALESE_JKO_DIR"], "/iso/jko")
+        self.assertNotIn("NEURALESE_STEGO_DIR", env)
+        self.assertNotIn("NEURALESE_ANYTHING", env)
+        self.assertEqual(env["GIT_TERMINAL_PROMPT"], "0")
+
+    # Fix round 1: I4 stale reused roots ---------------------------------------
+    def test_stale_causal_cache_in_tmp_blocked_before_producers(self):
+        paths = ConftestPaths(self)
+        self.fixture.preseed_prestage(paths.tmp_root)
+        stale_dir = paths.tmp_root / "causal_relay_08_cache"
+        stale_dir.mkdir(parents=True, exist_ok=True)
+        (stale_dir / "qwen_recv_bounds.npz").write_bytes(b"stale-from-prior-run")
+        runner = FakeRunner(make_report(self.fixture.manifest))
+        result = self._run(paths, runner,
+                           downloader=FakeDownloader(self.fixture.url_to_bytes()))
+        self.assertEqual(result["verdict"], "blocked")
+        self.assertEqual(result["evidence_class"], "internal_self_reported")
+        self.assertEqual(result["commands"], [])
+        self.assertEqual(runner.calls, [])
+        self.assertIn("causal_relay_08_cache", result["error"])
+        pre_run = result["tmp_cache_dirs_pre_run"]
+        self.assertTrue(pre_run["causal_relay_08_cache"]["present"])
+        self.assertGreaterEqual(pre_run["causal_relay_08_cache"]["entries"], 1)
+        self.assertFalse(pre_run["causal_relay_21_cache"]["present"])
+
+    def test_keep_reuse_refuses_prior_report(self):
+        paths = ConftestPaths(self)
+        prior = paths.work_root / "bench" / "causal_relay_21_report.json"
+        prior.parent.mkdir(parents=True)
+        prior.write_text('{"stale": true}\n', encoding="utf-8")
+        runner = FakeRunner(make_report(self.fixture.manifest))
+        result = self._run(paths, runner, keep=True)
+        self.assertEqual(result["verdict"], "blocked")
+        self.assertEqual(result["commands"], [])
+        self.assertEqual(runner.calls, [])
+        self.assertIn("prior C44 report", result["error"])
+        self.assertEqual(prior.read_text(encoding="utf-8"), '{"stale": true}\n')
 
     # CLI ----------------------------------------------------------------------
     def test_cli_dry_run_exit_zero_and_refusal_exit_two(self):
