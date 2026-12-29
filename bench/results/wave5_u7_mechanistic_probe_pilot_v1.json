@@ -1,0 +1,130 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U7-MECHANISTIC-PROBE",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "f016863",
+  "split": {
+    "split_id": "mechanistic-dev-v1-seed20261229",
+    "split_sha256": "c01c85941418b7df40651720e511abb19d7686f9858e87e2ce2c52051d9fff1f"
+  },
+  "model_manifest": [
+    {
+      "id": "wave5-synthetic-development-pilot",
+      "revision": "0.1-dev",
+      "note": "deterministic synthetic fixtures only; no pretrained model"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 4,
+    "rows": [
+      {
+        "mode": "oracle_patch",
+        "seed": 7,
+        "n_items": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      {
+        "mode": "probe_patch",
+        "seed": 7,
+        "n_items": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      {
+        "mode": "random_patch",
+        "seed": 7,
+        "n_items": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ]
+      },
+      {
+        "mode": "no_patch",
+        "seed": 7,
+        "n_items": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ]
+      }
+    ],
+    "aggregate": {
+      "oracle_patch": {
+        "successes": 12,
+        "n": 12,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "probe_patch": {
+        "successes": 12,
+        "n": 12,
+        "success_rate": 1.0,
+        "ci95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "random_patch": {
+        "successes": 0,
+        "n": 12,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ]
+      },
+      "no_patch": {
+        "successes": 0,
+        "n": 12,
+        "success_rate": 0.0,
+        "ci95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ]
+      }
+    },
+    "probe_top_indices": [
+      0,
+      1
+    ],
+    "probe_weights": [
+      0.17873534140935599,
+      0.15544755632188215,
+      0.0740283890006497,
+      0.029917102148724197
+    ]
+  },
+  "uncertainties": {
+    "method": "exact synthetic verifier; Wilson 95% CI per mode/seed row and aggregate",
+    "note": "development-only synthetic circuit; no real model activation or confirmatory claim"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/mechanistic_probe.py",
+    "bench/MECHANISTIC_PROBE.md"
+  ],
+  "limits": "Development-only synthetic activation-patching scaffold: a toy two-index linear circuit, not a real mechanistic interpretability claim or hidden split.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
