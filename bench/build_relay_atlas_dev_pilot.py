@@ -55,6 +55,46 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def select_ridge_mult(
+    fit_source: Any,
+    fit_target: Any,
+    *,
+    ridge_grid: Sequence[float] = core.RIDGE_MULT_GRID,
+    inner_fraction: float = 0.2,
+) -> float:
+    """Select ridge_mult on an inner split of the fit block only (never the split val block)."""
+    src = np.asarray(fit_source, dtype=np.float64)
+    tgt = np.asarray(fit_target, dtype=np.float64)
+    if src.ndim != 2 or tgt.ndim != 2:
+        raise ValueError("fit_source/fit_target must be 2D")
+    if src.shape[0] != tgt.shape[0]:
+        raise ValueError("fit_source/fit_target row mismatch")
+    if not np.all(np.isfinite(src)) or not np.all(np.isfinite(tgt)):
+        raise ValueError("fit_source/fit_target contains non-finite values")
+    if isinstance(inner_fraction, bool) or not isinstance(inner_fraction, (int, float)):
+        raise ValueError("inner_fraction must be a number in (0, 1)")
+    frac = float(inner_fraction)
+    if not (0.0 < frac < 1.0):
+        raise ValueError("inner_fraction must be in (0, 1)")
+    n = int(src.shape[0])
+    inner_n = max(2, int(round(n * frac)))
+    train_n = n - inner_n
+    if train_n < 2 or inner_n < 2:
+        raise ValueError("need at least 2 inner-train rows and 2 inner-validation rows")
+    fit = core.fit_atlas_map(
+        "ridge",
+        src[:train_n],
+        tgt[:train_n],
+        val_source=src[train_n:],
+        val_target=tgt[train_n:],
+        ridge_grid=ridge_grid,
+    )
+    chosen = fit.metadata.get("ridge_mult")
+    if chosen is None:
+        raise RuntimeError("ridge inner selection did not record ridge_mult")
+    return float(chosen)
+
+
 def build_payload(
     pair_specs: Sequence[Mapping[str, Any]],
     *,
@@ -113,11 +153,20 @@ def build_payload(
                 val_source=val_src,
                 val_target=val_tgt,
             )
-            cells.append({
+            cell_payload: Dict[str, Any] = {
                 "src_layer": src_layer,
                 "dst_layer": dst_layer,
                 "arrays_npz": rel_path,
-            })
+            }
+            fixed_ridge_mult = cell.get("ridge_mult")
+            if fixed_ridge_mult is not None:
+                if isinstance(fixed_ridge_mult, bool) or not isinstance(fixed_ridge_mult, (int, float)):
+                    raise ValueError("cell.ridge_mult must be a finite number > 0")
+                fixed_ridge_mult = float(fixed_ridge_mult)
+                if not np.isfinite(fixed_ridge_mult) or fixed_ridge_mult <= 0.0:
+                    raise ValueError("cell.ridge_mult must be a finite number > 0")
+                cell_payload["ridge_mult"] = fixed_ridge_mult
+            cells.append(cell_payload)
         payload_pairs.append({
             "pair_id": str(spec["pair_id"]),
             "direction": str(spec["direction"]),
@@ -318,19 +367,23 @@ def run_pilot(
     s_layers = sorted(smol)
 
     pair_specs: List[Dict[str, Any]] = []
+    use_nested_ridge = "ridge" in list(map_classes)
     q_to_s_cells = []
     for ql in q_layers:
         qf, qv = qwen[ql]
         for sl in s_layers:
             sf, sv = smol[sl]
-            q_to_s_cells.append({
+            cell = {
                 "src_layer": ql,
                 "dst_layer": sl,
                 "fit_source": qf,
                 "fit_target": sf,
                 "val_source": qv,
                 "val_target": sv,
-            })
+            }
+            if use_nested_ridge:
+                cell["ridge_mult"] = select_ridge_mult(qf, sf, ridge_grid=ridge_grid)
+            q_to_s_cells.append(cell)
     pair_specs.append({
         "pair_key": "qwen_to_smol",
         "pair_id": "qwen25-05b->smollm2-135m",
@@ -344,14 +397,17 @@ def run_pilot(
         sf, sv = smol[sl]
         for ql in q_layers:
             qf, qv = qwen[ql]
-            s_to_q_cells.append({
+            cell = {
                 "src_layer": sl,
                 "dst_layer": ql,
                 "fit_source": sf,
                 "fit_target": qf,
                 "val_source": sv,
                 "val_target": qv,
-            })
+            }
+            if use_nested_ridge:
+                cell["ridge_mult"] = select_ridge_mult(sf, qf, ridge_grid=ridge_grid)
+            s_to_q_cells.append(cell)
     pair_specs.append({
         "pair_key": "smol_to_qwen",
         "pair_id": "smollm2-135m->qwen25-05b",
@@ -393,6 +449,7 @@ def run_pilot(
         "n_fit_pairs": int(feats["n_fit"]),
         "n_val_pairs": int(feats["n_val"]),
         "extract_seconds": float(feats.get("extract_seconds", 0.0)),
+        "ridge_selection": "fixed per-cell ridge_mult chosen on inner 20% of fit rows only; split validation rows untouched",
         "note": "development-only alignment pilot on fresh neutral-corpus activations; no receiver logP/observed_delta_sym",
     }
     write_strict_json(out_input, payload)

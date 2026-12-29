@@ -439,6 +439,13 @@ def _prepare_payload(payload: Mapping[str, Any], base_dir: Optional[Path | str])
                 raise ValueError("cell.src_layer must be a non-negative int")
             if not isinstance(dst_layer, int) or isinstance(dst_layer, bool) or dst_layer < 0:
                 raise ValueError("cell.dst_layer must be a non-negative int")
+            fixed_ridge_mult = cell.get("ridge_mult")
+            if fixed_ridge_mult is not None:
+                if isinstance(fixed_ridge_mult, bool) or not isinstance(fixed_ridge_mult, (int, float)):
+                    raise ValueError("cell.ridge_mult must be a finite number > 0")
+                fixed_ridge_mult = float(fixed_ridge_mult)
+                if not math.isfinite(fixed_ridge_mult) or fixed_ridge_mult <= 0.0:
+                    raise ValueError("cell.ridge_mult must be a finite number > 0")
             fit_src, fit_tgt, val_src, val_tgt = _load_cell_arrays(cell, root)
             _validate_pair(fit_src, fit_tgt)
             _validate_pair(val_src, val_tgt)
@@ -478,13 +485,17 @@ def _prepare_payload(payload: Mapping[str, Any], base_dir: Optional[Path | str])
                 "val_src": val_src,
                 "val_tgt": val_tgt,
                 "observed_map": dict(observed_map) if observed_map is not None else None,
+                "fixed_ridge_mult": fixed_ridge_mult,
             })
-            material_cells.append({
+            material_cell = {
                 "src_layer": int(src_layer),
                 "dst_layer": int(dst_layer),
                 "array_sha256": array_shas,
                 "observed_delta_sym": dict(observed_map) if observed_map is not None else None,
-            })
+            }
+            if fixed_ridge_mult is not None:
+                material_cell["ridge_mult"] = fixed_ridge_mult
+            material_cells.append(material_cell)
         loaded_pairs.append({
             "pair_id": pair_id,
             "direction": direction,
@@ -535,9 +546,13 @@ def run_atlas_sweep(payload: Mapping[str, Any], base_dir: Optional[Path | str] =
             val_src = cell["val_src"]
             val_tgt = cell["val_tgt"]
             observed_map = cell["observed_map"]
+            fixed_ridge = cell["fixed_ridge_mult"]
             for seed in prepared["seeds"]:
                 for map_class in map_classes:
                     cell_seed = _cell_seed(seed, f"{pair['pair_id']}|{pair['direction']}|{src_layer}|{dst_layer}|{map_class}")
+                    fit_kwargs: Dict[str, Any] = {}
+                    if map_class == "ridge" and fixed_ridge is not None:
+                        fit_kwargs["ridge_mult"] = fixed_ridge
                     fit = fit_atlas_map(
                         map_class,
                         fit_src,
@@ -546,6 +561,7 @@ def run_atlas_sweep(payload: Mapping[str, Any], base_dir: Optional[Path | str] =
                         val_target=val_tgt,
                         ridge_grid=ridge_grid,
                         seed=cell_seed,
+                        **fit_kwargs,
                     )
                     align = evaluate_alignment(val_src, val_tgt, fit)
                     observed = None

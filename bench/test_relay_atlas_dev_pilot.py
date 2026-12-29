@@ -135,6 +135,59 @@ class TestAtlasPilotBuilder(unittest.TestCase):
                 )
             self.assertFalse((Path(td) / "outside_l1_to_l2.npz").exists())
 
+    def test_select_ridge_mult_uses_only_fit_inner_split(self):
+        rng = np.random.default_rng(4)
+        src = rng.normal(size=(40, 4))
+        tgt = src @ rng.normal(size=(4, 3)) + 0.01 * rng.normal(size=(40, 3))
+        chosen = builder.select_ridge_mult(src, tgt, ridge_grid=(0.01, 0.1, 1.0), inner_fraction=0.25)
+        self.assertIn(chosen, (0.01, 0.1, 1.0))
+        self.assertEqual(chosen, builder.select_ridge_mult(src, tgt, ridge_grid=(0.01, 0.1, 1.0), inner_fraction=0.25))
+        with self.assertRaises(ValueError):
+            builder.select_ridge_mult(src[:3], tgt[:3], ridge_grid=(0.1,), inner_fraction=0.5)
+
+    def test_build_payload_emits_fixed_ridge_mult(self):
+        rng = np.random.default_rng(5)
+        src_fit = rng.normal(size=(12, 4)).astype(np.float32)
+        src_val = rng.normal(size=(4, 4)).astype(np.float32)
+        tgt_fit = src_fit @ rng.normal(size=(4, 3)).astype(np.float32)
+        tgt_val = src_val @ rng.normal(size=(4, 3)).astype(np.float32)
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            payload = builder.build_payload(
+                [
+                    {
+                        "pair_key": "s_to_r",
+                        "pair_id": "s->r",
+                        "direction": "s_to_r",
+                        "sender": {"id": "s", "revision": "rs", "hidden_dim": 4, "layers": 2},
+                        "receiver": {"id": "r", "revision": "rr", "hidden_dim": 3, "layers": 2},
+                        "cells": [
+                            {
+                                "src_layer": 1,
+                                "dst_layer": 2,
+                                "ridge_mult": 0.5,
+                                "fit_source": src_fit,
+                                "fit_target": tgt_fit,
+                                "val_source": src_val,
+                                "val_target": tgt_val,
+                            }
+                        ],
+                    }
+                ],
+                split_id="ridge-fixed",
+                source_commit="abcdef1",
+                model_manifest=[{"id": "s"}],
+                seeds=[0],
+                map_classes=["ridge"],
+                ridge_grid=[0.1, 1.0],
+                out_dir=out_dir,
+            )
+            cell = payload["pairs"][0]["cells"][0]
+            self.assertEqual(cell["ridge_mult"], 0.5)
+            report = core.run_atlas_sweep(payload, base_dir=out_dir)
+            row = report["metrics"]["rows"][0]
+            self.assertEqual(row["map_fit"]["ridge_mult"], 0.5)
+
 
 if __name__ == "__main__":
     unittest.main()
