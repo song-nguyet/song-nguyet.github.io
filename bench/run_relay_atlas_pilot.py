@@ -207,6 +207,7 @@ def run_pilot(
     dest_layers: Optional[Sequence[int]] = None,
     map_classes: Optional[Sequence[str]] = None,
     cache_dir: Optional[Path | str] = None,
+    checkpoint_dir: Optional[Path | str] = None,
 ) -> dict[str, Any]:
     """Run the development pilot with explicit models and return a validated report."""
     if not isinstance(source_commit, str) or not _HEX_RE.match(source_commit):
@@ -224,15 +225,16 @@ def run_pilot(
     layers_dst = _layers(dest_layers, measure.DEST_LAYERS, "dest_layers")
     classes = tuple(core.VALID_MAP_CLASSES if map_classes is None else map_classes)
 
-    measured = measure_fn(
-        suite,
-        models,
+    measure_kwargs: dict[str, Any] = dict(
         seeds=seed_values,
         source_layers=layers_src,
         dest_layers=layers_dst,
         map_classes=classes,
         cache_dir=cache_dir,
     )
+    if checkpoint_dir is not None:
+        measure_kwargs["checkpoint_dir"] = checkpoint_dir
+    measured = measure_fn(suite, models, **measure_kwargs)
     if not isinstance(measured, Mapping) or "payload" not in measured or "controls" not in measured:
         raise ValueError("measure_fn must return payload and controls")
     payload = measured["payload"]
@@ -349,6 +351,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--audit", type=Path, default=Path("bench/relay_atlas_resource_audit.json"))
     parser.add_argument("--out", type=Path, default=Path("bench/relay_atlas_pilot_report.json"))
     parser.add_argument("--tmp-root", type=Path, default=Path(".relay_atlas_dev_cache"))
+    parser.add_argument(
+        "--checkpoint-dir",
+        type=Path,
+        default=None,
+        help="optional directory for resumable per-cell measurement checkpoints",
+    )
     parser.add_argument("--source-commit", default=None)
     parser.add_argument("--allow-dirty-unrelated", action="store_true")
     args = parser.parse_args(argv)
@@ -378,6 +386,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         models=models,
         source_commit=source_commit,
         cache_dir=cache_dir,
+        checkpoint_dir=args.checkpoint_dir,
     )
     digest = write_strict_json(args.out, report)
     print(json.dumps({

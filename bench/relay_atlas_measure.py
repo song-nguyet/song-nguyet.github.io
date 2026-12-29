@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 from pathlib import Path
 from typing import Any, Mapping, Optional, Sequence
@@ -21,6 +22,7 @@ SOURCE_LAYERS = (6, 12, 18, 22)
 DEST_LAYERS = (6, 12, 18, 22)
 DEFAULT_SPLIT_ID = "relay-atlas-dev-v1"
 DEFAULT_SOURCE_COMMIT = "0000000"
+CHECKPOINT_SCHEMA = "neuralese.relay-atlas-measure-checkpoint.v1"
 
 
 class _Totals:
@@ -48,6 +50,108 @@ class _Totals:
             "n": self.n,
             "sample_count": self.n,
         }
+
+    def to_state(self) -> dict[str, Any]:
+        return {"target_sum": self.target_sum, "margin_sum": self.margin_sum, "n": self.n}
+
+    def load_state(self, state: Mapping[str, Any]) -> None:
+        target_sum = state.get("target_sum")
+        margin_sum = state.get("margin_sum")
+        n = state.get("n")
+        if (
+            isinstance(n, bool) or not isinstance(n, int) or n < 0
+            or not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v)) for v in (target_sum, margin_sum))
+        ):
+            raise ValueError("invalid checkpoint control totals")
+        self.target_sum = float(target_sum)
+        self.margin_sum = float(margin_sum)
+        self.n = int(n)
+
+
+def _checkpoint_signature(
+    suite: Mapping[str, Any],
+    models: Mapping[str, Any],
+    seeds: Sequence[int],
+    source_layers: Sequence[int],
+    dest_layers: Sequence[int],
+    map_classes: Sequence[str],
+    ridge_grid: Sequence[float],
+    split_id: str,
+) -> str:
+    payload = {
+        "suite": suite,
+        "models": [
+            {
+                "id": models[model_id].id,
+                "revision": models[model_id].revision,
+                "hidden_dim": models[model_id].hidden_dim,
+                "num_layers": models[model_id].num_layers,
+            }
+            for model_id in sorted(models)
+        ],
+        "seeds": list(seeds),
+        "source_layers": list(source_layers),
+        "dest_layers": list(dest_layers),
+        "map_classes": list(map_classes),
+        "ridge_grid": list(ridge_grid),
+        "split_id": split_id,
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _write_checkpoint_state(root: Path, state: Mapping[str, Any]) -> None:
+    root.mkdir(parents=True, exist_ok=True)
+    target = root / "state.json"
+    temp = root / "state.json.tmp"
+    temp.write_text(json.dumps(state, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temp.replace(target)
+
+
+def _save_checkpoint_arrays(
+    root: Path,
+    *,
+    boundaries: Mapping[tuple[str, int, str], np.ndarray],
+    alignment: Mapping[tuple[str, int], tuple[np.ndarray, np.ndarray]],
+) -> tuple[list[list[Any]], list[list[Any]]]:
+    root.mkdir(parents=True, exist_ok=True)
+    boundary_items = sorted(boundaries.items(), key=lambda item: (item[0][0], item[0][1], item[0][2]))
+    boundary_meta = [[key[0], int(key[1]), key[2]] for key, _ in boundary_items]
+    np.savez(
+        root / "boundaries.npz",
+        **{f"b{i}": np.asarray(value, dtype=np.float32) for i, (_, value) in enumerate(boundary_items)},
+    )
+    alignment_items = sorted(alignment.items(), key=lambda item: (item[0][0], int(item[0][1])))
+    alignment_meta = [[key[0], int(key[1])] for key, _ in alignment_items]
+    arrays: dict[str, np.ndarray] = {}
+    for i, (_, (fit, val)) in enumerate(alignment_items):
+        arrays[f"fit{i}"] = np.asarray(fit, dtype=np.float64)
+        arrays[f"val{i}"] = np.asarray(val, dtype=np.float64)
+    np.savez(root / "alignment.npz", **arrays)
+    return boundary_meta, alignment_meta
+
+
+def _load_checkpoint_boundaries(root: Path, meta: Sequence[Sequence[Any]]) -> dict[tuple[str, int, str], np.ndarray]:
+    data = np.load(root / "boundaries.npz")
+    result: dict[tuple[str, int, str], np.ndarray] = {}
+    for i, record in enumerate(meta):
+        if not isinstance(record, list) or len(record) != 3:
+            raise ValueError("invalid checkpoint boundary metadata")
+        result[(str(record[0]), int(record[1]), str(record[2]))] = np.asarray(data[f"b{i}"], dtype=np.float32)
+    return result
+
+
+def _load_checkpoint_alignment(root: Path, meta: Sequence[Sequence[Any]]) -> dict[tuple[str, int], tuple[np.ndarray, np.ndarray]]:
+    data = np.load(root / "alignment.npz")
+    result: dict[tuple[str, int], tuple[np.ndarray, np.ndarray]] = {}
+    for i, record in enumerate(meta):
+        if not isinstance(record, list) or len(record) != 2:
+            raise ValueError("invalid checkpoint alignment metadata")
+        result[(str(record[0]), int(record[1]))] = (
+            np.asarray(data[f"fit{i}"], dtype=np.float64),
+            np.asarray(data[f"val{i}"], dtype=np.float64),
+        )
+    return result
 
 
 class _Context:
@@ -431,6 +535,7 @@ def measure_pilot(
     map_classes: Sequence[str] = core.VALID_MAP_CLASSES,
     ridge_grid: Sequence[float] = core.RIDGE_MULT_GRID,
     cache_dir: Optional[Path | str] = None,
+    checkpoint_dir: Optional[Path | str] = None,
     split_id: str = DEFAULT_SPLIT_ID,
     source_commit: str = DEFAULT_SOURCE_COMMIT,
 ) -> dict[str, Any]:
@@ -474,34 +579,97 @@ def measure_pilot(
     ordered_models = sorted(models)
 
     ctx = _Context(models)
-    alignment_cache: dict[tuple[str, int], tuple[np.ndarray, np.ndarray]] = {}
-    for model_id in ordered_models:
-        model = models[model_id]
-        needed = sorted(set(src_layers) | set(dst_layers))
-        states = _alignment_states(model, fit_texts, val_texts, needed)
-        for layer, pair in states.items():
-            alignment_cache[(model_id, layer)] = pair
-
     cache_root = Path(cache_dir).expanduser().resolve() if cache_dir is not None else None
+    checkpoint_root = Path(checkpoint_dir).expanduser().resolve() if checkpoint_dir is not None else None
+    checkpoint_signature = (
+        _checkpoint_signature(suite, models, seed_values, src_layers, dst_layers, classes, grid, split_id)
+        if checkpoint_root is not None else None
+    )
     controls = {name: _Totals() for name in ("text", "no_sender", "shuffled_sender", "random_map")}
-    all_boundary_texts = list(dict.fromkeys(
-        [str(item["sender_prompt"]) for item in items]
-        + [str(item["receiver_prompt"]) for item in items]
-        + [f"{item['sender_prompt']}\n{item['receiver_prompt']}" for item in items]
-    ))
-    all_boundary_layers = sorted(set(src_layers) | set(dst_layers))
-    for model_id in ordered_models:
-        ctx.prefill_boundaries(models[model_id], all_boundary_texts, all_boundary_layers)
+    cells_state: dict[str, dict[str, Any]] = {}
+    alignment_cache: dict[tuple[str, int], tuple[np.ndarray, np.ndarray]] = {}
+    boundary_meta: list[list[Any]] = []
+    alignment_meta: list[list[Any]] = []
+    resumed_precomputed = False
+    if checkpoint_root is not None and (checkpoint_root / "state.json").is_file():
+        checkpoint_state = json.loads((checkpoint_root / "state.json").read_text(encoding="utf-8"))
+        if not isinstance(checkpoint_state, dict) or checkpoint_state.get("schema") != CHECKPOINT_SCHEMA:
+            raise ValueError("invalid Relay Atlas measurement checkpoint schema")
+        if checkpoint_state.get("signature") != checkpoint_signature:
+            raise ValueError("Relay Atlas measurement checkpoint signature mismatch")
+        raw_cells = checkpoint_state.get("cells") or {}
+        if not isinstance(raw_cells, dict):
+            raise ValueError("invalid Relay Atlas checkpoint cells")
+        cells_state = raw_cells
+        if checkpoint_state.get("precomputed") is True:
+            boundary_meta = checkpoint_state.get("boundary_meta") or []
+            alignment_meta = checkpoint_state.get("alignment_meta") or []
+            ctx._boundaries = _load_checkpoint_boundaries(checkpoint_root, boundary_meta)
+            alignment_cache = _load_checkpoint_alignment(checkpoint_root, alignment_meta)
+            saved_controls = checkpoint_state.get("controls") or {}
+            for control_name, totals in controls.items():
+                if control_name not in saved_controls:
+                    raise ValueError(f"checkpoint missing control totals: {control_name}")
+                totals.load_state(saved_controls[control_name])
+            resumed_precomputed = True
 
-    # Sender-independent receiver control: no sender at all.
-    for receiver_id in ordered_models:
-        receiver = models[receiver_id]
-        requests = [
-            _score_request(receiver, item, receiver_id, dst_layer, None, token_ids)
-            for dst_layer in dst_layers for item in items
-        ]
-        for target, alternate in ctx.score_requests(requests):
-            controls["no_sender"].add(target, alternate)
+    if not resumed_precomputed:
+        for model_id in ordered_models:
+            model = models[model_id]
+            needed = sorted(set(src_layers) | set(dst_layers))
+            states = _alignment_states(model, fit_texts, val_texts, needed)
+            for layer, pair in states.items():
+                alignment_cache[(model_id, layer)] = pair
+
+        all_boundary_texts = list(dict.fromkeys(
+            [str(item["sender_prompt"]) for item in items]
+            + [str(item["receiver_prompt"]) for item in items]
+            + [f"{item['sender_prompt']}\n{item['receiver_prompt']}" for item in items]
+        ))
+        all_boundary_layers = sorted(set(src_layers) | set(dst_layers))
+        for model_id in ordered_models:
+            ctx.prefill_boundaries(models[model_id], all_boundary_texts, all_boundary_layers)
+
+        # Sender-independent receiver control: no sender at all.
+        for receiver_id in ordered_models:
+            receiver = models[receiver_id]
+            requests = [
+                _score_request(receiver, item, receiver_id, dst_layer, None, token_ids)
+                for dst_layer in dst_layers for item in items
+            ]
+            for target, alternate in ctx.score_requests(requests):
+                controls["no_sender"].add(target, alternate)
+
+        # Text control: receiver reads the sender clue text, no latent prefix.
+        for sender_id in ordered_models:
+            for receiver_id in ordered_models:
+                if sender_id == receiver_id:
+                    continue
+                receiver = models[receiver_id]
+                text_requests = [
+                    _score_request(
+                        receiver, item, receiver_id, dst_layer, None, token_ids,
+                        prompt_text=f"{item['sender_prompt']}\n{item['receiver_prompt']}",
+                        cache_id=f"text:{item['id']}",
+                    )
+                    for dst_layer in dst_layers for item in items
+                ]
+                for target, alternate in ctx.score_requests(text_requests):
+                    controls["text"].add(target, alternate)
+
+        if checkpoint_root is not None:
+            boundary_meta, alignment_meta = _save_checkpoint_arrays(
+                checkpoint_root, boundaries=ctx._boundaries, alignment=alignment_cache,
+            )
+            _write_checkpoint_state(checkpoint_root, {
+                "schema": CHECKPOINT_SCHEMA,
+                "signature": checkpoint_signature,
+                "precomputed": True,
+                "boundary_meta": boundary_meta,
+                "alignment_meta": alignment_meta,
+                "controls": {name: totals.to_state() for name, totals in controls.items()},
+                "cells": cells_state,
+            })
 
     # Deterministic cross-item permutation for the shuffled-sender control.
     item_ids = [str(item["id"]) for item in sorted(items, key=lambda row: str(row["id"]))]
@@ -529,23 +697,43 @@ def measure_pilot(
                 "num_layers": receiver.num_layers,
             }
             pair_id = f"{sender_id}->{receiver_id}"
-            # Text control: receiver reads the sender clue text, no latent prefix.
-            text_requests = [
-                _score_request(
-                    receiver, item, receiver_id, dst_layer, None, token_ids,
-                    prompt_text=f"{item['sender_prompt']}\n{item['receiver_prompt']}",
-                    cache_id=f"text:{item['id']}",
-                )
-                for dst_layer in dst_layers for item in items
-            ]
-            for target, alternate in ctx.score_requests(text_requests):
-                controls["text"].add(target, alternate)
 
             cells = []
             for src_layer in src_layers:
                 fit_src, val_src = alignment_cache[(sender_id, src_layer)]
                 for dst_layer in dst_layers:
                     fit_tgt, val_tgt = alignment_cache[(receiver_id, dst_layer)]
+                    cell_key = f"{pair_id}|{int(src_layer)}|{int(dst_layer)}"
+                    saved_cell = cells_state.get(cell_key)
+                    if saved_cell is not None:
+                        observed = {
+                            str(key): float(value)
+                            for key, value in (saved_cell.get("observed_delta_sym") or {}).items()
+                        }
+                        seed_values_by_class = {
+                            str(key): [float(value) for value in values]
+                            for key, values in (saved_cell.get("seed_delta_sym") or {}).items()
+                        }
+                        cell: dict[str, Any] = {
+                            "src_layer": int(src_layer),
+                            "dst_layer": int(dst_layer),
+                            "observed_delta_sym": observed,
+                            "seed_delta_sym": seed_values_by_class,
+                        }
+                        if cache_root is None:
+                            cell["fit"] = {"source": fit_src.tolist(), "target": fit_tgt.tolist()}
+                            cell["val"] = {"source": val_src.tolist(), "target": val_tgt.tolist()}
+                        else:
+                            cell["arrays_npz"] = _write_arrays(
+                                cache_root,
+                                f"{pair_id}|{src_layer}|{dst_layer}",
+                                fit_src,
+                                fit_tgt,
+                                val_src,
+                                val_tgt,
+                            )
+                        cells.append(cell)
+                        continue
                     entries_by_class: dict[str, list[dict[str, Any]]] = {}
                     for map_class in classes:
                         entries: list[dict[str, Any]] = []
@@ -668,6 +856,23 @@ def measure_pilot(
                             val_tgt,
                         )
                     cells.append(cell)
+                    if checkpoint_root is not None:
+                        cells_state[cell_key] = {
+                            "src_layer": int(src_layer),
+                            "dst_layer": int(dst_layer),
+                            "observed_delta_sym": observed,
+                            "seed_delta_sym": seed_values_by_class,
+                            "arrays_npz": cell.get("arrays_npz"),
+                        }
+                        _write_checkpoint_state(checkpoint_root, {
+                            "schema": CHECKPOINT_SCHEMA,
+                            "signature": checkpoint_signature,
+                            "precomputed": True,
+                            "boundary_meta": boundary_meta,
+                            "alignment_meta": alignment_meta,
+                            "controls": {name: totals.to_state() for name, totals in controls.items()},
+                            "cells": cells_state,
+                        })
             payload_pairs.append({
                 "pair_id": pair_id,
                 "direction": pair_id,

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import tempfile
 import unittest
 from collections import Counter
 
@@ -250,6 +251,36 @@ class TestRelayAtlasMeasure(unittest.TestCase):
         self.assertEqual(batch_models["fake/A"].logprob_calls, 0)
         self.assertEqual(batch_models["fake/B"].logprob_calls, 0)
         self.assertGreater(batch_models["fake/A"].boundaries_batch_calls, 0)
+
+    def test_measure_pilot_checkpoint_resumes_without_rescoring(self):
+        suite = _suite()
+        kwargs = dict(
+            seeds=(20261227, 20261228),
+            source_layers=(1,),
+            dest_layers=(2,),
+            map_classes=("orthogonal", "random_orthogonal"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            first_models = _models()
+            first = measure.measure_pilot(suite, first_models, checkpoint_dir=tmp, **kwargs)
+            second_models = _models()
+            second = measure.measure_pilot(suite, second_models, checkpoint_dir=tmp, **kwargs)
+            self.assertEqual(second, first)
+            self.assertEqual(sum(model.logprob_calls for model in second_models.values()), 0)
+
+    def test_measure_pilot_checkpoint_rejects_mismatched_suite(self):
+        kwargs = dict(
+            seeds=(20261227,),
+            source_layers=(1,),
+            dest_layers=(2,),
+            map_classes=("orthogonal",),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            measure.measure_pilot(_suite(), _models(), checkpoint_dir=tmp, **kwargs)
+            changed = _suite()
+            changed["seed"] = 8
+            with self.assertRaises(ValueError):
+                measure.measure_pilot(changed, _models(), checkpoint_dir=tmp, **kwargs)
 
     def test_context_batch_scores_are_cached_and_reused(self):
         model = FakeBatchAtlasModel("fake/A", 8)
