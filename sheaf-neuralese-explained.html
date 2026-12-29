@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0d1426" />
+<meta name="description" content="Sheaf-Neuralese explained bilingually (EN/VI): cellular sheaf cohomology H0/H1, O(d) holonomy frustration eta, sheaf heat diffusion and paradox excision, discrete Hodge decomposition, F2 Vietoris-Rips persistent homology, Polar Procrustes transport — independently re-measured numbers and honest weaknesses." />
+<title>Sheaf-Neuralese Explained — Giải thích Sheaf-Neuralese (EN/VI)</title>
+<style>
+  :root{--bg:#050811;--panel:#0d1426;--panel2:#141e38;--border:#25365e;--text:#eef4ff;--muted:#8fa5d4;--emerald:#34d399;--cyan:#38bdf8;--amber:#fbbf24;--coral:#f87171;--violet:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:16px;line-height:1.65;max-width:1220px;margin:0 auto;font-size:15.5px}
+  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:radial-gradient(circle at top right,#241b52 0%,#0b1120 68%);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--muted);max-width:980px}
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin-bottom:14px}
+  .toc ol{margin-left:20px;color:var(--muted)}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  section h2{font-size:20px;color:var(--cyan);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .lang{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--emerald);margin-bottom:6px}
+  .vi .lang{color:var(--amber)}
+  p{margin-bottom:10px}
+  .plain{background:rgba(52,211,153,.08);border-left:3px solid var(--emerald);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .warn{background:rgba(248,113,113,.08);border-left:3px solid var(--coral);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .formula{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:Georgia,'Times New Roman',serif;font-size:16.5px;text-align:center;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+  th{background:var(--panel2);color:var(--cyan)}
+  code{background:var(--panel2);padding:1px 6px;border-radius:4px;font-size:13.5px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Sheaf-Neuralese, Explained — Giải thích Sheaf-Neuralese</h1>
+  <p><b>EN:</b> Why AI agents can agree pairwise on every link yet still have no coherent global world-model — and how cellular sheaf cohomology measures that obstruction, localizes it, and cuts it out. Mathematics, measured numbers, and known weaknesses, stated plainly. &nbsp; <b>VI:</b> Vì sao các agent AI có thể đồng thuận từng cặp trên mọi liên kết mà vẫn không có một thế giới quan toàn cục nhất quán — và đối đồng điều bó tế bào đo, khoanh vùng, rồi cắt bỏ chướng ngại đó ra sao. Toán học, số đo thật và điểm yếu đã biết, nói thẳng.</p>
+  <p style="margin-top:8px">Repo: <a href="https://github.com/song-nguyet/sheaf-neuralese">github.com/song-nguyet/sheaf-neuralese</a> · DOI: <a href="https://doi.org/10.5281/zenodo.25467753">10.5281/zenodo.25467753</a> · Studio: <a href="https://song-nguyet.github.io/sheaf-neuralese/">song-nguyet.github.io/sheaf-neuralese</a> · <a href="./">← Home / Trang chủ</a></p>
+</div>
+
+<div class="toc">
+  <b>Contents / Mục lục</b>
+  <ol>
+    <li>The problem / Bài toán</li>
+    <li>Cellular sheaves in plain words / Bó tế bào nói dễ hiểu</li>
+    <li>Holonomy &amp; the frustration index η / Holonomy và chỉ số bế tắc η</li>
+    <li>H⁰, H¹ and partial consistency / H⁰, H¹ và nhất quán một phần</li>
+    <li>Heat diffusion &amp; paradox excision / Khuếch tán nhiệt và cắt nghịch lý</li>
+    <li>Hodge decomposition / Phân rã Hodge</li>
+    <li>Persistent homology over 𝔽₂ / Đồng điều bền vững trên 𝔽₂</li>
+    <li>Learning transport by Polar Procrustes / Học vận chuyển bằng Polar Procrustes</li>
+    <li>Implementation: Rust, WASM, studio / Hiện thực: Rust, WASM, studio</li>
+    <li>Independent re-measurement / Đo lại độc lập</li>
+    <li>Honest weaknesses / Điểm yếu trung thực</li>
+    <li>Verdict / Phán quyết</li>
+  </ol>
+</div>
+
+<section><h2>1. The problem / Bài toán</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> imagine five translators in a ring, each pair agreeing perfectly on how to translate between their private languages. After going all the way around the ring, a sentence can still come back meaning the opposite. Every local handshake was fine; the global loop is broken. No pairwise check can see it — you have to measure the loop itself.</div>
+<p>When agents exchange latent vectors, each link carries an alignment map between two representation spaces. Local agreement along every edge does not imply a single assignment of states satisfying all edges at once. This is the same phenomenon as a Möbius strip (locally flat, globally twisted) or an Escher staircase (each step descends, the loop never ends). Sheaf-Neuralese turns "is this swarm globally consistent, and if not, where is the obstruction?" into linear algebra with exact answers on small complexes.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> tưởng tượng năm phiên dịch viên ngồi vòng tròn, từng cặp thống nhất hoàn hảo cách dịch giữa hai ngôn ngữ riêng của họ. Đi hết một vòng, một câu vẫn có thể quay về với nghĩa ngược lại. Mọi cái bắt tay cục bộ đều ổn; vòng toàn cục mới hỏng. Kiểm tra từng cặp không thấy được — phải đo chính cái vòng.</div>
+<p>Khi các agent trao đổi vector tiềm ẩn, mỗi liên kết mang một ánh xạ căn chỉnh giữa hai không gian biểu diễn. Đồng thuận cục bộ trên mọi cạnh không suy ra tồn tại một phép gán trạng thái thỏa mọi cạnh cùng lúc. Đây là cùng hiện tượng với dải Möbius (cục bộ phẳng, toàn cục xoắn) hay cầu thang Escher (mỗi bậc đi xuống, vòng không bao giờ hết). Sheaf-Neuralese biến câu hỏi "bầy này có nhất quán toàn cục không, nếu không chướng ngại nằm ở đâu?" thành đại số tuyến tính có đáp án chính xác trên phức nhỏ.</p></div>
+</div></section>
+
+<section><h2>2. Cellular sheaves in plain words / Bó tế bào nói dễ hiểu</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a sheaf is a bookkeeping system for "local data plus translation rules". Each agent holds a vector (its stalk — think of a bundle of wheat standing at that point). Each edge holds two translation matrices that convert each endpoint's vector into a shared comparison space. If both translations land on the same vector, the edge is satisfied.</div>
+<p>Formally: vertices V, edges E, triangles F; every stalk is ℝ<sup>d</sup>; restriction maps ℱ<sub>u≼e</sub>, ℱ<sub>v≼e</sub> ∈ O(d) are orthogonal (rotations/reflections — they preserve lengths and angles, like rigidly rotating a globe). The 0-coboundary operator stacks all edge disagreements into one linear map:</p>
+<div class="formula">(δ₀x)<sub>e</sub> = ℱ<sub>u≼e</sub> x<sub>u</sub> − ℱ<sub>v≼e</sub> x<sub>v</sub>, &nbsp; δ₀ : C⁰ → C¹</div>
+<p>A <b>global section</b> is an assignment x with δ₀x = 0: every edge satisfied simultaneously. The sheaf Laplacian L<sub>ℱ</sub> = δ₀ᵀδ₀ is the energy meter: xᵀL<sub>ℱ</sub>x = ‖δ₀x‖² is total disagreement energy. This is the connection Laplacian of Hansen &amp; Ghrist's cellular sheaf theory, implemented here from scratch in zero-dependency Rust.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> bó (sheaf) là hệ thống sổ sách cho "dữ liệu cục bộ cộng quy tắc dịch". Mỗi agent giữ một vector (stalk của nó — hình dung bó lúa dựng tại điểm đó). Mỗi cạnh giữ hai ma trận dịch chuyển vector của hai đầu mút vào một không gian so sánh chung. Hai bản dịch trùng nhau thì cạnh được thỏa.</div>
+<p>Chính thức: đỉnh V, cạnh E, tam giác F; mọi stalk là ℝ<sup>d</sup>; ánh xạ hạn chế ℱ<sub>u≼e</sub>, ℱ<sub>v≼e</sub> ∈ O(d) trực giao (xoay/phản xạ — giữ nguyên độ dài và góc, như xoay cứng một quả địa cầu). Toán tử đối biên 0 xếp mọi bất đồng cạnh thành một ánh xạ tuyến tính:</p>
+<div class="formula">(δ₀x)<sub>e</sub> = ℱ<sub>u≼e</sub> x<sub>u</sub> − ℱ<sub>v≼e</sub> x<sub>v</sub>, &nbsp; δ₀ : C⁰ → C¹</div>
+<p><b>Tiết diện toàn cục</b> (global section) là phép gán x với δ₀x = 0: mọi cạnh thỏa đồng thời. Laplacian bó L<sub>ℱ</sub> = δ₀ᵀδ₀ là đồng hồ năng lượng: xᵀL<sub>ℱ</sub>x = ‖δ₀x‖² là tổng năng lượng bất đồng. Đây là connection Laplacian trong lý thuyết bó tế bào của Hansen &amp; Ghrist, hiện thực tại đây từ đầu bằng Rust không phụ thuộc ngoài.</p></div>
+</div></section>
+
+<section><h2>3. Holonomy &amp; the frustration index η / Holonomy và chỉ số bế tắc η</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> holonomy is what happens to an arrow carried around a loop: on a sphere, walk a triangle and the arrow comes back rotated even though you never twisted it. Here, transporting a state around a cycle of agents multiplies the edge maps; if the product is not the identity, the loop is twisted and no nonzero global section exists.</div>
+<div class="formula">holonomy(γ) = ∏<sub>e∈γ</sub> ℱ<sub>v≼e</sub>⁻¹ℱ<sub>u≼e</sub> ≠ I &nbsp;⟹&nbsp; η = λ<sub>min</sub>(L<sub>ℱ</sub>) &gt; 0</div>
+<p>η is the cheapest possible disagreement energy per unit state: the ground-state energy of the swarm. Measured by independent NumPy re-implementation on 2026-12-27, reproducing the repo's CLI scenario (5 agents, d=3, each edge rotating 36° in a plane and flipping the third axis, so total holonomy = −I):</p>
+<table><tr><th>scenario</th><th>dim H⁰</th><th>η</th></tr>
+<tr><td>flat ring (identity maps)</td><td>3</td><td>0</td></tr>
+<tr><td>twisted ring (holonomy −I)</td><td>0</td><td>0.381966</td></tr></table>
+<p>η = 2 − 2cos(π/5) exactly — the golden-ratio conjugate 2−φ. Sweeping total twist Θ on a 5-cycle (d=2): Θ=0.1 rad → η=0.000400; Θ=0.5 → 0.009992; Θ=1.0 → 0.039867; Θ=π → 0.381966. Small twists give quadratically small η (η ≈ Θ²/25), so near-consistent swarms are genuinely hard to distinguish from consistent ones — a property of the mathematics, not a bug, but it means η needs a noise floor before it can certify anything on learned maps.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> holonomy là điều xảy ra với mũi tên mang đi quanh một vòng: trên mặt cầu, đi một tam giác rồi mũi tên quay về đã bị xoay dù bạn không hề vặn nó. Ở đây, vận chuyển một trạng thái quanh chu trình agent nhân các ánh xạ cạnh lại; tích khác đơn vị thì vòng bị xoắn và không tồn tại tiết diện toàn cục khác không.</div>
+<div class="formula">holonomy(γ) = ∏<sub>e∈γ</sub> ℱ<sub>v≼e</sub>⁻¹ℱ<sub>u≼e</sub> ≠ I &nbsp;⟹&nbsp; η = λ<sub>min</sub>(L<sub>ℱ</sub>) &gt; 0</div>
+<p>η là năng lượng bất đồng rẻ nhất có thể trên một đơn vị trạng thái: năng lượng trạng thái nền của bầy. Đo bằng tái lập NumPy độc lập ngày 27/12/2026, dựng lại kịch bản CLI của repo (5 agent, d=3, mỗi cạnh xoay 36° trong một mặt phẳng và lật trục thứ ba, holonomy tổng = −I):</p>
+<table><tr><th>kịch bản</th><th>dim H⁰</th><th>η</th></tr>
+<tr><td>vòng phẳng (ánh xạ đơn vị)</td><td>3</td><td>0</td></tr>
+<tr><td>vòng xoắn (holonomy −I)</td><td>0</td><td>0,381966</td></tr></table>
+<p>η = 2 − 2cos(π/5) chính xác — liên hợp tỉ lệ vàng 2−φ. Quét độ xoắn tổng Θ trên chu trình 5 (d=2): Θ=0,1 rad → η=0,000400; Θ=0,5 → 0,009992; Θ=1,0 → 0,039867; Θ=π → 0,381966. Xoắn nhỏ cho η nhỏ bậc hai (η ≈ Θ²/25), nên bầy gần nhất quán thật sự khó phân biệt với bầy nhất quán — tính chất của toán, không phải lỗi, nhưng nghĩa là η cần một sàn nhiễu trước khi chứng nhận được điều gì trên ánh xạ học từ dữ liệu.</p></div>
+</div></section>
+
+<section><h2>4. H⁰, H¹ and partial consistency / H⁰, H¹ và nhất quán một phần</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> cohomology counts holes. H⁰ counts independent globally-consistent states (solutions). H¹ counts independent obstructions — ways disagreement can circulate around a loop that no local fix can remove, like water flowing around a donut hole that cannot be drained by adjusting levels.</div>
+<div class="formula">H⁰(𝒦;ℱ) = ker δ₀ = ker L<sub>ℱ</sub>, &nbsp; H¹(𝒦;ℱ) = ker δ₁ / im δ₀ ≅ ker Δ₁</div>
+<p>Two measured nuances the headline η hides. <b>Partial consistency:</b> a 5-cycle (d=3) with a single axis-flip edge has dim H⁰ = 2 and η = 0 — two of three directions are globally consistent, one is paradoxical. η=0 alone does not mean "fully consistent"; you need the whole kernel dimension. <b>Disconnected graphs:</b> adding one isolated agent to the twisted 5-cycle gives dim H⁰ = 3, η = 0, and the code's <code>globally_consistent</code> flag (h0_dim ≥ d) returns <b>true</b> while the twisted component is still impossible. The flag is only sound on connected graphs, and the code does not check connectivity.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> đối đồng điều đếm lỗ hổng. H⁰ đếm các trạng thái nhất quán toàn cục độc lập (nghiệm). H¹ đếm các chướng ngại độc lập — cách bất đồng lưu thông quanh một vòng mà không sửa cục bộ nào gỡ được, như nước chảy quanh lỗ bánh donut không tháo được bằng cách chỉnh mực nước.</div>
+<div class="formula">H⁰(𝒦;ℱ) = ker δ₀ = ker L<sub>ℱ</sub>, &nbsp; H¹(𝒦;ℱ) = ker δ₁ / im δ₀ ≅ ker Δ₁</div>
+<p>Hai sắc thái đo được mà con số η headline che mất. <b>Nhất quán một phần:</b> chu trình 5 (d=3) với một cạnh lật trục có dim H⁰ = 2 và η = 0 — hai trong ba hướng nhất quán toàn cục, một hướng nghịch lý. η=0 một mình không nghĩa "nhất quán hoàn toàn"; cần toàn bộ số chiều hạt nhân. <b>Đồ thị không liên thông:</b> thêm một agent cô lập vào chu trình 5 xoắn cho dim H⁰ = 3, η = 0, và cờ <code>globally_consistent</code> của mã (h0_dim ≥ d) trả <b>true</b> trong khi thành phần xoắn vẫn bất khả thi. Cờ chỉ đúng trên đồ thị liên thông, và mã không kiểm tra liên thông.</p></div>
+</div></section>
+
+<section><h2>5. Heat diffusion &amp; paradox excision / Khuếch tán nhiệt và cắt nghịch lý</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> heat diffusion lets disagreement flow downhill: each agent nudges its state toward what its neighbors expect, repeatedly, like temperatures equalizing. In a twisted swarm the flow cannot settle to zero; the leftover stress concentrates on some edges. The engine cuts the most stressed edge and re-checks.</div>
+<div class="formula">x ← x − α L<sub>ℱ</sub>x, &nbsp; e★ = argmax<sub>e</sub> ‖(δ₀x)<sub>e</sub>‖², &nbsp; α = 0.85/λ<sub>max</sub></div>
+<p>Reproduced exactly: after 100 normalized steps the peak-stress edge is (2,3) with stress 0.1371 — barely above the runner-up 0.1346, a 1.9% margin that depends on the arbitrary initial state. After excision η → 0, dim H⁰ = 3, residual energy 6.9×10⁻¹⁸. Honest caveat: on a simple cycle <b>removing any single edge</b> breaks the loop into a tree and restores consistency (verified for all 5 edges), so this experiment does not show the stress criterion picks a specially good edge — there is no bad choice to avoid. With two independent twisted cycles sharing a vertex, one excision leaves η = 0.224–0.319 &gt; 0: the single-cut procedure does not iterate, so multi-obstruction swarms stay paradoxical.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> khuếch tán nhiệt để bất đồng chảy xuống dốc: mỗi agent nhích trạng thái về phía hàng xóm kỳ vọng, lặp lại, như nhiệt độ cân bằng dần. Trong bầy xoắn, dòng chảy không lắng về không được; ứng suất còn lại tập trung trên vài cạnh. Engine cắt cạnh ứng suất cao nhất rồi kiểm tra lại.</div>
+<div class="formula">x ← x − α L<sub>ℱ</sub>x, &nbsp; e★ = argmax<sub>e</sub> ‖(δ₀x)<sub>e</sub>‖², &nbsp; α = 0,85/λ<sub>max</sub></div>
+<p>Tái lập chính xác: sau 100 bước chuẩn hóa, cạnh ứng suất đỉnh là (2,3) với ứng suất 0,1371 — chỉ nhỉnh hơn cạnh thứ hai 0,1346, biên 1,9% phụ thuộc trạng thái khởi tạo tùy chọn. Sau cắt η → 0, dim H⁰ = 3, năng lượng dư 6,9×10⁻¹⁸. Lưu ý trung thực: trên chu trình đơn, <b>cắt bất kỳ cạnh nào</b> cũng phá vòng thành cây và khôi phục nhất quán (kiểm chứng cả 5 cạnh), nên thí nghiệm này không cho thấy tiêu chí ứng suất chọn được cạnh đặc biệt tốt — không có lựa chọn xấu nào để tránh. Với hai chu trình xoắn độc lập chung một đỉnh, một lần cắt để lại η = 0,224–0,319 &gt; 0: thủ tục cắt một lần không lặp, nên bầy nhiều chướng ngại vẫn nghịch lý.</p></div>
+</div></section>
+
+<section><h2>6. Hodge decomposition / Phân rã Hodge</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> any pattern of disagreement on edges splits into three mutually perpendicular kinds: a gradient part (caused by vertex states being off — fixable locally), a curl part (circulation around filled triangles), and a harmonic part (circulation around a genuine hole — the irreducible paradox). Like splitting a river flow into downhill flow, whirlpools in ponds, and current around an island.</div>
+<div class="formula">C¹ = im(δ₀) ⊕ im(δ₁ᵀ) ⊕ ker(Δ₁), &nbsp; Δ₁ = δ₀δ₀ᵀ + δ₁ᵀδ₁</div>
+<p>On the repo's test complex (filled triangle glued to an unfilled 4-cycle, d=1), independent measurement reproduces the committed telemetry digit-for-digit: exact energy 0.277273, coexact 2.253333, harmonic 4.659394, ‖δ₁δ₀‖ = 0, orthogonality error ~10⁻¹⁶, dim H¹ = 1. <b>But:</b> δ₁ is built with identity edge-to-face restrictions only — it ignores the O(d) maps entirely. With non-identity restrictions on one triangle (rotations 0.5, −0.3, 1.0 rad), measured ‖δ₁δ₀‖ = 0.818 ≠ 0, the three components stop being orthogonal (inner-product error 2.505) and energies sum to 12.46 against a total of 7.45. The Hodge claim is exact for trivial-coefficient sheaves and unproven — in fact false as implemented — for the general O(d) sheaf the README advertises. A correct δ₁ must transport edge stalks into face stalks compatibly.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> mọi mẫu bất đồng trên cạnh tách thành ba loại vuông góc lẫn nhau: phần gradient (do trạng thái đỉnh lệch — sửa cục bộ được), phần curl (lưu thông quanh tam giác đã lấp), và phần harmonic (lưu thông quanh lỗ hổng thật — nghịch lý không khử được). Như tách dòng sông thành chảy xuống dốc, xoáy trong ao, và dòng quanh đảo.</div>
+<div class="formula">C¹ = im(δ₀) ⊕ im(δ₁ᵀ) ⊕ ker(Δ₁), &nbsp; Δ₁ = δ₀δ₀ᵀ + δ₁ᵀδ₁</div>
+<p>Trên phức kiểm tra của repo (tam giác đã lấp gắn chu trình 4 chưa lấp, d=1), đo độc lập tái lập telemetry đã commit khớp từng chữ số: năng lượng exact 0,277273, coexact 2,253333, harmonic 4,659394, ‖δ₁δ₀‖ = 0, sai số trực giao ~10⁻¹⁶, dim H¹ = 1. <b>Nhưng:</b> δ₁ chỉ được dựng với hạn chế cạnh-tới-mặt là identity — nó bỏ qua hoàn toàn các ánh xạ O(d). Với hạn chế không phải identity trên một tam giác (xoay 0,5; −0,3; 1,0 rad), đo được ‖δ₁δ₀‖ = 0,818 ≠ 0, ba thành phần hết trực giao (sai số tích trong 2,505) và tổng năng lượng 12,46 so với tổng thật 7,45. Claim Hodge chính xác cho bó hệ số tầm thường và chưa chứng minh — thực tế sai như đã hiện thực — cho bó O(d) tổng quát mà README quảng bá. δ₁ đúng phải vận chuyển stalk cạnh vào stalk mặt một cách tương thích.</p></div>
+</div></section>
+
+<section><h2>7. Persistent homology over 𝔽₂ / Đồng điều bền vững trên 𝔽₂</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> take a trajectory of reasoning states as points in space. Grow balls around them; when balls merge, components die (H₀); when they enclose a ring, a loop is born (H₁); when the ring fills in, it dies. A loop that lives across a wide range of scales is a real circular-reasoning trap, not noise. 𝔽₂ arithmetic means counting boundaries mod 2: an edge shared by two triangles cancels, 1+1=0.</div>
+<p>The engine builds the Vietoris–Rips 2-skeleton (all points, pairs, triples within radius) and reduces the boundary matrix left-to-right with XOR column operations — the standard exact algorithm. Reproduced: 18 points on a perturbed circle give 851 simplices and one H₁ bar [0.348, 1.733), persistence <b>1.38481</b>, detected; 18 points on a progressive chain give persistence <b>0.00000</b>, not detected. Both match the committed telemetry exactly.</p>
+<p>Caveats measured: the detection threshold (0.55) is absolute, not scale-free — shrinking the same circle by 10× gives persistence 0.138 and the trap is <b>missed</b>, though the topology is identical. Persistence must be normalized (e.g. by trajectory diameter) before it means anything on real latents. Cost is combinatorial: simplices grow as O(n³) triples; n=80 random points already make 2,687 simplices at moderate radius, and dense trajectories of thousands of states are out of reach without landmark subsampling or clearing optimizations, neither present.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> lấy quỹ đạo trạng thái suy luận làm các điểm trong không gian. Thổi phồng bóng quanh chúng; bóng nhập nhau thì thành phần chết (H₀); bóng bao thành vòng thì vòng lặp sinh ra (H₁); vòng bị lấp thì chết. Vòng sống qua dải thang đo rộng là bẫy suy luận lòng vòng thật, không phải nhiễu. Số học 𝔽₂ nghĩa là đếm biên modulo 2: cạnh chung của hai tam giác triệt tiêu, 1+1=0.</div>
+<p>Engine dựng bộ khung 2 Vietoris–Rips (mọi điểm, cặp, bộ ba trong bán kính) và khử ma trận biên trái-sang-phải bằng phép XOR cột — thuật toán chính xác chuẩn. Tái lập: 18 điểm trên vòng tròn nhiễu cho 851 đơn hình và một thanh H₁ [0,348; 1,733), độ bền <b>1,38481</b>, phát hiện được; 18 điểm trên chuỗi tiến triển cho độ bền <b>0,00000</b>, không phát hiện. Cả hai khớp telemetry đã commit chính xác.</p>
+<p>Lưu ý đo được: ngưỡng phát hiện (0,55) là tuyệt đối, không bất biến thang đo — thu nhỏ cùng vòng tròn 10× cho độ bền 0,138 và bẫy bị <b>bỏ sót</b>, dù topo y hệt. Độ bền phải chuẩn hóa (ví dụ theo đường kính quỹ đạo) trước khi có nghĩa trên latent thật. Chi phí tổ hợp: đơn hình tăng O(n³) bộ ba; n=80 điểm ngẫu nhiên đã tạo 2.687 đơn hình ở bán kính vừa, và quỹ đạo dày hàng nghìn trạng thái nằm ngoài tầm nếu không lấy mẫu mốc hay tối ưu clearing, cả hai đều chưa có.</p></div>
+</div></section>
+
+<section><h2>8. Learning transport by Polar Procrustes / Học vận chuyển bằng Polar Procrustes</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> where do the O(d) maps come from on real agents? Show both agents the same anchor concepts, collect paired vectors, and find the rotation that best overlays one cloud on the other. Polar decomposition splits any matrix into rotation × stretch; keeping only the rotation gives the closest orthogonal map.</div>
+<div class="formula">Q = M(MᵀM)<sup>−1/2</sup>, &nbsp; M = X<sub>v</sub>ᵀX<sub>u</sub>, &nbsp; min<sub>Q∈O(d)</sub> ‖X<sub>u</sub>Qᵀ − X<sub>v</sub>‖<sub>F</sub></div>
+<p>Measured: exact recovery on noiseless synthetic data (max entry error 7.8×10⁻¹⁶ at d=3, N=48, matching the &lt;10⁻¹⁰ test bound). With Gaussian noise σ on the targets, mean max-entry error grows gracefully: σ=0.01 → 0.0021; σ=0.05 → 0.0097; σ=0.1 → 0.0213; σ=0.3 → 0.0582 (20 trials each). Failure mode: rank-deficient anchors (N=2 at d=3, or all points in a plane) silently return a <b>non-orthogonal</b> matrix — orthogonality error ‖QᵀQ−I‖ = 1.0 — because eigenvalues are floored at 10⁻¹² instead of reported. Downstream, a non-orthogonal "transport" breaks every η guarantee in §3. The README's real 3-LLM cycle curvature 0.8924 lives in a sibling repo (jko-neuralese), not this one; it was not re-measured here and the README itself says it is not a semantic truth metric.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> các ánh xạ O(d) trên agent thật từ đâu ra? Cho cả hai agent xem cùng khái niệm neo, thu vector cặp, và tìm phép xoay chồng một đám mây lên đám mây kia khớp nhất. Phân rã cực tách mọi ma trận thành xoay × giãn; giữ phần xoay cho ánh xạ trực giao gần nhất.</div>
+<div class="formula">Q = M(MᵀM)<sup>−1/2</sup>, &nbsp; M = X<sub>v</sub>ᵀX<sub>u</sub>, &nbsp; min<sub>Q∈O(d)</sub> ‖X<sub>u</sub>Qᵀ − X<sub>v</sub>‖<sub>F</sub></div>
+<p>Đo được: khôi phục chính xác trên dữ liệu tổng hợp không nhiễu (sai số phần tử lớn nhất 7,8×10⁻¹⁶ ở d=3, N=48, khớp bound kiểm tra &lt;10⁻¹⁰). Với nhiễu Gaussian σ trên đích, sai số phần tử lớn nhất trung bình tăng êm: σ=0,01 → 0,0021; σ=0,05 → 0,0097; σ=0,1 → 0,0213; σ=0,3 → 0,0582 (20 lần thử mỗi mức). Kiểu hỏng: neo thiếu hạng (N=2 ở d=3, hay mọi điểm nằm trong một mặt phẳng) lặng lẽ trả ma trận <b>không trực giao</b> — sai số trực giao ‖QᵀQ−I‖ = 1,0 — vì giá trị riêng bị chặn sàn 10⁻¹² thay vì báo lỗi. Xuôi dòng, một "vận chuyển" không trực giao phá mọi bảo đảm η ở §3. Độ cong chu trình 3-LLM thật 0,8924 trong README nằm ở repo anh em (jko-neuralese), không phải repo này; nó không được đo lại tại đây và chính README nói nó không phải thước đo sự thật ngữ nghĩa.</p></div>
+</div></section>
+
+<section><h2>9. Implementation: Rust, WASM, studio / Hiện thực: Rust, WASM, studio</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the core is ~1,100 lines of Rust with zero external crates — even the eigensolver (cyclic Jacobi rotations, like repeatedly straightening a tilted picture frame pair by pair) is hand-written. A browser studio re-implements the same math in JavaScript with a small WASM kernel for the eigen/diffusion steps.</div>
+<p>Honest engineering notes. <b>Scaling:</b> everything is dense — the Laplacian is (|V|d)² entries and Jacobi sweeps cost O((|V|d)³); at |V|=10, d=384 that is a 3,840×3,840 matrix (118 MB) and billions of rotations. Real LLM stalks (d≥768) need sparse iterative eigensolvers (Lanczos/LOBPCG); none present. <b>Validation:</b> restriction maps are never checked for orthogonality — scaling all maps by 10⁻⁴ scales η by 10⁻⁸ and the absolute 10⁻⁷ eigenvalue tolerance then counts all 15 eigenvalues as "zero", reporting dim H⁰=15 for a twisted ring. <b>WASM:</b> the C kernel contains no SIMD intrinsics; it is scalar code compiled with <code>-msimd128</code>, so "SIMD128 kernel" is a compiler flag, not a vectorized algorithm. <b>CLI:</b> <code>verify-all</code> ignores its subcommand and always runs the same synthetic scenario — there is no input path for real agent data anywhere in the repo. Runtime 2.39 ms in the committed telemetry vs 2.87 ms in the paper: two different runs, neither re-measured here (no cargo on this machine).</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> lõi là ~1.100 dòng Rust không crate ngoài — ngay cả bộ giải giá trị riêng (xoay Jacobi vòng, như nắn thẳng khung tranh lệch từng cặp một) cũng viết tay. Studio trình duyệt hiện thực lại cùng toán bằng JavaScript với kernel WASM nhỏ cho bước giá trị riêng/khuếch tán.</div>
+<p>Ghi chú kỹ thuật trung thực. <b>Quy mô:</b> mọi thứ đều đặc — Laplacian có (|V|d)² phần tử và quét Jacobi tốn O((|V|d)³); ở |V|=10, d=384 đó là ma trận 3.840×3.840 (118 MB) và hàng tỉ phép xoay. Stalk LLM thật (d≥768) cần bộ giải giá trị riêng lặp thưa (Lanczos/LOBPCG); chưa có. <b>Kiểm tra đầu vào:</b> ánh xạ hạn chế không bao giờ được kiểm tra trực giao — nhân mọi ánh xạ với 10⁻⁴ làm η nhân 10⁻⁸ và dung sai giá trị riêng tuyệt đối 10⁻⁷ khi đó đếm cả 15 giá trị riêng là "không", báo dim H⁰=15 cho vòng xoắn. <b>WASM:</b> kernel C không chứa intrinsic SIMD nào; là mã scalar biên dịch với <code>-msimd128</code>, nên "kernel SIMD128" là cờ biên dịch, không phải thuật toán vector hóa. <b>CLI:</b> <code>verify-all</code> bỏ qua subcommand và luôn chạy cùng kịch bản tổng hợp — không có đường nhập dữ liệu agent thật nào trong repo. Runtime 2,39 ms trong telemetry đã commit so với 2,87 ms trong paper: hai lần chạy khác nhau, cả hai chưa đo lại tại đây (máy này không có cargo).</p></div>
+</div></section>
+
+<section><h2>10. Independent re-measurement / Đo lại độc lập</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<p>Method, 2026-12-27: read all Rust source via the GitHub API (no clone executed); re-implemented δ₀, L<sub>ℱ</sub>, spectral audit, heat-diffusion excision, Hodge projection, 𝔽₂ VR persistence, and Polar Procrustes from the formulas in NumPy; ran the repo's exact CLI/test scenarios plus adversarial cases the tests do not cover. Rust test suite itself (4 tests, d=1–3, |V|=4–5, n=16 points) was not run — no cargo on this VM — so Rust-side timings are unmeasured here.</p>
+<table><tr><th>claim</th><th>repo</th><th>re-measured</th></tr>
+<tr><td>twisted η / dim H⁰</td><td>0.381966 / 0</td><td>0.381966 / 0 ✓</td></tr>
+<tr><td>excised edge, post η/H⁰</td><td>(2,3), 0 / 3</td><td>(2,3), 0 / 3 ✓</td></tr>
+<tr><td>Hodge energies</td><td>0.277273 / 2.253333 / 4.659394</td><td>identical ✓</td></tr>
+<tr><td>‖δ₁δ₀‖, orth. error</td><td>0.0 / 0.0</td><td>0 / ~10⁻¹⁶ ✓ (identity only)</td></tr>
+<tr><td>H¹ persistence loop/chain</td><td>1.38481 / 0.00000</td><td>1.38481 / 0 ✓</td></tr>
+<tr><td>Procrustes recovery</td><td>&lt;10⁻¹⁰</td><td>7.8×10⁻¹⁶ ✓</td></tr></table>
+<p>Every committed number reproduces. There are no orphan numbers; the gaps are in generality, not arithmetic.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<p>Phương pháp, 27/12/2026: đọc toàn bộ mã Rust qua GitHub API (không thực thi clone); tái lập δ₀, L<sub>ℱ</sub>, kiểm toán phổ, cắt bằng khuếch tán nhiệt, chiếu Hodge, bền vững VR 𝔽₂ và Polar Procrustes từ công thức bằng NumPy; chạy đúng kịch bản CLI/test của repo cộng các trường hợp đối kháng test không phủ. Bộ test Rust (4 test, d=1–3, |V|=4–5, n=16 điểm) không được chạy — VM này không có cargo — nên thời gian phía Rust chưa đo tại đây.</p>
+<table><tr><th>claim</th><th>repo</th><th>đo lại</th></tr>
+<tr><td>η xoắn / dim H⁰</td><td>0,381966 / 0</td><td>0,381966 / 0 ✓</td></tr>
+<tr><td>cạnh cắt, η/H⁰ sau</td><td>(2,3), 0 / 3</td><td>(2,3), 0 / 3 ✓</td></tr>
+<tr><td>năng lượng Hodge</td><td>0,277273 / 2,253333 / 4,659394</td><td>giống hệt ✓</td></tr>
+<tr><td>‖δ₁δ₀‖, sai số trực giao</td><td>0,0 / 0,0</td><td>0 / ~10⁻¹⁶ ✓ (chỉ identity)</td></tr>
+<tr><td>bền H¹ vòng/chuỗi</td><td>1,38481 / 0,00000</td><td>1,38481 / 0 ✓</td></tr>
+<tr><td>khôi phục Procrustes</td><td>&lt;10⁻¹⁰</td><td>7,8×10⁻¹⁶ ✓</td></tr></table>
+<p>Mọi con số đã commit đều tái lập được. Không có số mồ côi; khoảng trống nằm ở tính tổng quát, không phải số học.</p></div>
+</div></section>
+
+<section><h2>11. Honest weaknesses / Điểm yếu trung thực</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="warn"><b>δ₁ is identity-only.</b> The Hodge/cohomology machinery is exact only for trivial coefficients; with genuine O(d) restrictions ‖δ₁δ₀‖=0.818 and the decomposition is not orthogonal (energy sum 12.46 vs 7.45). This is the largest gap between claim and code.</div>
+<div class="warn"><b>Consistency flag unsound off connected graphs</b> (twisted cycle + isolated vertex → "consistent"), <b>no orthogonality validation</b> (10⁻⁴-scaled maps → dim H⁰=15), <b>rank-deficient Procrustes silently non-orthogonal</b> (error 1.0), <b>single excision only</b> (two cycles → η stays 0.22–0.32), <b>absolute PH threshold</b> (10× shrink → trap missed).</div>
+<p><b>Unproven:</b> any real-agent input path (CLI is synthetic-only; the 0.8924 3-LLM number lives in another repo); scaling to LLM dimensions (dense Jacobi O((|V|d)³)); that η/H¹ predict downstream task failure or hallucination — no experiment connects the obstruction to behavior; noise-floor calibration for learned maps; SIMD speed (scalar kernel); Rust runtime (2.39 vs 2.87 ms, not re-measured).</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="warn"><b>δ₁ chỉ có identity.</b> Máy móc Hodge/đối đồng điều chỉ chính xác cho hệ số tầm thường; với hạn chế O(d) thật ‖δ₁δ₀‖=0,818 và phân rã không trực giao (tổng năng lượng 12,46 so với 7,45). Đây là khoảng cách lớn nhất giữa claim và mã.</div>
+<div class="warn"><b>Cờ nhất quán sai ngoài đồ thị liên thông</b> (chu trình xoắn + đỉnh cô lập → "nhất quán"), <b>không kiểm tra trực giao</b> (ánh xạ nhân 10⁻⁴ → dim H⁰=15), <b>Procrustes thiếu hạng lặng lẽ không trực giao</b> (sai số 1,0), <b>chỉ cắt một lần</b> (hai chu trình → η còn 0,22–0,32), <b>ngưỡng PH tuyệt đối</b> (thu nhỏ 10× → bỏ sót bẫy).</div>
+<p><b>Chưa chứng minh:</b> bất kỳ đường nhập agent thật nào (CLI chỉ tổng hợp; số 3-LLM 0,8924 nằm repo khác); quy mô tới chiều LLM (Jacobi đặc O((|V|d)³)); rằng η/H¹ dự đoán hỏng nhiệm vụ hay ảo giác xuôi dòng — chưa thí nghiệm nào nối chướng ngại với hành vi; hiệu chuẩn sàn nhiễu cho ánh xạ học; tốc độ SIMD (kernel scalar); runtime Rust (2,39 so với 2,87 ms, chưa đo lại).</p></div>
+</div></section>
+
+<section><h2>12. Verdict / Phán quyết</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<p>The core is sound and unusually honest for its genre: the sheaf Laplacian, η=λ<sub>min</sub> obstruction, heat-diffusion excision, 𝔽₂ persistence, and Polar Procrustes all reproduce digit-for-digit under independent re-implementation, and the README itself fences the real-LLM number as external and non-semantic. The mathematics is established theory (Hansen–Ghrist sheaves, Hodge, Vietoris–Rips) assembled consistently, not a new theorem. What keeps it a laboratory instrument rather than a swarm tool: δ₁ does not yet carry O(d) transport, so H¹/Hodge claims hold only in the trivial-coefficient corner; consistency reporting breaks on disconnected or rescaled inputs; and nothing in the repo ingests a real agent. Fix δ₁ compatibility, add connectivity/orthogonality/rank guards, normalize the PH threshold, and wire one real latent trajectory through — then η becomes a measurement instead of a demonstration.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<p>Lõi vững và trung thực khác thường so với thể loại: Laplacian bó, chướng ngại η=λ<sub>min</sub>, cắt bằng khuếch tán nhiệt, bền vững 𝔽₂ và Polar Procrustes đều tái lập khớp từng chữ số dưới tái lập độc lập, và chính README rào số LLM thật là bên ngoài và phi ngữ nghĩa. Toán học là lý thuyết đã thành lập (bó Hansen–Ghrist, Hodge, Vietoris–Rips) lắp ráp nhất quán, không phải định lý mới. Điều giữ nó ở mức dụng cụ phòng thí nghiệm thay vì công cụ bầy đàn: δ₁ chưa mang vận chuyển O(d), nên claim H¹/Hodge chỉ đúng ở góc hệ số tầm thường; báo cáo nhất quán vỡ trên đầu vào không liên thông hay đổi thang; và không gì trong repo nhập được agent thật. Sửa tương thích δ₁, thêm chốt liên thông/trực giao/hạng, chuẩn hóa ngưỡng PH, và luồn một quỹ đạo latent thật qua — khi đó η thành phép đo thay vì màn trình diễn.</p></div>
+</div></section>
+
+<footer>Sheaf-Neuralese · @song-nguyet · Independent re-measurement 2026-12-27 (NumPy, from formulas; Rust timings not re-measured) · <a href="./">Home / Trang chủ</a></footer>
+</body>
+</html>

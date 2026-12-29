@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0d1426" />
+<meta name="description" content="Neuralese Pocket Lab explained bilingually (EN/VI): offline Android APK + web preview, pure-JS NTP v0.1–v0.4 frame inspector with real crypto, 5 embedded WASM SIMD128 kernels, 8-mode 3D observatory, Tuned Lens and NeuraleseBench displays — with measured numbers and known weaknesses." />
+<title>Neuralese Pocket Lab Explained — Giải thích Neuralese Pocket Lab (EN/VI)</title>
+<style>
+  :root{--bg:#050811;--panel:#0d1426;--panel2:#141e38;--border:#25365e;--text:#eef4ff;--muted:#8fa5d4;--emerald:#34d399;--cyan:#38bdf8;--amber:#fbbf24;--coral:#f87171;--violet:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:16px;line-height:1.65;max-width:1220px;margin:0 auto;font-size:15.5px}
+  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:radial-gradient(circle at top right,#1b2a52 0%,#0b1120 68%);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--muted);max-width:980px}
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin-bottom:14px}
+  .toc ol{margin-left:20px;color:var(--muted)}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  section h2{font-size:20px;color:var(--cyan);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .lang{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--emerald);margin-bottom:6px}
+  .vi .lang{color:var(--amber)}
+  p{margin-bottom:10px}
+  .plain{background:rgba(52,211,153,.08);border-left:3px solid var(--emerald);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .warn{background:rgba(248,113,113,.08);border-left:3px solid var(--coral);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .formula{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;text-align:center;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+  th{background:var(--panel2);color:var(--cyan)}
+  code{background:var(--panel2);padding:1px 6px;border-radius:4px;font-size:13.5px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Neuralese Pocket Lab, Explained — Giải thích Neuralese Pocket Lab</h1>
+  <p><b>EN:</b> A pocket laboratory for the neuralese ecosystem: an offline Android APK and an identical web preview that let you inspect encrypted thought-frames, run five tiny WebAssembly kernels, and browse the project's headline results — what is genuinely computed on-device, what is a hardcoded display, and where the holes are, stated plainly.</p>
+  <p style="margin-top:6px"><b>VI:</b> Một phòng thí nghiệm bỏ túi cho hệ sinh thái neuralese: APK Android offline và bản xem web giống hệt, cho phép kiểm tra các khung tư duy đã mã hóa, chạy năm nhân WebAssembly nhỏ và xem các kết quả tiêu biểu của dự án — phần nào thật sự tính trên máy, phần nào là số hiển thị cứng, và lỗ hổng nằm ở đâu, nói thẳng.</p>
+  <p style="margin-top:8px">Repo: <a href="https://github.com/song-nguyet/neuralese-pocket-lab">github.com/song-nguyet/neuralese-pocket-lab</a> · Live app: <a href="https://song-nguyet.github.io/neuralese-pocket-lab/">song-nguyet.github.io/neuralese-pocket-lab</a> · DOI: <a href="https://doi.org/10.5281/zenodo.25467768">10.5281/zenodo.25467768</a> · <a href="./">← Home / Trang chủ</a></p>
+  <p style="margin-top:8px"><b>Method / Phương pháp:</b> EN — the repository code was executed on a VM (Node v24.22.1) on 2026-12-27 with the repo owner's explicit approval: the shipped test suite, all 15 crypto vectors, exhaustive single-bit tampering (608 flips per 76-byte frame version, 416 for v0.1), the five embedded WASM kernels, and a 200,000-sample replication of the Kotlin demo probe's random generator. VI — mã của repo được chạy thật trên VM (Node v24.22.1) ngày 27/12/2026 với phê duyệt rõ ràng của chính chủ repo: bộ test đi kèm, cả 15 vector mật mã, lật từng bit một cách exhaustive (608 lần lật cho mỗi phiên bản khung 76 byte, 416 cho v0.1), năm nhân WASM nhúng, và tái lập 200.000 mẫu bộ sinh ngẫu nhiên của demo probe Kotlin.</p>
+</div>
+
+<div class="toc">
+  <b>Contents / Mục lục</b>
+  <ol>
+    <li>What this is / Đây là cái gì</li>
+    <li>Architecture: one HTML file, two shells / Kiến trúc: một file HTML, hai vỏ</li>
+    <li>The NTP inspector: real cryptography / Inspector NTP: mật mã thật</li>
+    <li>Tamper evidence, measured / Bằng chứng chống sửa, đo thật</li>
+    <li>The v0.1 hole: no MAC check / Lỗ hổng v0.1: không kiểm MAC</li>
+    <li>Five WASM SIMD128 kernels / Năm nhân WASM SIMD128</li>
+    <li>The audit button and the FLOAT64 badge / Nút audit và badge FLOAT64</li>
+    <li>The 8-mode 3D observatory / Đài quan sát 3D 8 chế độ</li>
+    <li>Tuned Lens &amp; NeuraleseBench displays / Hiển thị Tuned Lens &amp; NeuraleseBench</li>
+    <li>The Kotlin demo probe &amp; the nextGauss bug / Demo probe Kotlin &amp; bug nextGauss</li>
+    <li>Honest weaknesses / Điểm yếu trung thực</li>
+    <li>Verdict / Phán quyết</li>
+  </ol>
+</div>
+
+<section><h2>1. What this is / Đây là cái gì</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> think of a museum exhibit you can carry in your pocket. Some exhibits are working machines you can poke — the frame inspector really decrypts, the WASM kernels really compute. Others are printed posters behind glass — the leaderboard and the lens slider show numbers measured elsewhere. This page tells you which is which.</div>
+<p>Neuralese Pocket Lab v4.0.2 (<code>vn.songnguyet.neuralesepocketlab</code>, versionCode 402, MIT) packages the 13-repository neuralese ecosystem into a signed, offline-ready Android APK plus a GitHub Pages web preview. Its stated purpose is demonstration: the README itself says it is "a <b>demo</b> for C13, not a hardened or independently audited app", with 0 external independent reproductions as of 2026-12-24. That framing is honest and this explainer keeps it.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> hãy hình dung một gian trưng bày bảo tàng bỏ túi. Một số hiện vật là máy chạy thật, chọc vào được — inspector giải mã thật, nhân WASM tính thật. Số còn lại là áp phích in sẵn sau kính — bảng xếp hạng và thanh trượt lens hiển thị số đo ở nơi khác. Trang này chỉ rõ cái nào là cái nào.</div>
+<p>Neuralese Pocket Lab v4.0.2 (<code>vn.songnguyet.neuralesepocketlab</code>, versionCode 402, MIT) đóng gói hệ sinh thái neuralese 13 repo thành APK Android đã ký, dùng offline, kèm bản xem web trên GitHub Pages. Mục đích tuyên bố là trình diễn: chính README nói đây là "một <b>demo</b> cho C13, không phải ứng dụng đã cứng hóa hay được kiểm toán độc lập", với 0 lần tái lập độc lập bên ngoài tính đến 24/12/2026. Cách đóng khung đó trung thực và trang này giữ nguyên.</p></div>
+</div></section>
+
+<section><h2>2. Architecture: one HTML file, two shells / Kiến trúc: một file HTML, hai vỏ</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the whole lab is one web page. On the phone it runs inside a locked-down browser window (WebView); on the web it is the same page served by GitHub Pages. Fix one copy and you must fix the other — a test enforces they stay byte-identical.</div>
+<p>The app is a 38,325-byte <code>index.html</code> plus a 20,676-byte <code>ntp_inspector.js</code>, present twice: under <code>docs/</code> for Pages and under <code>app/src/main/assets/</code> for the APK. We verified the two copies are identical, and the shipped test asserts the same. The Kotlin shell (197 lines) loads only <code>file:///android_asset/</code> content, disables file-URL universal access, and restricts its Ollama bridge to loopback/private HTTP targets without credentials or redirects. Cleartext HTTP is enabled for local Ollama/LAN proxy use — a deliberate, documented trade-off, not an oversight. The APK itself was not rebuilt here; the README records a CI-built 640,843-byte v4.0.2 asset, archive-inspected but not reinstalled on a physical device.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> toàn bộ phòng lab là một trang web. Trên điện thoại nó chạy trong cửa sổ trình duyệt khóa chặt (WebView); trên web nó là chính trang đó do GitHub Pages phục vụ. Sửa một bản thì phải sửa bản kia — có test ép hai bản giống hệt từng byte.</div>
+<p>Ứng dụng gồm <code>index.html</code> 38.325 byte và <code>ntp_inspector.js</code> 20.676 byte, tồn tại hai bản: trong <code>docs/</code> cho Pages và trong <code>app/src/main/assets/</code> cho APK. Chúng tôi kiểm chứng hai bản giống hệt nhau, và test đi kèm cũng khẳng định vậy. Vỏ Kotlin (197 dòng) chỉ nạp nội dung <code>file:///android_asset/</code>, tắt quyền truy cập file-URL phổ quát, và giới hạn cầu Ollama ở các đích HTTP loopback/private, không credential, không redirect. HTTP cleartext được bật cho Ollama cục bộ/proxy LAN — một đánh đổi có chủ đích, có ghi chép, không phải sơ suất. APK không được build lại ở đây; README ghi nhận bản v4.0.2 do CI build, 640.843 byte, đã kiểm tra archive nhưng chưa cài lại trên máy thật.</p></div>
+</div></section>
+
+<section><h2>3. The NTP inspector: real cryptography / Inspector NTP: mật mã thật</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> this is the working machine. Paste an encrypted thought-frame and it checks the seals and opens it — using cryptography written from scratch in plain JavaScript, no libraries, no network. Like a locksmith who forged his own tools and then proved they fit the standard locks.</div>
+<p><code>ntp_inspector.js</code> implements SHA-256, HMAC, HKDF, ChaCha20-Poly1305 and X25519 (BigInt Montgomery ladder, low-order point rejection) in pure JS. It decodes four frame generations: v0.1 (52 B, header only — see §5), v0.2 (76 B, HMAC-SHA-256-128, payload cleartext), v0.3 (ChaCha20-Poly1305 AEAD + HKDF) and v0.4 (X25519 handshake, directional AEAD keys, epoch ratchet, 64-packet replay window). Measured: the shipped suite passes (<code>node tests/ntp_inspector.test.js</code>, 0.19 s) and all <b>15/15 self-test vectors</b> pass in 35 ms, including RFC 4231/5869/7748/8439 vectors. Cross-checked against Node's own crypto: SHA-256 matched on 100 random messages, the v0.2 HMAC tag matched, and the X25519 shared secret matched byte-for-byte (<code>4a5d9d5b…e161742</code>). All three sealed versions decrypt to the same four floats <code>[1.18913, −0.36595, 0.00776, 0.00191]</code>. Decode cost: 0.044 ms (v0.2), 0.093 ms (v0.3), 0.034 ms (v0.4, cached session) per frame.</p>
+<div class="warn"><b>Boundary:</b> keys are public reference/test keys baked into the file. This proves the <i>format and algorithms</i>, not secrecy of any real session.</div></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> đây là cỗ máy chạy thật. Dán một khung tư duy đã mã hóa vào, nó kiểm tra niêm phong rồi mở ra — bằng mật mã tự viết từ đầu trong JavaScript thuần, không thư viện, không mạng. Như thợ khóa tự rèn dụng cụ rồi chứng minh chúng vừa các ổ khóa chuẩn.</div>
+<p><code>ntp_inspector.js</code> cài đặt SHA-256, HMAC, HKDF, ChaCha20-Poly1305 và X25519 (thang Montgomery BigInt, loại điểm bậc thấp) bằng JS thuần. Nó giải mã bốn thế hệ khung: v0.1 (52 B, chỉ header — xem mục 5), v0.2 (76 B, HMAC-SHA-256-128, payload rõ), v0.3 (AEAD ChaCha20-Poly1305 + HKDF) và v0.4 (bắt tay X25519, khóa AEAD theo hướng, ratchet epoch, cửa sổ chống replay 64 gói). Đo thật: bộ test đi kèm đạt (<code>node tests/ntp_inspector.test.js</code>, 0,19 giây) và cả <b>15/15 vector tự kiểm</b> đạt trong 35 ms, gồm các vector RFC 4231/5869/7748/8439. Đối chiếu với crypto của Node: SHA-256 khớp trên 100 thông điệp ngẫu nhiên, thẻ HMAC v0.2 khớp, và bí mật chung X25519 khớp từng byte (<code>4a5d9d5b…e161742</code>). Cả ba phiên bản niêm phong giải ra cùng bốn số float <code>[1,18913, −0,36595, 0,00776, 0,00191]</code>. Chi phí giải mã: 0,044 ms (v0.2), 0,093 ms (v0.3), 0,034 ms (v0.4, phiên đã cache) mỗi khung.</p>
+<div class="warn"><b>Ranh giới:</b> khóa là khóa tham chiếu/test công khai nhúng trong file. Điều này chứng minh <i>định dạng và thuật toán</i>, không chứng minh bí mật của bất kỳ phiên thật nào.</div></div>
+</div></section>
+
+<section><h2>4. Tamper evidence, measured / Bằng chứng chống sửa, đo thật</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> we flipped every single bit of a sealed frame, one at a time — all 608 positions — and the inspector rejected every altered copy. Like a wax seal that breaks no matter where you touch it.</div>
+<table><tr><th>Frame</th><th>Single-bit flips rejected</th><th>Also verified</th></tr>
+<tr><td>v0.2 HMAC</td><td>608/608</td><td>payload cleartext by design</td></tr>
+<tr><td>v0.3 AEAD</td><td>608/608</td><td>replay of same frame rejected</td></tr>
+<tr><td>v0.4 X25519 AEAD</td><td>608/608</td><td>C2S frame decoded as S2C (reflection) rejected</td></tr></table>
+<p>Rejection comes from layered checks — magic, reserved flag/witness bits, dimension fields, basis_id, then the HMAC/AEAD tag — so header flips fail early and payload/tag flips fail at the tag. The replay window accepted a v0.3 frame once and rejected the identical resubmission twice with "replay detected". This is exactly the behaviour the format promises, demonstrated exhaustively rather than sampled.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> chúng tôi lật từng bit một của khung đã niêm phong — đủ 608 vị trí — và inspector từ chối mọi bản đã bị sửa. Như dấu sáp vỡ dù chạm vào đâu.</div>
+<table><tr><th>Khung</th><th>Lật 1 bit bị từ chối</th><th>Kiểm thêm</th></tr>
+<tr><td>v0.2 HMAC</td><td>608/608</td><td>payload rõ theo thiết kế</td></tr>
+<tr><td>v0.3 AEAD</td><td>608/608</td><td>gửi lại cùng khung bị từ chối</td></tr>
+<tr><td>v0.4 X25519 AEAD</td><td>608/608</td><td>khung C2S giải như S2C (phản xạ) bị từ chối</td></tr></table>
+<p>Việc từ chối đến từ kiểm tra nhiều lớp — magic, bit cờ/witness dự trữ, trường kích thước, basis_id, rồi thẻ HMAC/AEAD — nên lật header hỏng sớm, lật payload/thẻ hỏng ở thẻ. Cửa sổ chống replay chấp nhận khung v0.3 một lần và từ chối hai lần gửi lại y hệt với thông báo "replay detected". Đây đúng là hành vi định dạng hứa, được chứng minh exhaustive chứ không lấy mẫu.</p></div>
+</div></section>
+
+<section><h2>5. The v0.1 hole: no MAC check / Lỗ hổng v0.1: không kiểm MAC</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the oldest frame format is displayed but not verified — the inspector reads its numbers and trusts them. Anyone can rewrite a v0.1 frame's payload and the lab will happily show the forged values. It does say so in small print; you just have to read it.</div>
+<p>For wire version 0x02 (v0.1, 52 B) <code>decodeFrame</code> checks only magic and length, then returns the four payload floats with a note that the 64-bit keyed MAC must be verified "via proxy". Measured: of 416 single-bit flips on a crafted v0.1 frame, <b>376 were accepted</b> (only magic/version/length bits failed); flipping the last byte — inside the supposed MAC — was accepted silently. So the inspector's tamper evidence (§4) applies to v0.2–v0.4 only. Anyone relying on the pocket lab to validate legacy v0.1 frames gets display, not verification.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> định dạng khung cũ nhất chỉ được hiển thị chứ không được kiểm chứng — inspector đọc số của nó rồi tin luôn. Ai cũng sửa được payload khung v0.1 và phòng lab sẽ vui vẻ hiện giá trị giả. Nó có ghi chữ nhỏ; chỉ là phải đọc.</div>
+<p>Với phiên bản dây 0x02 (v0.1, 52 B), <code>decodeFrame</code> chỉ kiểm magic và độ dài, rồi trả bốn float payload kèm ghi chú MAC khóa 64-bit phải kiểm "qua proxy". Đo thật: trong 416 lần lật 1 bit trên khung v0.1 tự chế, <b>376 lần được chấp nhận</b> (chỉ bit magic/phiên bản/độ dài mới hỏng); lật byte cuối — nằm trong MAC giả định — được chấp nhận lặng lẽ. Vậy bằng chứng chống sửa ở mục 4 chỉ áp cho v0.2–v0.4. Ai dựa vào pocket lab để xác thực khung v0.1 cũ sẽ nhận hiển thị, không phải kiểm chứng.</p></div>
+</div></section>
+
+<section><h2>6. Five WASM SIMD128 kernels / Năm nhân WASM SIMD128</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> five tiny compiled calculators are embedded as base64 text inside the page. They are real machine code for the browser's virtual CPU — small, fast, and checkable against pencil-and-paper formulas.</div>
+<p>We extracted and instantiated all five. Sizes: QFisher 1,587 B, Yang–Mills RG 1,027 B, AdS/CFT 1,630 B, Topos 2,211 B, Universal Cognitive Bus 1,232 B — 7,687 B total. Outputs matched independent JS references: Bhattacharyya coefficient 0.8221091626 (Fisher–Rao distance 1.21138 rad), SO(3) Frobenius inner product of identity with itself = 3 exactly, Poincaré distance 2.695639 vs formula 2.695644 (Δ≈4.5×10<sup>−6</sup>, a float approximation inside the kernel), Heyting/Glivenko check enumerating <b>729/729</b> triples, UCB Casimir drift 4.17×10<sup>−7</sup>. Speed: 0.11–0.18 µs per simple call; the enumerating checks take ~11–13 µs. Caveat: each kernel exports a second function (Lindblad step, RG decimation, MERA coarsening, Kan horn defect) that the page never calls — half the embedded code is dormant.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> năm máy tính biên dịch nhỏ được nhúng dạng văn bản base64 trong trang. Đó là mã máy thật cho CPU ảo của trình duyệt — nhỏ, nhanh, và đối chiếu được với công thức tính tay.</div>
+<p>Chúng tôi trích xuất và khởi tạo cả năm. Kích thước: QFisher 1.587 B, Yang–Mills RG 1.027 B, AdS/CFT 1.630 B, Topos 2.211 B, Universal Cognitive Bus 1.232 B — tổng 7.687 B. Đầu ra khớp tham chiếu JS độc lập: hệ số Bhattacharyya 0,8221091626 (khoảng cách Fisher–Rao 1,21138 rad), tích trong Frobenius SO(3) của ma trận đơn vị với chính nó = 3 chính xác, khoảng cách Poincaré 2,695639 so với công thức 2,695644 (Δ≈4,5×10<sup>−6</sup>, xấp xỉ float trong nhân), kiểm Heyting/Glivenko liệt kê <b>729/729</b> bộ ba, độ trôi Casimir UCB 4,17×10<sup>−7</sup>. Tốc độ: 0,11–0,18 µs mỗi lần gọi đơn giản; các kiểm liệt kê mất ~11–13 µs. Lưu ý: mỗi nhân xuất thêm một hàm thứ hai (bước Lindblad, RG decimation, MERA coarsening, khuyết Kan horn) mà trang không bao giờ gọi — một nửa mã nhúng đang ngủ.</p></div>
+</div></section>
+
+<section><h2>7. The audit button and the FLOAT64 badge / Nút audit và badge FLOAT64</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the "Audit" button prints numbers but never grades them — there is no pass/fail line. And if the WASM kernels fail to load, the badge cheerfully says "FLOAT64 KERNEL ACTIVE ✓" even though no float64 fallback kernel exists. The label survives the failure it claims to cover.</div>
+<p><code>runAudit()</code> calls the five kernels on fixed inputs and formats the results into a text block. It contains no assertion, threshold, or comparison against expected values — a kernel returning garbage would still print under the heading "5x LLVM wasm32 SIMD128 OK". In the boot code, the <code>catch</code> branch sets the badge to <code>FLOAT64 KERNEL ACTIVE ✓</code>, but no JS float64 implementations of the kernels exist anywhere in the page; <code>runAudit</code> then just prints the string "Fallback Float64". Verified by reading the code path: badge without fallback, audit without assert. The numbers it prints today are correct (§6) — the weakness is that nothing would notice if they stopped being correct.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> nút "Audit" in số nhưng không bao giờ chấm điểm — không có dòng đạt/trượt. Và nếu nhân WASM nạp thất bại, badge vẫn vui vẻ ghi "FLOAT64 KERNEL ACTIVE ✓" dù không tồn tại nhân dự phòng float64 nào. Nhãn sống sót qua chính sự cố nó tuyên bố xử lý.</div>
+<p><code>runAudit()</code> gọi năm nhân với đầu vào cố định và định dạng kết quả thành khối văn bản. Nó không chứa khẳng định, ngưỡng, hay so sánh với giá trị kỳ vọng nào — nhân trả rác vẫn in dưới tiêu đề "5x LLVM wasm32 SIMD128 OK". Trong mã khởi động, nhánh <code>catch</code> đặt badge thành <code>FLOAT64 KERNEL ACTIVE ✓</code>, nhưng không có bản cài float64 JS nào của các nhân tồn tại trong trang; <code>runAudit</code> khi đó chỉ in chuỗi "Fallback Float64". Kiểm chứng bằng đọc đường mã: badge không dự phòng, audit không khẳng định. Số nó in hôm nay đúng (mục 6) — điểm yếu là không gì nhận ra nếu chúng hết đúng.</p></div>
+</div></section>
+
+<section><h2>8. The 8-mode 3D observatory / Đài quan sát 3D 8 chế độ</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> eight rotating wireframe scenes — torus, Möbius strip, potential wells, Bloch sphere, gauge lattice, Poincaré disk, Kan tetrahedron, cognitive bus. The drawings are computed live from parametric formulas and respond to touch. The impressive numbers in the caption under each scene are not computed — they are typed text.</div>
+<p>The renderer is genuine: a 560×235 canvas, perspective projection, drag-to-rotate, <code>requestAnimationFrame</code> loop, gradient-descent particles in the Kramers wells, a shield toggle that changes the geometry. But each mode's caption is a hardcoded string — "unitarity error 1.1e-16", "tunnelling 92.48%", "UV filtering 99.9921%", "Casimir invariant 2.7e-16" — pasted from experiments in sibling repos, with no computation in this page producing or checking them. Note the Casimir caption (2.7×10<sup>−16</sup>) does not match what the page's own UCB kernel returns when audited (4.17×10<sup>−7</sup>, §6): caption and kernel measure different things, and nothing on screen says so. Treat the observatory as an illustrated index to the ecosystem, not as evidence.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> tám cảnh khung dây xoay — torus, dải Möbius, giếng thế, cầu Bloch, lưới gauge, đĩa Poincaré, tứ diện Kan, bus nhận thức. Hình vẽ tính trực tiếp từ công thức tham số và đáp ứng chạm. Các con số ấn tượng trong chú thích dưới mỗi cảnh thì không được tính — đó là chữ gõ sẵn.</div>
+<p>Bộ vẽ là thật: canvas 560×235, chiếu phối cảnh, kéo để xoay, vòng <code>requestAnimationFrame</code>, hạt gradient-descent trong giếng Kramers, nút khiên đổi hình học. Nhưng chú thích mỗi chế độ là chuỗi cứng — "sai số unitarity 1,1e-16", "xuyên hầm 92,48%", "lọc UV 99,9921%", "bất biến Casimir 2,7e-16" — dán từ thí nghiệm ở repo anh em, không phép tính nào trong trang sinh ra hay kiểm chứng chúng. Lưu ý chú thích Casimir (2,7×10<sup>−16</sup>) không khớp giá trị nhân UCB của chính trang trả khi audit (4,17×10<sup>−7</sup>, mục 6): chú thích và nhân đo hai thứ khác nhau, và không gì trên màn hình nói vậy. Hãy coi đài quan sát là mục lục có hình của hệ sinh thái, không phải bằng chứng.</p></div>
+</div></section>
+
+<section><h2>9. Tuned Lens &amp; NeuraleseBench displays / Hiển thị Tuned Lens &amp; NeuraleseBench</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> two posters behind glass. The lens slider flips through ten pre-typed rows; the leaderboard is a static HTML table. Both may faithfully copy measurements made elsewhere — but nothing in this repo lets you check, and one headline number cannot be derived from the data shown.</div>
+<p>The Tuned Lens card cites <code>t05b_multislot_tuned_lens_report.json</code> (SmolLM2-135M, 400 training prompts / 112 eval positions, external reproductions: 0 — disclosed on the card itself). The slider indexes a hardcoded 10-row array (layers 0, 4, 8, 12, 16, 20, 24, 27, 28, 29), not 30 computed layers. The headline "KL 18.19 → 2.01 bits" appears in neither column: the rows average raw KL 13.65 / tuned 1.67 bits (15.16 / 1.86 excluding the final layer), so 18.19 → 2.01 must come from a different aggregation in the source report that is not included. Similarly the NeuraleseBench-v1 table (99.4 / 94.8 / 61.2 / 44.5) and the split-privacy text (leak 100% → 81.25% → 0.0%, 52 B vs 256 B = 4.92×) are static strings; the 4.92× arithmetic checks out, the rest is unverifiable from this repo alone.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> hai áp phích sau kính. Thanh trượt lens lật qua mười dòng gõ sẵn; bảng xếp hạng là bảng HTML tĩnh. Cả hai có thể sao chép trung thực số đo ở nơi khác — nhưng không gì trong repo này cho phép kiểm tra, và một con số tiêu đề không suy ra được từ dữ liệu hiển thị.</div>
+<p>Thẻ Tuned Lens trích <code>t05b_multislot_tuned_lens_report.json</code> (SmolLM2-135M, 400 prompt huấn luyện / 112 vị trí đánh giá, tái lập bên ngoài: 0 — tự ghi trên thẻ). Thanh trượt chỉ mục một mảng cứng 10 dòng (tầng 0, 4, 8, 12, 16, 20, 24, 27, 28, 29), không phải 30 tầng được tính. Tiêu đề "KL 18,19 → 2,01 bit" không xuất hiện ở cột nào: các dòng trung bình KL thô 13,65 / tuned 1,67 bit (15,16 / 1,86 nếu loại tầng cuối), nên 18,19 → 2,01 phải đến từ cách tổng hợp khác trong báo cáo nguồn không kèm theo. Tương tự bảng NeuraleseBench-v1 (99,4 / 94,8 / 61,2 / 44,5) và văn bản split-privacy (rò rỉ 100% → 81,25% → 0,0%, 52 B so với 256 B = 4,92×) là chuỗi tĩnh; phép tính 4,92× đúng, phần còn lại không kiểm chứng được từ riêng repo này.</p></div>
+</div></section>
+
+<section><h2>10. The Kotlin demo probe &amp; the nextGauss bug / Demo probe Kotlin &amp; bug nextGauss</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the native Android side runs a small "demo probe" that is honestly labelled demo-only. Inside it, the bell-curve random generator has a real bug: it reuses the same random number for both the radius and the angle, so its "Gaussian" noise leans positive — 91% of samples above zero instead of 50%.</div>
+<div class="formula">buggy: √( −2 ln u₁ ) · cos(1.7320508 · u₁) &nbsp;&nbsp;vs&nbsp;&nbsp; Box–Muller: √( −2 ln u₁ ) · cos(2π u₂)</div>
+<p><code>runNativeDemoProbe()</code> returns JSON explicitly marked <code>"demo_only":true,"certified":false</code> — good labelling, also enforced by the test suite. Its values are closed-form constants (sheaf η = 0.381966, CHSH = 1.414214, Fisher–Rao = 1.431891, RG suppression typed as 99.9921) plus one simulated term, the SSPJ tail energy, which depends on <code>nextGauss()</code>. That function draws one SplitMix64 uniform u₁ and uses it for both radius and angle, with 1.7320508 (≈√3) where 2π·u₂ belongs. Replicating the exact generator over 200,000 samples: <b>mean 0.931, variance 0.664, skew 0.72, 90.8% of samples &gt; 0</b> — versus mean 0.000, variance 0.999, 50.0% for correct Box–Muller. The replicated demo tail energy is 0.002442; with a correct generator the expected value would be 0.05² = 0.0025, so the bug shifts this particular output only slightly — but any downstream use of this noise as "Gaussian" would inherit a large positive bias.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> phía Android gốc chạy một "demo probe" nhỏ, được ghi nhãn trung thực là chỉ-demo. Bên trong, bộ sinh ngẫu nhiên hình chuông có bug thật: nó dùng lại cùng một số ngẫu nhiên cho cả bán kính lẫn góc, nên nhiễu "Gaussian" của nó lệch dương — 91% mẫu trên 0 thay vì 50%.</div>
+<div class="formula">sai: √( −2 ln u₁ ) · cos(1,7320508 · u₁) &nbsp;&nbsp;so với&nbsp;&nbsp; Box–Muller: √( −2 ln u₁ ) · cos(2π u₂)</div>
+<p><code>runNativeDemoProbe()</code> trả JSON ghi rõ <code>"demo_only":true,"certified":false</code> — ghi nhãn tốt, và bộ test cũng ép điều này. Các giá trị của nó là hằng số dạng đóng (η sheaf = 0,381966, CHSH = 1,414214, Fisher–Rao = 1,431891, ức chế RG gõ sẵn 99,9921) cộng một số hạng mô phỏng, năng lượng đuôi SSPJ, phụ thuộc <code>nextGauss()</code>. Hàm này rút một số đều SplitMix64 u₁ và dùng cho cả bán kính lẫn góc, với 1,7320508 (≈√3) ở chỗ đáng lẽ là 2π·u₂. Tái lập đúng bộ sinh trên 200.000 mẫu: <b>trung bình 0,931, phương sai 0,664, độ lệch 0,72, 90,8% mẫu &gt; 0</b> — so với trung bình 0,000, phương sai 0,999, 50,0% của Box–Muller đúng. Năng lượng đuôi demo tái lập là 0,002442; với bộ sinh đúng kỳ vọng là 0,05² = 0,0025, nên bug chỉ dịch đầu ra cụ thể này một chút — nhưng bất kỳ dùng tiếp nào coi nhiễu này là "Gaussian" sẽ thừa hưởng độ lệch dương lớn.</p></div>
+</div></section>
+
+<section><h2>11. Honest weaknesses / Điểm yếu trung thực</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the working machines work; the posters are posters. The risk is a visitor mistaking one for the other — the page's visual language (badges, checkmarks, "Audit", "REAL SAFETENSORS") does not distinguish them, even though the README and small print mostly do.</div>
+<p>1) <b>v0.1 frames are unverified</b> — 376/416 bit flips accepted (§5). 2) <b>Audit without assertions</b> and a <b>FLOAT64 badge without a fallback</b> (§7): failures would be invisible or mislabelled. 3) <b>Hardcoded headline numbers</b> in the 3D captions, Tuned Lens, NeuraleseBench and split-privacy cards (§8–9), including a KL headline not derivable from the displayed rows and a Casimir caption inconsistent with the page's own kernel. 4) <b>nextGauss is not Gaussian</b> (mean 0.93, §10). 5) <b>Public test keys</b> — the inspector proves format, not secrecy (§3). 6) <b>Half the WASM exports are never called</b> (§6). 7) <b>Cleartext HTTP</b> for LAN/Ollama, mitigated by host allow-listing (§2). 8) <b>Zero external reproductions</b> and the current APK not reinstalled on a device — both disclosed in the README. To its credit, the repo labels demo scope in code (<code>demo_only</code>), in tests, and in the README; the weaknesses above are mostly where the UI outruns those labels.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> máy chạy thật thì chạy thật; áp phích là áp phích. Rủi ro là khách tham quan nhầm cái này với cái kia — ngôn ngữ hình ảnh của trang (badge, dấu tích, "Audit", "REAL SAFETENSORS") không phân biệt chúng, dù README và chữ nhỏ phần lớn có.</div>
+<p>1) <b>Khung v0.1 không được kiểm chứng</b> — 376/416 lần lật bit được chấp nhận (mục 5). 2) <b>Audit không khẳng định</b> và <b>badge FLOAT64 không dự phòng</b> (mục 7): sự cố sẽ vô hình hoặc ghi nhãn sai. 3) <b>Số tiêu đề cứng</b> trong chú thích 3D, Tuned Lens, NeuraleseBench và thẻ split-privacy (mục 8–9), gồm tiêu đề KL không suy ra được từ dòng hiển thị và chú thích Casimir không khớp nhân của chính trang. 4) <b>nextGauss không phải Gaussian</b> (trung bình 0,93, mục 10). 5) <b>Khóa test công khai</b> — inspector chứng minh định dạng, không chứng minh bí mật (mục 3). 6) <b>Một nửa hàm xuất WASM không bao giờ được gọi</b> (mục 6). 7) <b>HTTP cleartext</b> cho LAN/Ollama, giảm thiểu bằng danh sách host cho phép (mục 2). 8) <b>Không tái lập bên ngoài</b> và APK hiện tại chưa cài lại trên máy — cả hai đều ghi trong README. Điểm cộng: repo ghi nhãn phạm vi demo trong mã (<code>demo_only</code>), trong test và trong README; các điểm yếu trên chủ yếu là nơi giao diện chạy vượt các nhãn đó.</p></div>
+</div></section>
+
+<section><h2>12. Verdict / Phán quyết</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> as a pocket inspector for NTP frames, this is genuinely good — real cryptography, exhaustively tamper-tested, tiny and offline. As a showcase of ecosystem results, it is a poster wall: informative, but the numbers must be verified in their home repos, not here.</div>
+<table><tr><th>Component</th><th>Verdict</th><th>Evidence</th></tr>
+<tr><td>NTP inspector v0.2–v0.4</td><td>✅ Real, verified</td><td>15/15 vectors; 608/608 flips rejected ×3; Node cross-check</td></tr>
+<tr><td>NTP v0.1 display</td><td>⚠️ Unverified</td><td>376/416 flips accepted</td></tr>
+<tr><td>5 WASM kernels</td><td>✅ Real, small</td><td>7,687 B; outputs match references; 729/729</td></tr>
+<tr><td>Audit / FLOAT64 badge</td><td>⚠️ No assert, no fallback</td><td>code path read</td></tr>
+<tr><td>8-mode 3D</td><td>◐ Real drawing, typed captions</td><td>canvas computed; numbers hardcoded</td></tr>
+<tr><td>Tuned Lens / Bench</td><td>◐ Hardcoded display</td><td>10 rows; KL headline not derivable</td></tr>
+<tr><td>Kotlin demo probe</td><td>⚠️ Labelled demo; nextGauss biased</td><td>mean 0.931 over 200k samples</td></tr></table>
+<p>Bottom line: install it to inspect frames and feel the ecosystem in your hand; cite the sibling repos — not this lab — for the science numbers. Fixing the four cheap items (verify or refuse v0.1, assert in runAudit, honest fallback badge, correct Box–Muller) would make the working half as trustworthy as it already is capable.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> với vai trò inspector bỏ túi cho khung NTP, đây là sản phẩm thật sự tốt — mật mã thật, kiểm chống sửa exhaustive, nhỏ và offline. Với vai trò trưng bày kết quả hệ sinh thái, nó là bức tường áp phích: giàu thông tin, nhưng số phải kiểm chứng ở repo gốc, không phải ở đây.</div>
+<table><tr><th>Thành phần</th><th>Phán quyết</th><th>Bằng chứng</th></tr>
+<tr><td>Inspector NTP v0.2–v0.4</td><td>✅ Thật, đã kiểm</td><td>15/15 vector; 608/608 lật bit bị chặn ×3; đối chiếu Node</td></tr>
+<tr><td>Hiển thị NTP v0.1</td><td>⚠️ Không kiểm chứng</td><td>376/416 lật bit được chấp nhận</td></tr>
+<tr><td>5 nhân WASM</td><td>✅ Thật, nhỏ</td><td>7.687 B; đầu ra khớp tham chiếu; 729/729</td></tr>
+<tr><td>Audit / badge FLOAT64</td><td>⚠️ Không khẳng định, không dự phòng</td><td>đọc đường mã</td></tr>
+<tr><td>3D 8 chế độ</td><td>◐ Vẽ thật, chú thích gõ sẵn</td><td>canvas tính thật; số cứng</td></tr>
+<tr><td>Tuned Lens / Bench</td><td>◐ Hiển thị cứng</td><td>10 dòng; tiêu đề KL không suy ra được</td></tr>
+<tr><td>Demo probe Kotlin</td><td>⚠️ Ghi nhãn demo; nextGauss lệch</td><td>trung bình 0,931 trên 200k mẫu</td></tr></table>
+<p>Kết luận: cài để kiểm tra khung và cảm nhận hệ sinh thái trong tay; trích dẫn repo anh em — không phải lab này — cho các con số khoa học. Sửa bốn mục rẻ (kiểm chứng hoặc từ chối v0.1, khẳng định trong runAudit, badge dự phòng trung thực, Box–Muller đúng) sẽ khiến nửa chạy thật đáng tin như nó đã có khả năng.</p></div>
+</div></section>
+
+<footer>Neuralese Pocket Lab · @song-nguyet · Measurements 2026-12-27 on VM (Node v24.22.1), repo owner approved · <a href="https://github.com/song-nguyet/neuralese-pocket-lab">Repo</a> · <a href="./">Home / Trang chủ</a></footer>
+</body>
+</html>

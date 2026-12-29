@@ -1,0 +1,415 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U2-GEOMETRY-PROBE",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "193d13e",
+  "split": {
+    "split_id": "geometry-probe-relay-neutral-dev-v1",
+    "split_sha256": "a98c7d139e6ae473d5eb414034f0f7b035031b521d01dbc657c06408bd4e6734"
+  },
+  "model_manifest": [
+    {
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "hidden_dim": 896,
+      "layers": 24
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "hidden_dim": 576,
+      "layers": 30
+    }
+  ],
+  "seeds": [
+    7,
+    11,
+    13
+  ],
+  "metrics": {
+    "row_count": 12,
+    "outcome_key": "outcome",
+    "rows": [
+      {
+        "cell_id": "qwen_to_smol_l12_to_l18",
+        "features": {
+          "source_participation_ratio": 63.0620103059693,
+          "target_participation_ratio": 43.97239665486005,
+          "source_fisher_trace": 179.70720409742177,
+          "target_fisher_trace": 14256.076624133746,
+          "source_anisotropy": 65.42422840353211,
+          "target_anisotropy": 53.867426866186086,
+          "mean_canonical_correlation": 0.8284180414083863,
+          "mean_canonical_r2": 0.7221298736130759,
+          "principal_angle_mean_rad": 0.48675740575412807,
+          "source_dim": 896.0,
+          "target_dim": 576.0
+        },
+        "outcome": 0.42241806618104205
+      },
+      {
+        "cell_id": "qwen_to_smol_l12_to_l24",
+        "features": {
+          "source_participation_ratio": 63.0620103059693,
+          "target_participation_ratio": 46.748898910460454,
+          "source_fisher_trace": 179.70720409742177,
+          "target_fisher_trace": 50974.807366958295,
+          "source_anisotropy": 65.42422840353211,
+          "target_anisotropy": 45.39674217879405,
+          "mean_canonical_correlation": 0.8204216899791749,
+          "mean_canonical_r2": 0.7108332466282591,
+          "principal_angle_mean_rad": 0.5015226865772537,
+          "source_dim": 896.0,
+          "target_dim": 576.0
+        },
+        "outcome": 0.2898465251651109
+      },
+      {
+        "cell_id": "qwen_to_smol_l12_to_l30",
+        "features": {
+          "source_participation_ratio": 63.0620103059693,
+          "target_participation_ratio": 22.523201979082007,
+          "source_fisher_trace": 179.70720409742177,
+          "target_fisher_trace": 321708.7526548682,
+          "source_anisotropy": 65.42422840353211,
+          "target_anisotropy": 84.50077785295906,
+          "mean_canonical_correlation": 0.8104329029736598,
+          "mean_canonical_r2": 0.6965619333869034,
+          "principal_angle_mean_rad": 0.5200409019348984,
+          "source_dim": 896.0,
+          "target_dim": 576.0
+        },
+        "outcome": 0.06473690572023083
+      },
+      {
+        "cell_id": "qwen_to_smol_l18_to_l18",
+        "features": {
+          "source_participation_ratio": 62.39315765255661,
+          "target_participation_ratio": 43.97239665486005,
+          "source_fisher_trace": 561.2265689679554,
+          "target_fisher_trace": 14256.076624133746,
+          "source_anisotropy": 62.26445757245767,
+          "target_anisotropy": 53.867426866186086,
+          "mean_canonical_correlation": 0.8302544102792775,
+          "mean_canonical_r2": 0.7247944077889765,
+          "principal_angle_mean_rad": 0.48330296055425137,
+          "source_dim": 896.0,
+          "target_dim": 576.0
+        },
+        "outcome": 0.388165505922486
+      },
+      {
+        "cell_id": "qwen_to_smol_l18_to_l24",
+        "features": {
+          "source_participation_ratio": 62.39315765255661,
+          "target_participation_ratio": 46.748898910460454,
+          "source_fisher_trace": 561.2265689679554,
+          "target_fisher_trace": 50974.807366958295,
+          "source_anisotropy": 62.26445757245767,
+          "target_anisotropy": 45.39674217879405,
+          "mean_canonical_correlation": 0.8423491508800979,
+          "mean_canonical_r2": 0.7421820030937459,
+          "principal_angle_mean_rad": 0.46069824841619167,
+          "source_dim": 896.0,
+          "target_dim": 576.0
+        },
+        "outcome": 0.4173326787318088
+      },
+      {
+        "cell_id": "qwen_to_smol_l18_to_l30",
+        "features": {
+          "source_participation_ratio": 62.39315765255661,
+          "target_participation_ratio": 22.523201979082007,
+          "source_fisher_trace": 561.2265689679554,
+          "target_fisher_trace": 321708.7526548682,
+          "source_anisotropy": 62.26445757245767,
+          "target_anisotropy": 84.50077785295906,
+          "mean_canonical_correlation": 0.8323464126983683,
+          "mean_canonical_r2": 0.7275897958056049,
+          "principal_angle_mean_rad": 0.48038956376680475,
+          "source_dim": 896.0,
+          "target_dim": 576.0
+        },
+        "outcome": 0.20141901581190902
+      },
+      {
+        "cell_id": "smol_to_qwen_l18_to_l12",
+        "features": {
+          "source_participation_ratio": 43.97239665486005,
+          "target_participation_ratio": 63.0620103059693,
+          "source_fisher_trace": 14256.076624133746,
+          "target_fisher_trace": 179.70720409742177,
+          "source_anisotropy": 53.867426866186086,
+          "target_anisotropy": 65.42422840353211,
+          "mean_canonical_correlation": 0.8284180414083863,
+          "mean_canonical_r2": 0.7221298736130759,
+          "principal_angle_mean_rad": 0.4867574055790812,
+          "source_dim": 576.0,
+          "target_dim": 896.0
+        },
+        "outcome": 0.38639890548873634
+      },
+      {
+        "cell_id": "smol_to_qwen_l18_to_l18",
+        "features": {
+          "source_participation_ratio": 43.97239665486005,
+          "target_participation_ratio": 62.39315765255661,
+          "source_fisher_trace": 14256.076624133746,
+          "target_fisher_trace": 561.2265689679554,
+          "source_anisotropy": 53.867426866186086,
+          "target_anisotropy": 62.26445757245767,
+          "mean_canonical_correlation": 0.8302544102792776,
+          "mean_canonical_r2": 0.7247944077889767,
+          "principal_angle_mean_rad": 0.4833029603928946,
+          "source_dim": 576.0,
+          "target_dim": 896.0
+        },
+        "outcome": 0.32311713843351075
+      },
+      {
+        "cell_id": "smol_to_qwen_l24_to_l12",
+        "features": {
+          "source_participation_ratio": 46.748898910460454,
+          "target_participation_ratio": 63.0620103059693,
+          "source_fisher_trace": 50974.807366958295,
+          "target_fisher_trace": 179.70720409742177,
+          "source_anisotropy": 45.39674217879405,
+          "target_anisotropy": 65.42422840353211,
+          "mean_canonical_correlation": 0.820421689979175,
+          "mean_canonical_r2": 0.7108332466282592,
+          "principal_angle_mean_rad": 0.5015226866235792,
+          "source_dim": 576.0,
+          "target_dim": 896.0
+        },
+        "outcome": 0.2463329077807368
+      },
+      {
+        "cell_id": "smol_to_qwen_l24_to_l18",
+        "features": {
+          "source_participation_ratio": 46.748898910460454,
+          "target_participation_ratio": 62.39315765255661,
+          "source_fisher_trace": 50974.807366958295,
+          "target_fisher_trace": 561.2265689679554,
+          "source_anisotropy": 45.39674217879405,
+          "target_anisotropy": 62.26445757245767,
+          "mean_canonical_correlation": 0.8423491508800978,
+          "mean_canonical_r2": 0.7421820030937458,
+          "principal_angle_mean_rad": 0.46069824835522016,
+          "source_dim": 576.0,
+          "target_dim": 896.0
+        },
+        "outcome": 0.3479521954880037
+      },
+      {
+        "cell_id": "smol_to_qwen_l30_to_l12",
+        "features": {
+          "source_participation_ratio": 22.523201979082007,
+          "target_participation_ratio": 63.0620103059693,
+          "source_fisher_trace": 321708.7526548682,
+          "target_fisher_trace": 179.70720409742177,
+          "source_anisotropy": 84.50077785295906,
+          "target_anisotropy": 65.42422840353211,
+          "mean_canonical_correlation": 0.8104329029736598,
+          "mean_canonical_r2": 0.6965619333869033,
+          "principal_angle_mean_rad": 0.520040901970493,
+          "source_dim": 576.0,
+          "target_dim": 896.0
+        },
+        "outcome": -0.005498080442801756
+      },
+      {
+        "cell_id": "smol_to_qwen_l30_to_l18",
+        "features": {
+          "source_participation_ratio": 22.523201979082007,
+          "target_participation_ratio": 62.39315765255661,
+          "source_fisher_trace": 321708.7526548682,
+          "target_fisher_trace": 561.2265689679554,
+          "source_anisotropy": 84.50077785295906,
+          "target_anisotropy": 62.26445757245767,
+          "mean_canonical_correlation": 0.8323464126983682,
+          "mean_canonical_r2": 0.727589795805605,
+          "principal_angle_mean_rad": 0.48038956377422004,
+          "source_dim": 576.0,
+          "target_dim": 896.0
+        },
+        "outcome": 0.10718511473226866
+      }
+    ],
+    "predictions": {
+      "n": 12,
+      "features": {
+        "mean_canonical_correlation": {
+          "n": 12,
+          "mae": 0.10417297328712981,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": 0.014950971599496404,
+          "spearman_rho": 0.40559440559440557
+        },
+        "mean_canonical_r2": {
+          "n": 12,
+          "mae": 0.10387249020035139,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": 0.015251454686274826,
+          "spearman_rho": 0.40559440559440557
+        },
+        "principal_angle_mean_rad": {
+          "n": 12,
+          "mae": 0.10272966776262886,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": 0.016394277123997353,
+          "spearman_rho": 0.40559440559440557
+        },
+        "source_anisotropy": {
+          "n": 12,
+          "mae": 0.10908513270673882,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": 0.01003881217988739,
+          "spearman_rho": 0.1258741258741259
+        },
+        "source_dim": {
+          "n": 12,
+          "mae": 0.1405531856546122,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": -0.021429240767985983,
+          "spearman_rho": -0.4195804195804196
+        },
+        "source_fisher_trace": {
+          "n": 12,
+          "mae": 0.09937796530350003,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": 0.019745979583126183,
+          "spearman_rho": 0.13286713286713286
+        },
+        "source_participation_ratio": {
+          "n": 12,
+          "mae": 0.11791602100300697,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": 0.0012079238836192469,
+          "spearman_rho": 0.0979020979020979
+        },
+        "target_anisotropy": {
+          "n": 12,
+          "mae": 0.11020596690830659,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": 0.008917977978319627,
+          "spearman_rho": 0.43356643356643354
+        },
+        "target_dim": {
+          "n": 12,
+          "mae": 0.1405531856546122,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": -0.021429240767985983,
+          "spearman_rho": -0.4195804195804196
+        },
+        "target_fisher_trace": {
+          "n": 12,
+          "mae": 0.12521017064480497,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": -0.0060862257581787566,
+          "spearman_rho": -0.25874125874125875
+        },
+        "target_participation_ratio": {
+          "n": 12,
+          "mae": 0.141097972195045,
+          "constant_baseline_mae": 0.11912394488662621,
+          "mae_improvement_vs_constant": -0.021974027308418784,
+          "spearman_rho": -0.8881118881118881
+        }
+      },
+      "multivariate_linear": {
+        "n": 12,
+        "status": "insufficient_cells",
+        "required_cells": 13,
+        "note": "skip multivariate LOO OLS to avoid underdetermined overfitting; per-feature predictions remain available"
+      }
+    },
+    "outcome_details": [
+      {
+        "cell_id": "qwen_to_smol_l12_to_l18",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.42241806618104205,
+        "val_cosine_centered": 0.7105542187550122
+      },
+      {
+        "cell_id": "qwen_to_smol_l12_to_l24",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.2898465251651109,
+        "val_cosine_centered": 0.650093113612453
+      },
+      {
+        "cell_id": "qwen_to_smol_l12_to_l30",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.06473690572023083,
+        "val_cosine_centered": 0.5274758798937753
+      },
+      {
+        "cell_id": "qwen_to_smol_l18_to_l18",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.388165505922486,
+        "val_cosine_centered": 0.6915520264831505
+      },
+      {
+        "cell_id": "qwen_to_smol_l18_to_l24",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.4173326787318088,
+        "val_cosine_centered": 0.7124431260329728
+      },
+      {
+        "cell_id": "qwen_to_smol_l18_to_l30",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.20141901581190902,
+        "val_cosine_centered": 0.596562839156784
+      },
+      {
+        "cell_id": "smol_to_qwen_l18_to_l12",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.38639890548873634,
+        "val_cosine_centered": 0.6980455442491761
+      },
+      {
+        "cell_id": "smol_to_qwen_l18_to_l18",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.32311713843351075,
+        "val_cosine_centered": 0.6707039601277774
+      },
+      {
+        "cell_id": "smol_to_qwen_l24_to_l12",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.2463329077807368,
+        "val_cosine_centered": 0.6385978237579983
+      },
+      {
+        "cell_id": "smol_to_qwen_l24_to_l18",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.3479521954880037,
+        "val_cosine_centered": 0.6913727184229324
+      },
+      {
+        "cell_id": "smol_to_qwen_l30_to_l12",
+        "map_class": "orthogonal",
+        "val_r2_centered": -0.005498080442801756,
+        "val_cosine_centered": 0.5178546266676743
+      },
+      {
+        "cell_id": "smol_to_qwen_l30_to_l18",
+        "map_class": "orthogonal",
+        "val_r2_centered": 0.10718511473226866,
+        "val_cosine_centered": 0.578583472622574
+      }
+    ],
+    "outcome_description": "orthogonal-map validation centered R² on neutral-corpus activation cells (development alignment proxy, not task utility)"
+  },
+  "uncertainties": {
+    "method": "leave-one-cell-out OLS across cells; point MAE and Spearman only",
+    "note": "small-n development probe; no confidence intervals or confirmatory inference"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/geometry_probe.py",
+    "bench/GEOMETRY_PROBE.md"
+  ],
+  "limits": "Development-only geometry-prediction scaffold: leave-one-cell-out on synthetic/dev cells, no task utility, no hidden split, no confirmatory claim. Geometry metrics are classical covariance/subspace proxies, not physical or causal evidence.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

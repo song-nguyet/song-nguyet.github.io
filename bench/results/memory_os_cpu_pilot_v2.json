@@ -1,0 +1,589 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "pilot_schema": "neuralese.memory-os.cpu-pilot.v1",
+  "study_id": "DRAFT-MEMORY-OS",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "82d3456",
+  "split": {
+    "split_id": "memory-os-dev-v1-seed20261226",
+    "split_sha256": "db1d2ab7006c447bd9f3b284f236eb4222ef2d5b468b08e2257386c0d14cff9d"
+  },
+  "model_manifest": [
+    {
+      "id": "memory-os-pure-python",
+      "revision": "0.1-dev",
+      "runtime": "python-stdlib",
+      "python": "3.14.10"
+    }
+  ],
+  "seeds": [
+    20261226
+  ],
+  "metrics": {
+    "row_count": 29,
+    "accuracy": {
+      "row_count": 20,
+      "rows": [
+        {
+          "family": "multi_session_fact",
+          "mode": "unified_repair",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 16,
+          "success_rate": 1.0,
+          "ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "mean_stored_bytes": 496.5625
+        },
+        {
+          "family": "multi_session_fact",
+          "mode": "unified_no_repair",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 16,
+          "success_rate": 1.0,
+          "ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "mean_stored_bytes": 496.5625
+        },
+        {
+          "family": "multi_session_fact",
+          "mode": "cosine_rag",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344365
+          ],
+          "mean_stored_bytes": 388.5625
+        },
+        {
+          "family": "multi_session_fact",
+          "mode": "text_memory",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 4,
+          "success_rate": 0.25,
+          "ci95": [
+            0.10182067491213048,
+            0.49498316535508774
+          ],
+          "mean_stored_bytes": 122.5625
+        },
+        {
+          "family": "multi_session_fact",
+          "mode": "shuffled_order",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344365
+          ],
+          "mean_stored_bytes": 496.5625
+        },
+        {
+          "family": "temporal_update",
+          "mode": "unified_repair",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 16,
+          "success_rate": 1.0,
+          "ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "mean_stored_bytes": 489.125
+        },
+        {
+          "family": "temporal_update",
+          "mode": "unified_no_repair",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 16,
+          "success_rate": 1.0,
+          "ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "mean_stored_bytes": 489.125
+        },
+        {
+          "family": "temporal_update",
+          "mode": "cosine_rag",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344365
+          ],
+          "mean_stored_bytes": 381.125
+        },
+        {
+          "family": "temporal_update",
+          "mode": "text_memory",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 5,
+          "success_rate": 0.3125,
+          "ci95": [
+            0.14164643854782039,
+            0.5559564416525933
+          ],
+          "mean_stored_bytes": 117.125
+        },
+        {
+          "family": "temporal_update",
+          "mode": "shuffled_order",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344365
+          ],
+          "mean_stored_bytes": 489.125
+        },
+        {
+          "family": "contradiction_repair",
+          "mode": "unified_repair",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 16,
+          "success_rate": 1.0,
+          "ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "mean_stored_bytes": 489.375
+        },
+        {
+          "family": "contradiction_repair",
+          "mode": "unified_no_repair",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 1,
+          "success_rate": 0.0625,
+          "ci95": [
+            0.01111934476464252,
+            0.28328737570298945
+          ],
+          "mean_stored_bytes": 488.4375
+        },
+        {
+          "family": "contradiction_repair",
+          "mode": "cosine_rag",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344365
+          ],
+          "mean_stored_bytes": 380.4375
+        },
+        {
+          "family": "contradiction_repair",
+          "mode": "text_memory",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 5,
+          "success_rate": 0.3125,
+          "ci95": [
+            0.14164643854782039,
+            0.5559564416525933
+          ],
+          "mean_stored_bytes": 118.4375
+        },
+        {
+          "family": "contradiction_repair",
+          "mode": "shuffled_order",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344365
+          ],
+          "mean_stored_bytes": 488.4375
+        },
+        {
+          "family": "compositional_multihop",
+          "mode": "unified_repair",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 16,
+          "success_rate": 1.0,
+          "ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "mean_stored_bytes": 496.5625
+        },
+        {
+          "family": "compositional_multihop",
+          "mode": "unified_no_repair",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 16,
+          "success_rate": 1.0,
+          "ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "mean_stored_bytes": 496.5625
+        },
+        {
+          "family": "compositional_multihop",
+          "mode": "cosine_rag",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344365
+          ],
+          "mean_stored_bytes": 388.5625
+        },
+        {
+          "family": "compositional_multihop",
+          "mode": "text_memory",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344365
+          ],
+          "mean_stored_bytes": 124.5625
+        },
+        {
+          "family": "compositional_multihop",
+          "mode": "shuffled_order",
+          "seed": 20261226,
+          "n_items": 16,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076805344365
+          ],
+          "mean_stored_bytes": 496.5625
+        }
+      ],
+      "aggregate": {
+        "unified_repair": {
+          "successes": 64,
+          "n": 64,
+          "stored_bytes_total": 31546,
+          "success_rate": 1.0,
+          "ci95": [
+            0.9433759402071946,
+            1.0
+          ],
+          "mean_stored_bytes": 492.90625
+        },
+        "unified_no_repair": {
+          "successes": 49,
+          "n": 64,
+          "stored_bytes_total": 31531,
+          "success_rate": 0.765625,
+          "ci95": [
+            0.6486674241743136,
+            0.8525010440607586
+          ],
+          "mean_stored_bytes": 492.671875
+        },
+        "cosine_rag": {
+          "successes": 0,
+          "n": 64,
+          "stored_bytes_total": 24619,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.05662405979280534
+          ],
+          "mean_stored_bytes": 384.671875
+        },
+        "text_memory": {
+          "successes": 14,
+          "n": 64,
+          "stored_bytes_total": 7723,
+          "success_rate": 0.21875,
+          "ci95": [
+            0.13502319406719474,
+            0.3343278395662582
+          ],
+          "mean_stored_bytes": 120.671875
+        },
+        "shuffled_order": {
+          "successes": 0,
+          "n": 64,
+          "stored_bytes_total": 31531,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.05662405979280534
+          ],
+          "mean_stored_bytes": 492.671875
+        }
+      }
+    },
+    "resource": {
+      "modes": [
+        {
+          "mode": "unified_repair",
+          "n_items": 64,
+          "repeats": 20,
+          "n_measurements": 1280,
+          "median_ms_per_item": 0.051154,
+          "p95_ms_per_item": 0.053231,
+          "mean_ms_per_item": 0.05111870234375,
+          "peak_python_bytes": 2506,
+          "mean_stored_bytes": 492.90625,
+          "observed_success_rate": 1.0,
+          "accuracy_success_rate": 1.0,
+          "accuracy_ci95": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        {
+          "mode": "unified_no_repair",
+          "n_items": 64,
+          "repeats": 20,
+          "n_measurements": 1280,
+          "median_ms_per_item": 0.043077,
+          "p95_ms_per_item": 0.045539,
+          "mean_ms_per_item": 0.0439706828125,
+          "peak_python_bytes": 2506,
+          "mean_stored_bytes": 492.671875,
+          "observed_success_rate": 0.765625,
+          "accuracy_success_rate": 0.765625,
+          "accuracy_ci95": [
+            0.6486674241743136,
+            0.8525010440607586
+          ]
+        },
+        {
+          "mode": "cosine_rag",
+          "n_items": 64,
+          "repeats": 20,
+          "n_measurements": 1280,
+          "median_ms_per_item": 0.047384,
+          "p95_ms_per_item": 0.049231,
+          "mean_ms_per_item": 0.04807186015625,
+          "peak_python_bytes": 2267,
+          "mean_stored_bytes": 384.671875,
+          "observed_success_rate": 0.0,
+          "accuracy_success_rate": 0.0,
+          "accuracy_ci95": [
+            0.0,
+            0.05662405979280534
+          ]
+        },
+        {
+          "mode": "text_memory",
+          "n_items": 64,
+          "repeats": 20,
+          "n_measurements": 1280,
+          "median_ms_per_item": 0.018461,
+          "p95_ms_per_item": 0.019077,
+          "mean_ms_per_item": 0.018697830468750003,
+          "peak_python_bytes": 846,
+          "mean_stored_bytes": 120.671875,
+          "observed_success_rate": 0.21875,
+          "accuracy_success_rate": 0.21875,
+          "accuracy_ci95": [
+            0.13502319406719474,
+            0.3343278395662582
+          ]
+        },
+        {
+          "mode": "shuffled_order",
+          "n_items": 64,
+          "repeats": 20,
+          "n_measurements": 1280,
+          "median_ms_per_item": 0.052923,
+          "p95_ms_per_item": 0.056846,
+          "mean_ms_per_item": 0.05419298671875,
+          "peak_python_bytes": 4223,
+          "mean_stored_bytes": 492.671875,
+          "observed_success_rate": 0.0,
+          "accuracy_success_rate": 0.0,
+          "accuracy_ci95": [
+            0.0,
+            0.05662405979280534
+          ]
+        }
+      ],
+      "scaling": [
+        {
+          "n_events": 100,
+          "repeats": 3,
+          "conflicts_repaired": 1,
+          "stored_bytes": 11652,
+          "build": {
+            "n": 3,
+            "median_ms": 0.143384,
+            "p95_ms": 0.147385,
+            "mean_ms": 0.14438466666666666,
+            "min_ms": 0.142385,
+            "max_ms": 0.147385
+          },
+          "repair_path": {
+            "n": 3,
+            "median_ms": 0.302461,
+            "p95_ms": 0.305615,
+            "mean_ms": 0.30241,
+            "min_ms": 0.299154,
+            "max_ms": 0.305615
+          },
+          "query": {
+            "n": 3,
+            "median_ms": 0.003154,
+            "p95_ms": 0.003308,
+            "mean_ms": 0.0030516666666666665,
+            "min_ms": 0.002693,
+            "max_ms": 0.003308
+          },
+          "peak_python_bytes": 63714
+        },
+        {
+          "n_events": 250,
+          "repeats": 3,
+          "conflicts_repaired": 1,
+          "stored_bytes": 29799,
+          "build": {
+            "n": 3,
+            "median_ms": 0.371384,
+            "p95_ms": 0.38,
+            "mean_ms": 0.36399966666666667,
+            "min_ms": 0.340615,
+            "max_ms": 0.38
+          },
+          "repair_path": {
+            "n": 3,
+            "median_ms": 0.750154,
+            "p95_ms": 0.755385,
+            "mean_ms": 0.7517183333333334,
+            "min_ms": 0.749616,
+            "max_ms": 0.755385
+          },
+          "query": {
+            "n": 3,
+            "median_ms": 0.003307,
+            "p95_ms": 0.003615,
+            "mean_ms": 0.003333,
+            "min_ms": 0.003077,
+            "max_ms": 0.003615
+          },
+          "peak_python_bytes": 158536
+        },
+        {
+          "n_events": 500,
+          "repeats": 3,
+          "conflicts_repaired": 1,
+          "stored_bytes": 60049,
+          "build": {
+            "n": 3,
+            "median_ms": 0.818538,
+            "p95_ms": 0.824923,
+            "mean_ms": 0.7869743333333333,
+            "min_ms": 0.717462,
+            "max_ms": 0.824923
+          },
+          "repair_path": {
+            "n": 3,
+            "median_ms": 1.505,
+            "p95_ms": 1.508924,
+            "mean_ms": 1.505257,
+            "min_ms": 1.501847,
+            "max_ms": 1.508924
+          },
+          "query": {
+            "n": 3,
+            "median_ms": 0.003615,
+            "p95_ms": 0.003923,
+            "mean_ms": 0.003615,
+            "min_ms": 0.003307,
+            "max_ms": 0.003923
+          },
+          "peak_python_bytes": 325372
+        },
+        {
+          "n_events": 1000,
+          "repeats": 3,
+          "conflicts_repaired": 1,
+          "stored_bytes": 120549,
+          "build": {
+            "n": 3,
+            "median_ms": 1.637923,
+            "p95_ms": 1.718462,
+            "mean_ms": 1.622308,
+            "min_ms": 1.510539,
+            "max_ms": 1.718462
+          },
+          "repair_path": {
+            "n": 3,
+            "median_ms": 3.089539,
+            "p95_ms": 3.091153,
+            "mean_ms": 3.0758973333333337,
+            "min_ms": 3.047,
+            "max_ms": 3.091153
+          },
+          "query": {
+            "n": 3,
+            "median_ms": 0.005231,
+            "p95_ms": 0.006077,
+            "mean_ms": 0.005410333333333333,
+            "min_ms": 0.004923,
+            "max_ms": 0.006077
+          },
+          "peak_python_bytes": 659988
+        }
+      ],
+      "environment": {
+        "python": "3.14.10",
+        "platform": "Android-13-aarch64-64bit-ELF",
+        "machine": "aarch64",
+        "processor": "",
+        "cpu_count": 8,
+        "process_rss_bytes": 37474304,
+        "system_mem_total_bytes": 7801024512,
+        "timer": "time.perf_counter_ns",
+        "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+      },
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations only (not process RSS or energy)"
+    }
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI per family/mode accuracy row; timing rows report sample median/p95 over repeats without CI",
+    "note": "single-device CPU wall-clock and tracemalloc measurements are noisy; do not infer RSS/energy/thermal behavior from tracemalloc"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/memory_os_pilot.py",
+    "bench/results/memory_os_cpu_pilot_v1.json",
+    "bench/MEMORY_OS_PILOT.md"
+  ],
+  "limits": "Development-only pure-Python CPU/phone resource pilot: synthetic split, no neural embeddings or model run, no physical device RSS/energy/thermal measurement, single device, noisy wall-clock timing, and no confirmatory claim. Accuracy covers deterministic oracle-style records only.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

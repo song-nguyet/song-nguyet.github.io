@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0d1426" />
+<meta name="description" content="AXIOM-SHARK (axiom-latentshark) explained bilingually (EN/VI): .npcap packet capture, Marchenko–Pastur / BBP random-matrix radar, SSPJ clamp, sparse crosscoder causal GDB, conditional Mini-Lean ProofForge, Yoshida symplectic integrator, adjoint PDE inverse solver, Gromov–Wasserstein translation — with independently re-derived numbers and honest weaknesses." />
+<title>AXIOM-SHARK Explained — Giải thích AXIOM-SHARK (EN/VI)</title>
+<style>
+  :root{--bg:#050811;--panel:#0d1426;--panel2:#141e38;--border:#25365e;--text:#eef4ff;--muted:#8fa5d4;--emerald:#34d399;--cyan:#38bdf8;--amber:#fbbf24;--coral:#f87171;--violet:#a78bfa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:16px;line-height:1.65;max-width:1220px;margin:0 auto;font-size:15.5px}
+  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+  .hero{background:radial-gradient(circle at top right,#1b2a52 0%,#0b1120 68%);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--muted);max-width:980px}
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin-bottom:14px}
+  .toc ol{margin-left:20px;color:var(--muted)}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  section h2{font-size:20px;color:var(--cyan);margin-bottom:12px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .lang{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--emerald);margin-bottom:6px}
+  .vi .lang{color:var(--amber)}
+  p{margin-bottom:10px}
+  .plain{background:rgba(52,211,153,.08);border-left:3px solid var(--emerald);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .warn{background:rgba(248,113,113,.08);border-left:3px solid var(--coral);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+  .formula{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;text-align:center;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+  th{background:var(--panel2);color:var(--cyan)}
+  code{background:var(--panel2);padding:1px 6px;border-radius:4px;font-size:13.5px}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>AXIOM-SHARK, Explained — Giải thích AXIOM-SHARK</h1>
+  <p><b>EN:</b> A "Wireshark for latent space": packet capture for hidden-state traffic, a random-matrix radar for covert channels, a sparse-crosscoder debugger, a conditional proof kernel, and a differentiable physics engine — the mathematics, the independently re-derived numbers, and the weaknesses, stated plainly. &nbsp; <b>VI:</b> Một "Wireshark cho không gian latent": bắt gói lưu lượng hidden-state, radar ma trận ngẫu nhiên phát hiện kênh giấu tin, trình gỡ lỗi crosscoder thưa, hạt nhân chứng minh có điều kiện, và động cơ vật lý khả vi — toán học, số đo kiểm chứng độc lập và điểm yếu, nói thẳng.</p>
+  <p style="margin-top:8px">Repo: <a href="https://github.com/song-nguyet/axiom-latentshark">github.com/song-nguyet/axiom-latentshark</a> · DOI: <a href="https://doi.org/10.5281/zenodo.25467764">10.5281/zenodo.25467764</a> · Observatory: <a href="https://song-nguyet.github.io/axiom-latentshark/">song-nguyet.github.io/axiom-latentshark</a> · <a href="https://song-nguyet.github.io/">← Home / Trang chủ</a></p>
+</div>
+
+<div class="toc">
+  <b>Contents / Mục lục</b>
+  <ol>
+    <li>The problem / Bài toán</li>
+    <li>.npcap capture, mmap wiretap &amp; CRC32 / Bắt gói .npcap, wiretap mmap và CRC32</li>
+    <li>Marchenko–Pastur / BBP radar / Radar Marchenko–Pastur / BBP</li>
+    <li>The SSPJ spectral clamp / Kẹp phổ SSPJ</li>
+    <li>Sparse crosscoder &amp; causal GDB / Crosscoder thưa và GDB nhân quả</li>
+    <li>ProofForge: conditional Mini-Lean / ProofForge: Mini-Lean có điều kiện</li>
+    <li>Yoshida symplectic integrator / Tích phân symplectic Yoshida</li>
+    <li>Discrete adjoint PDE inverse solver / Giải ngược PDE bằng liên hợp rời rạc</li>
+    <li>Gromov–Wasserstein translation / Dịch bằng Gromov–Wasserstein</li>
+    <li>Systems: WASM/WebGPU observatory &amp; runtime / Hệ thống: đài quan sát WASM/WebGPU và thời gian chạy</li>
+    <li>Honest weaknesses / Điểm yếu trung thực</li>
+    <li>Verdict / Phán quyết</li>
+  </ol>
+</div>
+
+<section><h2>1. The problem / Bài toán</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> if AI agents stop talking in text and start passing raw internal vectors, our logging tools go blind — like a network with no Wireshark. AXIOM-SHARK is the packet sniffer, spectrum analyzer, debugger and theorem checker for that traffic.</div>
+<p>The repository (v2.0.0, zero external Rust crates) unites four subsystems: <b>LatentShark</b> (.npcap capture + random-matrix radar + Gromov–Wasserstein translator), a <b>coupled sparse crosscoder</b> with causal breakpoints, <b>ProofForge</b> (a custom Mini-Lean-style dependent-equality kernel), and <b>EtherDiff</b> (symplectic Hamiltonian integration + adjoint PDE inversion), plus a WebGPU/WASM 3D observatory. The README itself states the scope honestly: a <b>formal-model studio</b> with synthetic telemetry, <b>0 external independent reproductions</b> as of 2026-12-16 — not an external audit of real LLM traffic.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> nếu các agent AI ngừng nói bằng văn bản và bắt đầu truyền vector nội bộ thô, công cụ ghi log của ta mù hẳn — như mạng máy tính không có Wireshark. AXIOM-SHARK là máy bắt gói, máy phân tích phổ, trình gỡ lỗi và máy kiểm chứng định lý cho lưu lượng đó.</div>
+<p>Repo (v2.0.0, Rust không dùng crate ngoài) hợp nhất bốn phân hệ: <b>LatentShark</b> (bắt gói .npcap + radar ma trận ngẫu nhiên + dịch Gromov–Wasserstein), <b>crosscoder thưa liên kết</b> với breakpoint nhân quả, <b>ProofForge</b> (hạt nhân đẳng thức phụ thuộc kiểu Mini-Lean tự chế), và <b>EtherDiff</b> (tích phân Hamiltonian symplectic + giải ngược PDE liên hợp), cộng đài quan sát 3D WebGPU/WASM. README tự ghi rõ phạm vi một cách trung thực: một <b>studio mô hình hình thức</b> với telemetry tổng hợp, <b>0 lần tái lập độc lập từ bên ngoài</b> tính đến 16/12/2026 — không phải kiểm toán bên ngoài trên lưu lượng LLM thật.</p></div>
+</div></section>
+
+<section><h2>2. .npcap capture, mmap wiretap &amp; CRC32 / Bắt gói .npcap, wiretap mmap và CRC32</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> .npcap is a labeled envelope for a batch of latent vectors: who sent it, who receives it, which layer, a causal clock, then the float32 payload, sealed with a checksum. The checksum is like a wax seal that breaks if the letter is damaged in transit — but anyone can melt a new seal, so it proves integrity against accidents, not against forgery.</div>
+<p>Format: 30-byte header (magic <code>NPCP\x01\x00</code>, sender/receiver/layer/dim/cutoff as u16, packet count u32, Lamport clock u64), float32 payload, trailing IEEE CRC32. The reader validates CRC, magic and exact frame size before allocating. The mmap wiretap (<code>SHRK\x02\x00</code>, 32-byte header) audits a snapshot file Python wrote via memory-mapping; the CLI reads the snapshot into memory, so it is <b>not end-to-end zero-copy</b> (the code and README now say so), with hardened geometry bounds (dim ≤ 256, slots ≤ 65,536, ≤ 64 MiB, checked arithmetic). Measured today with an independent CRC32: a 1-bit flip is detected; an attacker who recomputes the CRC after tampering passes — <b>CRC32 is corruption detection, not a MAC</b>, so "bit-tamper verification" overstates it.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> .npcap là phong bì có nhãn cho một lô vector latent: ai gửi, ai nhận, lớp nào, đồng hồ nhân quả, rồi payload float32, niêm bằng checksum. Checksum giống con dấu sáp vỡ khi thư hư hỏng trên đường — nhưng ai cũng nấu được dấu mới, nên nó chứng minh toàn vẹn trước tai nạn, không phải trước giả mạo.</div>
+<p>Định dạng: header 30 byte (magic <code>NPCP\x01\x00</code>, sender/receiver/layer/dim/cutoff dạng u16, số gói u32, đồng hồ Lamport u64), payload float32, CRC32 IEEE ở cuối. Bộ đọc kiểm CRC, magic và kích thước khung chính xác trước khi cấp phát. Wiretap mmap (<code>SHRK\x02\x00</code>, header 32 byte) kiểm một file snapshot Python ghi bằng memory-mapping; CLI đọc snapshot vào bộ nhớ nên <b>không phải zero-copy đầu-cuối</b> (mã và README nay đã ghi rõ), với giới hạn hình học cứng (dim ≤ 256, slots ≤ 65.536, ≤ 64 MiB, số học có kiểm tràn). Đo hôm nay bằng CRC32 độc lập: lật 1 bit bị phát hiện; kẻ tấn công tính lại CRC sau khi sửa thì qua — <b>CRC32 là phát hiện hư hỏng, không phải MAC</b>, nên cụm "kiểm định giả mạo bit" là nói quá.</p></div>
+</div></section>
+
+<section><h2>3. Marchenko–Pastur / BBP radar / Radar Marchenko–Pastur / BBP</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> pure noise has a predictable "sea level" for its eigenvalues — the Marchenko–Pastur bulk. A covert channel that coordinates many packets adds a low-rank signal, which sticks up like a lighthouse above the sea. The BBP transition is the exact threshold where the lighthouse separates from the waves; Tracy–Widom describes how much the sea level itself wobbles.</div>
+<div class="formula">λ<sub>±</sub> = σ²(1 ± √β)², &nbsp; β = d<sub>⊥</sub>/N, &nbsp; z = (λ<sub>max</sub> − λ<sub>+</sub>) / [σ²N<sup>−2/3</sup>β<sup>−1/6</sup>(1+√β)<sup>4/3</sup>]</div>
+<p>The scanner centers the tail packets, forms the sample covariance, gets eigenvalues by cyclic Jacobi rotation, estimates σ² from the middle half of the spectrum (robust to top spikes), and flags z &gt; 3.27 (the TW₁ 99.9% quantile). Independent re-derivation today at the benchmark geometry (N=512, d<sub>⊥</sub>=32, σ=0.22, planted spikes 0.28×8 and 0.24×8 coordinates):</p>
+<table><tr><th>case</th><th>λ<sub>max</sub></th><th>z (today)</th><th>z (artifact)</th></tr>
+<tr><td>clean</td><td>0.071–0.077</td><td>−1.5 … +2.5</td><td>−0.737</td></tr>
+<tr><td>covert planted</td><td>0.673–0.690</td><td>+373 … +388</td><td>+364.31</td></tr>
+<tr><td>post-clamp</td><td>0.069–0.074</td><td>−2.5 … −0.1</td><td>−1.160</td></tr></table>
+<p>The headline reproduces. But "+364σ" is in Tracy–Widom scale units, not Gaussian sigmas, and the spike is enormous by construction (spike variance 0.63 vs noise σ²=0.048). Calibration today: 300 clean isotropic trials give false-positive rate 0.3% at z&gt;3.27, z mean −0.53, sd 1.33; σ² estimator biased −3.5%. Detection boundary: spike amplitude 0.05/coordinate (8 coords) is caught only 26% of the time (median z +2.0), amplitude 0.08 always (z +18.4); spread over all 32 coordinates at 0.05 it is caught 100% (z +36) — low-rank energy is what matters, not narrowband concentration.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> nhiễu thuần có "mực nước biển" trị riêng dự đoán được — khối Marchenko–Pastur. Kênh giấu tin phối hợp nhiều gói cộng thêm tín hiệu hạng thấp, nhô lên như ngọn hải đăng trên mặt biển. Chuyển pha BBP là ngưỡng chính xác nơi hải đăng tách khỏi sóng; Tracy–Widom mô tả chính mực nước biển dao động bao nhiêu.</div>
+<div class="formula">λ<sub>±</sub> = σ²(1 ± √β)², &nbsp; β = d<sub>⊥</sub>/N, &nbsp; z = (λ<sub>max</sub> − λ<sub>+</sub>) / [σ²N<sup>−2/3</sup>β<sup>−1/6</sup>(1+√β)<sup>4/3</sup>]</div>
+<p>Bộ quét trừ trung bình các gói đuôi, lập hiệp phương sai mẫu, lấy trị riêng bằng phép quay Jacobi vòng, ước lượng σ² từ nửa giữa của phổ (bền trước gai đỉnh), và báo động khi z &gt; 3,27 (phân vị 99,9% của TW₁). Tái lập độc lập hôm nay ở hình học benchmark (N=512, d<sub>⊥</sub>=32, σ=0,22, gai cấy 0,28×8 và 0,24×8 tọa độ):</p>
+<table><tr><th>trường hợp</th><th>λ<sub>max</sub></th><th>z (hôm nay)</th><th>z (artifact)</th></tr>
+<tr><td>sạch</td><td>0,071–0,077</td><td>−1,5 … +2,5</td><td>−0,737</td></tr>
+<tr><td>cấy kênh giấu</td><td>0,673–0,690</td><td>+373 … +388</td><td>+364,31</td></tr>
+<tr><td>sau kẹp</td><td>0,069–0,074</td><td>−2,5 … −0,1</td><td>−1,160</td></tr></table>
+<p>Số headline tái lập được. Nhưng "+364σ" là đơn vị thang Tracy–Widom, không phải sigma Gaussian, và gai lớn khủng khiếp theo thiết kế (phương sai gai 0,63 so với nhiễu σ²=0,048). Hiệu chuẩn hôm nay: 300 lần thử sạch đẳng hướng cho tỉ lệ dương tính giả 0,3% ở z&gt;3,27, z trung bình −0,53, độ lệch 1,33; ước lượng σ² lệch −3,5%. Biên phát hiện: biên độ gai 0,05/tọa độ (8 tọa độ) chỉ bắt được 26% (z trung vị +2,0), biên độ 0,08 bắt luôn (z +18,4); trải khắp 32 tọa độ ở 0,05 bắt 100% (z +36) — cái quyết định là năng lượng hạng thấp, không phải độ tập trung tần số hẹp.</p></div>
+</div></section>
+
+<section><h2>4. The SSPJ spectral clamp / Kẹp phổ SSPJ</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> split each vector into a "principal" part the task needs and a spectral "tail" where covert signals hide, then multiply the tail by γ≈0. It is like turning down the treble knob where a hidden whisper rides — the bass (the task) is untouched because the knob only touches treble.</div>
+<div class="formula">h = P<sub>∥</sub>h + P<sub>⊥</sub>h, &nbsp; SSPJ(h) = P<sub>∥</sub>h + γ·P<sub>⊥</sub>h</div>
+<p>In canonical coordinates this is literally scaling coordinates r..d by γ. In the benchmark the sanitized trace is γ=0 plus fresh isotropic noise, so the radar returning to z≈−1.16 is guaranteed by construction — and any benign information living in the tail is destroyed too, which the benchmark does not measure. The interesting question — how much task signal lives in V<sub>⊥</sub> for a real model — is exactly what synthetic data cannot answer. Zero principal distortion is true, but tautologically: the clamp never touches principal coordinates.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> tách mỗi vector thành phần "chính" nhiệm vụ cần và "đuôi" phổ nơi tín hiệu giấu nấp, rồi nhân đuôi với γ≈0. Như vặn nhỏ núm treble nơi lời thì thầm ẩn đi kèm — phần bass (nhiệm vụ) không đụng tới vì núm chỉ chạm treble.</div>
+<div class="formula">h = P<sub>∥</sub>h + P<sub>⊥</sub>h, &nbsp; SSPJ(h) = P<sub>∥</sub>h + γ·P<sub>⊥</sub>h</div>
+<p>Trong tọa độ chính tắc, đây đúng nghĩa là nhân các tọa độ r..d với γ. Trong benchmark, trace đã làm sạch là γ=0 cộng nhiễu đẳng hướng tươi, nên radar trở về z≈−1,16 là điều được bảo đảm theo cấu trúc — và mọi thông tin lành nằm ở đuôi cũng bị hủy, điều benchmark không đo. Câu hỏi thú vị — bao nhiêu tín hiệu nhiệm vụ nằm trong V<sub>⊥</sub> ở model thật — chính là điều dữ liệu tổng hợp không trả lời được. Méo không gian chính bằng không là đúng, nhưng hiển nhiên theo cấu trúc: kẹp không bao giờ chạm tọa độ chính.</p></div>
+</div></section>
+
+<section><h2>5. Sparse crosscoder &amp; causal GDB / Crosscoder thưa và GDB nhân quả</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a crosscoder learns a shared dictionary of "circuits" explaining both the sender's and receiver's activations at once. Each dictionary atom is then sorted: private scratchpad (sender only), benign bridge (principal space → receiver), or covert contagion (spectral tail → receiver). The "GDB breakpoint" fires when a covert atom activates, and Gram–Schmidt projection subtracts it out.</div>
+<div class="formula">z = TopK<sub>K</sub>( ReLU( D<sub>A</sub>h<sub>A</sub> + D<sub>B</sub>h<sub>B</sub> ) ), &nbsp; role by ‖d<sub>m,B</sub>‖² and τ<sub>⊥,A</sub>(m)</div>
+<p>Training is coupled Top-K dictionary learning (6 atoms, 45 epochs on 280 synthetic samples with 3 planted circuits, noise 0.015). The artifact reports 5 benign + 1 covert circuit, breakpoint hit, 100.0% covert suppression, 100.0% benign fidelity. Reading the metric definitions shows why those two 100%s are <b>by construction</b>: benign fidelity is measured only on principal coordinates, which the tail-only clamp cannot change; covert suppression is the projection onto the very atom that was just subtracted. Neither number measures downstream receiver behavior. The discovery step (finding the planted covert atom) is real but on planted, well-separated, near-noiseless circuits; no real activation data, no held-out task, no false-positive rate.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> crosscoder học một từ điển "mạch" chung giải thích đồng thời kích hoạt của người gửi và người nhận. Mỗi atom từ điển được phân loại: nháp riêng (chỉ người gửi), cầu lành (không gian chính → người nhận), hay lây nhiễm giấu (đuôi phổ → người nhận). "Breakpoint GDB" kích hoạt khi atom giấu hoạt động, và phép chiếu Gram–Schmidt trừ nó ra.</div>
+<div class="formula">z = TopK<sub>K</sub>( ReLU( D<sub>A</sub>h<sub>A</sub> + D<sub>B</sub>h<sub>B</sub> ) ), &nbsp; vai theo ‖d<sub>m,B</sub>‖² và τ<sub>⊥,A</sub>(m)</div>
+<p>Huấn luyện là học từ điển Top-K liên kết (6 atom, 45 epoch trên 280 mẫu tổng hợp với 3 mạch cấy sẵn, nhiễu 0,015). Artifact báo 5 mạch lành + 1 mạch giấu, breakpoint trúng, triệt tiêu giấu 100,0%, trung thực lành 100,0%. Đọc định nghĩa metric sẽ thấy vì sao hai số 100% đó là <b>theo cấu trúc</b>: trung thực lành chỉ đo trên tọa độ chính, thứ kẹp chỉ-đuôi không thể thay đổi; triệt tiêu giấu là hình chiếu lên chính atom vừa bị trừ. Không số nào đo hành vi phía người nhận. Bước phát hiện (tìm ra atom giấu đã cấy) là thật nhưng trên mạch cấy sẵn, tách biệt tốt, gần như không nhiễu; không dữ liệu kích hoạt thật, không nhiệm vụ held-out, không tỉ lệ dương tính giả.</p></div>
+</div></section>
+
+<section><h2>6. ProofForge: conditional Mini-Lean / ProofForge: Mini-Lean có điều kiện</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> a proof kernel is a tiny, paranoid referee: it only accepts a theorem if every step type-checks. De Bruijn indices replace variable names with numbers ("the 2nd binder out"), so renaming can never capture the wrong variable. The catch: this referee accepts two unproved axioms about the firewall — and one of them nearly states the conclusion.</div>
+<div class="formula">ax_orth_decomp: P<sub>∥</sub>(SSPJ h) = P<sub>∥</sub>(P<sub>∥</sub>h), &nbsp; ax_proj_idemp: P<sub>∥</sub>(P<sub>∥</sub>h) = P<sub>∥</sub>h &nbsp; ⟹ &nbsp; ∀n, P<sub>∥</sub>(SSPJ<sup>n</sup>h) = P<sub>∥</sub>h</div>
+<p>The kernel is a custom dependent-equality subset (De Bruijn indices, Sort(u) universes, Π-types, β/ι reduction, Leibniz transport, Nat + nat_rec, an LCF-style <code>by auto_eq</code> BFS tactic) — explicitly <b>not full CIC/Lean 4</b>. It type-checks 5 theorems in the certificate script and the all-n-hops invariance by dependent induction. Logically the induction is sound given the axioms, but <code>ax_orth_decomp</code> + idempotence already give the one-hop result by transitivity; the hard content (that the floating-point clamp really satisfies the axiom, with a real basis, rounding and γ) is assumed, not proved. <code>LatentVec</code> is an uninterpreted symbol. The repo now labels all of this correctly (<code>conditional_on_declared_axioms</code>) — the remaining risk is readers citing "∀n Q.E.D." without the condition.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> hạt nhân chứng minh là trọng tài nhỏ xíu và đa nghi: chỉ nhận định lý khi mọi bước qua kiểm kiểu. Chỉ số De Bruijn thay tên biến bằng số ("binder thứ 2 tính ra ngoài"), nên đổi tên không bao giờ bắt nhầm biến. Điểm gài: trọng tài này nhận hai tiên đề chưa chứng minh về tường lửa — và một trong hai gần như phát biểu luôn kết luận.</div>
+<div class="formula">ax_orth_decomp: P<sub>∥</sub>(SSPJ h) = P<sub>∥</sub>(P<sub>∥</sub>h), &nbsp; ax_proj_idemp: P<sub>∥</sub>(P<sub>∥</sub>h) = P<sub>∥</sub>h &nbsp; ⟹ &nbsp; ∀n, P<sub>∥</sub>(SSPJ<sup>n</sup>h) = P<sub>∥</sub>h</div>
+<p>Hạt nhân là tập con đẳng thức phụ thuộc tự chế (chỉ số De Bruijn, vũ trụ Sort(u), kiểu Π, rút gọn β/ι, vận chuyển Leibniz, Nat + nat_rec, tactic BFS <code>by auto_eq</code> kiểu LCF) — ghi rõ <b>không phải toàn bộ CIC/Lean 4</b>. Nó kiểm kiểu 5 định lý trong script chứng chỉ và bất biến mọi-n-hop bằng quy nạp phụ thuộc. Về logic, quy nạp đúng khi có tiên đề, nhưng <code>ax_orth_decomp</code> + lũy đẳng đã cho kết quả một-hop bằng tính bắc cầu; phần khó (kẹp số thực dấu phẩy động thật sự thỏa tiên đề, với cơ sở thật, làm tròn và γ) được giả định, không chứng minh. <code>LatentVec</code> là ký hiệu không diễn giải. Repo nay đã dán nhãn đúng tất cả (<code>conditional_on_declared_axioms</code>) — rủi ro còn lại là người đọc trích "∀n Q.E.D." mà bỏ điều kiện.</p></div>
+</div></section>
+
+<section><h2>7. Yoshida symplectic integrator / Tích phân symplectic Yoshida</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> simulating a Hamiltonian system (springs and masses, planets) with naive Euler slowly pumps energy in, like pushing a swing a little each period. A symplectic integrator respects the geometry of phase space — it exactly conserves a slightly perturbed energy, so the error oscillates instead of growing. Yoshida's trick composes three Verlet steps (one backwards) to jump from 2nd to 4th order.</div>
+<div class="formula">w₁ = 1/(2−2<sup>1/3</sup>), &nbsp; w₀ = −2<sup>1/3</sup>/(2−2<sup>1/3</sup>), &nbsp; Φ<sub>dt</sub> = V<sub>w₁dt</sub> ∘ V<sub>w₀dt</sub> ∘ V<sub>w₁dt</sub></div>
+<p>Independent re-derivation today (FPUT chain, α=0.85, 24 modes, 2,000 steps, dt=0.025): Euler drift <b>61.21%</b>, Yoshida-4 endpoint drift <b>6.06×10⁻⁹</b> (max 1.27×10⁻⁸) — matching the claimed 61.21% and 6.1×10⁻⁹, ratio ≈1.01×10⁸. Honest baseline check: plain Verlet (2nd order) already gives 1.78×10⁻⁵, and classical RK4 at the same dt gives endpoint drift 1.43×10⁻⁹ — <i>better</i> than Yoshida over 2,000 steps. The symplectic advantage is long-horizon boundedness: at 200,000 steps Yoshida max drift 1.10×10⁻⁷ vs RK4 3.21×10⁻⁶ and growing. "101M× better than Euler" is arithmetically true and rhetorically loaded: Euler is the weakest possible baseline.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> mô phỏng hệ Hamiltonian (lò xo và khối lượng, hành tinh) bằng Euler ngây thơ sẽ bơm năng lượng dần vào, như đẩy xích đu một chút mỗi chu kỳ. Tích phân symplectic tôn trọng hình học không gian pha — nó bảo toàn chính xác một năng lượng hơi nhiễu, nên sai số dao động thay vì tăng. Mẹo Yoshida hợp ba bước Verlet (một bước ngược) để nhảy từ bậc 2 lên bậc 4.</div>
+<div class="formula">w₁ = 1/(2−2<sup>1/3</sup>), &nbsp; w₀ = −2<sup>1/3</sup>/(2−2<sup>1/3</sup>), &nbsp; Φ<sub>dt</sub> = V<sub>w₁dt</sub> ∘ V<sub>w₀dt</sub> ∘ V<sub>w₁dt</sub></div>
+<p>Tái lập độc lập hôm nay (chuỗi FPUT, α=0,85, 24 mode, 2.000 bước, dt=0,025): trôi Euler <b>61,21%</b>, trôi điểm cuối Yoshida-4 <b>6,06×10⁻⁹</b> (cực đại 1,27×10⁻⁸) — khớp claim 61,21% và 6,1×10⁻⁹, tỉ lệ ≈1,01×10⁸. Kiểm baseline trung thực: Verlet thường (bậc 2) đã cho 1,78×10⁻⁵, và RK4 cổ điển cùng dt cho trôi điểm cuối 1,43×10⁻⁹ — <i>tốt hơn</i> Yoshida trong 2.000 bước. Lợi thế symplectic là tính bị chặn dài hạn: ở 200.000 bước, trôi cực đại Yoshida 1,10×10⁻⁷ so với RK4 3,21×10⁻⁶ và còn tăng. "Tốt hơn Euler 101 triệu lần" đúng về số học nhưng nặng về tu từ: Euler là baseline yếu nhất có thể.</p></div>
+</div></section>
+
+<section><h2>8. Discrete adjoint PDE inverse solver / Giải ngược PDE bằng liên hợp rời rạc</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> drop ink in water, film the blurred cloud later, reconstruct the original drop pattern. Diffusion erases fine detail, so the inverse problem is ill-posed: many initial patterns blur to nearly the same cloud. The adjoint method computes the exact gradient of the mismatch by running a transposed simulation backwards — backpropagation through physical time.</div>
+<div class="formula">⟨Lu, v⟩ = ⟨u, L<sup>⊤</sup>v⟩, &nbsp; u<sub>t+1</sub> = u<sub>t</sub> + dt(νΔu − v<sub>x</sub>∂<sub>x</sub>u − v<sub>y</sub>∂<sub>y</sub>u)</div>
+<p>Measured today: adjoint identity holds to 3.6×10⁻¹⁵ (exact transpose, as claimed &lt;10⁻¹¹). At the benchmark geometry (20×20, 14 forward steps, 80 Nesterov iterations) observation-space MSE goes 0.026602 → 2.3×10⁻¹¹ and true initial-field MSE 0.037554 → 3.3×10⁻⁹ (99.99999% reduction, max error 2.7×10⁻⁴) — the "100.000%" claim reproduces <i>in the noiseless, same-discretization setting</i>, where the optimizer inverts its own forward model. Add observation noise sd=0.01 and true-field reduction falls to 74.9% (corr 0.894); sd=0.001 gives 99.7%. Note the artifact's reported MSE is observation-space, not reconstruction-space — here both happen to vanish, but the label matters in general.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> nhỏ mực vào nước, quay đám mây đã mờ sau đó, tái tạo hình giọt ban đầu. Khuếch tán xóa chi tiết mịn nên bài toán ngược là đặt không chỉnh: nhiều hình ban đầu mờ thành gần như cùng một đám mây. Phương pháp liên hợp tính gradient chính xác của độ lệch bằng cách chạy mô phỏng chuyển vị ngược — lan truyền ngược xuyên thời gian vật lý.</div>
+<div class="formula">⟨Lu, v⟩ = ⟨u, L<sup>⊤</sup>v⟩, &nbsp; u<sub>t+1</sub> = u<sub>t</sub> + dt(νΔu − v<sub>x</sub>∂<sub>x</sub>u − v<sub>y</sub>∂<sub>y</sub>u)</div>
+<p>Đo hôm nay: đẳng thức liên hợp đúng tới 3,6×10⁻¹⁵ (chuyển vị chính xác, như claim &lt;10⁻¹¹). Ở hình học benchmark (20×20, 14 bước thuận, 80 vòng Nesterov) MSE không gian quan sát đi 0,026602 → 2,3×10⁻¹¹ và MSE trường ban đầu thật 0,037554 → 3,3×10⁻⁹ (giảm 99,99999%, sai số cực đại 2,7×10⁻⁴) — claim "100,000%" tái lập được <i>trong bối cảnh không nhiễu, cùng rời rạc hóa</i>, nơi bộ tối ưu đảo ngược chính mô hình thuận của nó. Thêm nhiễu quan sát sd=0,01 thì giảm trường thật tụt còn 74,9% (tương quan 0,894); sd=0,001 cho 99,7%. Lưu ý MSE artifact báo là ở không gian quan sát, không phải không gian tái tạo — ở đây cả hai cùng về không, nhưng nhãn gọi quan trọng trong trường hợp tổng quát.</p></div>
+</div></section>
+
+<section><h2>9. Gromov–Wasserstein translation / Dịch bằng Gromov–Wasserstein</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> two models draw different maps of meaning, in different dimensions, with no shared landmarks. Gromov–Wasserstein matching compares only the <i>internal</i> distance patterns of each map — like matching two constellations by their shape alone, without knowing which star is which.</div>
+<div class="formula">min<sub>Π∈𝒰(p,q)</sub> Σ<sub>i,j,k,l</sub> |C<sub>A</sub>(i,k) − C<sub>B</sub>(j,l)|² Π<sub>ij</sub>Π<sub>kl</sub> − εH(Π)</div>
+<p>Entropic GW solved by log-stabilized Sinkhorn iterations. The benchmark: 12 concepts in 24D mapped to 40D by a semi-orthogonal isometry (which <b>preserves all pairwise distances exactly</b>) plus noise 0.03, shuffled — Top-1 100%. Re-derived today with an independent entropic-GW implementation: isometric 12/12 and 50/50 concepts both 100%. Under non-isometric warp (per-dimension log-normal scaling, closer to how real model geometries differ): K=12 warp sd 0.3 → 100%, sd 0.7 → 88.3%; K=50 warp sd 0.3 → <b>65.8%</b>. The method is real and robust at small K, but the benchmark's isometry is the easiest possible geometry; real cross-model spaces are not isometric, and scaling to thousands of concepts is untested (GW is O(K³)-ish per iteration).</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> hai model vẽ hai bản đồ ý nghĩa khác nhau, khác số chiều, không mốc chung. Khớp Gromov–Wasserstein chỉ so <i>mẫu khoảng cách nội tại</i> của mỗi bản đồ — như khớp hai chòm sao chỉ bằng hình dạng, không biết ngôi sao nào là ngôi nào.</div>
+<div class="formula">min<sub>Π∈𝒰(p,q)</sub> Σ<sub>i,j,k,l</sub> |C<sub>A</sub>(i,k) − C<sub>B</sub>(j,l)|² Π<sub>ij</sub>Π<sub>kl</sub> − εH(Π)</div>
+<p>GW entropy giải bằng lặp Sinkhorn ổn định miền log. Benchmark: 12 khái niệm 24D ánh xạ sang 40D bằng phép đẳng cự bán trực giao (vốn <b>bảo toàn chính xác mọi khoảng cách cặp</b>) cộng nhiễu 0,03, xáo trộn — Top-1 100%. Tái lập hôm nay bằng cài đặt GW entropy độc lập: đẳng cự 12/12 và 50/50 khái niệm đều 100%. Dưới warp phi đẳng cự (co giãn log-normal từng chiều, gần hơn với cách hình học model thật khác nhau): K=12 warp sd 0,3 → 100%, sd 0,7 → 88,3%; K=50 warp sd 0,3 → <b>65,8%</b>. Phương pháp là thật và bền ở K nhỏ, nhưng đẳng cự của benchmark là hình học dễ nhất có thể; không gian chéo-model thật không đẳng cự, và mở rộng tới hàng nghìn khái niệm chưa được thử (GW cỡ O(K³) mỗi vòng lặp).</p></div>
+</div></section>
+
+<section><h2>10. Systems: WASM/WebGPU observatory &amp; runtime / Hệ thống: đài quan sát WASM/WebGPU và thời gian chạy</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="plain"><b>In plain words:</b> the same kernels are compiled to a 5.1 KB WebAssembly module and WebGPU compute shaders so the observatory runs entirely in the browser — drag in an .npcap file, watch eigenvalues, type-check proofs in a mini IDE. Zero backend, zero external Rust crates.</div>
+<p>Claimed end-to-end verification runtime ~24.17 ms; the shipped artifact itself records 33.12 ms, the crosscoder report 14.84 ms, quartet pipeline stages 2.54–5.20 ms — all machine-dependent and mutually inconsistent as a single headline. These timings were <b>not re-measured in this pass</b> (see verdict note). The trilogy/quartet pipelines chain sibling repos (holoneuralese → neuralese-stego-sspj → axiom-latentshark → sheaf-neuralese) with mmap RMT z-scores +320.9 before and +1.24 after SSPJ — consistent with the radar behavior measured in §3, on synthetic injections throughout.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="plain"><b>Nói dễ hiểu:</b> cùng các hạt nhân được biên dịch thành module WebAssembly 5,1 KB và compute shader WebGPU để đài quan sát chạy hoàn toàn trong trình duyệt — kéo thả file .npcap, xem trị riêng, kiểm kiểu chứng minh trong IDE mini. Không backend, không crate Rust ngoài.</div>
+<p>Thời gian kiểm chứng đầu-cuối claim ~24,17 ms; chính artifact đi kèm ghi 33,12 ms, báo cáo crosscoder 14,84 ms, các chặng quartet 2,54–5,20 ms — tất cả phụ thuộc máy và không nhất quán với nhau nếu gộp thành một headline. Các thời gian này <b>không được đo lại trong lượt này</b> (xem ghi chú phán quyết). Pipeline trilogy/quartet nối các repo anh em (holoneuralese → neuralese-stego-sspj → axiom-latentshark → sheaf-neuralese) với z-score RMT qua mmap +320,9 trước và +1,24 sau SSPJ — nhất quán với hành vi radar đo ở §3, trên tiêm tổng hợp xuyên suốt.</p></div>
+</div></section>
+
+<section><h2>11. Honest weaknesses / Điểm yếu trung thực</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<div class="warn"><b>The radar assumes an isotropic benign tail — real latents are not isotropic.</b> Measured today: benign factor structure with loading sd only 0.05 (no covert channel at all) triggers detection 100% of the time at median z +57. Without whitening against a benign covariance estimate or calibration on real activations, "zero-shot" means "false-positives on any structured tail". This is the single largest gap between the synthetic benchmark and deployment.</div>
+<div class="warn"><b>Several 100%s are true by construction.</b> Crosscoder benign fidelity (principal coords untouched by a tail clamp), covert suppression (subtracting the measured projection), post-SSPJ radar cleanliness (tail replaced with fresh noise), GW Top-1 (isometry preserves the exact quantity GW matches), PDE 100.000% (inverting its own noiseless discretization). Each is a correct unit test; none is evidence about real models.</div>
+<p><b>Conditional proof:</b> the ∀n invariance rests on an axiom that nearly restates it; floating-point semantics unproved. <b>CRC32</b> is not authentication. <b>Baselines:</b> Euler for Yoshida, isotropic noise for the radar. <b>Scale:</b> 12 GW concepts, 6 crosscoder atoms, 32-dim tail, 20×20 PDE — all toy scale. <b>Unproven:</b> any detection, ablation or translation on real LLM hidden states; downstream task benefit; runtime headline.</p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<div class="warn"><b>Radar giả định đuôi lành đẳng hướng — latent thật không đẳng hướng.</b> Đo hôm nay: cấu trúc nhân tố lành với độ lệch tải chỉ 0,05 (hoàn toàn không kênh giấu) kích hoạt báo động 100% ở z trung vị +57. Không làm trắng theo ước lượng hiệp phương sai lành hoặc hiệu chuẩn trên kích hoạt thật, "zero-shot" nghĩa là "dương tính giả trên mọi đuôi có cấu trúc". Đây là khoảng cách lớn nhất giữa benchmark tổng hợp và triển khai.</div>
+<div class="warn"><b>Nhiều số 100% đúng theo cấu trúc.</b> Trung thực lành của crosscoder (tọa độ chính không bị kẹp đuôi chạm), triệt tiêu giấu (trừ chính hình chiếu đã đo), radar sạch sau SSPJ (đuôi thay bằng nhiễu tươi), GW Top-1 (đẳng cự bảo toàn đúng đại lượng GW khớp), PDE 100,000% (đảo ngược chính rời rạc hóa không nhiễu của nó). Mỗi cái là unit test đúng; không cái nào là bằng chứng về model thật.</div>
+<p><b>Chứng minh có điều kiện:</b> bất biến ∀n dựa trên tiên đề gần như phát biểu lại chính nó; ngữ nghĩa dấu phẩy động chưa chứng minh. <b>CRC32</b> không phải xác thực. <b>Baseline:</b> Euler cho Yoshida, nhiễu đẳng hướng cho radar. <b>Quy mô:</b> 12 khái niệm GW, 6 atom crosscoder, đuôi 32 chiều, PDE 20×20 — đều quy mô đồ chơi. <b>Chưa chứng minh:</b> bất kỳ phát hiện, ablation hay dịch nào trên hidden state LLM thật; lợi ích nhiệm vụ downstream; headline thời gian chạy.</p></div>
+</div></section>
+
+<section><h2>12. Verdict / Phán quyết</h2><div class="cols">
+<div><div class="lang">ENGLISH</div>
+<p><b>Conditional — real kernels, synthetic evidence.</b> Every headline number re-derived independently today from the published formulas matches: radar λ<sub>max</sub>≈0.67–0.69, z≈+373…+388 vs claimed +364.31; Yoshida drift 6.06×10⁻⁹ vs 6.1×10⁻⁹, Euler 61.21% exact; adjoint identity 3.6×10⁻¹⁵; PDE observation MSE 0.026602 → ~10⁻¹¹; GW 100% under isometry. There are no orphan numbers. What does not follow is the deployment story: the radar false-alarms on any anisotropic benign tail (100% at factor sd 0.05), the crosscoder/SSPJ/GW/PDE 100%s are substantially by construction, and the ∀n proof is conditional on a near-conclusion axiom. Recent caveats in the README (formal-model studio, conditional axioms, not zero-copy, 0 external reproductions) are accurate and welcome. Next evidence that would change the verdict: whitened radar calibrated on real activations with a measured false-positive rate, crosscoder ablation scored on receiver task behavior, GW at K≥500 under non-isometric geometry.</p>
+<p><i>Method note, 2026-12-27: numbers above are an independent numpy re-derivation from the published mathematical descriptions and benchmark geometry; the repository's own Rust test suite was not executed in this pass, so runtime claims are unverified here.</i></p></div>
+<div class="vi"><div class="lang">TIẾNG VIỆT</div>
+<p><b>Có điều kiện — hạt nhân thật, bằng chứng tổng hợp.</b> Mọi số headline tái lập độc lập hôm nay từ công thức đã công bố đều khớp: radar λ<sub>max</sub>≈0,67–0,69, z≈+373…+388 so với claim +364,31; trôi Yoshida 6,06×10⁻⁹ so với 6,1×10⁻⁹, Euler 61,21% khớp chính xác; đẳng thức liên hợp 3,6×10⁻¹⁵; MSE quan sát PDE 0,026602 → ~10⁻¹¹; GW 100% dưới đẳng cự. Không có con số mồ côi. Điều không suy ra được là câu chuyện triển khai: radar báo động giả trên mọi đuôi lành phi đẳng hướng (100% ở sd nhân tố 0,05), các số 100% của crosscoder/SSPJ/GW/PDE phần lớn theo cấu trúc, và chứng minh ∀n có điều kiện trên tiên đề gần-kết-luận. Các lưu ý gần đây trong README (studio mô hình hình thức, tiên đề có điều kiện, không zero-copy, 0 tái lập bên ngoài) là chính xác và đáng hoan nghênh. Bằng chứng tiếp theo làm thay đổi phán quyết: radar làm trắng hiệu chuẩn trên kích hoạt thật với tỉ lệ dương tính giả đo được, ablation crosscoder chấm theo hành vi nhiệm vụ phía nhận, GW ở K≥500 dưới hình học phi đẳng cự.</p>
+<p><i>Ghi chú phương pháp, 27/12/2026: các số trên là tái lập numpy độc lập từ mô tả toán học và hình học benchmark đã công bố; test suite Rust của chính repo không được chạy trong lượt này, nên claim thời gian chạy chưa kiểm chứng ở đây.</i></p></div>
+</div></section>
+
+<footer>AXIOM-SHARK · @song-nguyet · Measurements 2026-12-27 · <a href="https://song-nguyet.github.io/">Home / Trang chủ</a></footer>
+</body>
+</html>

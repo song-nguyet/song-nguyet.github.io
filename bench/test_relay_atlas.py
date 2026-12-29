@@ -225,6 +225,29 @@ class TestAtlasCore(unittest.TestCase):
             self.assertEqual(report["study_id"], "DRAFT-RELAY-ATLAS")
             self.assertEqual(len(report["metrics"]["rows"]), 12)
 
+    def test_fixed_cell_ridge_mult_skips_grid_selection(self):
+        payload = _payload()
+        payload["seeds"] = [7]
+        payload["map_classes"] = ["ridge"]
+        payload["pairs"][0]["cells"][0]["ridge_mult"] = 0.01
+        payload["pairs"][0]["cells"][1]["ridge_mult"] = 1.0
+        report = core.run_atlas_sweep(payload)
+        rows = report["metrics"]["rows"]
+        self.assertEqual(len(rows), 2)
+        by_layer = {r["src_layer"]: r for r in rows}
+        self.assertEqual(by_layer[1]["map_fit"]["ridge_mult"], 0.01)
+        self.assertEqual(by_layer[0]["map_fit"]["ridge_mult"], 1.0)
+
+        bad_payload = _payload()
+        bad_payload["pairs"][0]["cells"][0]["ridge_mult"] = 0.0
+        with self.assertRaises(ValueError):
+            core.run_atlas_sweep(bad_payload)
+
+        bad_payload2 = _payload()
+        bad_payload2["pairs"][0]["cells"][0]["ridge_mult"] = True
+        with self.assertRaises(ValueError):
+            core.run_atlas_sweep(bad_payload2)
+
 
 if __name__ == "__main__":
     unittest.main()
