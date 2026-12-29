@@ -2,6 +2,7 @@
 """Tests for the frozen NTP v0.1-v0.4 conformance vector corpus and checker."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import sys
@@ -45,6 +46,8 @@ class TestNtpConformanceVectors(unittest.TestCase):
             self.corpus["sdk_ref"], "9e7152227d3e9853cf91ab1bfdff01fe100ec78a"
         )
         self.assertEqual(set(self.corpus["specs"]), {"v01", "v02", "v03", "v04"})
+        self.assertIn("level", self.corpus["schema_notes"])
+        self.assertIn("stateful", self.corpus["schema_notes"])
 
     def test_spec_hashes_match_files(self) -> None:
         expected_files = {
@@ -77,6 +80,9 @@ class TestNtpConformanceVectors(unittest.TestCase):
 
     def test_frame_lengths(self) -> None:
         for vector in self.vectors:
+            if vector.get("level") == "handshake":
+                self.assertNotIn("frame_hex", vector, vector["id"])
+                continue
             raw = bytes.fromhex(vector["frame_hex"])
             expected_len = 52 if vector["version"] == "v0.1" else 76
             self.assertEqual(len(raw), expected_len, vector["id"])
@@ -84,9 +90,14 @@ class TestNtpConformanceVectors(unittest.TestCase):
     def test_vector_fields_and_unique_ids(self) -> None:
         ids = [v["id"] for v in self.vectors]
         self.assertEqual(len(ids), len(set(ids)))
-        required = {"id", "version", "kind", "frame_hex", "expected", "category", "notes"}
+        required = {"id", "version", "kind", "expected", "category", "notes"}
         for vector in self.vectors:
             self.assertTrue(required.issubset(vector), vector["id"])
+            if vector.get("level") == "handshake":
+                self.assertNotIn("frame_hex", vector)
+                self.assertIsInstance(vector.get("input"), dict, vector["id"])
+            else:
+                self.assertIn("frame_hex", vector)
             self.assertIn(vector["expected"], ("accept", "reject"))
             if vector["kind"] == "positive":
                 self.assertEqual(vector["expected"], "accept")
@@ -131,8 +142,96 @@ class TestNtpConformanceVectors(unittest.TestCase):
         vec = by_id["v0.4-negative-low_order_peer_pubkey"]
         self.assertEqual(vec["kind"], "negative")
         self.assertEqual(vec["level"], "handshake")
+        self.assertNotIn("frame_hex", vec)
+        self.assertEqual(vec["input"]["type"], "x25519_handshake")
+        self.assertEqual(vec["input"]["peer_pub_hex"], "00" * 32)
+        self.assertEqual(len(bytes.fromhex(vec["input"]["c_nonce_hex"])), 32)
         wrong_psk = by_id["v0.4-negative-wrong_psk_confirm"]
         self.assertEqual(wrong_psk["level"], "handshake")
+        self.assertNotIn("frame_hex", wrong_psk)
+        self.assertEqual(wrong_psk["input"]["type"], "psk_confirm")
+        self.assertEqual(len(bytes.fromhex(wrong_psk["input"]["received_s_confirm_hex"])), 32)
+
+    def test_check_corpus_fails_missing_version(self) -> None:
+        corpus = copy.deepcopy(self.corpus)
+        corpus["vectors"] = [v for v in corpus["vectors"] if v["version"] != "v0.4"]
+        report = ntp_vectors.check_corpus(corpus, SDK_PY)
+        self.assertTrue(
+            any("missing version v0.4" in f for f in report["failures"]),
+            report["failures"],
+        )
+
+    def test_check_corpus_fails_v01_only_corpus(self) -> None:
+        corpus = copy.deepcopy(self.corpus)
+        corpus["vectors"] = [v for v in corpus["vectors"] if v["version"] == "v0.1"]
+        report = ntp_vectors.check_corpus(corpus, SDK_PY)
+        for version in ("v0.2", "v0.3", "v0.4"):
+            self.assertTrue(
+                any(f"missing version {version}" in f for f in report["failures"]),
+                report["failures"],
+            )
+
+    def test_check_corpus_fails_missing_kind_coverage(self) -> None:
+        corpus = copy.deepcopy(self.corpus)
+        corpus["vectors"] = [
+            v for v in corpus["vectors"]
+            if not (v["version"] == "v0.2" and v["kind"] == "positive")
+        ]
+        report = ntp_vectors.check_corpus(corpus, SDK_PY)
+        self.assertTrue(
+            any("v0.2 has no positive vectors" in f for f in report["failures"]),
+            report["failures"],
+        )
+
+    def test_check_corpus_fails_handshake_vector_with_frame_hex(self) -> None:
+        corpus = copy.deepcopy(self.corpus)
+        positive = next(v for v in corpus["vectors"] if v["kind"] == "positive" and v["version"] == "v0.4")
+        target = next(
+            v for v in corpus["vectors"] if v["id"] == "v0.4-negative-low_order_peer_pubkey"
+        )
+        target["frame_hex"] = positive["frame_hex"]
+        report = ntp_vectors.check_corpus(corpus, SDK_PY)
+        self.assertTrue(
+            any("must omit frame_hex" in f for f in report["failures"]),
+            report["failures"],
+        )
+
+    def test_check_corpus_fails_handshake_vector_missing_input(self) -> None:
+        corpus = copy.deepcopy(self.corpus)
+        target = next(
+            v for v in corpus["vectors"] if v["id"] == "v0.4-negative-wrong_psk_confirm"
+        )
+        del target["input"]
+        report = ntp_vectors.check_corpus(corpus, SDK_PY)
+        self.assertTrue(
+            any("missing input object" in f for f in report["failures"]),
+            report["failures"],
+        )
+
+    def test_check_corpus_applies_handshake_inputs(self) -> None:
+        sdk = ntp_vectors._load_sdk(SDK_PY)
+        valid_peer = sdk.x25519.x25519_public_key(ntp_vectors.V04_CLIENT_PRIV).hex()
+        corpus = copy.deepcopy(self.corpus)
+        target = next(
+            v for v in corpus["vectors"] if v["id"] == "v0.4-negative-low_order_peer_pubkey"
+        )
+        target["input"]["peer_pub_hex"] = valid_peer
+        report = ntp_vectors.check_corpus(corpus, SDK_PY)
+        self.assertTrue(
+            any("expected handshake rejection" in f for f in report["failures"]),
+            report["failures"],
+        )
+
+        corpus2 = copy.deepcopy(self.corpus)
+        target2 = next(
+            v for v in corpus2["vectors"] if v["id"] == "v0.4-negative-wrong_psk_confirm"
+        )
+        target2["input"]["wrong_psk_hex"] = target2["input"]["psk_hex"]
+        report2 = ntp_vectors.check_corpus(corpus2, SDK_PY)
+        self.assertTrue(
+            any("does not match wrong-PSK derivation" in f for f in report2["failures"]),
+            report2["failures"],
+        )
 
     def test_check_corpus_passes_against_real_sdk(self) -> None:
         report = ntp_vectors.check_corpus(self.corpus, SDK_PY)
@@ -176,6 +275,15 @@ class TestNtpConformanceVectors(unittest.TestCase):
                 0,
             )
 
+    def test_cli_check_fails_incomplete_corpus(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            corpus = copy.deepcopy(self.corpus)
+            corpus["vectors"] = [v for v in corpus["vectors"] if v["version"] != "v0.4"]
+            path = Path(td) / "incomplete.json"
+            path.write_text(ntp_vectors.serialize_corpus(corpus), encoding="utf-8")
+            rc = ntp_vectors.main(["--sdk-python", str(SDK_PY), "--check", str(path)])
+            self.assertNotEqual(rc, 0)
+
     def test_cli_missing_sdk_is_nonzero(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "vectors.json"
@@ -184,6 +292,13 @@ class TestNtpConformanceVectors(unittest.TestCase):
             )
             self.assertNotEqual(rc, 0)
             self.assertFalse(out.exists())
+            rc_check = ntp_vectors.main(
+                [
+                    "--sdk-python", "/nonexistent/neuralese-sdk/python",
+                    "--check", str(CORPUS_PATH),
+                ]
+            )
+            self.assertNotEqual(rc_check, 0)
 
 
 if __name__ == "__main__":

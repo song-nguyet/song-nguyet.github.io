@@ -23,6 +23,23 @@ DEFAULT_SDK_PYTHON = REPO_ROOT.parent / "neuralese-sdk" / "python"
 
 SCHEMA = "neuralese.ntp-conformance.v1"
 SDK_REF = "9e7152227d3e9853cf91ab1bfdff01fe100ec78a"
+REQUIRED_VERSIONS = ("v0.1", "v0.2", "v0.3", "v0.4")
+SCHEMA_NOTES = {
+    "level": (
+        "Frame-level vectors omit `level` and carry a self-contained 52/76-byte "
+        "`frame_hex` with `expected` accept/reject. Vectors with `level`: "
+        "\"handshake\" carry no `frame_hex`; their handshake/confirm inputs are in "
+        "`input` (keyed by `input.type`) and the handshake API must raise ValueError "
+        "for the stored input."
+    ),
+    "stateful": (
+        "Vectors with `stateful`: true are checked as sequences: v0.2/v0.3 replay "
+        "and v0.4 replay_duplicate frames must first be accepted in a fresh "
+        "window/session, then rejected as duplicates; v0.4 old_epoch_after_rotate "
+        "is packed in epoch 0, the receiver rotates to epoch 1, then the frame is "
+        "rejected."
+    ),
+}
 SPEC_FILES = {
     "v01": "NTP.md",
     "v02": "NTP-v0.2.md",
@@ -60,6 +77,7 @@ V04_SERVER_PRIV = bytes.fromhex(
 V04_CLIENT_NONCE = b"\x11" * 32
 V04_SERVER_NONCE = b"\x22" * 32
 V04_PSK = b"NTPv0.4-Bench-PSK"
+V04_WRONG_PSK = b"NTPv0.4-Wrong-PSK"
 
 
 def _load_sdk(sdk_python: Path) -> SimpleNamespace:
@@ -92,26 +110,30 @@ def _vector(
     version: str,
     kind: str,
     name: str,
-    frame: bytes,
+    frame: bytes | None,
     category: str,
     notes: str,
     *,
     stateful: bool = False,
     level: str | None = None,
+    input_data: dict | None = None,
 ) -> dict:
     vec = {
         "id": f"{version}-{kind}-{name}",
         "version": version,
         "kind": kind,
-        "frame_hex": frame.hex(),
-        "expected": "accept" if kind == "positive" else "reject",
-        "category": category,
-        "notes": notes,
     }
+    if frame is not None:
+        vec["frame_hex"] = frame.hex()
+    vec["expected"] = "accept" if kind == "positive" else "reject"
+    vec["category"] = category
+    vec["notes"] = notes
     if stateful:
         vec["stateful"] = True
     if level is not None:
         vec["level"] = level
+    if input_data is not None:
+        vec["input"] = input_data
     return vec
 
 
@@ -398,22 +420,47 @@ def build_vector_corpus(sdk_python: Path = DEFAULT_SDK_PYTHON) -> dict:
         "v0.4", "negative", "tamper_ciphertext_1bit", bytes(tampered_v04), "tamper",
         "One-bit ciphertext flip must fail directional AEAD tag verification.",
     ))
+    basis = sdk.ntp02.DEFAULT_BASIS_DESCRIPTOR
     vectors.append(_vector(
-        "v0.4", "negative", "low_order_peer_pubkey", py_v04, "handshake",
-        "Handshake-level: X25519 low-order peer public key 0x00*32 must be rejected "
-        "(frame_hex is the reference frame for schema uniformity).",
+        "v0.4", "negative", "low_order_peer_pubkey", None, "handshake",
+        "Handshake-level (no frame_hex): Ntp04Session.from_handshake with low-order "
+        "X25519 peer public key 0x00*32 must raise ValueError.",
         level="handshake",
+        input_data={
+            "type": "x25519_handshake",
+            "role": "server",
+            "my_priv_hex": V04_SERVER_PRIV.hex(),
+            "peer_pub_hex": "00" * 32,
+            "c_nonce_hex": V04_CLIENT_NONCE.hex(),
+            "s_nonce_hex": V04_SERVER_NONCE.hex(),
+            "basis_descriptor_hex": basis.hex(),
+            "psk_hex": V04_PSK.hex(),
+        },
     ))
+    _, _, _, tr_wrong = _v04_sessions(sdk, psk=V04_WRONG_PSK)
     vectors.append(_vector(
-        "v0.4", "negative", "wrong_psk_confirm", py_v04, "handshake",
-        "Handshake-level: s_confirm derived with a wrong PSK must fail peer confirmation "
-        "(frame_hex is the reference frame for schema uniformity).",
+        "v0.4", "negative", "wrong_psk_confirm", None, "handshake",
+        "Handshake-level (no frame_hex): s_confirm received from a wrong-PSK peer "
+        "(derived deterministically from input.wrong_psk_hex) must fail "
+        "Ntp04Session.verify_peer_confirm against the correct-PSK server transcript.",
         level="handshake",
+        input_data={
+            "type": "psk_confirm",
+            "client_priv_hex": V04_CLIENT_PRIV.hex(),
+            "server_priv_hex": V04_SERVER_PRIV.hex(),
+            "c_nonce_hex": V04_CLIENT_NONCE.hex(),
+            "s_nonce_hex": V04_SERVER_NONCE.hex(),
+            "basis_descriptor_hex": basis.hex(),
+            "psk_hex": V04_PSK.hex(),
+            "wrong_psk_hex": V04_WRONG_PSK.hex(),
+            "received_s_confirm_hex": tr_wrong.s_confirm.hex(),
+        },
     ))
 
     return {
         "schema": SCHEMA,
         "sdk_ref": SDK_REF,
+        "schema_notes": SCHEMA_NOTES,
         "specs": _spec_hashes(),
         "vectors": vectors,
     }
@@ -438,6 +485,13 @@ def _v04_fresh_sessions(sdk: SimpleNamespace):
     return client, server, tr_c, tr_s
 
 
+def _decode_hex_field(inp: Mapping, key: str, expected_len: int | None = None) -> bytes:
+    raw = bytes.fromhex(inp[key])
+    if expected_len is not None and len(raw) != expected_len:
+        raise ValueError(f"{key} length {len(raw)} != {expected_len}")
+    return raw
+
+
 def check_corpus(corpus: Mapping, sdk_python: Path = DEFAULT_SDK_PYTHON) -> dict:
     """Verify all corpus vectors against the reference SDK at `sdk_python`."""
     sdk = _load_sdk(Path(sdk_python))
@@ -445,10 +499,133 @@ def check_corpus(corpus: Mapping, sdk_python: Path = DEFAULT_SDK_PYTHON) -> dict
     negatives = 0
     failures: list[str] = []
 
-    for vector in corpus.get("vectors", []):
+    vectors = corpus.get("vectors")
+    if not isinstance(vectors, list):
+        failures.append("corpus: missing vectors list")
+        vectors = []
+
+    # I-1: require all four versions present, each with positive and negative coverage.
+    coverage = {version: {"positive": 0, "negative": 0} for version in REQUIRED_VERSIONS}
+    for vector in vectors:
+        if not isinstance(vector, Mapping):
+            continue
+        version = vector.get("version")
+        kind = vector.get("kind")
+        if version in coverage and kind in ("positive", "negative"):
+            coverage[version][kind] += 1
+    for version in REQUIRED_VERSIONS:
+        pos = coverage[version]["positive"]
+        neg = coverage[version]["negative"]
+        if pos + neg == 0:
+            failures.append(f"coverage: missing version {version}")
+            continue
+        if pos == 0:
+            failures.append(f"coverage: {version} has no positive vectors")
+        if neg == 0:
+            failures.append(f"coverage: {version} has no negative vectors")
+
+    for vector in vectors:
+        if not isinstance(vector, Mapping):
+            failures.append("vector: entry is not an object")
+            continue
         vid = vector.get("id", "<missing-id>")
         version = vector.get("version")
         kind = vector.get("kind")
+
+        if version == "v0.4" and vector.get("level") == "handshake":
+            if kind != "negative":
+                failures.append(f"{vid}: handshake-level vector must be negative")
+                continue
+            if "frame_hex" in vector:
+                failures.append(f"{vid}: handshake-level vector must omit frame_hex")
+                continue
+            inp = vector.get("input")
+            if not isinstance(inp, Mapping):
+                failures.append(f"{vid}: handshake-level vector missing input object")
+                continue
+            itype = inp.get("type")
+            if itype == "x25519_handshake":
+                required = (
+                    "role", "my_priv_hex", "peer_pub_hex", "c_nonce_hex",
+                    "s_nonce_hex", "basis_descriptor_hex", "psk_hex",
+                )
+                missing = [k for k in required if k not in inp]
+                if missing:
+                    failures.append(f"{vid}: handshake input missing fields {missing}")
+                    continue
+                try:
+                    role = inp["role"]
+                    if role not in ("client", "server"):
+                        raise ValueError(f"invalid role {role!r}")
+                    my_priv = _decode_hex_field(inp, "my_priv_hex", 32)
+                    peer_pub = _decode_hex_field(inp, "peer_pub_hex", 32)
+                    c_nonce = _decode_hex_field(inp, "c_nonce_hex", 32)
+                    s_nonce = _decode_hex_field(inp, "s_nonce_hex", 32)
+                    basis = _decode_hex_field(inp, "basis_descriptor_hex")
+                    psk = _decode_hex_field(inp, "psk_hex")
+                except (KeyError, TypeError, ValueError) as exc:
+                    failures.append(f"{vid}: invalid handshake input ({exc})")
+                    continue
+                try:
+                    sdk.ntp04.Ntp04Session.from_handshake(
+                        role, my_priv, peer_pub, c_nonce, s_nonce, basis, psk
+                    )
+                    failures.append(f"{vid}: expected handshake rejection, input accepted")
+                except ValueError:
+                    negatives += 1
+                except Exception as exc:
+                    failures.append(f"{vid}: handshake raised non-ValueError ({exc})")
+                continue
+            if itype == "psk_confirm":
+                required = (
+                    "client_priv_hex", "server_priv_hex", "c_nonce_hex",
+                    "s_nonce_hex", "basis_descriptor_hex", "psk_hex",
+                    "wrong_psk_hex", "received_s_confirm_hex",
+                )
+                missing = [k for k in required if k not in inp]
+                if missing:
+                    failures.append(f"{vid}: psk confirm input missing fields {missing}")
+                    continue
+                try:
+                    client_priv = _decode_hex_field(inp, "client_priv_hex", 32)
+                    server_priv = _decode_hex_field(inp, "server_priv_hex", 32)
+                    c_nonce = _decode_hex_field(inp, "c_nonce_hex", 32)
+                    s_nonce = _decode_hex_field(inp, "s_nonce_hex", 32)
+                    basis = _decode_hex_field(inp, "basis_descriptor_hex")
+                    psk = _decode_hex_field(inp, "psk_hex")
+                    wrong_psk = _decode_hex_field(inp, "wrong_psk_hex")
+                    received = _decode_hex_field(inp, "received_s_confirm_hex", 32)
+                except (KeyError, TypeError, ValueError) as exc:
+                    failures.append(f"{vid}: invalid psk confirm input ({exc})")
+                    continue
+                try:
+                    c_pub = sdk.x25519.x25519_public_key(client_priv)
+                    s_pub = sdk.x25519.x25519_public_key(server_priv)
+                    _, tr_s = sdk.ntp04.Ntp04Session.from_handshake(
+                        "server", server_priv, c_pub, c_nonce, s_nonce, basis, psk
+                    )
+                    _, tr_wrong = sdk.ntp04.Ntp04Session.from_handshake(
+                        "client", client_priv, s_pub, c_nonce, s_nonce, basis, wrong_psk
+                    )
+                    if tr_wrong.s_confirm != received:
+                        failures.append(
+                            f"{vid}: stored received_s_confirm_hex does not match "
+                            "wrong-PSK derivation"
+                        )
+                        continue
+                    sdk.ntp04.Ntp04Session.verify_peer_confirm(tr_s.s_confirm, received)
+                    failures.append(f"{vid}: expected psk confirm rejection, input accepted")
+                except ValueError:
+                    negatives += 1
+                except Exception as exc:
+                    failures.append(f"{vid}: psk confirm raised non-ValueError ({exc})")
+                continue
+            failures.append(f"{vid}: unknown handshake input type {itype!r}")
+            continue
+
+        if "frame_hex" not in vector:
+            failures.append(f"{vid}: missing frame_hex for frame-level vector")
+            continue
         try:
             frame = bytes.fromhex(vector["frame_hex"])
         except Exception as exc:
@@ -538,38 +715,6 @@ def check_corpus(corpus: Mapping, sdk_python: Path = DEFAULT_SDK_PYTHON) -> dict
 
         # v0.4
         name = vid.rsplit("-negative-", 1)[-1]
-        if vector.get("level") == "handshake":
-            if kind != "negative":
-                failures.append(f"{vid}: handshake-level vector must be negative")
-                continue
-            try:
-                if name == "low_order_peer_pubkey":
-                    sdk.ntp04.Ntp04Session.from_handshake(
-                        "server",
-                        V04_SERVER_PRIV,
-                        b"\x00" * 32,
-                        V04_CLIENT_NONCE,
-                        V04_SERVER_NONCE,
-                        sdk.ntp02.DEFAULT_BASIS_DESCRIPTOR,
-                        V04_PSK,
-                    )
-                    failures.append(f"{vid}: low-order peer pubkey accepted")
-                elif name == "wrong_psk_confirm":
-                    _, _, _, tr_s = _v04_fresh_sessions(sdk)
-                    _, _, _, tr_wrong = _v04_sessions(sdk, psk=b"NTPv0.4-Wrong-PSK")
-                    sdk.ntp04.Ntp04Session.verify_peer_confirm(
-                        tr_s.s_confirm, tr_wrong.s_confirm
-                    )
-                    failures.append(f"{vid}: wrong-PSK confirmation accepted")
-                else:
-                    failures.append(f"{vid}: unknown handshake-level vector")
-                    continue
-            except ValueError:
-                negatives += 1
-            except Exception as exc:
-                failures.append(f"{vid}: handshake raised non-ValueError ({exc})")
-            continue
-
         if kind == "positive":
             _, server, _, _ = _v04_fresh_sessions(sdk)
             try:
@@ -641,7 +786,12 @@ def main(argv: list[str] | None = None) -> int:
         corpus = load_corpus(args.check)
         report = check_corpus(corpus, args.sdk_python)
         print(json.dumps(report, indent=2))
-        return 0 if not report["failures"] and report["positive_pass"] > 0 else 1
+        ok = (
+            not report["failures"]
+            and report["positive_pass"] > 0
+            and report["negative_rejected"] > 0
+        )
+        return 0 if ok else 1
     except (FileNotFoundError, ImportError) as exc:
         print(f"NTP vector error: {exc}", file=sys.stderr)
         return 1

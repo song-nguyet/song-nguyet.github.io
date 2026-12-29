@@ -1,6 +1,10 @@
 {
   "schema": "neuralese.ntp-conformance.v1",
   "sdk_ref": "9e7152227d3e9853cf91ab1bfdff01fe100ec78a",
+  "schema_notes": {
+    "level": "Frame-level vectors omit `level` and carry a self-contained 52/76-byte `frame_hex` with `expected` accept/reject. Vectors with `level`: \"handshake\" carry no `frame_hex`; their handshake/confirm inputs are in `input` (keyed by `input.type`) and the handshake API must raise ValueError for the stored input.",
+    "stateful": "Vectors with `stateful`: true are checked as sequences: v0.2/v0.3 replay and v0.4 replay_duplicate frames must first be accepted in a fresh window/session, then rejected as duplicates; v0.4 old_epoch_after_rotate is packed in epoch 0, the receiver rotates to epoch 1, then the frame is rejected."
+  },
   "specs": {
     "v01": {
       "file": "NTP.md",
@@ -325,21 +329,40 @@
       "id": "v0.4-negative-low_order_peer_pubkey",
       "version": "v0.4",
       "kind": "negative",
-      "frame_hex": "4e545032051fa2c6400004000100000000000000b60c95c8695b27460fc779dd4b4c73c0ff033e37d9020000ab36203f9f1cec6c3f3287d56a5fc3989710b8b6339263278ffabeef6a58a32c",
       "expected": "reject",
       "category": "handshake",
-      "notes": "Handshake-level: X25519 low-order peer public key 0x00*32 must be rejected (frame_hex is the reference frame for schema uniformity).",
-      "level": "handshake"
+      "notes": "Handshake-level (no frame_hex): Ntp04Session.from_handshake with low-order X25519 peer public key 0x00*32 must raise ValueError.",
+      "level": "handshake",
+      "input": {
+        "type": "x25519_handshake",
+        "role": "server",
+        "my_priv_hex": "5dab087e624a8a4b79e17f8b83800ee66f3bb1292618b6fd1c2f8b27ff88e0eb",
+        "peer_pub_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "c_nonce_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+        "s_nonce_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+        "basis_descriptor_hex": "6e657572616c6573652d6d6572613136782d676976656e73302e34322d68616172342d7373706a33322d7631",
+        "psk_hex": "4e545076302e342d42656e63682d50534b"
+      }
     },
     {
       "id": "v0.4-negative-wrong_psk_confirm",
       "version": "v0.4",
       "kind": "negative",
-      "frame_hex": "4e545032051fa2c6400004000100000000000000b60c95c8695b27460fc779dd4b4c73c0ff033e37d9020000ab36203f9f1cec6c3f3287d56a5fc3989710b8b6339263278ffabeef6a58a32c",
       "expected": "reject",
       "category": "handshake",
-      "notes": "Handshake-level: s_confirm derived with a wrong PSK must fail peer confirmation (frame_hex is the reference frame for schema uniformity).",
-      "level": "handshake"
+      "notes": "Handshake-level (no frame_hex): s_confirm received from a wrong-PSK peer (derived deterministically from input.wrong_psk_hex) must fail Ntp04Session.verify_peer_confirm against the correct-PSK server transcript.",
+      "level": "handshake",
+      "input": {
+        "type": "psk_confirm",
+        "client_priv_hex": "77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a",
+        "server_priv_hex": "5dab087e624a8a4b79e17f8b83800ee66f3bb1292618b6fd1c2f8b27ff88e0eb",
+        "c_nonce_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+        "s_nonce_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+        "basis_descriptor_hex": "6e657572616c6573652d6d6572613136782d676976656e73302e34322d68616172342d7373706a33322d7631",
+        "psk_hex": "4e545076302e342d42656e63682d50534b",
+        "wrong_psk_hex": "4e545076302e342d57726f6e672d50534b",
+        "received_s_confirm_hex": "b4301d4f2338cad3496919972e92b97af70271a3c5d7d7b53ca9c7c01d005df6"
+      }
     }
   ]
 }
