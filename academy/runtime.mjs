@@ -3,7 +3,10 @@ import { LESSON_MANIFEST } from './content.mjs';
 const PROGRESS_VERSION = 1;
 export const ACADEMY_PROGRESS_KEY = 'neuralese.academy.progress.v1';
 
-const knownSteps = new Map(LESSON_MANIFEST.map(({ id, steps }) => [id, new Set(steps.map(step => step.id))]));
+const knownChecks = new Map(LESSON_MANIFEST.map(({ id, steps }) => [
+  id,
+  new Set(steps.filter(step => step.kind === 'check').map(step => step.id)),
+]));
 
 function isLanguage(language) {
   return language === 'vi' || language === 'en';
@@ -25,18 +28,18 @@ function parseProgress(raw) {
   if (saved?.version !== PROGRESS_VERSION) saved = null;
 
   const completedSteps = {};
-  for (const [id, validSteps] of knownSteps) {
+  for (const [id, validChecks] of knownChecks) {
     const storedSteps = saved?.completedSteps?.[id];
     if (!Array.isArray(storedSteps)) continue;
 
-    const steps = new Set(storedSteps.filter(stepId => validSteps.has(stepId)));
+    const steps = new Set(storedSteps.filter(stepId => validChecks.has(stepId)));
     if (steps.size) completedSteps[id] = [...steps];
   }
 
   return {
     version: PROGRESS_VERSION,
     language: isLanguage(saved?.language) ? saved.language : 'vi',
-    lastLesson: knownSteps.has(saved?.lastLesson) ? saved.lastLesson : null,
+    lastLesson: knownChecks.has(saved?.lastLesson) ? saved.lastLesson : null,
     completedSteps,
     completedLessons: completedLessonIds(completedSteps),
   };
@@ -73,7 +76,7 @@ export function createProgressStore(storage) {
   return {
     load,
     markStep(lessonId, stepId) {
-      if (!knownSteps.get(lessonId)?.has(stepId)) return;
+      if (!knownChecks.get(lessonId)?.has(stepId)) return;
       const progress = load();
       const steps = progress.completedSteps[lessonId] ?? [];
       if (steps.includes(stepId)) return;
@@ -86,7 +89,7 @@ export function createProgressStore(storage) {
       if (isLanguage(language)) save({ ...load(), language });
     },
     setLastLesson(lessonId) {
-      if (knownSteps.has(lessonId)) save({ ...load(), lastLesson: lessonId });
+      if (knownChecks.has(lessonId)) save({ ...load(), lastLesson: lessonId });
     },
     isLessonComplete(lessonId) {
       return load().completedLessons.includes(lessonId);
@@ -94,14 +97,17 @@ export function createProgressStore(storage) {
     isPathComplete() {
       return load().completedLessons.length === LESSON_MANIFEST.length;
     },
+    // False means persisted progress may still exist and removal can be retried.
     reset() {
       snapshot = null;
-      if (!storage) return;
+      if (!storage) return true;
       try {
         storage.removeItem(ACADEMY_PROGRESS_KEY);
         useStorage = true;
+        return true;
       } catch {
         useStorage = false;
+        return false;
       }
     },
   };

@@ -33,21 +33,23 @@ test('a fresh store has no completed lessons and does not write storage', () => 
   assert.equal(storage.getItem(ACADEMY_PROGRESS_KEY), null);
 });
 
-test('markStep persists known IDs only and treats duplicates as one check', () => {
+test('markStep persists only known checks and records duplicates once', () => {
   const storage = localStorage();
   const progress = createProgressStore(storage);
   progress.markStep('unknown', 'vectors-check');
   progress.markStep('vectors', 'relay-check');
   progress.markStep('__proto__', 'constructor');
+  progress.markStep('vectors', 'vectors-concept');
+  progress.markStep('vectors', 'vectors-experiment');
+  progress.markStep('vectors', 'vectors-evidence');
   assert.equal(storage.getItem(ACADEMY_PROGRESS_KEY), null);
 
-  progress.markStep('vectors', 'vectors-concept');
   assert.equal(progress.isLessonComplete('vectors'), false);
   progress.markStep('vectors', 'vectors-check');
   progress.markStep('vectors', 'vectors-check');
   assert.deepEqual(createProgressStore(storage).load(), {
     ...defaults,
-    completedSteps: { vectors: ['vectors-concept', 'vectors-check'] },
+    completedSteps: { vectors: ['vectors-check'] },
     completedLessons: ['vectors'],
   });
 });
@@ -58,12 +60,16 @@ test('malformed JSON, invalid shapes, and old versions read as defaults', () => 
   }
 });
 
-test('load filters unknown IDs and derives lesson completion from valid steps', () => {
+test('load filters unknown IDs and non-check steps from previous payloads', () => {
   const storage = localStorage(JSON.stringify({
     version: 1,
     language: 'fr',
     lastLesson: 'unknown',
-    completedSteps: { vectors: ['vectors-check', 'vectors-check', 'relay-check'], relay: 'relay-check', unknown: ['check'] },
+    completedSteps: {
+      vectors: ['vectors-concept', 'vectors-experiment', 'vectors-evidence', 'vectors-check', 'vectors-check', 'relay-check'],
+      relay: 'relay-check',
+      unknown: ['check'],
+    },
     completedLessons: ['relay', 'firewall', 'unknown'],
     extra: 'ignored',
   }));
@@ -96,17 +102,18 @@ test('language and last lesson round-trip and invalid settings do not replace th
   assert.deepEqual(createProgressStore(storage).load(), { ...defaults, language: 'en', lastLesson: 'wire' });
 });
 
-test('reset removes only the Academy key and restores fresh defaults', () => {
+test('reset removes only the Academy key and restores defaults in a fresh store', () => {
   const storage = localStorage();
   storage.setItem('another-app', 'keep');
   const progress = createProgressStore(storage);
   progress.markStep('vectors', 'vectors-check');
   progress.setLanguage('en');
-  progress.reset();
-  progress.reset();
+  assert.equal(progress.reset(), true);
+  assert.equal(progress.reset(), true);
   assert.equal(storage.getItem(ACADEMY_PROGRESS_KEY), null);
   assert.equal(storage.getItem('another-app'), 'keep');
   assert.deepEqual(progress.load(), defaults);
+  assert.deepEqual(createProgressStore(storage).load(), defaults);
 });
 
 test('stores sharing working storage preserve interleaved updates', () => {
@@ -141,11 +148,24 @@ test('failed writes retain the last loaded data and subsequent in-memory changes
   assert.deepEqual(progress.load(), defaults);
 });
 
-test('failed removal does not resurrect progress in the current store', () => {
+test('reset reports failed persistent removal and can be retried after storage recovers', () => {
   const storage = localStorage(JSON.stringify({ ...defaults, language: 'en' }));
+  const removeItem = storage.removeItem;
   storage.removeItem = () => { throw new Error('Storage access denied'); };
   const progress = createProgressStore(storage);
-  progress.reset();
+  assert.equal(progress.reset(), false);
+  assert.deepEqual(progress.load(), defaults);
+  assert.equal(createProgressStore(storage).load().language, 'en');
+
+  storage.removeItem = removeItem;
+  assert.equal(progress.reset(), true);
+  assert.deepEqual(createProgressStore(storage).load(), defaults);
+});
+
+test('reset succeeds for a memory-only store', () => {
+  const progress = createProgressStore(null);
+  progress.markStep('vectors', 'vectors-check');
+  assert.equal(progress.reset(), true);
   assert.deepEqual(progress.load(), defaults);
 });
 
