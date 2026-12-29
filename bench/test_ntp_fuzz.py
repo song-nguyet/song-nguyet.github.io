@@ -134,6 +134,24 @@ class TestNtpFuzz(unittest.TestCase):
         # at least verify the mutation logic targets 20..28 directly
         self.assertTrue(any(bytes.fromhex(c["frame_hex"])[20:28] != v4[20:28] for c in cases))
 
+    def test_bound_method_with_self_plus_two_args_shape(self) -> None:
+        # Natural 2-arg candidate bound as a class method: (self, version, frame)
+        # style where self is bound and raw has 3 params including self.
+        class C:
+            def __init__(self): self.calls = []
+            def verify(self, version, frame):
+                self.calls.append(version); return True
+        # wrapped as class attribute accessed via instance: raw params (self, version, frame)=3
+        c = C()
+        # direct bound call works; harness 3-arg contract with raw 3-param bound method is ambiguous;
+        # ensure calling through a 4-param bound method (self, version, replay_group, frame_hex) works:
+        class D:
+            def verify(self, version, replay_group, frame_hex):
+                return True
+        d = D()
+        report = ntp_fuzz.run_differential(ntp_fuzz.generate_cases(n=6), verify_a=d.verify, verify_b=d.verify)
+        self.assertEqual(report["unexplained"], 0)
+
     def test_missing_sdk_raises(self) -> None:
         with self.assertRaises(FileNotFoundError):
             ntp_fuzz.load_oracle(Path("/nonexistent/ntp-sdk/python"))

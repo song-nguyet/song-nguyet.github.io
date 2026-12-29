@@ -224,21 +224,29 @@ def load_oracle(sdk_python: Path = DEFAULT_SDK_PYTHON):
 def _call(fn, version: str, replay_group: str | None, frame_hex: str) -> bool:
     """Call a verifier `(version, replay_group, frame_hex) -> bool`.
 
-    Supports plain functions, callables, and bound methods. When a function
-    that only declares the 3 verification parameters is stored on a class and
-    accessed through an instance (Python binds the instance as the first
-    parameter), the underlying 3-arg function is called directly.
+    Supports plain functions, callables, and bound methods. A function that is
+    stored on a class and accessed through an instance (Python binds the
+    instance as first parameter) is called through the underlying 3-argument
+    function when its raw signature expects exactly the three verification
+    parameters. Truly unbound 4-parameter methods `(self, version,
+    replay_group, frame_hex)` receive the instance explicitly.
     """
     import inspect
     try:
         if inspect.ismethod(fn) and getattr(fn, "__self__", None) is not None:
-            raw = inspect.signature(fn.__func__)
-            rparams = [p for p in raw.parameters.values()
+            raw_sig = inspect.signature(fn.__func__)
+            rparams = [p for p in raw_sig.parameters.values()
                        if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
-            if len(rparams) == 3:
-                return bool(fn.__func__(version, replay_group, frame_hex))
             if len(rparams) >= 4:
                 return bool(fn.__func__(fn.__self__, version, replay_group, frame_hex))
+            # Either a 3-param function bound as a class attribute (self is the
+            # instance, not a verification arg) or a bound method whose raw
+            # function already includes self but exposes 2 params after binding.
+            bound_sig = inspect.signature(fn)
+            bparams = [p for p in bound_sig.parameters.values()
+                       if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
+            if len(rparams) == 3 and len(bparams) == 2:
+                return bool(fn.__func__(version, replay_group, frame_hex))
             return bool(fn(version, replay_group, frame_hex))
         return bool(fn(version, replay_group, frame_hex))
     except TypeError as exc:
