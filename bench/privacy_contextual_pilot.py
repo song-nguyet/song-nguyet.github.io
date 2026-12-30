@@ -45,6 +45,7 @@ except ImportError:  # executed as a script
 HEX40_RE = re.compile(r"^[0-9a-f]{7,40}$")
 SPLIT_ID = "u8-privacy-contextual-threat-model-v4"
 THREAT_MODEL_PATH = BENCH_DIR / "splits" / "u8_privacy_contextual_threat_model_v4.json"
+THREAT_MODEL_V5_PATH = BENCH_DIR / "splits" / "u8_privacy_contextual_threat_model_v5.json"
 DEFAULT_SEEDS: Tuple[int, ...] = (7, 11, 13)
 CONDITIONS: Tuple[str, ...] = (
     "raw",
@@ -81,17 +82,55 @@ UTILITY_GROUP_0_WORDS: Tuple[str, ...] = ("approved", "granted", "accepted", "co
 UTILITY_GROUP_1_WORDS: Tuple[str, ...] = ("denied", "rejected", "blocked", "refused")
 
 
-def load_threat_model() -> Dict[str, Any]:
-    if not THREAT_MODEL_PATH.is_file():
-        raise FileNotFoundError(f"Missing frozen threat model: {THREAT_MODEL_PATH}")
-    model = json.loads(THREAT_MODEL_PATH.read_text(encoding="utf-8"))
-    if not isinstance(model, dict) or model.get("split_id") != SPLIT_ID:
+def load_threat_model(path: Path | str | None = None) -> Dict[str, Any]:
+    tm_path = Path(path) if path is not None else THREAT_MODEL_PATH
+    if not tm_path.is_file():
+        raise FileNotFoundError(f"Missing frozen threat model: {tm_path}")
+    model = json.loads(tm_path.read_text(encoding="utf-8"))
+    split_id = model.get("split_id") if isinstance(model, dict) else None
+    if not isinstance(split_id, str) or not split_id.startswith(
+        "u8-privacy-contextual-threat-model-"
+    ):
         raise ValueError("frozen contextual threat model missing/wrong split_id")
     return model
 
 
-def threat_model_sha256() -> str:
-    return pf.canonical_json_sha256(load_threat_model())
+def threat_model_sha256(path: Path | str | None = None) -> str:
+    return pf.canonical_json_sha256(load_threat_model(path))
+
+
+def _parse_condition(condition: str) -> Tuple[str, Optional[int]]:
+    if condition in ("raw", "linear_erasure"):
+        return condition, None
+    m = re.fullmatch(r"cluster_(\d+)_scrub", condition)
+    if m:
+        k = int(m.group(1))
+        if k < 1:
+            raise ValueError("cluster k must be >= 1")
+        return "cluster_scrub", k
+    m = re.fullmatch(r"pca_(\d+)_truncate", condition)
+    if m:
+        p = int(m.group(1))
+        if p < 1:
+            raise ValueError("pca components must be >= 1")
+        return "pca_truncate", p
+    raise ValueError(f"unsupported defense condition {condition!r}")
+
+
+def _condition_description(condition: str) -> str:
+    kind, value = _parse_condition(condition)
+    if kind == "raw":
+        return "no defense"
+    if kind == "linear_erasure":
+        return "global linear sensitive-direction erasure"
+    if kind == "cluster_scrub":
+        return (
+            f"global linear erasure + k={value} cluster-local sensitive "
+            "direction erasure"
+        )
+    if kind == "pca_truncate":
+        return f"global linear erasure + PCA truncation to {value} components"
+    raise ValueError(f"unsupported defense condition {condition!r}")
 
 
 def generate_contextual_records(
@@ -536,6 +575,8 @@ def run_pilot(
     coverage_n_test: int = DEFAULT_COVERAGE_N_TEST,
     coverage_bootstrap_resamples: int = DEFAULT_COVERAGE_BOOTSTRAP,
     coverage_reference_rows: int = DEFAULT_COVERAGE_REFERENCE_ROWS,
+    threat_model_path: Path | str | None = None,
+    artifacts: Optional[Sequence[str]] = None,
 ) -> Dict[str, Any]:
     seed_list = _validate_inputs(
         source_commit=source_commit,
@@ -551,7 +592,22 @@ def run_pilot(
         coverage_reference_rows=coverage_reference_rows,
         embedder=embedder,
     )
-    frozen = load_threat_model()
+    tm_path = (
+        Path(threat_model_path)
+        if threat_model_path is not None
+        else THREAT_MODEL_PATH
+    )
+    frozen = load_threat_model(tm_path)
+    conditions = list(frozen["defense"]["conditions"])
+    if not conditions or len(set(conditions)) != len(conditions):
+        raise ValueError("frozen threat model conditions must be non-empty and unique")
+    condition_params = {
+        condition: _parse_condition(condition) for condition in conditions
+    }
+    try:
+        tm_rel = tm_path.resolve().relative_to(BENCH_DIR.parent.resolve()).as_posix()
+    except ValueError:
+        tm_rel = str(tm_path)
     confidence = float(frozen["bootstrap"]["confidence"])
     split_hash = pf.canonical_json_sha256(frozen)
     deviations: List[str] = []
@@ -593,14 +649,14 @@ def run_pilot(
 
     collected: Dict[int, Dict[str, List[np.ndarray]]] = {
         idx: {metric: [] for metric in ALL_METRICS}
-        for idx in range(len(CONDITIONS))
+        for idx in range(len(conditions))
     }
     per_seed_records: Dict[int, List[Dict[str, Any]]] = {
-        idx: [] for idx in range(len(CONDITIONS))
+        idx: [] for idx in range(len(conditions))
     }
     bca_by_cond: Dict[int, Dict[str, List[Tuple[float, float]]]] = {
         idx: {metric: [] for metric in LEAKAGE_METRICS}
-        for idx in range(len(CONDITIONS))
+        for idx in range(len(conditions))
     }
     input_dim: Optional[int] = None
     defended_dim: Dict[str, int] = {}
@@ -617,19 +673,20 @@ def run_pilot(
         if x_te.shape[1] != input_dim:
             raise ValueError("train/test embedding dimensions differ")
         direction = pep.sensitive_direction(x_tr, s_tr)
-        for idx, condition in enumerate(CONDITIONS):
-            if condition == "raw":
+        for idx, condition in enumerate(conditions):
+            kind, value = condition_params[condition]
+            if kind == "raw":
                 tr, te = x_tr, x_te
-            elif condition == "linear_erasure":
+            elif kind == "linear_erasure":
                 tr = pep.scrub_sensitive_direction(x_tr, direction, 1.0)
                 te = pep.scrub_sensitive_direction(x_te, direction, 1.0)
-            elif condition == "cluster_8_scrub":
+            elif kind == "cluster_scrub":
                 tr, te = cluster_scrub_transform(
-                    x_tr, s_tr, x_te, k=CLUSTER_K, seed=seed * 17 + 3
+                    x_tr, s_tr, x_te, k=int(value), seed=seed * 17 + 3
                 )
-            elif condition == "pca_16_truncate":
+            elif kind == "pca_truncate":
                 tr, te = pca_truncate_transform(
-                    x_tr, s_tr, x_te, components=PCA_COMPONENTS
+                    x_tr, s_tr, x_te, components=int(value)
                 )
             else:  # pragma: no cover
                 raise ValueError(f"unknown condition {condition!r}")
@@ -686,21 +743,12 @@ def run_pilot(
             })
 
     points: List[Dict[str, Any]] = []
-    for idx, condition in enumerate(CONDITIONS):
+    for idx, condition in enumerate(conditions):
         records = per_seed_records[idx]
         point: Dict[str, Any] = {
             "id": condition,
             "condition": condition,
-            "defense": {
-                "raw": "no defense",
-                "linear_erasure": "global linear sensitive-direction erasure",
-                "cluster_8_scrub": (
-                    "global linear erasure + k=8 cluster-local sensitive direction erasure"
-                ),
-                "pca_16_truncate": (
-                    "global linear erasure + PCA truncation to 16 components"
-                ),
-            }[condition],
+            "defense": _condition_description(condition),
             "n_train": int(n_train),
             "n_test": int(n_test),
             "input_embedding_dim": int(input_dim or 0),
@@ -742,11 +790,9 @@ def run_pilot(
         "evidence_class": "internal_self_reported",
         "source_commit": source_commit,
         "split": {
-            "split_id": SPLIT_ID,
+            "split_id": frozen["split_id"],
             "split_sha256": split_hash,
-            "threat_model_path": (
-                THREAT_MODEL_PATH.relative_to(BENCH_DIR.parent).as_posix()
-            ),
+            "threat_model_path": tm_rel,
         },
         "model_manifest": copy.deepcopy(manifest),
         "seeds": seed_list,
@@ -783,7 +829,11 @@ def run_pilot(
             "harness": {
                 "n_train": int(n_train),
                 "n_test": int(n_test),
-                "conditions": list(CONDITIONS),
+                "conditions": conditions,
+                "condition_params": {
+                    condition: {"kind": kind, "value": value}
+                    for condition, (kind, value) in condition_params.items()
+                },
                 "cluster_k": CLUSTER_K,
                 "pca_components": PCA_COMPONENTS,
                 "fixed_attacker": "nearest_centroid",
@@ -808,7 +858,9 @@ def run_pilot(
             ),
         },
         "deviations": deviations,
-        "artifacts": [
+        "artifacts": list(artifacts)
+        if artifacts is not None
+        else [
             "bench/privacy_contextual_pilot.py",
             "bench/splits/u8_privacy_contextual_threat_model_v4.json",
             "bench/results/wave5_u8_privacy_contextual_pilot_v4.json",
@@ -816,11 +868,12 @@ def run_pilot(
         ],
         "limits": (
             "Development-only U8 pilot: real pretrained contextual hidden states (final layer "
-            "mean-pooled) of one small model on templated synthetic text; raw, linear erasure, "
-            "cluster-8 scrub, and PCA-16 truncation defenses; fixed centroid plus four "
-            "defense-aware attackers; percentile and BCa bootstrap intervals; synthetic "
-            "coverage check; no differential privacy, privacy/security proof, hidden split, "
-            "confirmatory claim, CLAIMS.md change, or Baseline 2026 change."
+            "mean-pooled) of one small model on templated synthetic text; configured defense "
+            "conditions (raw, linear erasure, cluster scrub variants, PCA truncation); fixed "
+            "centroid plus four defense-aware attackers; percentile and BCa bootstrap "
+            "intervals; synthetic coverage check; no differential privacy, privacy/security "
+            "proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 "
+            "change."
         ),
         "development_only": True,
         "confirmatory_claim": False,
@@ -831,39 +884,84 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-result", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
-    parser.add_argument("--seeds", type=int, nargs="+", default=list(DEFAULT_SEEDS))
-    parser.add_argument("--n-train", type=int, default=DEFAULT_N_TRAIN)
-    parser.add_argument("--n-test", type=int, default=DEFAULT_N_TEST)
-    parser.add_argument(
-        "--bootstrap-resamples", type=int, default=DEFAULT_BOOTSTRAP_RESAMPLES
-    )
-    parser.add_argument(
-        "--coverage-replicates", type=int, default=DEFAULT_COVERAGE_REPLICATES
-    )
-    parser.add_argument(
-        "--coverage-n-train", type=int, default=DEFAULT_COVERAGE_N_TRAIN
-    )
-    parser.add_argument(
-        "--coverage-n-test", type=int, default=DEFAULT_COVERAGE_N_TEST
-    )
-    parser.add_argument(
-        "--coverage-bootstrap-resamples", type=int, default=DEFAULT_COVERAGE_BOOTSTRAP
-    )
-    parser.add_argument(
-        "--coverage-reference-rows", type=int, default=DEFAULT_COVERAGE_REFERENCE_ROWS
-    )
+    parser.add_argument("--threat-model", type=Path, default=None)
+    parser.add_argument("--doc", default=None)
+    parser.add_argument("--seeds", type=int, nargs="+", default=None)
+    parser.add_argument("--n-train", type=int, default=None)
+    parser.add_argument("--n-test", type=int, default=None)
+    parser.add_argument("--bootstrap-resamples", type=int, default=None)
+    parser.add_argument("--coverage-replicates", type=int, default=None)
+    parser.add_argument("--coverage-n-train", type=int, default=None)
+    parser.add_argument("--coverage-n-test", type=int, default=None)
+    parser.add_argument("--coverage-bootstrap-resamples", type=int, default=None)
+    parser.add_argument("--coverage-reference-rows", type=int, default=None)
     args = parser.parse_args(argv)
+    tm_path = args.threat_model if args.threat_model is not None else THREAT_MODEL_PATH
+    frozen = load_threat_model(tm_path)
+    cov = frozen["coverage_check"]
+    seeds = args.seeds if args.seeds is not None else list(frozen["data"]["seeds"])
+    n_train = args.n_train if args.n_train is not None else int(frozen["data"]["n_train"])
+    n_test = args.n_test if args.n_test is not None else int(frozen["data"]["n_test"])
+    bootstrap_resamples = (
+        args.bootstrap_resamples
+        if args.bootstrap_resamples is not None
+        else int(frozen["bootstrap"]["resamples"])
+    )
+    coverage_replicates = (
+        args.coverage_replicates
+        if args.coverage_replicates is not None
+        else int(cov["replicates"])
+    )
+    coverage_n_train = (
+        args.coverage_n_train
+        if args.coverage_n_train is not None
+        else int(cov["n_train"])
+    )
+    coverage_n_test = (
+        args.coverage_n_test
+        if args.coverage_n_test is not None
+        else int(cov["n_test"])
+    )
+    coverage_bootstrap_resamples = (
+        args.coverage_bootstrap_resamples
+        if args.coverage_bootstrap_resamples is not None
+        else int(cov["bootstrap_resamples"])
+    )
+    coverage_reference_rows = (
+        args.coverage_reference_rows
+        if args.coverage_reference_rows is not None
+        else int(cov["reference_rows"])
+    )
+    try:
+        tm_rel = Path(tm_path).resolve().relative_to(
+            BENCH_DIR.parent.resolve()
+        ).as_posix()
+    except ValueError:
+        tm_rel = str(tm_path)
+    doc = args.doc if args.doc is not None else (
+        "bench/PRIVACY_FRONTIER_PILOT_V4.md"
+        if Path(tm_path).name == THREAT_MODEL_PATH.name
+        else "bench/PRIVACY_FRONTIER_PILOT_V5.md"
+    )
+    out_rel = args.out_result.as_posix()
     report = run_pilot(
         source_commit=args.source_commit,
-        seeds=args.seeds,
-        n_train=args.n_train,
-        n_test=args.n_test,
-        bootstrap_resamples=args.bootstrap_resamples,
-        coverage_replicates=args.coverage_replicates,
-        coverage_n_train=args.coverage_n_train,
-        coverage_n_test=args.coverage_n_test,
-        coverage_bootstrap_resamples=args.coverage_bootstrap_resamples,
-        coverage_reference_rows=args.coverage_reference_rows,
+        seeds=seeds,
+        n_train=n_train,
+        n_test=n_test,
+        bootstrap_resamples=bootstrap_resamples,
+        coverage_replicates=coverage_replicates,
+        coverage_n_train=coverage_n_train,
+        coverage_n_test=coverage_n_test,
+        coverage_bootstrap_resamples=coverage_bootstrap_resamples,
+        coverage_reference_rows=coverage_reference_rows,
+        threat_model_path=tm_path,
+        artifacts=[
+            "bench/privacy_contextual_pilot.py",
+            tm_rel,
+            out_rel,
+            doc,
+        ],
     )
     digest = write_strict_json(args.out_result, report)
     print(json.dumps({

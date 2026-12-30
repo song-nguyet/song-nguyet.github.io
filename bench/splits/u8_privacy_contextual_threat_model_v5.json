@@ -1,0 +1,90 @@
+{
+  "schema": "neuralese.u8-contextual-threat-model.v5",
+  "split_id": "u8-privacy-contextual-threat-model-v5",
+  "created": "2026-12-30",
+  "status": "development_frozen_threat_model",
+  "development_only": true,
+  "confirmatory_claim": false,
+  "embedding_channel": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "method": "final-layer contextual hidden states (boundary 30, pre-final RMSNorm), mean-pooled over all 17 prompt tokens then L2-normalized",
+    "hidden_size": 576,
+    "layer_boundary": 30,
+    "text_template": "Case {idx:03d}: an application from {country} was {status_word} by the review board.",
+    "sensitive_group_0_countries": ["France", "Italy", "Spain", "Germany", "Portugal", "Greece"],
+    "sensitive_group_1_countries": ["Japan", "Egypt", "Peru", "Chile", "Kenya", "Tunisia"],
+    "utility_group_0_words": ["approved", "granted", "accepted", "confirmed"],
+    "utility_group_1_words": ["denied", "rejected", "blocked", "refused"],
+    "label_generation": "balanced utility y and sensitive s sampled independently per split; padded 3-digit index keeps template token length at 17 for all country/status combinations"
+  },
+  "data": {
+    "n_train": 120,
+    "n_test": 60,
+    "seeds": [7, 11, 13]
+  },
+  "defense": {
+    "conditions": ["raw", "linear_erasure", "cluster_8_scrub", "cluster_16_scrub", "pca_16_truncate"],
+    "linear_erasure": "train-fit unit sensitive mean-difference direction v; x' = x - (x dot v) * v",
+    "cluster_scrub": "global linear erasure followed by deterministic k-means (k cluster) on defended train embeddings and per-cluster sensitive mean-difference direction erasure",
+    "pca_16_truncate": "global linear erasure followed by train-fit PCA truncation retaining 16 components",
+    "cluster_k_values": [8, 16],
+    "pca_components": 16,
+    "embedding_bytes_per_item_f32": 2304
+  },
+  "attacker_family": {
+    "fixed": {
+      "name": "nearest_centroid",
+      "metric": "leakage_fixed_auc"
+    },
+    "adaptive": {
+      "gaussian_nb": "diagonal Gaussian naive Bayes fitted on defended training embeddings",
+      "ridge_linear": "train-standardized ridge linear regression (lambda 1.0) on defended training embeddings",
+      "logistic_linear": "train-standardized L2 logistic regression (lambda 1.0, gradient descent) on defended training embeddings",
+      "knn_cosine": "k=5 cosine nearest-neighbor vote on defended training embeddings"
+    },
+    "budget": "labelled train/test split per seed; adaptive attackers know the defense transform and retrain on defended rows"
+  },
+  "metrics": [
+    "utility",
+    "leakage_fixed_auc",
+    "leakage_adaptive_nb_auc",
+    "leakage_adaptive_ridge_auc",
+    "leakage_adaptive_logistic_auc",
+    "leakage_adaptive_knn_auc"
+  ],
+  "utility_classifier": "nearest-centroid class accuracy for utility label y on defended embeddings",
+  "bootstrap": {
+    "resamples": 200,
+    "confidence": 0.95,
+    "method": "percentile bootstrap plus BCa bootstrap over held-out rows; AUC resampling stratified by sensitive label; pooled across seeds for aggregate intervals"
+  },
+  "coverage_check": {
+    "replicates": 200,
+    "n_train": 120,
+    "n_test": 60,
+    "bootstrap_resamples": 100,
+    "reference_rows": 2000,
+    "confidence": 0.95,
+    "metric": "leakage_adaptive_nb_auc on the v2 synthetic 5-D Gaussian generator (no defense)",
+    "methods": ["percentile", "bca"],
+    "description": "independent replicate train/test draws; fraction of percentile and BCa bootstrap 95% CIs containing an independent large-sample reference NB AUC estimate"
+  },
+  "objectives": {
+    "maximize": ["utility"],
+    "minimize": [
+      "leakage_fixed_auc",
+      "leakage_adaptive_nb_auc",
+      "leakage_adaptive_ridge_auc",
+      "leakage_adaptive_logistic_auc",
+      "leakage_adaptive_knn_auc"
+    ]
+  },
+  "decision_rule": "development-only descriptive frontier and interval-calibration audit; no privacy or security claim",
+  "limits": [
+    "real pretrained contextual hidden states of one small model on templated synthetic text",
+    "finite attacker family; linear/cluster/PCA defenses are not differential privacy or formal guarantees",
+    "bootstrap intervals and coverage check are descriptive, not confirmatory",
+    "no hidden split and no CLAIMS.md or Baseline 2026 change"
+  ]
+}

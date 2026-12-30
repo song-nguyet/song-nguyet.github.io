@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — contextual hidden-state pilot v4
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V5.md`](PRIVACY_FRONTIER_PILOT_V5.md) expands to 120
+train / 60 held-out per seed, adds `cluster_16_scrub`, and confirms interval under-coverage over
+200 replicates (percentile 0.7650, BCa 0.8000 at nominal 95%).
 **Runner commit:** `e7ec36f` (`bench/privacy_contextual_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_contextual_threat_model_v4.json`
 **Threat-model SHA-256:** `ea66d6a0defce0eed09c471e5f8ddeb6150162ed793da584fdf196b9435a0b76`
