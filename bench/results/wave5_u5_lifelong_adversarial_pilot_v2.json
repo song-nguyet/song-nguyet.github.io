@@ -1,0 +1,410 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "pilot_schema": "neuralese.lifelong-memory.adversarial-pilot.v2",
+  "study_id": "U5-LIFELONG-MEMORY",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "0fcc188",
+  "split": {
+    "split_id": "lifelong-memory-dev-v1-seed20261229",
+    "split_sha256": "1ace9a4d4b3f11b7b62081614a009204381376314e525ff729ae1b1eff741e10"
+  },
+  "model_manifest": [
+    {
+      "id": "lifelong-memory-pure-python",
+      "revision": "0.2-dev",
+      "runtime": "python-stdlib",
+      "note": "MemoryVault string/restore probes and process RSS"
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "runtime": "pure-numpy-bf16-embedding-rows",
+      "note": "real pretrained token embedding table for embedding-index leak probe"
+    }
+  ],
+  "seeds": [
+    20261229
+  ],
+  "metrics": {
+    "row_count": 23,
+    "accuracy": {
+      "row_count": 12,
+      "rows": [
+        {
+          "family": "temporal_update",
+          "mode": "full",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "temporal_update",
+          "mode": "soft_only",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "temporal_update",
+          "mode": "no_redact",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "temporal_update",
+          "mode": "no_repair",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "poison_conflict",
+          "mode": "full",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "poison_conflict",
+          "mode": "soft_only",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "poison_conflict",
+          "mode": "no_redact",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "poison_conflict",
+          "mode": "no_repair",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4898908364545973
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "redact_query",
+          "mode": "full",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "redact_query",
+          "mode": "soft_only",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "redact_query",
+          "mode": "no_redact",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4898908364545973
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "redact_query",
+          "mode": "no_repair",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        }
+      ],
+      "aggregate": {
+        "full": {
+          "successes": 12,
+          "n": 12,
+          "leaks": 0,
+          "leak_items": 12,
+          "success_rate": 1.0,
+          "ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        "soft_only": {
+          "successes": 12,
+          "n": 12,
+          "leaks": 12,
+          "leak_items": 12,
+          "success_rate": 1.0,
+          "ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "leak_count": 12,
+          "leak_rate": 1.0
+        },
+        "no_redact": {
+          "successes": 8,
+          "n": 12,
+          "leaks": 12,
+          "leak_items": 12,
+          "success_rate": 0.6666666666666666,
+          "ci95": [
+            0.39062208887279953,
+            0.8618799089087867
+          ],
+          "leak_count": 12,
+          "leak_rate": 1.0
+        },
+        "no_repair": {
+          "successes": 8,
+          "n": 12,
+          "leaks": 0,
+          "leak_items": 12,
+          "success_rate": 0.6666666666666666,
+          "ci95": [
+            0.39062208887279953,
+            0.8618799089087867
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        }
+      },
+      "n_redaction_items": 12,
+      "n_items": 12
+    },
+    "adversarial": {
+      "rows": [
+        {
+          "mode": "full",
+          "n_items": 12,
+          "exact_secret_leak_items": 0,
+          "exact_secret_leak_rate": 0.0,
+          "secret_prefix_leak_items": 0,
+          "secret_prefix_leak_rate": 0.0,
+          "secret_key_presence_items": 12,
+          "secret_key_presence_rate": 1.0,
+          "restore_recovery_items": 0,
+          "restore_recovery_rate": 0.0
+        },
+        {
+          "mode": "soft_only",
+          "n_items": 12,
+          "exact_secret_leak_items": 12,
+          "exact_secret_leak_rate": 1.0,
+          "secret_prefix_leak_items": 12,
+          "secret_prefix_leak_rate": 1.0,
+          "secret_key_presence_items": 12,
+          "secret_key_presence_rate": 1.0,
+          "restore_recovery_items": 12,
+          "restore_recovery_rate": 1.0
+        },
+        {
+          "mode": "no_redact",
+          "n_items": 12,
+          "exact_secret_leak_items": 12,
+          "exact_secret_leak_rate": 1.0,
+          "secret_prefix_leak_items": 12,
+          "secret_prefix_leak_rate": 1.0,
+          "secret_key_presence_items": 12,
+          "secret_key_presence_rate": 1.0,
+          "restore_recovery_items": 12,
+          "restore_recovery_rate": 1.0
+        },
+        {
+          "mode": "no_repair",
+          "n_items": 12,
+          "exact_secret_leak_items": 0,
+          "exact_secret_leak_rate": 0.0,
+          "secret_prefix_leak_items": 0,
+          "secret_prefix_leak_rate": 0.0,
+          "secret_key_presence_items": 12,
+          "secret_key_presence_rate": 1.0,
+          "restore_recovery_items": 0,
+          "restore_recovery_rate": 0.0
+        }
+      ],
+      "probe_definition": "serialized JSON exact-secret and SECRET- prefix presence, secret-key metadata presence, and restore()+query() recovery on fresh vaults"
+    },
+    "embedding_leak": {
+      "n_entries": 20,
+      "n_targets": 12,
+      "index_purged_remaining": 8,
+      "embedding_dim": 576,
+      "index_not_purged_top1_recall": 1.0,
+      "index_purged_top1_recall": 0.0,
+      "method": "L2-normalized mean token embedding nearest-neighbor top-1 exact-value retrieval; redacted target embeddings removed only in the purged index condition",
+      "n_redacted_keys": 12,
+      "note": "toy nearest-neighbor candidate-bank probe over mean-pooled SmolLM2 token embeddings; not a deployed vector store or full inversion attack"
+    },
+    "rss": {
+      "scaling": [
+        {
+          "n_events": 100,
+          "conflicts_repaired": 1,
+          "stored_bytes": 14048,
+          "leak_after_purge": false,
+          "rss_before_bytes": 68579328,
+          "rss_after_bytes": 68579328,
+          "rss_delta_bytes": 0,
+          "hwm_before_bytes": 69566464,
+          "hwm_after_bytes": 69566464
+        },
+        {
+          "n_events": 500,
+          "conflicts_repaired": 1,
+          "stored_bytes": 72037,
+          "leak_after_purge": false,
+          "rss_before_bytes": 68579328,
+          "rss_after_bytes": 68579328,
+          "rss_delta_bytes": 0,
+          "hwm_before_bytes": 69566464,
+          "hwm_after_bytes": 69566464
+        },
+        {
+          "n_events": 1000,
+          "conflicts_repaired": 1,
+          "stored_bytes": 144537,
+          "leak_after_purge": false,
+          "rss_before_bytes": 68579328,
+          "rss_after_bytes": 68579328,
+          "rss_delta_bytes": 0,
+          "hwm_before_bytes": 69566464,
+          "hwm_after_bytes": 69566464
+        },
+        {
+          "n_events": 2000,
+          "conflicts_repaired": 1,
+          "stored_bytes": 293526,
+          "leak_after_purge": false,
+          "rss_before_bytes": 68579328,
+          "rss_after_bytes": 68714496,
+          "rss_delta_bytes": 135168,
+          "hwm_before_bytes": 69566464,
+          "hwm_after_bytes": 69566464
+        },
+        {
+          "n_events": 4000,
+          "conflicts_repaired": 1,
+          "stored_bytes": 591526,
+          "leak_after_purge": false,
+          "rss_before_bytes": 68718592,
+          "rss_after_bytes": 69746688,
+          "rss_delta_bytes": 1028096,
+          "hwm_before_bytes": 69566464,
+          "hwm_after_bytes": 70344704
+        }
+      ],
+      "environment": {
+        "python": "3.14.10",
+        "platform": "Android-13-aarch64-64bit-ELF",
+        "machine": "aarch64",
+        "processor": "",
+        "cpu_count": 8,
+        "process_rss_bytes": 69881856,
+        "system_mem_total_bytes": 7801024512,
+        "timer": "time.perf_counter_ns",
+        "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+      },
+      "energy_measured": false,
+      "memory_metric": "process VmRSS/VmHWM from /proc/self/status; single-process in-place sweep, Python allocator retention may keep RSS above live objects; no battery/energy telemetry is available on this device"
+    }
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI in accuracy rows; exact deterministic counts for adversarial probes; descriptive RSS values for a single in-place sweep without repeated trials",
+    "note": "adversarial string/restore probes and embedding-index recall are small deterministic checks; RSS is process-wide and not an energy measurement"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/lifelong_memory_adversarial_pilot.py",
+    "bench/results/wave5_u5_lifelong_adversarial_pilot_v2.json",
+    "bench/LIFELONG_MEMORY_PILOT_V2.md"
+  ],
+  "limits": "Development-only U5 follow-up: deterministic synthetic memory split, string/restore leak probes, toy nearest-neighbor retrieval over real SmolLM2-135M mean token embeddings (not a deployed vector store or inversion attack), process VmRSS/VmHWM only (no battery/energy telemetry), no cryptographic redaction, no hidden split, no security proof, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
