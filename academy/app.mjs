@@ -704,6 +704,9 @@ export function createAcademyApp({
   elements.reset.addEventListener('click', goReset);
   for (const button of document.querySelectorAll('[data-action="start"]')) button.addEventListener('click', goStart);
   for (const button of document.querySelectorAll('[data-action="next"]')) button.addEventListener('click', goNext);
+  if (elements.lab) {
+    elements.lab.addEventListener('click', () => progressStore.setLastLesson(state.lessonId));
+  }
   window.addEventListener('hashchange', handleHashChange);
 
   const initialState = progressStore.load();
