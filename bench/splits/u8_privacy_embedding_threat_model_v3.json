@@ -1,0 +1,86 @@
+{
+  "schema": "neuralese.u8-embedding-threat-model.v3",
+  "split_id": "u8-privacy-embedding-threat-model-v3",
+  "created": "2026-12-30",
+  "status": "development_frozen_threat_model",
+  "development_only": true,
+  "confirmatory_claim": false,
+  "embedding_channel": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "method": "mean-pooled token embeddings from BF16 safetensors embedding table, L2-normalized",
+    "hidden_size": 576,
+    "text_template": "Case {idx}: an application from {country} was {status_word} by the review board.",
+    "sensitive_group_0_countries": ["France", "Italy", "Spain", "Germany", "Portugal", "Greece"],
+    "sensitive_group_1_countries": ["Japan", "Egypt", "Peru", "Chile", "Kenya", "Tunisia"],
+    "utility_group_0_words": ["approved", "granted", "accepted", "confirmed"],
+    "utility_group_1_words": ["denied", "rejected", "blocked", "refused"],
+    "label_generation": "balanced utility y and sensitive s sampled independently per split; country/status words chosen by group; index makes every text unique"
+  },
+  "data": {
+    "n_train": 240,
+    "n_test": 120,
+    "seeds": [7, 11, 13]
+  },
+  "defense": {
+    "family": "train-fit linear sensitive-direction erasure on L2-normalized embeddings",
+    "direction": "unit mean-difference vector (mu_s1 - mu_s0) on defended training embeddings",
+    "policy": "x' = x - alpha * (x dot v) * v for strength alpha; other components unchanged",
+    "strengths": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "embedding_bytes_per_item_f32": 2304
+  },
+  "attacker_family": {
+    "fixed": {
+      "name": "nearest_centroid",
+      "metric": "leakage_fixed_auc"
+    },
+    "adaptive": {
+      "gaussian_nb": "diagonal Gaussian naive Bayes fitted on defended training embeddings",
+      "ridge_linear": "train-standardized ridge linear regression (lambda 1.0) on defended training embeddings",
+      "logistic_linear": "train-standardized L2 logistic regression (lambda 1.0, gradient descent) on defended training embeddings",
+      "knn_cosine": "k=5 cosine nearest-neighbor vote on defended training embeddings"
+    },
+    "budget": "labelled train/test split per seed; adaptive attackers know the defense transform and retrain on defended rows"
+  },
+  "metrics": [
+    "utility",
+    "leakage_fixed_auc",
+    "leakage_adaptive_nb_auc",
+    "leakage_adaptive_ridge_auc",
+    "leakage_adaptive_logistic_auc",
+    "leakage_adaptive_knn_auc"
+  ],
+  "utility_classifier": "nearest-centroid class accuracy for utility label y on defended embeddings",
+  "bootstrap": {
+    "resamples": 200,
+    "confidence": 0.95,
+    "method": "percentile bootstrap over held-out rows; stratified by sensitive label for AUC; pooled across seeds for aggregate intervals"
+  },
+  "coverage_check": {
+    "replicates": 60,
+    "n_train": 120,
+    "n_test": 60,
+    "bootstrap_resamples": 100,
+    "reference_rows": 2000,
+    "confidence": 0.95,
+    "metric": "leakage_adaptive_nb_auc on the v2 synthetic 5-D Gaussian generator (no defense)",
+    "description": "independent replicate train/test draws; fraction of percentile bootstrap 95% CIs containing an independent large-sample reference NB AUC estimate"
+  },
+  "objectives": {
+    "maximize": ["utility"],
+    "minimize": [
+      "leakage_fixed_auc",
+      "leakage_adaptive_nb_auc",
+      "leakage_adaptive_ridge_auc",
+      "leakage_adaptive_logistic_auc",
+      "leakage_adaptive_knn_auc"
+    ]
+  },
+  "decision_rule": "development-only descriptive frontier and coverage audit; no privacy or security claim",
+  "limits": [
+    "real pretrained mean-pooled token embeddings (not contextual hidden states) on a templated synthetic text corpus",
+    "finite attacker family; linear direction erasure is not differential privacy or a formal guarantee",
+    "bootstrap intervals and coverage check are descriptive, not confirmatory",
+    "no hidden split and no CLAIMS.md or Baseline 2026 change"
+  ]
+}
