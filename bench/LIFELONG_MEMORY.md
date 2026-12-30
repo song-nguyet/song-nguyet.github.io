@@ -39,4 +39,6 @@ python3 -m unittest bench.test_lifelong_memory -v
 ```
 
 Two tests cover add/update/repair/redact/restore/purge/leak-scan behavior and validator-clean
-envelope output with redaction/leak contrasts.
+envelope output with redaction/leak contrasts. A CPU resource + redaction development pilot is
+documented in [`LIFELONG_MEMORY_PILOT.md`](LIFELONG_MEMORY_PILOT.md) (still no real model or
+confirmatory claim).

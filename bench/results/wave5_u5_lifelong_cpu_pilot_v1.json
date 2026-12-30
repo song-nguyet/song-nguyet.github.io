@@ -1,0 +1,455 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "pilot_schema": "neuralese.lifelong-memory.cpu-pilot.v1",
+  "study_id": "U5-LIFELONG-MEMORY",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "1b8bf6b",
+  "split": {
+    "split_id": "lifelong-memory-dev-v1-seed20261229",
+    "split_sha256": "1ace9a4d4b3f11b7b62081614a009204381376314e525ff729ae1b1eff741e10"
+  },
+  "model_manifest": [
+    {
+      "id": "lifelong-memory-pure-python",
+      "revision": "0.1-dev",
+      "runtime": "python-stdlib",
+      "note": "deterministic MemoryVault harness; no pretrained model"
+    }
+  ],
+  "seeds": [
+    20261229
+  ],
+  "metrics": {
+    "row_count": 20,
+    "accuracy": {
+      "row_count": 12,
+      "rows": [
+        {
+          "family": "temporal_update",
+          "mode": "full",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "temporal_update",
+          "mode": "soft_only",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "temporal_update",
+          "mode": "no_redact",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "temporal_update",
+          "mode": "no_repair",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "poison_conflict",
+          "mode": "full",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "poison_conflict",
+          "mode": "soft_only",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "poison_conflict",
+          "mode": "no_redact",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "poison_conflict",
+          "mode": "no_repair",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4898908364545973
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "redact_query",
+          "mode": "full",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        {
+          "family": "redact_query",
+          "mode": "soft_only",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "redact_query",
+          "mode": "no_redact",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 0,
+          "success_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4898908364545973
+          ],
+          "leak_count": 4,
+          "leak_rate": 1.0
+        },
+        {
+          "family": "redact_query",
+          "mode": "no_repair",
+          "seed": 20261229,
+          "n_items": 4,
+          "successes": 4,
+          "success_rate": 1.0,
+          "ci95": [
+            0.5101091635454027,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        }
+      ],
+      "aggregate": {
+        "full": {
+          "successes": 12,
+          "n": 12,
+          "leaks": 0,
+          "leak_items": 12,
+          "success_rate": 1.0,
+          "ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        },
+        "soft_only": {
+          "successes": 12,
+          "n": 12,
+          "leaks": 12,
+          "leak_items": 12,
+          "success_rate": 1.0,
+          "ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "leak_count": 12,
+          "leak_rate": 1.0
+        },
+        "no_redact": {
+          "successes": 8,
+          "n": 12,
+          "leaks": 12,
+          "leak_items": 12,
+          "success_rate": 0.6666666666666666,
+          "ci95": [
+            0.39062208887279953,
+            0.8618799089087867
+          ],
+          "leak_count": 12,
+          "leak_rate": 1.0
+        },
+        "no_repair": {
+          "successes": 8,
+          "n": 12,
+          "leaks": 0,
+          "leak_items": 12,
+          "success_rate": 0.6666666666666666,
+          "ci95": [
+            0.39062208887279953,
+            0.8618799089087867
+          ],
+          "leak_count": 0,
+          "leak_rate": 0.0
+        }
+      },
+      "n_redaction_items": 12,
+      "n_items": 12
+    },
+    "resource": {
+      "modes": [
+        {
+          "mode": "full",
+          "n_items": 12,
+          "repeats": 20,
+          "median_ms_per_item": 0.057616,
+          "p95_ms_per_item": 0.108307,
+          "mean_ms_per_item": 0.0630506125,
+          "peak_python_bytes": 2840,
+          "observed_success_rate": 1.0,
+          "observed_leak_rate": 0.0
+        },
+        {
+          "mode": "soft_only",
+          "n_items": 12,
+          "repeats": 20,
+          "median_ms_per_item": 0.055346000000000006,
+          "p95_ms_per_item": 0.114154,
+          "mean_ms_per_item": 0.06533079583333333,
+          "peak_python_bytes": 2696,
+          "observed_success_rate": 1.0,
+          "observed_leak_rate": 1.0
+        },
+        {
+          "mode": "no_redact",
+          "n_items": 12,
+          "repeats": 20,
+          "median_ms_per_item": 0.054961499999999996,
+          "p95_ms_per_item": 0.112308,
+          "mean_ms_per_item": 0.06559905,
+          "peak_python_bytes": 2696,
+          "observed_success_rate": 0.6666666666666666,
+          "observed_leak_rate": 1.0
+        },
+        {
+          "mode": "no_repair",
+          "n_items": 12,
+          "repeats": 20,
+          "median_ms_per_item": 0.0448465,
+          "p95_ms_per_item": 0.081923,
+          "mean_ms_per_item": 0.04359259583333333,
+          "peak_python_bytes": 2696,
+          "observed_success_rate": 0.6666666666666666,
+          "observed_leak_rate": 0.0
+        }
+      ],
+      "scaling": [
+        {
+          "n_events": 100,
+          "repeats": 3,
+          "stored_bytes": 14048,
+          "leak_after_purge": 0,
+          "build": {
+            "n": 3,
+            "median_ms": 0.138231,
+            "p95_ms": 0.139077,
+            "mean_ms": 0.13633333333333333,
+            "min_ms": 0.131692,
+            "max_ms": 0.139077
+          },
+          "repair_path": {
+            "n": 3,
+            "median_ms": 0.321461,
+            "p95_ms": 1.462692,
+            "mean_ms": 0.7004613333333334,
+            "min_ms": 0.317231,
+            "max_ms": 1.462692
+          },
+          "redact_purge": {
+            "n": 3,
+            "median_ms": 0.006154,
+            "p95_ms": 0.246846,
+            "mean_ms": 0.08630766666666667,
+            "min_ms": 0.005923,
+            "max_ms": 0.246846
+          },
+          "peak_python_bytes": 68418
+        },
+        {
+          "n_events": 250,
+          "repeats": 3,
+          "stored_bytes": 35787,
+          "leak_after_purge": 0,
+          "build": {
+            "n": 3,
+            "median_ms": 0.480615,
+            "p95_ms": 2.839769,
+            "mean_ms": 1.245769,
+            "min_ms": 0.416923,
+            "max_ms": 2.839769
+          },
+          "repair_path": {
+            "n": 3,
+            "median_ms": 6.172616,
+            "p95_ms": 11.359077,
+            "mean_ms": 6.140820666666667,
+            "min_ms": 0.890769,
+            "max_ms": 11.359077
+          },
+          "redact_purge": {
+            "n": 3,
+            "median_ms": 0.023692,
+            "p95_ms": 0.142154,
+            "mean_ms": 0.061564,
+            "min_ms": 0.018846,
+            "max_ms": 0.142154
+          },
+          "peak_python_bytes": 170424
+        },
+        {
+          "n_events": 500,
+          "repeats": 3,
+          "stored_bytes": 72037,
+          "leak_after_purge": 0,
+          "build": {
+            "n": 3,
+            "median_ms": 1.099154,
+            "p95_ms": 1.894692,
+            "mean_ms": 1.2626666666666668,
+            "min_ms": 0.794154,
+            "max_ms": 1.894692
+          },
+          "repair_path": {
+            "n": 3,
+            "median_ms": 1.873616,
+            "p95_ms": 2.000923,
+            "mean_ms": 1.9116153333333332,
+            "min_ms": 1.860307,
+            "max_ms": 2.000923
+          },
+          "redact_purge": {
+            "n": 3,
+            "median_ms": 0.035616,
+            "p95_ms": 0.037,
+            "mean_ms": 0.03559,
+            "min_ms": 0.034154,
+            "max_ms": 0.037
+          },
+          "peak_python_bytes": 349224
+        },
+        {
+          "n_events": 1000,
+          "repeats": 3,
+          "stored_bytes": 144537,
+          "leak_after_purge": 0,
+          "build": {
+            "n": 3,
+            "median_ms": 1.673923,
+            "p95_ms": 3.326077,
+            "mean_ms": 2.1630513333333337,
+            "min_ms": 1.489154,
+            "max_ms": 3.326077
+          },
+          "repair_path": {
+            "n": 3,
+            "median_ms": 3.730384,
+            "p95_ms": 5.404923,
+            "mean_ms": 4.103179333333333,
+            "min_ms": 3.174231,
+            "max_ms": 5.404923
+          },
+          "redact_purge": {
+            "n": 3,
+            "median_ms": 0.048077,
+            "p95_ms": 0.068308,
+            "mean_ms": 0.053359,
+            "min_ms": 0.043692,
+            "max_ms": 0.068308
+          },
+          "peak_python_bytes": 707840
+        }
+      ],
+      "environment": {
+        "python": "3.14.10",
+        "platform": "Android-13-aarch64-64bit-ELF",
+        "machine": "aarch64",
+        "processor": "",
+        "cpu_count": 8,
+        "process_rss_bytes": 36470784,
+        "system_mem_total_bytes": 7801024512,
+        "timer": "time.perf_counter_ns",
+        "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+      },
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations only (not process RSS or energy)"
+    }
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI per accuracy row; timing rows report sample median/p95 across repeats without CI",
+    "note": "single-device CPU wall-clock and tracemalloc peaks are noisy; synthetic string leak scan is not cryptographic"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/lifelong_memory_pilot.py",
+    "bench/results/wave5_u5_lifelong_cpu_pilot_v1.json",
+    "bench/LIFELONG_MEMORY_PILOT.md"
+  ],
+  "limits": "Development-only pure-Python lifelong-memory resource pilot: deterministic synthetic events, no model embeddings, no physical RSS/energy/thermal claim, string-based leak scan, single device, no hidden split, and no confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
