@@ -1,7 +1,7 @@
 # Điều thực sự được đo trong v5.0
 
 > **Baseline 2026 (`v5.0.0`) · công bố 2026-12-16, sửa 2026-12-25 · [English](MEASURED.md)**
-> Một biểu đồ, một bảng, một đoạn về những gì chưa biết. Mọi con số dưới đây thuộc một dòng trong [CLAIMS.md](CLAIMS.md), nơi có script, seed, SHA-256 của artifact và giới hạn đã ghi. Muốn tự chạy lại C01–C04, xem [REPRO.md](REPRO.md) (`make repro`).
+> Một biểu đồ, một bảng, một đoạn về những gì chưa biết. Mọi con số dưới đây thuộc một dòng trong [CLAIMS.md](CLAIMS.md), nơi có script, seed, SHA-256 của artifact và giới hạn đã ghi. Muốn tự chạy lại C01–C04, xem [REPRO.md](REPRO.md) (`make repro`). Mới bắt đầu với các thuật ngữ này? [Neuralese Academy](academy/README.md) song ngữ giải thích vectơ trạng thái, relay, khung NTP, giới hạn tường lửa và cách đọc nhãn bằng chứng, không thay đổi kết quả nào bên dưới.
 > **Phạm vi:** ghi chú này đóng băng bằng chứng Baseline 2026 (C01–C15, v5.0.0). Các bổ sung Phase 1–2 và sau đóng băng (**C16–C41**: khoảng tin cậy 5 seed, B3 Text-CoT thật, red-team thích ứng hộp trắng, T05/T05b multi-slot & tuned lens, T04b shadow scrubbing L26, NTP frame v0.2–v0.4, ma trận bridge T06 8 mô hình / 5 họ, và chuỗi 18 nghiên cứu causal-relay `CAUSAL-RELAY-01..18`) nằm trong [CLAIMS.md](CLAIMS.md) và không thuộc baseline đã đóng băng.
 
 ![Điều thực sự được đo trong v5.0: độ chính xác Top-1 trên tập held-out](assets/measured-v5.vi.svg)

@@ -1,7 +1,7 @@
 # What is actually measured in v5.0
 
 > **Baseline 2026 (`v5.0.0`) · published 2026-12-16, revised 2026-12-25 · [Tiếng Việt](MEASURED.vi.md)**
-> One chart, one table, one paragraph on what is not yet known. Every number below belongs to a row in [CLAIMS.md](CLAIMS.md), where you can find its script, seed, artifact SHA-256 and stated limits. To rerun C01–C04 yourself, use [REPRO.md](REPRO.md) (`make repro`).
+> One chart, one table, one paragraph on what is not yet known. Every number below belongs to a row in [CLAIMS.md](CLAIMS.md), where you can find its script, seed, artifact SHA-256 and stated limits. To rerun C01–C04 yourself, use [REPRO.md](REPRO.md) (`make repro`). New to the terms? The bilingual [Neuralese Academy](academy/README.md) explains vector states, relays, NTP frames, firewall limits, and how to read these evidence labels without changing any result below.
 > **Scope:** this note freezes the Baseline 2026 evidence (C01–C15, v5.0.0). Later Phase 1–2 and post-freeze additions (**C16–C41**: 5-seed intervals, real B3 Text-CoT, adaptive white-box red-team, T05/T05b multi-slot & tuned lens, T04b L26 shadow scrubbing, NTP frames v0.2–v0.4, T06 8-model / 5-family bridge matrix, and the 18-study causal-relay series `CAUSAL-RELAY-01..18`) live in [CLAIMS.md](CLAIMS.md) and are not part of the frozen baseline.
 
 ![What is actually measured in v5.0: Top-1 accuracy on held-out tasks](assets/measured-v5.svg)
