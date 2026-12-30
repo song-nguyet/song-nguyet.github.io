@@ -1,0 +1,3954 @@
+{
+  "alias_count": 96,
+  "alias_token_count_histogram": {
+    "6": 288
+  },
+  "corpus_rows_sha256": "08fae3cc54a8a34e6e39152ae5adb82d0c32eb93f369af0444cb5640b61e234a",
+  "eligible_alias_count": 0,
+  "eligible_alias_token_ids": {},
+  "jko_source_sha256": "04aec3bd962528f6e2c87507499fcec5aabca11624e10ef9e9b519d1ac4abeed",
+  "per_alias": {
+    "Velqar000": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:05:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:05:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          32
+        ]
+      }
+    ],
+    "Velqar001": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:06:1",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:06:2",
+        "token_start": 29,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          33
+        ]
+      }
+    ],
+    "Velqar002": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:07:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:07:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          34
+        ]
+      }
+    ],
+    "Velqar003": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:05:1",
+        "token_start": 17,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:05:2",
+        "token_start": 25,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          35
+        ]
+      }
+    ],
+    "Velqar004": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:04:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:04:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          36
+        ]
+      }
+    ],
+    "Velqar005": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:01:1",
+        "token_start": 17,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:01:2",
+        "token_start": 25,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          37
+        ]
+      }
+    ],
+    "Velqar006": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:02:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:02:2",
+        "token_start": 24,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          38
+        ]
+      }
+    ],
+    "Velqar007": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:03:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:03:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          39
+        ]
+      }
+    ],
+    "Velqar008": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:03:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:03:2",
+        "token_start": 24,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          40
+        ]
+      }
+    ],
+    "Velqar009": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:01:1",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:01:2",
+        "token_start": 29,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          32,
+          41
+        ]
+      }
+    ],
+    "Velqar010": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:06:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:06:2",
+        "token_start": 24,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          32
+        ]
+      }
+    ],
+    "Velqar011": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:06:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:06:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          33
+        ]
+      }
+    ],
+    "Velqar012": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:00:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:00:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          34
+        ]
+      }
+    ],
+    "Velqar013": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:00:1",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:00:2",
+        "token_start": 29,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          35
+        ]
+      }
+    ],
+    "Velqar014": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:03:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:03:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          36
+        ]
+      }
+    ],
+    "Velqar015": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:06:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:06:2",
+        "token_start": 21,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          37
+        ]
+      }
+    ],
+    "Velqar016": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:00:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:00:2",
+        "token_start": 21,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          38
+        ]
+      }
+    ],
+    "Velqar017": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:05:1",
+        "token_start": 12,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:05:2",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          39
+        ]
+      }
+    ],
+    "Velqar018": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:04:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:04:2",
+        "token_start": 21,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          40
+        ]
+      }
+    ],
+    "Velqar019": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:02:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:02:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          33,
+          41
+        ]
+      }
+    ],
+    "Velqar020": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:02:1",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:02:2",
+        "token_start": 29,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          32
+        ]
+      }
+    ],
+    "Velqar021": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:04:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:04:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          33
+        ]
+      }
+    ],
+    "Velqar022": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:05:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:05:2",
+        "token_start": 24,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          34
+        ]
+      }
+    ],
+    "Velqar023": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:07:1",
+        "token_start": 18,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:07:2",
+        "token_start": 27,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          35
+        ]
+      }
+    ],
+    "Velqar024": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:05:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:05:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          36
+        ]
+      }
+    ],
+    "Velqar025": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:07:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:07:2",
+        "token_start": 24,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          37
+        ]
+      }
+    ],
+    "Velqar026": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:04:1",
+        "token_start": 12,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:04:2",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          38
+        ]
+      }
+    ],
+    "Velqar027": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:07:1",
+        "token_start": 17,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:07:2",
+        "token_start": 25,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          39
+        ]
+      }
+    ],
+    "Velqar028": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:06:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:06:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          40
+        ]
+      }
+    ],
+    "Velqar029": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:04:1",
+        "token_start": 18,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:04:2",
+        "token_start": 27,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          34,
+          41
+        ]
+      }
+    ],
+    "Velqar030": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:04:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:04:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          32
+        ]
+      }
+    ],
+    "Velqar031": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:00:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:00:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          33
+        ]
+      }
+    ],
+    "Velqar032": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:03:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:03:2",
+        "token_start": 21,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          34
+        ]
+      }
+    ],
+    "Velqar033": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:06:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:06:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          35
+        ]
+      }
+    ],
+    "Velqar034": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:07:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:07:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          36
+        ]
+      }
+    ],
+    "Velqar035": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:03:1",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:03:2",
+        "token_start": 29,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          37
+        ]
+      }
+    ],
+    "Velqar036": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:01:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:01:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          38
+        ]
+      }
+    ],
+    "Velqar037": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:04:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:04:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          39
+        ]
+      }
+    ],
+    "Velqar038": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:01:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:01:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          40
+        ]
+      }
+    ],
+    "Velqar039": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:06:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:06:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          35,
+          41
+        ]
+      }
+    ],
+    "Velqar040": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:00:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:00:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          32
+        ]
+      }
+    ],
+    "Velqar041": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:03:1",
+        "token_start": 18,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:03:2",
+        "token_start": 27,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          33
+        ]
+      }
+    ],
+    "Velqar042": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:02:1",
+        "token_start": 12,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:02:2",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          34
+        ]
+      }
+    ],
+    "Velqar043": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:05:1",
+        "token_start": 18,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:05:2",
+        "token_start": 27,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          35
+        ]
+      }
+    ],
+    "Velqar044": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:05:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:05:2",
+        "token_start": 21,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          36
+        ]
+      }
+    ],
+    "Velqar045": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:00:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:00:2",
+        "token_start": 24,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          37
+        ]
+      }
+    ],
+    "Velqar046": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:02:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:02:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          38
+        ]
+      }
+    ],
+    "Velqar047": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:03:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:03:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          39
+        ]
+      }
+    ],
+    "Velqar048": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:00:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:00:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          40
+        ]
+      }
+    ],
+    "Velqar049": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:02:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:02:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          36,
+          41
+        ]
+      }
+    ],
+    "Velqar050": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:01:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:01:2",
+        "token_start": 21,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          32
+        ]
+      }
+    ],
+    "Velqar051": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:01:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:01:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          33
+        ]
+      }
+    ],
+    "Velqar052": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:02:1",
+        "token_start": 18,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:02:2",
+        "token_start": 27,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          34
+        ]
+      }
+    ],
+    "Velqar053": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:07:1",
+        "token_start": 12,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:07:2",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          35
+        ]
+      }
+    ],
+    "Velqar054": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:05:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:05:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          36
+        ]
+      }
+    ],
+    "Velqar055": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:05:1",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:05:2",
+        "token_start": 29,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          37
+        ]
+      }
+    ],
+    "Velqar056": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:03:1",
+        "token_start": 17,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:03:2",
+        "token_start": 25,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          38
+        ]
+      }
+    ],
+    "Velqar057": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:02:1",
+        "token_start": 17,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:02:2",
+        "token_start": 25,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          39
+        ]
+      }
+    ],
+    "Velqar058": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:04:1",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:04:2",
+        "token_start": 29,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          40
+        ]
+      }
+    ],
+    "Velqar059": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:04:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:04:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          37,
+          41
+        ]
+      }
+    ],
+    "Velqar060": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:03:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:03:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          32
+        ]
+      }
+    ],
+    "Velqar061": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:03:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:03:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          33
+        ]
+      }
+    ],
+    "Velqar062": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:01:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:01:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          34
+        ]
+      }
+    ],
+    "Velqar063": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:03:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:03:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          35
+        ]
+      }
+    ],
+    "Velqar064": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:00:1",
+        "token_start": 17,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:00:2",
+        "token_start": 25,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          36
+        ]
+      }
+    ],
+    "Velqar065": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:07:1",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:interval:07:2",
+        "token_start": 29,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          37
+        ]
+      }
+    ],
+    "Velqar066": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:02:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:02:2",
+        "token_start": 21,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          38
+        ]
+      }
+    ],
+    "Velqar067": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:07:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:07:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          39
+        ]
+      }
+    ],
+    "Velqar068": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:02:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:02:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          40
+        ]
+      }
+    ],
+    "Velqar069": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:05:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:05:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          38,
+          41
+        ]
+      }
+    ],
+    "Velqar070": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:06:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:06:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          32
+        ]
+      }
+    ],
+    "Velqar071": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:00:1",
+        "token_start": 18,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:00:2",
+        "token_start": 27,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          33
+        ]
+      }
+    ],
+    "Velqar072": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:00:1",
+        "token_start": 12,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:00:2",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          34
+        ]
+      }
+    ],
+    "Velqar073": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:06:1",
+        "token_start": 12,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:06:2",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          35
+        ]
+      }
+    ],
+    "Velqar074": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:01:1",
+        "token_start": 18,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:01:2",
+        "token_start": 27,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          36
+        ]
+      }
+    ],
+    "Velqar075": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:04:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:04:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          37
+        ]
+      }
+    ],
+    "Velqar076": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:06:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:membership:06:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          38
+        ]
+      }
+    ],
+    "Velqar077": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:01:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:01:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          39
+        ]
+      }
+    ],
+    "Velqar078": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:02:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:02:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          40
+        ]
+      }
+    ],
+    "Velqar079": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:07:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:sum:07:2",
+        "token_start": 21,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          39,
+          41
+        ]
+      }
+    ],
+    "Velqar080": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:04:1",
+        "token_start": 17,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:04:2",
+        "token_start": 25,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          32
+        ]
+      }
+    ],
+    "Velqar081": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:07:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:dispatch:07:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          33
+        ]
+      }
+    ],
+    "Velqar082": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:02:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:02:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:02:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          34
+        ]
+      }
+    ],
+    "Velqar083": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:06:1",
+        "token_start": 17,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:marker:06:2",
+        "token_start": 25,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          35
+        ]
+      }
+    ],
+    "Velqar084": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:07:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:07:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          36
+        ]
+      }
+    ],
+    "Velqar085": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:01:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:01:2",
+        "token_start": 24,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          37
+        ]
+      }
+    ],
+    "Velqar086": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:05:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          38
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:05:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          38
+        ]
+      }
+    ],
+    "Velqar087": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:00:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          39
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:offset:00:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          39
+        ]
+      }
+    ],
+    "Velqar088": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:04:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:04:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          40
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:comparison:04:2",
+        "token_start": 24,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          40
+        ]
+      }
+    ],
+    "Velqar089": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:07:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:07:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          41
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:07:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          40,
+          41
+        ]
+      }
+    ],
+    "Velqar090": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:06:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:06:1",
+        "token_start": 18,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          32
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:maximum:06:2",
+        "token_start": 27,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          32
+        ]
+      }
+    ],
+    "Velqar091": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:03:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:03:1",
+        "token_start": 12,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          33
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:03:2",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          33
+        ]
+      }
+    ],
+    "Velqar092": [
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:00:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:00:1",
+        "token_start": 15,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          34
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "irrelevant:ordering:00:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          34
+        ]
+      }
+    ],
+    "Velqar093": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:01:1",
+        "token_start": 12,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          35
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:ticket:01:2",
+        "token_start": 20,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          35
+        ]
+      }
+    ],
+    "Velqar094": [
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:01:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:01:1",
+        "token_start": 13,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          36
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "required:coordinates:01:2",
+        "token_start": 22,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          36
+        ]
+      }
+    ],
+    "Velqar095": [
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:05:0",
+        "token_start": 2,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:05:1",
+        "token_start": 14,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          37
+        ]
+      },
+      {
+        "boundary_exact": true,
+        "row_id": "many_to_one:parity:05:2",
+        "token_start": 23,
+        "tokens": [
+          22010,
+          97,
+          280,
+          32,
+          41,
+          37
+        ]
+      }
+    ]
+  },
+  "ready_for_model_pilot": false,
+  "row_count": 288,
+  "schema": "c15.synthetic-tokenizer-audit.v1",
+  "scope": "rendered_development_prompts_only",
+  "single_token_row_count": 0,
+  "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+}

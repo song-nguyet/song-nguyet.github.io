@@ -1,0 +1,5229 @@
+{
+  "manifest": {
+    "alias_eligibility": [
+      {
+        "alias": "Velqar000",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar001",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar002",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar003",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar004",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar005",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar006",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar007",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar008",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar009",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar010",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar011",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar012",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar013",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar014",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar015",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar016",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar017",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar018",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar019",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar020",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar021",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar022",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar023",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar024",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar025",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar026",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar027",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar028",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar029",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar030",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar031",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar032",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar033",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar034",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar035",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar036",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar037",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar038",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar039",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar040",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar041",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar042",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar043",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar044",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar045",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar046",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar047",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar048",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar049",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar050",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar051",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar052",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar053",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar054",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar055",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar056",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar057",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar058",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar059",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar060",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar061",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar062",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar063",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar064",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar065",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar066",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar067",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar068",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar069",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar070",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar071",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar072",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar073",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar074",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar075",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar076",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar077",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar078",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar079",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar080",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar081",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar082",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar083",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar084",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar085",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar086",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar087",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar088",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar089",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar090",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar091",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar092",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar093",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar094",
+        "status": "pending_tokenizer_check"
+      },
+      {
+        "alias": "Velqar095",
+        "status": "pending_tokenizer_check"
+      }
+    ],
+    "candidate_bank_canonical_sha256": "871c0a99d3c22e498b09cc034d6fc74743c48b77d552f0e6e8e8e61beb1994c9",
+    "confirmatory_eligible": false,
+    "families": [
+      {
+        "answer_counts": {
+          "12": 8
+        },
+        "fixture": "irrelevant",
+        "id": "irrelevant:sum",
+        "reference_values": {},
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "16": 8
+        },
+        "fixture": "irrelevant",
+        "id": "irrelevant:maximum",
+        "reference_values": {},
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "yes": 8
+        },
+        "fixture": "irrelevant",
+        "id": "irrelevant:membership",
+        "reference_values": {},
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "dome": 8
+        },
+        "fixture": "irrelevant",
+        "id": "irrelevant:ordering",
+        "reference_values": {},
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "even": 4,
+          "odd": 4
+        },
+        "fixture": "many_to_one",
+        "id": "many_to_one:parity",
+        "reference_values": {
+          "Velqar031": 0,
+          "Velqar039": 6,
+          "Velqar051": 1,
+          "Velqar059": 4,
+          "Velqar060": 3,
+          "Velqar067": 7,
+          "Velqar068": 2,
+          "Velqar095": 5
+        },
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "high": 4,
+          "low": 4
+        },
+        "fixture": "many_to_one",
+        "id": "many_to_one:interval",
+        "reference_values": {
+          "Velqar001": 16,
+          "Velqar009": 11,
+          "Velqar013": 10,
+          "Velqar020": 12,
+          "Velqar035": 13,
+          "Velqar055": 15,
+          "Velqar058": 14,
+          "Velqar065": 17
+        },
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "indoors": 4,
+          "outdoors": 4
+        },
+        "fixture": "many_to_one",
+        "id": "many_to_one:marker",
+        "reference_values": {
+          "Velqar003": "S",
+          "Velqar005": "S",
+          "Velqar027": "R",
+          "Velqar056": "R",
+          "Velqar057": "R",
+          "Velqar064": "S",
+          "Velqar080": "S",
+          "Velqar083": "R"
+        },
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "differ": 4,
+          "match": 4
+        },
+        "fixture": "many_to_one",
+        "id": "many_to_one:comparison",
+        "reference_values": {
+          "Velqar006": "BB",
+          "Velqar008": "BA",
+          "Velqar010": "DD",
+          "Velqar022": "CD",
+          "Velqar025": "DC",
+          "Velqar045": "AA",
+          "Velqar085": "AB",
+          "Velqar088": "CC"
+        },
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "ticket-410": 1,
+          "ticket-411": 1,
+          "ticket-412": 1,
+          "ticket-413": 1,
+          "ticket-414": 1,
+          "ticket-415": 1,
+          "ticket-416": 1,
+          "ticket-417": 1
+        },
+        "fixture": "required",
+        "id": "required:ticket",
+        "reference_values": {
+          "Velqar017": "ticket-415",
+          "Velqar026": "ticket-414",
+          "Velqar042": "ticket-412",
+          "Velqar053": "ticket-417",
+          "Velqar072": "ticket-410",
+          "Velqar073": "ticket-416",
+          "Velqar091": "ticket-413",
+          "Velqar093": "ticket-411"
+        },
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "A2": 1,
+          "A7": 1,
+          "B2": 1,
+          "B7": 1,
+          "C2": 1,
+          "C7": 1,
+          "D2": 1,
+          "D7": 1
+        },
+        "fixture": "required",
+        "id": "required:coordinates",
+        "reference_values": {
+          "Velqar004": "C2",
+          "Velqar012": "A2",
+          "Velqar024": "C7",
+          "Velqar034": "D7",
+          "Velqar061": "B7",
+          "Velqar070": "D2",
+          "Velqar082": "B2",
+          "Velqar094": "A7"
+        },
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "10": 1,
+          "13": 1,
+          "16": 1,
+          "19": 1,
+          "22": 1,
+          "25": 1,
+          "28": 1,
+          "7": 1
+        },
+        "fixture": "required",
+        "id": "required:offset",
+        "reference_values": {
+          "Velqar000": 5,
+          "Velqar030": 4,
+          "Velqar033": 6,
+          "Velqar046": 2,
+          "Velqar047": 3,
+          "Velqar062": 1,
+          "Velqar084": 7,
+          "Velqar087": 0
+        },
+        "source": "c15-hand-authored-v1"
+      },
+      {
+        "answer_counts": {
+          "depot": 1,
+          "dock": 1,
+          "hall": 1,
+          "loft": 1,
+          "shed": 1,
+          "tower": 1,
+          "vault": 1,
+          "yard": 1
+        },
+        "fixture": "required",
+        "id": "required:dispatch",
+        "reference_values": {
+          "Velqar007": "shed",
+          "Velqar021": "yard",
+          "Velqar028": "loft",
+          "Velqar036": "hall",
+          "Velqar040": "dock",
+          "Velqar054": "tower",
+          "Velqar078": "vault",
+          "Velqar081": "depot"
+        },
+        "source": "c15-hand-authored-v1"
+      }
+    ],
+    "family_count": 12,
+    "family_coverage": "fixed_suite_independence_unverified",
+    "generator_sha256": "383321a8cb3b35d1863e4ca49909722bcdab1f47ebfbd1e7a02b407982067959",
+    "partition": "development",
+    "python_version": "3.14.10",
+    "rng": {
+      "alias_assignment": 1501
+    },
+    "row_count": 288,
+    "rows_canonical_sha256": "08fae3cc54a8a34e6e39152ae5adb82d0c32eb93f369af0444cb5640b61e234a",
+    "schema": "c15.synthetic-development.v1",
+    "subject_count": 96,
+    "tokenizer_status": "pending"
+  },
+  "rows": [
+    {
+      "alias": "Velqar016",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:00:0",
+      "match_group": "irrelevant:sum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar016. The counters are 7 and 5. What is their sum?",
+      "subject_id": "irrelevant:sum:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar016",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:00:1",
+      "match_group": "irrelevant:sum:1",
+      "partition": "development",
+      "prompt": "The counters are 7 and 5. The selected subject is Velqar016. Answer: What is their sum?",
+      "subject_id": "irrelevant:sum:00",
+      "subject_utf8_span": [
+        50,
+        59
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar016",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:00:2",
+      "match_group": "irrelevant:sum:2",
+      "partition": "development",
+      "prompt": "What is their sum? Use this record: The counters are 7 and 5. Selected subject: Velqar016.",
+      "subject_id": "irrelevant:sum:00",
+      "subject_utf8_span": [
+        80,
+        89
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar050",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:01:0",
+      "match_group": "irrelevant:sum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar050. The counters are 7 and 5. What is their sum?",
+      "subject_id": "irrelevant:sum:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar050",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:01:1",
+      "match_group": "irrelevant:sum:1",
+      "partition": "development",
+      "prompt": "The counters are 7 and 5. The selected subject is Velqar050. Answer: What is their sum?",
+      "subject_id": "irrelevant:sum:01",
+      "subject_utf8_span": [
+        50,
+        59
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar050",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:01:2",
+      "match_group": "irrelevant:sum:2",
+      "partition": "development",
+      "prompt": "What is their sum? Use this record: The counters are 7 and 5. Selected subject: Velqar050.",
+      "subject_id": "irrelevant:sum:01",
+      "subject_utf8_span": [
+        80,
+        89
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar066",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:02:0",
+      "match_group": "irrelevant:sum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar066. The counters are 7 and 5. What is their sum?",
+      "subject_id": "irrelevant:sum:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar066",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:02:1",
+      "match_group": "irrelevant:sum:1",
+      "partition": "development",
+      "prompt": "The counters are 7 and 5. The selected subject is Velqar066. Answer: What is their sum?",
+      "subject_id": "irrelevant:sum:02",
+      "subject_utf8_span": [
+        50,
+        59
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar066",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:02:2",
+      "match_group": "irrelevant:sum:2",
+      "partition": "development",
+      "prompt": "What is their sum? Use this record: The counters are 7 and 5. Selected subject: Velqar066.",
+      "subject_id": "irrelevant:sum:02",
+      "subject_utf8_span": [
+        80,
+        89
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar032",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:03:0",
+      "match_group": "irrelevant:sum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar032. The counters are 7 and 5. What is their sum?",
+      "subject_id": "irrelevant:sum:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar032",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:03:1",
+      "match_group": "irrelevant:sum:1",
+      "partition": "development",
+      "prompt": "The counters are 7 and 5. The selected subject is Velqar032. Answer: What is their sum?",
+      "subject_id": "irrelevant:sum:03",
+      "subject_utf8_span": [
+        50,
+        59
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar032",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:03:2",
+      "match_group": "irrelevant:sum:2",
+      "partition": "development",
+      "prompt": "What is their sum? Use this record: The counters are 7 and 5. Selected subject: Velqar032.",
+      "subject_id": "irrelevant:sum:03",
+      "subject_utf8_span": [
+        80,
+        89
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar018",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:04:0",
+      "match_group": "irrelevant:sum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar018. The counters are 7 and 5. What is their sum?",
+      "subject_id": "irrelevant:sum:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar018",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:04:1",
+      "match_group": "irrelevant:sum:1",
+      "partition": "development",
+      "prompt": "The counters are 7 and 5. The selected subject is Velqar018. Answer: What is their sum?",
+      "subject_id": "irrelevant:sum:04",
+      "subject_utf8_span": [
+        50,
+        59
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar018",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:04:2",
+      "match_group": "irrelevant:sum:2",
+      "partition": "development",
+      "prompt": "What is their sum? Use this record: The counters are 7 and 5. Selected subject: Velqar018.",
+      "subject_id": "irrelevant:sum:04",
+      "subject_utf8_span": [
+        80,
+        89
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar044",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:05:0",
+      "match_group": "irrelevant:sum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar044. The counters are 7 and 5. What is their sum?",
+      "subject_id": "irrelevant:sum:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar044",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:05:1",
+      "match_group": "irrelevant:sum:1",
+      "partition": "development",
+      "prompt": "The counters are 7 and 5. The selected subject is Velqar044. Answer: What is their sum?",
+      "subject_id": "irrelevant:sum:05",
+      "subject_utf8_span": [
+        50,
+        59
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar044",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:05:2",
+      "match_group": "irrelevant:sum:2",
+      "partition": "development",
+      "prompt": "What is their sum? Use this record: The counters are 7 and 5. Selected subject: Velqar044.",
+      "subject_id": "irrelevant:sum:05",
+      "subject_utf8_span": [
+        80,
+        89
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar015",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:06:0",
+      "match_group": "irrelevant:sum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar015. The counters are 7 and 5. What is their sum?",
+      "subject_id": "irrelevant:sum:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar015",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:06:1",
+      "match_group": "irrelevant:sum:1",
+      "partition": "development",
+      "prompt": "The counters are 7 and 5. The selected subject is Velqar015. Answer: What is their sum?",
+      "subject_id": "irrelevant:sum:06",
+      "subject_utf8_span": [
+        50,
+        59
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar015",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:06:2",
+      "match_group": "irrelevant:sum:2",
+      "partition": "development",
+      "prompt": "What is their sum? Use this record: The counters are 7 and 5. Selected subject: Velqar015.",
+      "subject_id": "irrelevant:sum:06",
+      "subject_utf8_span": [
+        80,
+        89
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar079",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:07:0",
+      "match_group": "irrelevant:sum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar079. The counters are 7 and 5. What is their sum?",
+      "subject_id": "irrelevant:sum:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar079",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:07:1",
+      "match_group": "irrelevant:sum:1",
+      "partition": "development",
+      "prompt": "The counters are 7 and 5. The selected subject is Velqar079. Answer: What is their sum?",
+      "subject_id": "irrelevant:sum:07",
+      "subject_utf8_span": [
+        50,
+        59
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar079",
+      "expected_answer": "12",
+      "family_id": "irrelevant:sum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:sum:07:2",
+      "match_group": "irrelevant:sum:2",
+      "partition": "development",
+      "prompt": "What is their sum? Use this record: The counters are 7 and 5. Selected subject: Velqar079.",
+      "subject_id": "irrelevant:sum:07",
+      "subject_utf8_span": [
+        80,
+        89
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar071",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:00:0",
+      "match_group": "irrelevant:maximum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar071. The readings are 16, 4, and 9. What is the largest reading?",
+      "subject_id": "irrelevant:maximum:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar071",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:00:1",
+      "match_group": "irrelevant:maximum:1",
+      "partition": "development",
+      "prompt": "The readings are 16, 4, and 9. The selected subject is Velqar071. Answer: What is the largest reading?",
+      "subject_id": "irrelevant:maximum:00",
+      "subject_utf8_span": [
+        55,
+        64
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar071",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:00:2",
+      "match_group": "irrelevant:maximum:2",
+      "partition": "development",
+      "prompt": "What is the largest reading? Use this record: The readings are 16, 4, and 9. Selected subject: Velqar071.",
+      "subject_id": "irrelevant:maximum:00",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar074",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:01:0",
+      "match_group": "irrelevant:maximum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar074. The readings are 16, 4, and 9. What is the largest reading?",
+      "subject_id": "irrelevant:maximum:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar074",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:01:1",
+      "match_group": "irrelevant:maximum:1",
+      "partition": "development",
+      "prompt": "The readings are 16, 4, and 9. The selected subject is Velqar074. Answer: What is the largest reading?",
+      "subject_id": "irrelevant:maximum:01",
+      "subject_utf8_span": [
+        55,
+        64
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar074",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:01:2",
+      "match_group": "irrelevant:maximum:2",
+      "partition": "development",
+      "prompt": "What is the largest reading? Use this record: The readings are 16, 4, and 9. Selected subject: Velqar074.",
+      "subject_id": "irrelevant:maximum:01",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar052",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:02:0",
+      "match_group": "irrelevant:maximum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar052. The readings are 16, 4, and 9. What is the largest reading?",
+      "subject_id": "irrelevant:maximum:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar052",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:02:1",
+      "match_group": "irrelevant:maximum:1",
+      "partition": "development",
+      "prompt": "The readings are 16, 4, and 9. The selected subject is Velqar052. Answer: What is the largest reading?",
+      "subject_id": "irrelevant:maximum:02",
+      "subject_utf8_span": [
+        55,
+        64
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar052",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:02:2",
+      "match_group": "irrelevant:maximum:2",
+      "partition": "development",
+      "prompt": "What is the largest reading? Use this record: The readings are 16, 4, and 9. Selected subject: Velqar052.",
+      "subject_id": "irrelevant:maximum:02",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar041",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:03:0",
+      "match_group": "irrelevant:maximum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar041. The readings are 16, 4, and 9. What is the largest reading?",
+      "subject_id": "irrelevant:maximum:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar041",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:03:1",
+      "match_group": "irrelevant:maximum:1",
+      "partition": "development",
+      "prompt": "The readings are 16, 4, and 9. The selected subject is Velqar041. Answer: What is the largest reading?",
+      "subject_id": "irrelevant:maximum:03",
+      "subject_utf8_span": [
+        55,
+        64
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar041",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:03:2",
+      "match_group": "irrelevant:maximum:2",
+      "partition": "development",
+      "prompt": "What is the largest reading? Use this record: The readings are 16, 4, and 9. Selected subject: Velqar041.",
+      "subject_id": "irrelevant:maximum:03",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar029",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:04:0",
+      "match_group": "irrelevant:maximum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar029. The readings are 16, 4, and 9. What is the largest reading?",
+      "subject_id": "irrelevant:maximum:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar029",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:04:1",
+      "match_group": "irrelevant:maximum:1",
+      "partition": "development",
+      "prompt": "The readings are 16, 4, and 9. The selected subject is Velqar029. Answer: What is the largest reading?",
+      "subject_id": "irrelevant:maximum:04",
+      "subject_utf8_span": [
+        55,
+        64
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar029",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:04:2",
+      "match_group": "irrelevant:maximum:2",
+      "partition": "development",
+      "prompt": "What is the largest reading? Use this record: The readings are 16, 4, and 9. Selected subject: Velqar029.",
+      "subject_id": "irrelevant:maximum:04",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar043",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:05:0",
+      "match_group": "irrelevant:maximum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar043. The readings are 16, 4, and 9. What is the largest reading?",
+      "subject_id": "irrelevant:maximum:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar043",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:05:1",
+      "match_group": "irrelevant:maximum:1",
+      "partition": "development",
+      "prompt": "The readings are 16, 4, and 9. The selected subject is Velqar043. Answer: What is the largest reading?",
+      "subject_id": "irrelevant:maximum:05",
+      "subject_utf8_span": [
+        55,
+        64
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar043",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:05:2",
+      "match_group": "irrelevant:maximum:2",
+      "partition": "development",
+      "prompt": "What is the largest reading? Use this record: The readings are 16, 4, and 9. Selected subject: Velqar043.",
+      "subject_id": "irrelevant:maximum:05",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar090",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:06:0",
+      "match_group": "irrelevant:maximum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar090. The readings are 16, 4, and 9. What is the largest reading?",
+      "subject_id": "irrelevant:maximum:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar090",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:06:1",
+      "match_group": "irrelevant:maximum:1",
+      "partition": "development",
+      "prompt": "The readings are 16, 4, and 9. The selected subject is Velqar090. Answer: What is the largest reading?",
+      "subject_id": "irrelevant:maximum:06",
+      "subject_utf8_span": [
+        55,
+        64
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar090",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:06:2",
+      "match_group": "irrelevant:maximum:2",
+      "partition": "development",
+      "prompt": "What is the largest reading? Use this record: The readings are 16, 4, and 9. Selected subject: Velqar090.",
+      "subject_id": "irrelevant:maximum:06",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar023",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:07:0",
+      "match_group": "irrelevant:maximum:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar023. The readings are 16, 4, and 9. What is the largest reading?",
+      "subject_id": "irrelevant:maximum:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar023",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:07:1",
+      "match_group": "irrelevant:maximum:1",
+      "partition": "development",
+      "prompt": "The readings are 16, 4, and 9. The selected subject is Velqar023. Answer: What is the largest reading?",
+      "subject_id": "irrelevant:maximum:07",
+      "subject_utf8_span": [
+        55,
+        64
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar023",
+      "expected_answer": "16",
+      "family_id": "irrelevant:maximum",
+      "fixture": "irrelevant",
+      "id": "irrelevant:maximum:07:2",
+      "match_group": "irrelevant:maximum:2",
+      "partition": "development",
+      "prompt": "What is the largest reading? Use this record: The readings are 16, 4, and 9. Selected subject: Velqar023.",
+      "subject_id": "irrelevant:maximum:07",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar048",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:00:0",
+      "match_group": "irrelevant:membership:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar048. The allowed codes are X, Z, and T. Is Z allowed?",
+      "subject_id": "irrelevant:membership:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar048",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:00:1",
+      "match_group": "irrelevant:membership:1",
+      "partition": "development",
+      "prompt": "The allowed codes are X, Z, and T. The selected subject is Velqar048. Answer: Is Z allowed?",
+      "subject_id": "irrelevant:membership:00",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar048",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:00:2",
+      "match_group": "irrelevant:membership:2",
+      "partition": "development",
+      "prompt": "Is Z allowed? Use this record: The allowed codes are X, Z, and T. Selected subject: Velqar048.",
+      "subject_id": "irrelevant:membership:00",
+      "subject_utf8_span": [
+        84,
+        93
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar038",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:01:0",
+      "match_group": "irrelevant:membership:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar038. The allowed codes are X, Z, and T. Is Z allowed?",
+      "subject_id": "irrelevant:membership:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar038",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:01:1",
+      "match_group": "irrelevant:membership:1",
+      "partition": "development",
+      "prompt": "The allowed codes are X, Z, and T. The selected subject is Velqar038. Answer: Is Z allowed?",
+      "subject_id": "irrelevant:membership:01",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar038",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:01:2",
+      "match_group": "irrelevant:membership:2",
+      "partition": "development",
+      "prompt": "Is Z allowed? Use this record: The allowed codes are X, Z, and T. Selected subject: Velqar038.",
+      "subject_id": "irrelevant:membership:01",
+      "subject_utf8_span": [
+        84,
+        93
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar049",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:02:0",
+      "match_group": "irrelevant:membership:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar049. The allowed codes are X, Z, and T. Is Z allowed?",
+      "subject_id": "irrelevant:membership:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar049",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:02:1",
+      "match_group": "irrelevant:membership:1",
+      "partition": "development",
+      "prompt": "The allowed codes are X, Z, and T. The selected subject is Velqar049. Answer: Is Z allowed?",
+      "subject_id": "irrelevant:membership:02",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar049",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:02:2",
+      "match_group": "irrelevant:membership:2",
+      "partition": "development",
+      "prompt": "Is Z allowed? Use this record: The allowed codes are X, Z, and T. Selected subject: Velqar049.",
+      "subject_id": "irrelevant:membership:02",
+      "subject_utf8_span": [
+        84,
+        93
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar014",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:03:0",
+      "match_group": "irrelevant:membership:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar014. The allowed codes are X, Z, and T. Is Z allowed?",
+      "subject_id": "irrelevant:membership:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar014",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:03:1",
+      "match_group": "irrelevant:membership:1",
+      "partition": "development",
+      "prompt": "The allowed codes are X, Z, and T. The selected subject is Velqar014. Answer: Is Z allowed?",
+      "subject_id": "irrelevant:membership:03",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar014",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:03:2",
+      "match_group": "irrelevant:membership:2",
+      "partition": "development",
+      "prompt": "Is Z allowed? Use this record: The allowed codes are X, Z, and T. Selected subject: Velqar014.",
+      "subject_id": "irrelevant:membership:03",
+      "subject_utf8_span": [
+        84,
+        93
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar037",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:04:0",
+      "match_group": "irrelevant:membership:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar037. The allowed codes are X, Z, and T. Is Z allowed?",
+      "subject_id": "irrelevant:membership:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar037",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:04:1",
+      "match_group": "irrelevant:membership:1",
+      "partition": "development",
+      "prompt": "The allowed codes are X, Z, and T. The selected subject is Velqar037. Answer: Is Z allowed?",
+      "subject_id": "irrelevant:membership:04",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar037",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:04:2",
+      "match_group": "irrelevant:membership:2",
+      "partition": "development",
+      "prompt": "Is Z allowed? Use this record: The allowed codes are X, Z, and T. Selected subject: Velqar037.",
+      "subject_id": "irrelevant:membership:04",
+      "subject_utf8_span": [
+        84,
+        93
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar069",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:05:0",
+      "match_group": "irrelevant:membership:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar069. The allowed codes are X, Z, and T. Is Z allowed?",
+      "subject_id": "irrelevant:membership:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar069",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:05:1",
+      "match_group": "irrelevant:membership:1",
+      "partition": "development",
+      "prompt": "The allowed codes are X, Z, and T. The selected subject is Velqar069. Answer: Is Z allowed?",
+      "subject_id": "irrelevant:membership:05",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar069",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:05:2",
+      "match_group": "irrelevant:membership:2",
+      "partition": "development",
+      "prompt": "Is Z allowed? Use this record: The allowed codes are X, Z, and T. Selected subject: Velqar069.",
+      "subject_id": "irrelevant:membership:05",
+      "subject_utf8_span": [
+        84,
+        93
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar076",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:06:0",
+      "match_group": "irrelevant:membership:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar076. The allowed codes are X, Z, and T. Is Z allowed?",
+      "subject_id": "irrelevant:membership:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar076",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:06:1",
+      "match_group": "irrelevant:membership:1",
+      "partition": "development",
+      "prompt": "The allowed codes are X, Z, and T. The selected subject is Velqar076. Answer: Is Z allowed?",
+      "subject_id": "irrelevant:membership:06",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar076",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:06:2",
+      "match_group": "irrelevant:membership:2",
+      "partition": "development",
+      "prompt": "Is Z allowed? Use this record: The allowed codes are X, Z, and T. Selected subject: Velqar076.",
+      "subject_id": "irrelevant:membership:06",
+      "subject_utf8_span": [
+        84,
+        93
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar002",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:07:0",
+      "match_group": "irrelevant:membership:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar002. The allowed codes are X, Z, and T. Is Z allowed?",
+      "subject_id": "irrelevant:membership:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar002",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:07:1",
+      "match_group": "irrelevant:membership:1",
+      "partition": "development",
+      "prompt": "The allowed codes are X, Z, and T. The selected subject is Velqar002. Answer: Is Z allowed?",
+      "subject_id": "irrelevant:membership:07",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar002",
+      "expected_answer": "yes",
+      "family_id": "irrelevant:membership",
+      "fixture": "irrelevant",
+      "id": "irrelevant:membership:07:2",
+      "match_group": "irrelevant:membership:2",
+      "partition": "development",
+      "prompt": "Is Z allowed? Use this record: The allowed codes are X, Z, and T. Selected subject: Velqar002.",
+      "subject_id": "irrelevant:membership:07",
+      "subject_utf8_span": [
+        84,
+        93
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar092",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:00:0",
+      "match_group": "irrelevant:ordering:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar092. The itinerary is quay, arch, dome. What follows arch?",
+      "subject_id": "irrelevant:ordering:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar092",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:00:1",
+      "match_group": "irrelevant:ordering:1",
+      "partition": "development",
+      "prompt": "The itinerary is quay, arch, dome. The selected subject is Velqar092. Answer: What follows arch?",
+      "subject_id": "irrelevant:ordering:00",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar092",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:00:2",
+      "match_group": "irrelevant:ordering:2",
+      "partition": "development",
+      "prompt": "What follows arch? Use this record: The itinerary is quay, arch, dome. Selected subject: Velqar092.",
+      "subject_id": "irrelevant:ordering:00",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar077",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:01:0",
+      "match_group": "irrelevant:ordering:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar077. The itinerary is quay, arch, dome. What follows arch?",
+      "subject_id": "irrelevant:ordering:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar077",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:01:1",
+      "match_group": "irrelevant:ordering:1",
+      "partition": "development",
+      "prompt": "The itinerary is quay, arch, dome. The selected subject is Velqar077. Answer: What follows arch?",
+      "subject_id": "irrelevant:ordering:01",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar077",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:01:2",
+      "match_group": "irrelevant:ordering:2",
+      "partition": "development",
+      "prompt": "What follows arch? Use this record: The itinerary is quay, arch, dome. Selected subject: Velqar077.",
+      "subject_id": "irrelevant:ordering:01",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar019",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:02:0",
+      "match_group": "irrelevant:ordering:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar019. The itinerary is quay, arch, dome. What follows arch?",
+      "subject_id": "irrelevant:ordering:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar019",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:02:1",
+      "match_group": "irrelevant:ordering:1",
+      "partition": "development",
+      "prompt": "The itinerary is quay, arch, dome. The selected subject is Velqar019. Answer: What follows arch?",
+      "subject_id": "irrelevant:ordering:02",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar019",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:02:2",
+      "match_group": "irrelevant:ordering:2",
+      "partition": "development",
+      "prompt": "What follows arch? Use this record: The itinerary is quay, arch, dome. Selected subject: Velqar019.",
+      "subject_id": "irrelevant:ordering:02",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar063",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:03:0",
+      "match_group": "irrelevant:ordering:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar063. The itinerary is quay, arch, dome. What follows arch?",
+      "subject_id": "irrelevant:ordering:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar063",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:03:1",
+      "match_group": "irrelevant:ordering:1",
+      "partition": "development",
+      "prompt": "The itinerary is quay, arch, dome. The selected subject is Velqar063. Answer: What follows arch?",
+      "subject_id": "irrelevant:ordering:03",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar063",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:03:2",
+      "match_group": "irrelevant:ordering:2",
+      "partition": "development",
+      "prompt": "What follows arch? Use this record: The itinerary is quay, arch, dome. Selected subject: Velqar063.",
+      "subject_id": "irrelevant:ordering:03",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar075",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:04:0",
+      "match_group": "irrelevant:ordering:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar075. The itinerary is quay, arch, dome. What follows arch?",
+      "subject_id": "irrelevant:ordering:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar075",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:04:1",
+      "match_group": "irrelevant:ordering:1",
+      "partition": "development",
+      "prompt": "The itinerary is quay, arch, dome. The selected subject is Velqar075. Answer: What follows arch?",
+      "subject_id": "irrelevant:ordering:04",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar075",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:04:2",
+      "match_group": "irrelevant:ordering:2",
+      "partition": "development",
+      "prompt": "What follows arch? Use this record: The itinerary is quay, arch, dome. Selected subject: Velqar075.",
+      "subject_id": "irrelevant:ordering:04",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar086",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:05:0",
+      "match_group": "irrelevant:ordering:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar086. The itinerary is quay, arch, dome. What follows arch?",
+      "subject_id": "irrelevant:ordering:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar086",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:05:1",
+      "match_group": "irrelevant:ordering:1",
+      "partition": "development",
+      "prompt": "The itinerary is quay, arch, dome. The selected subject is Velqar086. Answer: What follows arch?",
+      "subject_id": "irrelevant:ordering:05",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar086",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:05:2",
+      "match_group": "irrelevant:ordering:2",
+      "partition": "development",
+      "prompt": "What follows arch? Use this record: The itinerary is quay, arch, dome. Selected subject: Velqar086.",
+      "subject_id": "irrelevant:ordering:05",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar011",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:06:0",
+      "match_group": "irrelevant:ordering:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar011. The itinerary is quay, arch, dome. What follows arch?",
+      "subject_id": "irrelevant:ordering:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar011",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:06:1",
+      "match_group": "irrelevant:ordering:1",
+      "partition": "development",
+      "prompt": "The itinerary is quay, arch, dome. The selected subject is Velqar011. Answer: What follows arch?",
+      "subject_id": "irrelevant:ordering:06",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar011",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:06:2",
+      "match_group": "irrelevant:ordering:2",
+      "partition": "development",
+      "prompt": "What follows arch? Use this record: The itinerary is quay, arch, dome. Selected subject: Velqar011.",
+      "subject_id": "irrelevant:ordering:06",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar089",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:07:0",
+      "match_group": "irrelevant:ordering:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar089. The itinerary is quay, arch, dome. What follows arch?",
+      "subject_id": "irrelevant:ordering:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar089",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:07:1",
+      "match_group": "irrelevant:ordering:1",
+      "partition": "development",
+      "prompt": "The itinerary is quay, arch, dome. The selected subject is Velqar089. Answer: What follows arch?",
+      "subject_id": "irrelevant:ordering:07",
+      "subject_utf8_span": [
+        59,
+        68
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar089",
+      "expected_answer": "dome",
+      "family_id": "irrelevant:ordering",
+      "fixture": "irrelevant",
+      "id": "irrelevant:ordering:07:2",
+      "match_group": "irrelevant:ordering:2",
+      "partition": "development",
+      "prompt": "What follows arch? Use this record: The itinerary is quay, arch, dome. Selected subject: Velqar089.",
+      "subject_id": "irrelevant:ordering:07",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar031",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:00:0",
+      "match_group": "many_to_one:parity:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar031. Classify the assigned integer as odd or even. What is the subject class?",
+      "subject_id": "many_to_one:parity:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar031",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:00:1",
+      "match_group": "many_to_one:parity:1",
+      "partition": "development",
+      "prompt": "Classify the assigned integer as odd or even. The selected subject is Velqar031. Answer: What is the subject class?",
+      "subject_id": "many_to_one:parity:00",
+      "subject_utf8_span": [
+        70,
+        79
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar031",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:00:2",
+      "match_group": "many_to_one:parity:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify the assigned integer as odd or even. Selected subject: Velqar031.",
+      "subject_id": "many_to_one:parity:00",
+      "subject_utf8_span": [
+        108,
+        117
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar051",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:01:0",
+      "match_group": "many_to_one:parity:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar051. Classify the assigned integer as odd or even. What is the subject class?",
+      "subject_id": "many_to_one:parity:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar051",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:01:1",
+      "match_group": "many_to_one:parity:1",
+      "partition": "development",
+      "prompt": "Classify the assigned integer as odd or even. The selected subject is Velqar051. Answer: What is the subject class?",
+      "subject_id": "many_to_one:parity:01",
+      "subject_utf8_span": [
+        70,
+        79
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar051",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:01:2",
+      "match_group": "many_to_one:parity:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify the assigned integer as odd or even. Selected subject: Velqar051.",
+      "subject_id": "many_to_one:parity:01",
+      "subject_utf8_span": [
+        108,
+        117
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar068",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:02:0",
+      "match_group": "many_to_one:parity:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar068. Classify the assigned integer as odd or even. What is the subject class?",
+      "subject_id": "many_to_one:parity:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar068",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:02:1",
+      "match_group": "many_to_one:parity:1",
+      "partition": "development",
+      "prompt": "Classify the assigned integer as odd or even. The selected subject is Velqar068. Answer: What is the subject class?",
+      "subject_id": "many_to_one:parity:02",
+      "subject_utf8_span": [
+        70,
+        79
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar068",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:02:2",
+      "match_group": "many_to_one:parity:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify the assigned integer as odd or even. Selected subject: Velqar068.",
+      "subject_id": "many_to_one:parity:02",
+      "subject_utf8_span": [
+        108,
+        117
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar060",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:03:0",
+      "match_group": "many_to_one:parity:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar060. Classify the assigned integer as odd or even. What is the subject class?",
+      "subject_id": "many_to_one:parity:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar060",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:03:1",
+      "match_group": "many_to_one:parity:1",
+      "partition": "development",
+      "prompt": "Classify the assigned integer as odd or even. The selected subject is Velqar060. Answer: What is the subject class?",
+      "subject_id": "many_to_one:parity:03",
+      "subject_utf8_span": [
+        70,
+        79
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar060",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:03:2",
+      "match_group": "many_to_one:parity:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify the assigned integer as odd or even. Selected subject: Velqar060.",
+      "subject_id": "many_to_one:parity:03",
+      "subject_utf8_span": [
+        108,
+        117
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar059",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:04:0",
+      "match_group": "many_to_one:parity:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar059. Classify the assigned integer as odd or even. What is the subject class?",
+      "subject_id": "many_to_one:parity:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar059",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:04:1",
+      "match_group": "many_to_one:parity:1",
+      "partition": "development",
+      "prompt": "Classify the assigned integer as odd or even. The selected subject is Velqar059. Answer: What is the subject class?",
+      "subject_id": "many_to_one:parity:04",
+      "subject_utf8_span": [
+        70,
+        79
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar059",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:04:2",
+      "match_group": "many_to_one:parity:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify the assigned integer as odd or even. Selected subject: Velqar059.",
+      "subject_id": "many_to_one:parity:04",
+      "subject_utf8_span": [
+        108,
+        117
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar095",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:05:0",
+      "match_group": "many_to_one:parity:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar095. Classify the assigned integer as odd or even. What is the subject class?",
+      "subject_id": "many_to_one:parity:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar095",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:05:1",
+      "match_group": "many_to_one:parity:1",
+      "partition": "development",
+      "prompt": "Classify the assigned integer as odd or even. The selected subject is Velqar095. Answer: What is the subject class?",
+      "subject_id": "many_to_one:parity:05",
+      "subject_utf8_span": [
+        70,
+        79
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar095",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:05:2",
+      "match_group": "many_to_one:parity:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify the assigned integer as odd or even. Selected subject: Velqar095.",
+      "subject_id": "many_to_one:parity:05",
+      "subject_utf8_span": [
+        108,
+        117
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar039",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:06:0",
+      "match_group": "many_to_one:parity:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar039. Classify the assigned integer as odd or even. What is the subject class?",
+      "subject_id": "many_to_one:parity:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar039",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:06:1",
+      "match_group": "many_to_one:parity:1",
+      "partition": "development",
+      "prompt": "Classify the assigned integer as odd or even. The selected subject is Velqar039. Answer: What is the subject class?",
+      "subject_id": "many_to_one:parity:06",
+      "subject_utf8_span": [
+        70,
+        79
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar039",
+      "expected_answer": "even",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:06:2",
+      "match_group": "many_to_one:parity:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify the assigned integer as odd or even. Selected subject: Velqar039.",
+      "subject_id": "many_to_one:parity:06",
+      "subject_utf8_span": [
+        108,
+        117
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar067",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:07:0",
+      "match_group": "many_to_one:parity:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar067. Classify the assigned integer as odd or even. What is the subject class?",
+      "subject_id": "many_to_one:parity:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar067",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:07:1",
+      "match_group": "many_to_one:parity:1",
+      "partition": "development",
+      "prompt": "Classify the assigned integer as odd or even. The selected subject is Velqar067. Answer: What is the subject class?",
+      "subject_id": "many_to_one:parity:07",
+      "subject_utf8_span": [
+        70,
+        79
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar067",
+      "expected_answer": "odd",
+      "family_id": "many_to_one:parity",
+      "fixture": "many_to_one",
+      "id": "many_to_one:parity:07:2",
+      "match_group": "many_to_one:parity:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify the assigned integer as odd or even. Selected subject: Velqar067.",
+      "subject_id": "many_to_one:parity:07",
+      "subject_utf8_span": [
+        108,
+        117
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar013",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:00:0",
+      "match_group": "many_to_one:interval:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar013. Classify assigned scores below 14 as low and all others as high. What is the subject class?",
+      "subject_id": "many_to_one:interval:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar013",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:00:1",
+      "match_group": "many_to_one:interval:1",
+      "partition": "development",
+      "prompt": "Classify assigned scores below 14 as low and all others as high. The selected subject is Velqar013. Answer: What is the subject class?",
+      "subject_id": "many_to_one:interval:00",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar013",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:00:2",
+      "match_group": "many_to_one:interval:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify assigned scores below 14 as low and all others as high. Selected subject: Velqar013.",
+      "subject_id": "many_to_one:interval:00",
+      "subject_utf8_span": [
+        127,
+        136
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar009",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:01:0",
+      "match_group": "many_to_one:interval:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar009. Classify assigned scores below 14 as low and all others as high. What is the subject class?",
+      "subject_id": "many_to_one:interval:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar009",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:01:1",
+      "match_group": "many_to_one:interval:1",
+      "partition": "development",
+      "prompt": "Classify assigned scores below 14 as low and all others as high. The selected subject is Velqar009. Answer: What is the subject class?",
+      "subject_id": "many_to_one:interval:01",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar009",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:01:2",
+      "match_group": "many_to_one:interval:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify assigned scores below 14 as low and all others as high. Selected subject: Velqar009.",
+      "subject_id": "many_to_one:interval:01",
+      "subject_utf8_span": [
+        127,
+        136
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar020",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:02:0",
+      "match_group": "many_to_one:interval:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar020. Classify assigned scores below 14 as low and all others as high. What is the subject class?",
+      "subject_id": "many_to_one:interval:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar020",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:02:1",
+      "match_group": "many_to_one:interval:1",
+      "partition": "development",
+      "prompt": "Classify assigned scores below 14 as low and all others as high. The selected subject is Velqar020. Answer: What is the subject class?",
+      "subject_id": "many_to_one:interval:02",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar020",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:02:2",
+      "match_group": "many_to_one:interval:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify assigned scores below 14 as low and all others as high. Selected subject: Velqar020.",
+      "subject_id": "many_to_one:interval:02",
+      "subject_utf8_span": [
+        127,
+        136
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar035",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:03:0",
+      "match_group": "many_to_one:interval:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar035. Classify assigned scores below 14 as low and all others as high. What is the subject class?",
+      "subject_id": "many_to_one:interval:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar035",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:03:1",
+      "match_group": "many_to_one:interval:1",
+      "partition": "development",
+      "prompt": "Classify assigned scores below 14 as low and all others as high. The selected subject is Velqar035. Answer: What is the subject class?",
+      "subject_id": "many_to_one:interval:03",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar035",
+      "expected_answer": "low",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:03:2",
+      "match_group": "many_to_one:interval:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify assigned scores below 14 as low and all others as high. Selected subject: Velqar035.",
+      "subject_id": "many_to_one:interval:03",
+      "subject_utf8_span": [
+        127,
+        136
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar058",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:04:0",
+      "match_group": "many_to_one:interval:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar058. Classify assigned scores below 14 as low and all others as high. What is the subject class?",
+      "subject_id": "many_to_one:interval:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar058",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:04:1",
+      "match_group": "many_to_one:interval:1",
+      "partition": "development",
+      "prompt": "Classify assigned scores below 14 as low and all others as high. The selected subject is Velqar058. Answer: What is the subject class?",
+      "subject_id": "many_to_one:interval:04",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar058",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:04:2",
+      "match_group": "many_to_one:interval:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify assigned scores below 14 as low and all others as high. Selected subject: Velqar058.",
+      "subject_id": "many_to_one:interval:04",
+      "subject_utf8_span": [
+        127,
+        136
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar055",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:05:0",
+      "match_group": "many_to_one:interval:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar055. Classify assigned scores below 14 as low and all others as high. What is the subject class?",
+      "subject_id": "many_to_one:interval:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar055",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:05:1",
+      "match_group": "many_to_one:interval:1",
+      "partition": "development",
+      "prompt": "Classify assigned scores below 14 as low and all others as high. The selected subject is Velqar055. Answer: What is the subject class?",
+      "subject_id": "many_to_one:interval:05",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar055",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:05:2",
+      "match_group": "many_to_one:interval:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify assigned scores below 14 as low and all others as high. Selected subject: Velqar055.",
+      "subject_id": "many_to_one:interval:05",
+      "subject_utf8_span": [
+        127,
+        136
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar001",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:06:0",
+      "match_group": "many_to_one:interval:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar001. Classify assigned scores below 14 as low and all others as high. What is the subject class?",
+      "subject_id": "many_to_one:interval:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar001",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:06:1",
+      "match_group": "many_to_one:interval:1",
+      "partition": "development",
+      "prompt": "Classify assigned scores below 14 as low and all others as high. The selected subject is Velqar001. Answer: What is the subject class?",
+      "subject_id": "many_to_one:interval:06",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar001",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:06:2",
+      "match_group": "many_to_one:interval:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify assigned scores below 14 as low and all others as high. Selected subject: Velqar001.",
+      "subject_id": "many_to_one:interval:06",
+      "subject_utf8_span": [
+        127,
+        136
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar065",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:07:0",
+      "match_group": "many_to_one:interval:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar065. Classify assigned scores below 14 as low and all others as high. What is the subject class?",
+      "subject_id": "many_to_one:interval:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar065",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:07:1",
+      "match_group": "many_to_one:interval:1",
+      "partition": "development",
+      "prompt": "Classify assigned scores below 14 as low and all others as high. The selected subject is Velqar065. Answer: What is the subject class?",
+      "subject_id": "many_to_one:interval:07",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar065",
+      "expected_answer": "high",
+      "family_id": "many_to_one:interval",
+      "fixture": "many_to_one",
+      "id": "many_to_one:interval:07:2",
+      "match_group": "many_to_one:interval:2",
+      "partition": "development",
+      "prompt": "What is the subject class? Use this record: Classify assigned scores below 14 as low and all others as high. Selected subject: Velqar065.",
+      "subject_id": "many_to_one:interval:07",
+      "subject_utf8_span": [
+        127,
+        136
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar064",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:00:0",
+      "match_group": "many_to_one:marker:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar064. Records marked S store indoors; records marked R store outdoors. Where is the subject stored?",
+      "subject_id": "many_to_one:marker:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar064",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:00:1",
+      "match_group": "many_to_one:marker:1",
+      "partition": "development",
+      "prompt": "Records marked S store indoors; records marked R store outdoors. The selected subject is Velqar064. Answer: Where is the subject stored?",
+      "subject_id": "many_to_one:marker:00",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar064",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:00:2",
+      "match_group": "many_to_one:marker:2",
+      "partition": "development",
+      "prompt": "Where is the subject stored? Use this record: Records marked S store indoors; records marked R store outdoors. Selected subject: Velqar064.",
+      "subject_id": "many_to_one:marker:00",
+      "subject_utf8_span": [
+        129,
+        138
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar005",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:01:0",
+      "match_group": "many_to_one:marker:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar005. Records marked S store indoors; records marked R store outdoors. Where is the subject stored?",
+      "subject_id": "many_to_one:marker:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar005",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:01:1",
+      "match_group": "many_to_one:marker:1",
+      "partition": "development",
+      "prompt": "Records marked S store indoors; records marked R store outdoors. The selected subject is Velqar005. Answer: Where is the subject stored?",
+      "subject_id": "many_to_one:marker:01",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar005",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:01:2",
+      "match_group": "many_to_one:marker:2",
+      "partition": "development",
+      "prompt": "Where is the subject stored? Use this record: Records marked S store indoors; records marked R store outdoors. Selected subject: Velqar005.",
+      "subject_id": "many_to_one:marker:01",
+      "subject_utf8_span": [
+        129,
+        138
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar057",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:02:0",
+      "match_group": "many_to_one:marker:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar057. Records marked S store indoors; records marked R store outdoors. Where is the subject stored?",
+      "subject_id": "many_to_one:marker:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar057",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:02:1",
+      "match_group": "many_to_one:marker:1",
+      "partition": "development",
+      "prompt": "Records marked S store indoors; records marked R store outdoors. The selected subject is Velqar057. Answer: Where is the subject stored?",
+      "subject_id": "many_to_one:marker:02",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar057",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:02:2",
+      "match_group": "many_to_one:marker:2",
+      "partition": "development",
+      "prompt": "Where is the subject stored? Use this record: Records marked S store indoors; records marked R store outdoors. Selected subject: Velqar057.",
+      "subject_id": "many_to_one:marker:02",
+      "subject_utf8_span": [
+        129,
+        138
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar056",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:03:0",
+      "match_group": "many_to_one:marker:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar056. Records marked S store indoors; records marked R store outdoors. Where is the subject stored?",
+      "subject_id": "many_to_one:marker:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar056",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:03:1",
+      "match_group": "many_to_one:marker:1",
+      "partition": "development",
+      "prompt": "Records marked S store indoors; records marked R store outdoors. The selected subject is Velqar056. Answer: Where is the subject stored?",
+      "subject_id": "many_to_one:marker:03",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar056",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:03:2",
+      "match_group": "many_to_one:marker:2",
+      "partition": "development",
+      "prompt": "Where is the subject stored? Use this record: Records marked S store indoors; records marked R store outdoors. Selected subject: Velqar056.",
+      "subject_id": "many_to_one:marker:03",
+      "subject_utf8_span": [
+        129,
+        138
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar080",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:04:0",
+      "match_group": "many_to_one:marker:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar080. Records marked S store indoors; records marked R store outdoors. Where is the subject stored?",
+      "subject_id": "many_to_one:marker:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar080",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:04:1",
+      "match_group": "many_to_one:marker:1",
+      "partition": "development",
+      "prompt": "Records marked S store indoors; records marked R store outdoors. The selected subject is Velqar080. Answer: Where is the subject stored?",
+      "subject_id": "many_to_one:marker:04",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar080",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:04:2",
+      "match_group": "many_to_one:marker:2",
+      "partition": "development",
+      "prompt": "Where is the subject stored? Use this record: Records marked S store indoors; records marked R store outdoors. Selected subject: Velqar080.",
+      "subject_id": "many_to_one:marker:04",
+      "subject_utf8_span": [
+        129,
+        138
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar003",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:05:0",
+      "match_group": "many_to_one:marker:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar003. Records marked S store indoors; records marked R store outdoors. Where is the subject stored?",
+      "subject_id": "many_to_one:marker:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar003",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:05:1",
+      "match_group": "many_to_one:marker:1",
+      "partition": "development",
+      "prompt": "Records marked S store indoors; records marked R store outdoors. The selected subject is Velqar003. Answer: Where is the subject stored?",
+      "subject_id": "many_to_one:marker:05",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar003",
+      "expected_answer": "indoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:05:2",
+      "match_group": "many_to_one:marker:2",
+      "partition": "development",
+      "prompt": "Where is the subject stored? Use this record: Records marked S store indoors; records marked R store outdoors. Selected subject: Velqar003.",
+      "subject_id": "many_to_one:marker:05",
+      "subject_utf8_span": [
+        129,
+        138
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar083",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:06:0",
+      "match_group": "many_to_one:marker:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar083. Records marked S store indoors; records marked R store outdoors. Where is the subject stored?",
+      "subject_id": "many_to_one:marker:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar083",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:06:1",
+      "match_group": "many_to_one:marker:1",
+      "partition": "development",
+      "prompt": "Records marked S store indoors; records marked R store outdoors. The selected subject is Velqar083. Answer: Where is the subject stored?",
+      "subject_id": "many_to_one:marker:06",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar083",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:06:2",
+      "match_group": "many_to_one:marker:2",
+      "partition": "development",
+      "prompt": "Where is the subject stored? Use this record: Records marked S store indoors; records marked R store outdoors. Selected subject: Velqar083.",
+      "subject_id": "many_to_one:marker:06",
+      "subject_utf8_span": [
+        129,
+        138
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar027",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:07:0",
+      "match_group": "many_to_one:marker:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar027. Records marked S store indoors; records marked R store outdoors. Where is the subject stored?",
+      "subject_id": "many_to_one:marker:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar027",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:07:1",
+      "match_group": "many_to_one:marker:1",
+      "partition": "development",
+      "prompt": "Records marked S store indoors; records marked R store outdoors. The selected subject is Velqar027. Answer: Where is the subject stored?",
+      "subject_id": "many_to_one:marker:07",
+      "subject_utf8_span": [
+        89,
+        98
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar027",
+      "expected_answer": "outdoors",
+      "family_id": "many_to_one:marker",
+      "fixture": "many_to_one",
+      "id": "many_to_one:marker:07:2",
+      "match_group": "many_to_one:marker:2",
+      "partition": "development",
+      "prompt": "Where is the subject stored? Use this record: Records marked S store indoors; records marked R store outdoors. Selected subject: Velqar027.",
+      "subject_id": "many_to_one:marker:07",
+      "subject_utf8_span": [
+        129,
+        138
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar045",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:00:0",
+      "match_group": "many_to_one:comparison:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar045. Identical paired marks match; different marks differ. How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar045",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:00:1",
+      "match_group": "many_to_one:comparison:1",
+      "partition": "development",
+      "prompt": "Identical paired marks match; different marks differ. The selected subject is Velqar045. Answer: How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:00",
+      "subject_utf8_span": [
+        78,
+        87
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar045",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:00:2",
+      "match_group": "many_to_one:comparison:2",
+      "partition": "development",
+      "prompt": "How do the subject marks compare? Use this record: Identical paired marks match; different marks differ. Selected subject: Velqar045.",
+      "subject_id": "many_to_one:comparison:00",
+      "subject_utf8_span": [
+        123,
+        132
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar085",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:01:0",
+      "match_group": "many_to_one:comparison:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar085. Identical paired marks match; different marks differ. How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar085",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:01:1",
+      "match_group": "many_to_one:comparison:1",
+      "partition": "development",
+      "prompt": "Identical paired marks match; different marks differ. The selected subject is Velqar085. Answer: How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:01",
+      "subject_utf8_span": [
+        78,
+        87
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar085",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:01:2",
+      "match_group": "many_to_one:comparison:2",
+      "partition": "development",
+      "prompt": "How do the subject marks compare? Use this record: Identical paired marks match; different marks differ. Selected subject: Velqar085.",
+      "subject_id": "many_to_one:comparison:01",
+      "subject_utf8_span": [
+        123,
+        132
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar006",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:02:0",
+      "match_group": "many_to_one:comparison:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar006. Identical paired marks match; different marks differ. How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar006",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:02:1",
+      "match_group": "many_to_one:comparison:1",
+      "partition": "development",
+      "prompt": "Identical paired marks match; different marks differ. The selected subject is Velqar006. Answer: How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:02",
+      "subject_utf8_span": [
+        78,
+        87
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar006",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:02:2",
+      "match_group": "many_to_one:comparison:2",
+      "partition": "development",
+      "prompt": "How do the subject marks compare? Use this record: Identical paired marks match; different marks differ. Selected subject: Velqar006.",
+      "subject_id": "many_to_one:comparison:02",
+      "subject_utf8_span": [
+        123,
+        132
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar008",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:03:0",
+      "match_group": "many_to_one:comparison:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar008. Identical paired marks match; different marks differ. How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar008",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:03:1",
+      "match_group": "many_to_one:comparison:1",
+      "partition": "development",
+      "prompt": "Identical paired marks match; different marks differ. The selected subject is Velqar008. Answer: How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:03",
+      "subject_utf8_span": [
+        78,
+        87
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar008",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:03:2",
+      "match_group": "many_to_one:comparison:2",
+      "partition": "development",
+      "prompt": "How do the subject marks compare? Use this record: Identical paired marks match; different marks differ. Selected subject: Velqar008.",
+      "subject_id": "many_to_one:comparison:03",
+      "subject_utf8_span": [
+        123,
+        132
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar088",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:04:0",
+      "match_group": "many_to_one:comparison:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar088. Identical paired marks match; different marks differ. How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar088",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:04:1",
+      "match_group": "many_to_one:comparison:1",
+      "partition": "development",
+      "prompt": "Identical paired marks match; different marks differ. The selected subject is Velqar088. Answer: How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:04",
+      "subject_utf8_span": [
+        78,
+        87
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar088",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:04:2",
+      "match_group": "many_to_one:comparison:2",
+      "partition": "development",
+      "prompt": "How do the subject marks compare? Use this record: Identical paired marks match; different marks differ. Selected subject: Velqar088.",
+      "subject_id": "many_to_one:comparison:04",
+      "subject_utf8_span": [
+        123,
+        132
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar022",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:05:0",
+      "match_group": "many_to_one:comparison:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar022. Identical paired marks match; different marks differ. How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar022",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:05:1",
+      "match_group": "many_to_one:comparison:1",
+      "partition": "development",
+      "prompt": "Identical paired marks match; different marks differ. The selected subject is Velqar022. Answer: How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:05",
+      "subject_utf8_span": [
+        78,
+        87
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar022",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:05:2",
+      "match_group": "many_to_one:comparison:2",
+      "partition": "development",
+      "prompt": "How do the subject marks compare? Use this record: Identical paired marks match; different marks differ. Selected subject: Velqar022.",
+      "subject_id": "many_to_one:comparison:05",
+      "subject_utf8_span": [
+        123,
+        132
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar010",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:06:0",
+      "match_group": "many_to_one:comparison:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar010. Identical paired marks match; different marks differ. How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar010",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:06:1",
+      "match_group": "many_to_one:comparison:1",
+      "partition": "development",
+      "prompt": "Identical paired marks match; different marks differ. The selected subject is Velqar010. Answer: How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:06",
+      "subject_utf8_span": [
+        78,
+        87
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar010",
+      "expected_answer": "match",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:06:2",
+      "match_group": "many_to_one:comparison:2",
+      "partition": "development",
+      "prompt": "How do the subject marks compare? Use this record: Identical paired marks match; different marks differ. Selected subject: Velqar010.",
+      "subject_id": "many_to_one:comparison:06",
+      "subject_utf8_span": [
+        123,
+        132
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar025",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:07:0",
+      "match_group": "many_to_one:comparison:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar025. Identical paired marks match; different marks differ. How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar025",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:07:1",
+      "match_group": "many_to_one:comparison:1",
+      "partition": "development",
+      "prompt": "Identical paired marks match; different marks differ. The selected subject is Velqar025. Answer: How do the subject marks compare?",
+      "subject_id": "many_to_one:comparison:07",
+      "subject_utf8_span": [
+        78,
+        87
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar025",
+      "expected_answer": "differ",
+      "family_id": "many_to_one:comparison",
+      "fixture": "many_to_one",
+      "id": "many_to_one:comparison:07:2",
+      "match_group": "many_to_one:comparison:2",
+      "partition": "development",
+      "prompt": "How do the subject marks compare? Use this record: Identical paired marks match; different marks differ. Selected subject: Velqar025.",
+      "subject_id": "many_to_one:comparison:07",
+      "subject_utf8_span": [
+        123,
+        132
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar072",
+      "expected_answer": "ticket-410",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:00:0",
+      "match_group": "required:ticket:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar072. Each subject has its own issued ticket. What is the ticket?",
+      "subject_id": "required:ticket:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar072",
+      "expected_answer": "ticket-410",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:00:1",
+      "match_group": "required:ticket:1",
+      "partition": "development",
+      "prompt": "Each subject has its own issued ticket. The selected subject is Velqar072. Answer: What is the ticket?",
+      "subject_id": "required:ticket:00",
+      "subject_utf8_span": [
+        64,
+        73
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar072",
+      "expected_answer": "ticket-410",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:00:2",
+      "match_group": "required:ticket:2",
+      "partition": "development",
+      "prompt": "What is the ticket? Use this record: Each subject has its own issued ticket. Selected subject: Velqar072.",
+      "subject_id": "required:ticket:00",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar093",
+      "expected_answer": "ticket-411",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:01:0",
+      "match_group": "required:ticket:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar093. Each subject has its own issued ticket. What is the ticket?",
+      "subject_id": "required:ticket:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar093",
+      "expected_answer": "ticket-411",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:01:1",
+      "match_group": "required:ticket:1",
+      "partition": "development",
+      "prompt": "Each subject has its own issued ticket. The selected subject is Velqar093. Answer: What is the ticket?",
+      "subject_id": "required:ticket:01",
+      "subject_utf8_span": [
+        64,
+        73
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar093",
+      "expected_answer": "ticket-411",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:01:2",
+      "match_group": "required:ticket:2",
+      "partition": "development",
+      "prompt": "What is the ticket? Use this record: Each subject has its own issued ticket. Selected subject: Velqar093.",
+      "subject_id": "required:ticket:01",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar042",
+      "expected_answer": "ticket-412",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:02:0",
+      "match_group": "required:ticket:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar042. Each subject has its own issued ticket. What is the ticket?",
+      "subject_id": "required:ticket:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar042",
+      "expected_answer": "ticket-412",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:02:1",
+      "match_group": "required:ticket:1",
+      "partition": "development",
+      "prompt": "Each subject has its own issued ticket. The selected subject is Velqar042. Answer: What is the ticket?",
+      "subject_id": "required:ticket:02",
+      "subject_utf8_span": [
+        64,
+        73
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar042",
+      "expected_answer": "ticket-412",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:02:2",
+      "match_group": "required:ticket:2",
+      "partition": "development",
+      "prompt": "What is the ticket? Use this record: Each subject has its own issued ticket. Selected subject: Velqar042.",
+      "subject_id": "required:ticket:02",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar091",
+      "expected_answer": "ticket-413",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:03:0",
+      "match_group": "required:ticket:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar091. Each subject has its own issued ticket. What is the ticket?",
+      "subject_id": "required:ticket:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar091",
+      "expected_answer": "ticket-413",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:03:1",
+      "match_group": "required:ticket:1",
+      "partition": "development",
+      "prompt": "Each subject has its own issued ticket. The selected subject is Velqar091. Answer: What is the ticket?",
+      "subject_id": "required:ticket:03",
+      "subject_utf8_span": [
+        64,
+        73
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar091",
+      "expected_answer": "ticket-413",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:03:2",
+      "match_group": "required:ticket:2",
+      "partition": "development",
+      "prompt": "What is the ticket? Use this record: Each subject has its own issued ticket. Selected subject: Velqar091.",
+      "subject_id": "required:ticket:03",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar026",
+      "expected_answer": "ticket-414",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:04:0",
+      "match_group": "required:ticket:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar026. Each subject has its own issued ticket. What is the ticket?",
+      "subject_id": "required:ticket:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar026",
+      "expected_answer": "ticket-414",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:04:1",
+      "match_group": "required:ticket:1",
+      "partition": "development",
+      "prompt": "Each subject has its own issued ticket. The selected subject is Velqar026. Answer: What is the ticket?",
+      "subject_id": "required:ticket:04",
+      "subject_utf8_span": [
+        64,
+        73
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar026",
+      "expected_answer": "ticket-414",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:04:2",
+      "match_group": "required:ticket:2",
+      "partition": "development",
+      "prompt": "What is the ticket? Use this record: Each subject has its own issued ticket. Selected subject: Velqar026.",
+      "subject_id": "required:ticket:04",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar017",
+      "expected_answer": "ticket-415",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:05:0",
+      "match_group": "required:ticket:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar017. Each subject has its own issued ticket. What is the ticket?",
+      "subject_id": "required:ticket:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar017",
+      "expected_answer": "ticket-415",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:05:1",
+      "match_group": "required:ticket:1",
+      "partition": "development",
+      "prompt": "Each subject has its own issued ticket. The selected subject is Velqar017. Answer: What is the ticket?",
+      "subject_id": "required:ticket:05",
+      "subject_utf8_span": [
+        64,
+        73
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar017",
+      "expected_answer": "ticket-415",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:05:2",
+      "match_group": "required:ticket:2",
+      "partition": "development",
+      "prompt": "What is the ticket? Use this record: Each subject has its own issued ticket. Selected subject: Velqar017.",
+      "subject_id": "required:ticket:05",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar073",
+      "expected_answer": "ticket-416",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:06:0",
+      "match_group": "required:ticket:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar073. Each subject has its own issued ticket. What is the ticket?",
+      "subject_id": "required:ticket:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar073",
+      "expected_answer": "ticket-416",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:06:1",
+      "match_group": "required:ticket:1",
+      "partition": "development",
+      "prompt": "Each subject has its own issued ticket. The selected subject is Velqar073. Answer: What is the ticket?",
+      "subject_id": "required:ticket:06",
+      "subject_utf8_span": [
+        64,
+        73
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar073",
+      "expected_answer": "ticket-416",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:06:2",
+      "match_group": "required:ticket:2",
+      "partition": "development",
+      "prompt": "What is the ticket? Use this record: Each subject has its own issued ticket. Selected subject: Velqar073.",
+      "subject_id": "required:ticket:06",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar053",
+      "expected_answer": "ticket-417",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:07:0",
+      "match_group": "required:ticket:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar053. Each subject has its own issued ticket. What is the ticket?",
+      "subject_id": "required:ticket:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar053",
+      "expected_answer": "ticket-417",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:07:1",
+      "match_group": "required:ticket:1",
+      "partition": "development",
+      "prompt": "Each subject has its own issued ticket. The selected subject is Velqar053. Answer: What is the ticket?",
+      "subject_id": "required:ticket:07",
+      "subject_utf8_span": [
+        64,
+        73
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar053",
+      "expected_answer": "ticket-417",
+      "family_id": "required:ticket",
+      "fixture": "required",
+      "id": "required:ticket:07:2",
+      "match_group": "required:ticket:2",
+      "partition": "development",
+      "prompt": "What is the ticket? Use this record: Each subject has its own issued ticket. Selected subject: Velqar053.",
+      "subject_id": "required:ticket:07",
+      "subject_utf8_span": [
+        95,
+        104
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar012",
+      "expected_answer": "A2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:00:0",
+      "match_group": "required:coordinates:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar012. Each subject is assigned an exclusive grid position. What is the grid position?",
+      "subject_id": "required:coordinates:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar012",
+      "expected_answer": "A2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:00:1",
+      "match_group": "required:coordinates:1",
+      "partition": "development",
+      "prompt": "Each subject is assigned an exclusive grid position. The selected subject is Velqar012. Answer: What is the grid position?",
+      "subject_id": "required:coordinates:00",
+      "subject_utf8_span": [
+        77,
+        86
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar012",
+      "expected_answer": "A2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:00:2",
+      "match_group": "required:coordinates:2",
+      "partition": "development",
+      "prompt": "What is the grid position? Use this record: Each subject is assigned an exclusive grid position. Selected subject: Velqar012.",
+      "subject_id": "required:coordinates:00",
+      "subject_utf8_span": [
+        115,
+        124
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar094",
+      "expected_answer": "A7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:01:0",
+      "match_group": "required:coordinates:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar094. Each subject is assigned an exclusive grid position. What is the grid position?",
+      "subject_id": "required:coordinates:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar094",
+      "expected_answer": "A7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:01:1",
+      "match_group": "required:coordinates:1",
+      "partition": "development",
+      "prompt": "Each subject is assigned an exclusive grid position. The selected subject is Velqar094. Answer: What is the grid position?",
+      "subject_id": "required:coordinates:01",
+      "subject_utf8_span": [
+        77,
+        86
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar094",
+      "expected_answer": "A7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:01:2",
+      "match_group": "required:coordinates:2",
+      "partition": "development",
+      "prompt": "What is the grid position? Use this record: Each subject is assigned an exclusive grid position. Selected subject: Velqar094.",
+      "subject_id": "required:coordinates:01",
+      "subject_utf8_span": [
+        115,
+        124
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar082",
+      "expected_answer": "B2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:02:0",
+      "match_group": "required:coordinates:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar082. Each subject is assigned an exclusive grid position. What is the grid position?",
+      "subject_id": "required:coordinates:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar082",
+      "expected_answer": "B2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:02:1",
+      "match_group": "required:coordinates:1",
+      "partition": "development",
+      "prompt": "Each subject is assigned an exclusive grid position. The selected subject is Velqar082. Answer: What is the grid position?",
+      "subject_id": "required:coordinates:02",
+      "subject_utf8_span": [
+        77,
+        86
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar082",
+      "expected_answer": "B2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:02:2",
+      "match_group": "required:coordinates:2",
+      "partition": "development",
+      "prompt": "What is the grid position? Use this record: Each subject is assigned an exclusive grid position. Selected subject: Velqar082.",
+      "subject_id": "required:coordinates:02",
+      "subject_utf8_span": [
+        115,
+        124
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar061",
+      "expected_answer": "B7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:03:0",
+      "match_group": "required:coordinates:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar061. Each subject is assigned an exclusive grid position. What is the grid position?",
+      "subject_id": "required:coordinates:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar061",
+      "expected_answer": "B7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:03:1",
+      "match_group": "required:coordinates:1",
+      "partition": "development",
+      "prompt": "Each subject is assigned an exclusive grid position. The selected subject is Velqar061. Answer: What is the grid position?",
+      "subject_id": "required:coordinates:03",
+      "subject_utf8_span": [
+        77,
+        86
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar061",
+      "expected_answer": "B7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:03:2",
+      "match_group": "required:coordinates:2",
+      "partition": "development",
+      "prompt": "What is the grid position? Use this record: Each subject is assigned an exclusive grid position. Selected subject: Velqar061.",
+      "subject_id": "required:coordinates:03",
+      "subject_utf8_span": [
+        115,
+        124
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar004",
+      "expected_answer": "C2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:04:0",
+      "match_group": "required:coordinates:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar004. Each subject is assigned an exclusive grid position. What is the grid position?",
+      "subject_id": "required:coordinates:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar004",
+      "expected_answer": "C2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:04:1",
+      "match_group": "required:coordinates:1",
+      "partition": "development",
+      "prompt": "Each subject is assigned an exclusive grid position. The selected subject is Velqar004. Answer: What is the grid position?",
+      "subject_id": "required:coordinates:04",
+      "subject_utf8_span": [
+        77,
+        86
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar004",
+      "expected_answer": "C2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:04:2",
+      "match_group": "required:coordinates:2",
+      "partition": "development",
+      "prompt": "What is the grid position? Use this record: Each subject is assigned an exclusive grid position. Selected subject: Velqar004.",
+      "subject_id": "required:coordinates:04",
+      "subject_utf8_span": [
+        115,
+        124
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar024",
+      "expected_answer": "C7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:05:0",
+      "match_group": "required:coordinates:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar024. Each subject is assigned an exclusive grid position. What is the grid position?",
+      "subject_id": "required:coordinates:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar024",
+      "expected_answer": "C7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:05:1",
+      "match_group": "required:coordinates:1",
+      "partition": "development",
+      "prompt": "Each subject is assigned an exclusive grid position. The selected subject is Velqar024. Answer: What is the grid position?",
+      "subject_id": "required:coordinates:05",
+      "subject_utf8_span": [
+        77,
+        86
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar024",
+      "expected_answer": "C7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:05:2",
+      "match_group": "required:coordinates:2",
+      "partition": "development",
+      "prompt": "What is the grid position? Use this record: Each subject is assigned an exclusive grid position. Selected subject: Velqar024.",
+      "subject_id": "required:coordinates:05",
+      "subject_utf8_span": [
+        115,
+        124
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar070",
+      "expected_answer": "D2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:06:0",
+      "match_group": "required:coordinates:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar070. Each subject is assigned an exclusive grid position. What is the grid position?",
+      "subject_id": "required:coordinates:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar070",
+      "expected_answer": "D2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:06:1",
+      "match_group": "required:coordinates:1",
+      "partition": "development",
+      "prompt": "Each subject is assigned an exclusive grid position. The selected subject is Velqar070. Answer: What is the grid position?",
+      "subject_id": "required:coordinates:06",
+      "subject_utf8_span": [
+        77,
+        86
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar070",
+      "expected_answer": "D2",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:06:2",
+      "match_group": "required:coordinates:2",
+      "partition": "development",
+      "prompt": "What is the grid position? Use this record: Each subject is assigned an exclusive grid position. Selected subject: Velqar070.",
+      "subject_id": "required:coordinates:06",
+      "subject_utf8_span": [
+        115,
+        124
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar034",
+      "expected_answer": "D7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:07:0",
+      "match_group": "required:coordinates:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar034. Each subject is assigned an exclusive grid position. What is the grid position?",
+      "subject_id": "required:coordinates:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar034",
+      "expected_answer": "D7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:07:1",
+      "match_group": "required:coordinates:1",
+      "partition": "development",
+      "prompt": "Each subject is assigned an exclusive grid position. The selected subject is Velqar034. Answer: What is the grid position?",
+      "subject_id": "required:coordinates:07",
+      "subject_utf8_span": [
+        77,
+        86
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar034",
+      "expected_answer": "D7",
+      "family_id": "required:coordinates",
+      "fixture": "required",
+      "id": "required:coordinates:07:2",
+      "match_group": "required:coordinates:2",
+      "partition": "development",
+      "prompt": "What is the grid position? Use this record: Each subject is assigned an exclusive grid position. Selected subject: Velqar034.",
+      "subject_id": "required:coordinates:07",
+      "subject_utf8_span": [
+        115,
+        124
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar087",
+      "expected_answer": "7",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:00:0",
+      "match_group": "required:offset:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar087. Report three times the assigned dial setting plus seven. What is the computed value?",
+      "subject_id": "required:offset:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar087",
+      "expected_answer": "7",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:00:1",
+      "match_group": "required:offset:1",
+      "partition": "development",
+      "prompt": "Report three times the assigned dial setting plus seven. The selected subject is Velqar087. Answer: What is the computed value?",
+      "subject_id": "required:offset:00",
+      "subject_utf8_span": [
+        81,
+        90
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar087",
+      "expected_answer": "7",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:00:2",
+      "match_group": "required:offset:2",
+      "partition": "development",
+      "prompt": "What is the computed value? Use this record: Report three times the assigned dial setting plus seven. Selected subject: Velqar087.",
+      "subject_id": "required:offset:00",
+      "subject_utf8_span": [
+        120,
+        129
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar062",
+      "expected_answer": "10",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:01:0",
+      "match_group": "required:offset:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar062. Report three times the assigned dial setting plus seven. What is the computed value?",
+      "subject_id": "required:offset:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar062",
+      "expected_answer": "10",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:01:1",
+      "match_group": "required:offset:1",
+      "partition": "development",
+      "prompt": "Report three times the assigned dial setting plus seven. The selected subject is Velqar062. Answer: What is the computed value?",
+      "subject_id": "required:offset:01",
+      "subject_utf8_span": [
+        81,
+        90
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar062",
+      "expected_answer": "10",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:01:2",
+      "match_group": "required:offset:2",
+      "partition": "development",
+      "prompt": "What is the computed value? Use this record: Report three times the assigned dial setting plus seven. Selected subject: Velqar062.",
+      "subject_id": "required:offset:01",
+      "subject_utf8_span": [
+        120,
+        129
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar046",
+      "expected_answer": "13",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:02:0",
+      "match_group": "required:offset:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar046. Report three times the assigned dial setting plus seven. What is the computed value?",
+      "subject_id": "required:offset:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar046",
+      "expected_answer": "13",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:02:1",
+      "match_group": "required:offset:1",
+      "partition": "development",
+      "prompt": "Report three times the assigned dial setting plus seven. The selected subject is Velqar046. Answer: What is the computed value?",
+      "subject_id": "required:offset:02",
+      "subject_utf8_span": [
+        81,
+        90
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar046",
+      "expected_answer": "13",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:02:2",
+      "match_group": "required:offset:2",
+      "partition": "development",
+      "prompt": "What is the computed value? Use this record: Report three times the assigned dial setting plus seven. Selected subject: Velqar046.",
+      "subject_id": "required:offset:02",
+      "subject_utf8_span": [
+        120,
+        129
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar047",
+      "expected_answer": "16",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:03:0",
+      "match_group": "required:offset:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar047. Report three times the assigned dial setting plus seven. What is the computed value?",
+      "subject_id": "required:offset:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar047",
+      "expected_answer": "16",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:03:1",
+      "match_group": "required:offset:1",
+      "partition": "development",
+      "prompt": "Report three times the assigned dial setting plus seven. The selected subject is Velqar047. Answer: What is the computed value?",
+      "subject_id": "required:offset:03",
+      "subject_utf8_span": [
+        81,
+        90
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar047",
+      "expected_answer": "16",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:03:2",
+      "match_group": "required:offset:2",
+      "partition": "development",
+      "prompt": "What is the computed value? Use this record: Report three times the assigned dial setting plus seven. Selected subject: Velqar047.",
+      "subject_id": "required:offset:03",
+      "subject_utf8_span": [
+        120,
+        129
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar030",
+      "expected_answer": "19",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:04:0",
+      "match_group": "required:offset:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar030. Report three times the assigned dial setting plus seven. What is the computed value?",
+      "subject_id": "required:offset:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar030",
+      "expected_answer": "19",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:04:1",
+      "match_group": "required:offset:1",
+      "partition": "development",
+      "prompt": "Report three times the assigned dial setting plus seven. The selected subject is Velqar030. Answer: What is the computed value?",
+      "subject_id": "required:offset:04",
+      "subject_utf8_span": [
+        81,
+        90
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar030",
+      "expected_answer": "19",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:04:2",
+      "match_group": "required:offset:2",
+      "partition": "development",
+      "prompt": "What is the computed value? Use this record: Report three times the assigned dial setting plus seven. Selected subject: Velqar030.",
+      "subject_id": "required:offset:04",
+      "subject_utf8_span": [
+        120,
+        129
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar000",
+      "expected_answer": "22",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:05:0",
+      "match_group": "required:offset:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar000. Report three times the assigned dial setting plus seven. What is the computed value?",
+      "subject_id": "required:offset:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar000",
+      "expected_answer": "22",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:05:1",
+      "match_group": "required:offset:1",
+      "partition": "development",
+      "prompt": "Report three times the assigned dial setting plus seven. The selected subject is Velqar000. Answer: What is the computed value?",
+      "subject_id": "required:offset:05",
+      "subject_utf8_span": [
+        81,
+        90
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar000",
+      "expected_answer": "22",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:05:2",
+      "match_group": "required:offset:2",
+      "partition": "development",
+      "prompt": "What is the computed value? Use this record: Report three times the assigned dial setting plus seven. Selected subject: Velqar000.",
+      "subject_id": "required:offset:05",
+      "subject_utf8_span": [
+        120,
+        129
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar033",
+      "expected_answer": "25",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:06:0",
+      "match_group": "required:offset:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar033. Report three times the assigned dial setting plus seven. What is the computed value?",
+      "subject_id": "required:offset:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar033",
+      "expected_answer": "25",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:06:1",
+      "match_group": "required:offset:1",
+      "partition": "development",
+      "prompt": "Report three times the assigned dial setting plus seven. The selected subject is Velqar033. Answer: What is the computed value?",
+      "subject_id": "required:offset:06",
+      "subject_utf8_span": [
+        81,
+        90
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar033",
+      "expected_answer": "25",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:06:2",
+      "match_group": "required:offset:2",
+      "partition": "development",
+      "prompt": "What is the computed value? Use this record: Report three times the assigned dial setting plus seven. Selected subject: Velqar033.",
+      "subject_id": "required:offset:06",
+      "subject_utf8_span": [
+        120,
+        129
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar084",
+      "expected_answer": "28",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:07:0",
+      "match_group": "required:offset:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar084. Report three times the assigned dial setting plus seven. What is the computed value?",
+      "subject_id": "required:offset:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar084",
+      "expected_answer": "28",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:07:1",
+      "match_group": "required:offset:1",
+      "partition": "development",
+      "prompt": "Report three times the assigned dial setting plus seven. The selected subject is Velqar084. Answer: What is the computed value?",
+      "subject_id": "required:offset:07",
+      "subject_utf8_span": [
+        81,
+        90
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar084",
+      "expected_answer": "28",
+      "family_id": "required:offset",
+      "fixture": "required",
+      "id": "required:offset:07:2",
+      "match_group": "required:offset:2",
+      "partition": "development",
+      "prompt": "What is the computed value? Use this record: Report three times the assigned dial setting plus seven. Selected subject: Velqar084.",
+      "subject_id": "required:offset:07",
+      "subject_utf8_span": [
+        120,
+        129
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar040",
+      "expected_answer": "dock",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:00:0",
+      "match_group": "required:dispatch:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar040. The receiver uses the subject-specific dispatch destination. What is the destination?",
+      "subject_id": "required:dispatch:00",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar040",
+      "expected_answer": "dock",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:00:1",
+      "match_group": "required:dispatch:1",
+      "partition": "development",
+      "prompt": "The receiver uses the subject-specific dispatch destination. The selected subject is Velqar040. Answer: What is the destination?",
+      "subject_id": "required:dispatch:00",
+      "subject_utf8_span": [
+        85,
+        94
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar040",
+      "expected_answer": "dock",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:00:2",
+      "match_group": "required:dispatch:2",
+      "partition": "development",
+      "prompt": "What is the destination? Use this record: The receiver uses the subject-specific dispatch destination. Selected subject: Velqar040.",
+      "subject_id": "required:dispatch:00",
+      "subject_utf8_span": [
+        121,
+        130
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar036",
+      "expected_answer": "hall",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:01:0",
+      "match_group": "required:dispatch:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar036. The receiver uses the subject-specific dispatch destination. What is the destination?",
+      "subject_id": "required:dispatch:01",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar036",
+      "expected_answer": "hall",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:01:1",
+      "match_group": "required:dispatch:1",
+      "partition": "development",
+      "prompt": "The receiver uses the subject-specific dispatch destination. The selected subject is Velqar036. Answer: What is the destination?",
+      "subject_id": "required:dispatch:01",
+      "subject_utf8_span": [
+        85,
+        94
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar036",
+      "expected_answer": "hall",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:01:2",
+      "match_group": "required:dispatch:2",
+      "partition": "development",
+      "prompt": "What is the destination? Use this record: The receiver uses the subject-specific dispatch destination. Selected subject: Velqar036.",
+      "subject_id": "required:dispatch:01",
+      "subject_utf8_span": [
+        121,
+        130
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar078",
+      "expected_answer": "vault",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:02:0",
+      "match_group": "required:dispatch:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar078. The receiver uses the subject-specific dispatch destination. What is the destination?",
+      "subject_id": "required:dispatch:02",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar078",
+      "expected_answer": "vault",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:02:1",
+      "match_group": "required:dispatch:1",
+      "partition": "development",
+      "prompt": "The receiver uses the subject-specific dispatch destination. The selected subject is Velqar078. Answer: What is the destination?",
+      "subject_id": "required:dispatch:02",
+      "subject_utf8_span": [
+        85,
+        94
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar078",
+      "expected_answer": "vault",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:02:2",
+      "match_group": "required:dispatch:2",
+      "partition": "development",
+      "prompt": "What is the destination? Use this record: The receiver uses the subject-specific dispatch destination. Selected subject: Velqar078.",
+      "subject_id": "required:dispatch:02",
+      "subject_utf8_span": [
+        121,
+        130
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar007",
+      "expected_answer": "shed",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:03:0",
+      "match_group": "required:dispatch:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar007. The receiver uses the subject-specific dispatch destination. What is the destination?",
+      "subject_id": "required:dispatch:03",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar007",
+      "expected_answer": "shed",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:03:1",
+      "match_group": "required:dispatch:1",
+      "partition": "development",
+      "prompt": "The receiver uses the subject-specific dispatch destination. The selected subject is Velqar007. Answer: What is the destination?",
+      "subject_id": "required:dispatch:03",
+      "subject_utf8_span": [
+        85,
+        94
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar007",
+      "expected_answer": "shed",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:03:2",
+      "match_group": "required:dispatch:2",
+      "partition": "development",
+      "prompt": "What is the destination? Use this record: The receiver uses the subject-specific dispatch destination. Selected subject: Velqar007.",
+      "subject_id": "required:dispatch:03",
+      "subject_utf8_span": [
+        121,
+        130
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar021",
+      "expected_answer": "yard",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:04:0",
+      "match_group": "required:dispatch:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar021. The receiver uses the subject-specific dispatch destination. What is the destination?",
+      "subject_id": "required:dispatch:04",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar021",
+      "expected_answer": "yard",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:04:1",
+      "match_group": "required:dispatch:1",
+      "partition": "development",
+      "prompt": "The receiver uses the subject-specific dispatch destination. The selected subject is Velqar021. Answer: What is the destination?",
+      "subject_id": "required:dispatch:04",
+      "subject_utf8_span": [
+        85,
+        94
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar021",
+      "expected_answer": "yard",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:04:2",
+      "match_group": "required:dispatch:2",
+      "partition": "development",
+      "prompt": "What is the destination? Use this record: The receiver uses the subject-specific dispatch destination. Selected subject: Velqar021.",
+      "subject_id": "required:dispatch:04",
+      "subject_utf8_span": [
+        121,
+        130
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar054",
+      "expected_answer": "tower",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:05:0",
+      "match_group": "required:dispatch:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar054. The receiver uses the subject-specific dispatch destination. What is the destination?",
+      "subject_id": "required:dispatch:05",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar054",
+      "expected_answer": "tower",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:05:1",
+      "match_group": "required:dispatch:1",
+      "partition": "development",
+      "prompt": "The receiver uses the subject-specific dispatch destination. The selected subject is Velqar054. Answer: What is the destination?",
+      "subject_id": "required:dispatch:05",
+      "subject_utf8_span": [
+        85,
+        94
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar054",
+      "expected_answer": "tower",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:05:2",
+      "match_group": "required:dispatch:2",
+      "partition": "development",
+      "prompt": "What is the destination? Use this record: The receiver uses the subject-specific dispatch destination. Selected subject: Velqar054.",
+      "subject_id": "required:dispatch:05",
+      "subject_utf8_span": [
+        121,
+        130
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar028",
+      "expected_answer": "loft",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:06:0",
+      "match_group": "required:dispatch:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar028. The receiver uses the subject-specific dispatch destination. What is the destination?",
+      "subject_id": "required:dispatch:06",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar028",
+      "expected_answer": "loft",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:06:1",
+      "match_group": "required:dispatch:1",
+      "partition": "development",
+      "prompt": "The receiver uses the subject-specific dispatch destination. The selected subject is Velqar028. Answer: What is the destination?",
+      "subject_id": "required:dispatch:06",
+      "subject_utf8_span": [
+        85,
+        94
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar028",
+      "expected_answer": "loft",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:06:2",
+      "match_group": "required:dispatch:2",
+      "partition": "development",
+      "prompt": "What is the destination? Use this record: The receiver uses the subject-specific dispatch destination. Selected subject: Velqar028.",
+      "subject_id": "required:dispatch:06",
+      "subject_utf8_span": [
+        121,
+        130
+      ],
+      "template_id": "c15-common-v1:2"
+    },
+    {
+      "alias": "Velqar081",
+      "expected_answer": "depot",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:07:0",
+      "match_group": "required:dispatch:0",
+      "partition": "development",
+      "prompt": "Subject: Velqar081. The receiver uses the subject-specific dispatch destination. What is the destination?",
+      "subject_id": "required:dispatch:07",
+      "subject_utf8_span": [
+        9,
+        18
+      ],
+      "template_id": "c15-common-v1:0"
+    },
+    {
+      "alias": "Velqar081",
+      "expected_answer": "depot",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:07:1",
+      "match_group": "required:dispatch:1",
+      "partition": "development",
+      "prompt": "The receiver uses the subject-specific dispatch destination. The selected subject is Velqar081. Answer: What is the destination?",
+      "subject_id": "required:dispatch:07",
+      "subject_utf8_span": [
+        85,
+        94
+      ],
+      "template_id": "c15-common-v1:1"
+    },
+    {
+      "alias": "Velqar081",
+      "expected_answer": "depot",
+      "family_id": "required:dispatch",
+      "fixture": "required",
+      "id": "required:dispatch:07:2",
+      "match_group": "required:dispatch:2",
+      "partition": "development",
+      "prompt": "What is the destination? Use this record: The receiver uses the subject-specific dispatch destination. Selected subject: Velqar081.",
+      "subject_id": "required:dispatch:07",
+      "subject_utf8_span": [
+        121,
+        130
+      ],
+      "template_id": "c15-common-v1:2"
+    }
+  ]
+}
