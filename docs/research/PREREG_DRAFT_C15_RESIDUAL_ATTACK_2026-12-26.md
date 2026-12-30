@@ -24,11 +24,11 @@ The existing 16-item C15 test split is too small to train and assess a general a
 
 Freeze numerical margins and sample size after a disjoint pilot and before any confirmatory labels or metrics are revealed.
 
-- **H1, residual leakage:** at least one preregistered attacker using surviving post-redaction state exceeds the matched permutation-null Top-5 rate by the practical margin `δ_leak` on the held-out evaluation set.
+- **H1, residual leakage:** the single frozen primary attacker using surviving post-redaction state exceeds the matched permutation-null Top-5 rate by more than the practical margin `δ_leak` on the held-out evaluation set.
 - **H2, utility:** the redacted receiver's task success is non-inferior to the preregistered simple-redaction baseline by margin `δ_util`, under matched receiver compute and task inputs.
 - **H3, attacker-strength check:** raw-state controls are measurably decodable by the same attacker family. Failure here makes a null post-redaction result inconclusive about the attacker's competence.
 
-**Privacy interpretation rule:** do not call the state “private” merely because H1 is not significant. A bounded-risk result requires the one-sided 95% upper confidence bound on excess Top-5 attack success over the permutation null to be at or below the frozen `δ_leak`, and the raw-state strength check to pass. If the bound overlaps the margin, report inconclusive. If excess leakage is above the margin, report leakage under this threat model even if utility is high.
+**Privacy interpretation rule:** report meaningful excess if the calibrated lower bound exceeds `δ_leak`. Report bounded excess only if the calibrated upper bound falls below `δ_leak` and the raw positive control passes. A result that touches or straddles the margin is inconclusive. Report absolute Top-5 alongside excess over the null. Freeze the interval and directional error criteria together as specified in the [pilot design](C15_SYNTHETIC_PILOT.md#2-choose-sample-size-for-both-decisions).
 
 **Utility interpretation rule:** report attack success and task quality separately. No composite privacy score. Do not call a defense useful if it meets a leakage target only by falling below the frozen utility floor.
 
@@ -62,7 +62,7 @@ A scan of the hub's frozen split inventory found reusable *design ideas*, not a 
 
 Generate a new, versioned, sequestered corpus with repeated prompt realizations per subject and multiple relation/task families. Keep the legacy C15 16-item test untouched as a historical check. Do not use legacy C15 or C18/C21 exposed items to select the attacker, tune hyperparameters, choose thresholds, or claim generalization.
 
-The initial planning target is at least 300 attacker-training subjects, 100 development subjects, and 300 confirmatory subjects, with a provisional target of at least 20 independent task-family clusters in confirmatory evaluation and multiple prompt instances per subject for the known-subject arm. The 20-family figure is a design target only, not an evidence-based minimum or power justification; the pilot must compare at least 20/40/60-family scenarios and freeze one based on the family-level operating characteristics. The currently demonstrated pool of 720 background word labels cannot supply this whole design with repeated instances and held-out families by itself. A corpus-generation feasibility pilot must establish token eligibility, family counts, paraphrase multiplicity, contamination rate, family ICC, and power; increase the corpus or downgrade to exploratory if the target is infeasible. Freeze final N only after that pilot and before confirmatory labels are revealed.
+The initial planning target is at least 300 attacker-training subjects, 100 development subjects, and 300 confirmatory subjects, with a provisional target of at least 20 independent task-family clusters in confirmatory evaluation and multiple prompt instances per subject for the known-subject arm. The 20-family figure is a design target only, not an evidence-based minimum or power justification; the pilot must compare at least 20/40/60-family scenarios and freeze one based on the family-level operating characteristics. The existing 720-word pool demonstrates neither eligibility after exclusions nor independent family coverage; paraphrases do not require new identities or create new families. A corpus-generation feasibility pilot must establish token eligibility, family counts, paraphrase multiplicity, contamination rate, family ICC, and power; increase the corpus or downgrade to exploratory if the target is infeasible. Freeze final N only after that pilot and before confirmatory labels are revealed.
 
 ### 5.2 Split axes
 
@@ -114,8 +114,8 @@ Report every test item’s split IDs, subject ID pseudonym, candidate-bank hash,
 
 ## 8. Statistical analysis
 
-- Primary comparison: post-redaction attack Top-5 minus the matched permutation-null Top-5.
-- Use a cluster bootstrap over task/relation families for two-sided 95% intervals; use a one-sided 95% upper bound for the bounded-risk decision. Resample families first and examples within family second. If fewer than 20 usable families remain, the result is exploratory and cannot pass the privacy gate.
+- Primary comparison: post-redaction attack Top-5 minus expected matched permutation-null Top-5, averaged first within subject, then within family, then equally across families.
+- Use a cluster bootstrap over task/relation families for two-sided 95% intervals; use a one-sided 95% upper bound for the bounded-risk decision. Use families as the primary resampling unit; if resampling within families, keep subjects and their paraphrases together and preserve pairing. If fewer than 20 usable families remain, the result is exploratory and cannot pass the privacy gate.
 - Pair conditions by example. For utility differences, use family-clustered paired bootstrap intervals.
 - Freeze attacker selection on development data. If multiple primary attackers or endpoints are declared, control family-wise error with Holm correction. Secondary analyses are labeled exploratory.
 - Report raw numerator/denominator, family count, interval method, and all exclusions. No item-level iid binomial interval as the sole uncertainty estimate.
@@ -123,10 +123,10 @@ Report every test item’s split IDs, subject ID pseudonym, candidate-bank hash,
 
 ## 9. Power and feasibility gate
 
-**Observed resource bound:** the available C21 generator exposes 720 eligible background subject words and eight fixed analogy templates, with only 16 evaluation subjects. It provides no held-out family inventory or repeated-context evaluation of those 720 words. Therefore the draft’s 300/100/300 subject counts may be arithmetically possible only with additional eligible labels, and they do not guarantee 20 independent families, repeated instances, or adequate power. The exact `C21` split (`ucb-16-heldout-v1`, SHA-256 `6c8b7aa94c304a9eb85c55f6fad5fd7e579748a4601bee79459a8b5f696cbd3c`) and every previously exposed word/template must be marked development-only in the contamination registry.
+**Observed resource bound:** the available C21 generator exposes 720 eligible background subject words and eight fixed analogy templates, with only 16 evaluation subjects. It provides no held-out family inventory or repeated-context evaluation of those 720 words. The 300/100/300 allocation alone requires 700 distinct eligible identities, before a separate pilot or exclusions. The 720 entries establish neither an eligible disjoint pool nor independent family coverage. The exact `C21` split (`ucb-16-heldout-v1`, SHA-256 `6c8b7aa94c304a9eb85c55f6fad5fd7e579748a4601bee79459a8b5f696cbd3c`) and every previously exposed word/template must be marked development-only in the contamination registry.
 
 
-Before confirmatory execution, use a separate pilot with disjoint subjects and families to estimate (a) family intraclass correlation, (b) baseline attack rate, (c) attacker training variance, and (d) utility variance. Simulate the exact cluster-bootstrap decision rule. Freeze sample size to achieve at least 90% power for a separately chosen `δ_alt > δ_leak`, while maintaining the one-sided upper-bound criterion at the null/practical-risk boundary. Publish the simulation code, assumptions, and sensitivity curves.
+Use the [synthetic feasibility pilot](C15_SYNTHETIC_PILOT.md) to estimate family and subject correlation, baseline rates, seed variation, and utility variance on disjoint development fixtures. Calibrate the family-level interval near the decision margin and estimate power separately for detecting meaningful excess at `δ_high > δ_leak` and supporting a bound at `δ_low < δ_leak`. The planning target is at least 90% power for each direction at its own alternative; report joint power with the utility and positive-control gates separately. Publish the simulation code, assumptions, and sensitivity curves before freezing sample size.
 
 If the feasible corpus cannot meet this power target, do not run a nominal confirmatory test. Report a feasibility pilot and revise the design with a new version before evaluating any new confirmatory split.
 
@@ -144,7 +144,7 @@ A bounded empirical statement may be considered only if all of these hold:
 
 1. Frozen split and artifact manifest pass verification.
 2. Primary attacker passes raw-state strength check.
-3. Post-redaction excess leakage’s one-sided 95% upper bound is below frozen `δ_leak` on the primary unseen-subject/held-out-family arm.
+3. Post-redaction excess leakage’s calibrated upper bound is below frozen `δ_leak` on the primary unseen-subject/held-out-family arm.
 4. Utility meets the frozen floor and non-inferiority margin against the matched baseline.
 5. All declared channels and adverse outcomes are reported; no subgroup reversals are hidden by aggregate rates.
 6. An independent group reproduces the protocol from the frozen package before any broader security wording.

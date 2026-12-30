@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from statistics import median
 
 from bench import relay_atlas_prediction as prediction
 
@@ -56,6 +57,23 @@ class TestRelayAtlasPrediction(unittest.TestCase):
         model = prediction.fit_pair_predictor(train)
         heldout[0] = {**heldout[0], "pair_key": train[0]["pair_key"]}
         with self.assertRaises(ValueError):
+            prediction.evaluate_pair_prediction(model, heldout, seeds=(1,))
+
+    def test_constant_baseline_is_fit_median_even_when_holdout_labels_change(self):
+        rows = _observations({"fit-pair": "fit", "holdout-pair": "holdout"})
+        train = [row for row in rows if row["split"] == "fit"]
+        heldout = [dict(row, observed_delta_sym=10.0) for row in rows if row["split"] == "holdout"]
+        model = prediction.fit_pair_predictor(train)
+        expected = median(row["observed_delta_sym"] for row in train)
+        for label in (10.0, -10.0):
+            changed = [dict(row, observed_delta_sym=label) for row in heldout]
+            report = prediction.evaluate_pair_prediction(model, changed, seeds=(1,))
+            self.assertEqual(report["constant_baseline"], {"method": "fit_median", "value": expected})
+            metrics = report["metrics"]
+            self.assertAlmostEqual(metrics["constant_baseline_mae"], abs(label - expected))
+            self.assertAlmostEqual(metrics["mae_improvement_vs_constant"], abs(label - expected) - metrics["mae"])
+        del model["fit_target_median"]
+        with self.assertRaisesRegex(ValueError, "refit"):
             prediction.evaluate_pair_prediction(model, heldout, seeds=(1,))
 
     def test_bootstrap_is_reproducible_and_seed_sensitive(self):

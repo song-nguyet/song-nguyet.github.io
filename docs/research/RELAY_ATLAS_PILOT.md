@@ -140,6 +140,18 @@ numbers only.
   is a descriptive atlas result only; no "law", predictive claim, or confirmatory claim is supported.
 <!-- RESULTS_END -->
 
+### 5.4 Post-hoc check: fit-only constant baselines
+
+The original report's constant is the **holdout mean**, so it is a descriptive reference, not a predictor that can be fitted before seeing holdout outcomes. Using the existing split and the same seed-averaged pair × map observations, two constants fitted on the 144 fit observations give the following scores on the 48 holdout observations:
+
+| Predictor | Constant (nats) | Holdout MAE (nats) |
+|---|---:|---:|
+| Fit mean | -0.003609 | 0.019095 |
+| Fit median | 0.000103 | 0.019360 |
+| Atlas predictor | — | 0.024769 |
+
+The Atlas predictor is worse than both fit-only constants. This check uses the existing report without rerunning inference or changing its metrics. It is exploratory and does not alter the freeze decision.
+
 ## 6. Freeze gate and blockers
 
 <!-- GATE_START -->

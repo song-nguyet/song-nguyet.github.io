@@ -14,7 +14,7 @@ try:
 except ImportError:
     import relay_atlas_core as core
 
-PREDICTOR_SCHEMA = "neuralese.relay-atlas-pair-predictor.v1"
+PREDICTOR_SCHEMA = "neuralese.relay-atlas-pair-predictor.v2"
 _SCALAR_FEATURES = ("src_depth_frac", "dst_depth_frac", "layer_offset", "dim_ratio")
 
 
@@ -178,6 +178,7 @@ def fit_pair_predictor(train_observations: Sequence[Mapping[str, Any]], *, l2: f
         "map_categories": map_categories,
         "train_pair_keys": pair_keys,
         "training_row_count": len(rows),
+        "fit_target_median": float(np.median(y)),
         "l2": float(l2),
     }
 
@@ -215,9 +216,14 @@ def evaluate_pair_prediction(
     seed_values = list(seeds)
     if not seed_values or any(isinstance(seed, bool) or not isinstance(seed, int) for seed in seed_values):
         raise ValueError("seeds must be a non-empty sequence of integers")
+    if "fit_target_median" not in model:
+        raise ValueError("predictor lacks a fit-only baseline; refit it on fit observations")
+    baseline = _number(model["fit_target_median"], "fit_target_median")
     observed = np.asarray([_number(row.get("observed_delta_sym"), "observed_delta_sym") for row in rows], dtype=np.float64)
     predicted = _predict(model, rows)
     metrics = core.evaluate_prediction(predicted.tolist(), observed.tolist())
+    metrics["constant_baseline_mae"] = float(np.mean(np.abs(observed - baseline)))
+    metrics["mae_improvement_vs_constant"] = metrics["constant_baseline_mae"] - metrics["mae"]
     bootstrap_by_seed: list[dict[str, Any]] = []
     for seed in seed_values:
         rng = np.random.default_rng(seed)
@@ -243,8 +249,9 @@ def evaluate_pair_prediction(
             },
         })
     return {
-        "schema": "neuralese.relay-atlas-pair-prediction.v1",
+        "schema": "neuralese.relay-atlas-pair-prediction.v2",
         "metrics": metrics,
+        "constant_baseline": {"method": "fit_median", "value": baseline},
         "bootstrap_by_seed": bootstrap_by_seed,
         "train_pair_count": len(train_keys),
         "heldout_pair_count": len(heldout_keys),
