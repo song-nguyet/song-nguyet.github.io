@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 16,
+  "big_bet_valid": 17,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -34,14 +34,15 @@
     "U1-INFORMATION-SCALING": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 3,
+      "count": 4,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u1_scaling_geometry_proxy_v1.json",
         "wave5_u1_scaling_pilot_v1.json",
-        "wave5_u1_scaling_reports_proxy_v1.json"
+        "wave5_u1_scaling_reports_proxy_v1.json",
+        "wave5_u1_scaling_reports_proxy_v2.json"
       ],
       "statuses": [
         "pilot"
@@ -309,6 +310,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u1_scaling_reports_proxy_v2.json",
+      "limits": "Development-only scaling-law pilot extracted from committed relay reports: rho is validation map cosine (not MI), outcome is reported delta_sym_mean (internal self-reported), C22/C23/C24/C26 cosine is shared across v2/OOT rows, OOT is not a hidden split; no confirmatory claim.",
+      "row_count": 11,
+      "source_commit": "b543f1c",
+      "split_id": "u1-scaling-reports-proxy-v1",
+      "split_sha256": "8702d9e8fb3457f2f273acf92fccd1b55e49b899ace2b67b67b589d52b0f54c4",
+      "status": "pilot",
+      "study_id": "U1-INFORMATION-SCALING"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "geometry_probe_neutral_pilot_v1.json",
       "limits": "Development-only geometry-prediction scaffold: leave-one-cell-out on synthetic/dev cells, no task utility, no hidden split, no confirmatory claim. Geometry metrics are classical covariance/subspace proxies, not physical or causal evidence.",
       "row_count": 12,
@@ -450,5 +464,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 25
+  "total_json_files": 26
 }

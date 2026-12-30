@@ -20,7 +20,9 @@ A geometry-proxy pilot on the 12 neutral cells is documented in
 [`SCALING_LAW_PILOT.md`](SCALING_LAW_PILOT.md): weak/inconclusive held-out result (MAE 0.1097 vs
 constant 0.1223, Spearman 0.429; alignment R² proxy only). A committed-reports OOT pilot is
 documented in [`SCALING_LAW_REPORTS_PILOT.md`](SCALING_LAW_REPORTS_PILOT.md): negative result
-(MAE 0.532 vs constant 0.334, Spearman −0.80). Tests:
+(MAE 0.532 vs constant 0.334, Spearman −0.80); the expanded C14/C15/C22/C24/C26 set in
+[`SCALING_LAW_REPORTS_PILOT_V2.md`](SCALING_LAW_REPORTS_PILOT_V2.md) confirms the negative
+result (MAE 0.601 vs constant 0.288, Spearman −0.43). Tests:
 
 ```bash
 python3 -m unittest bench.test_scaling_law bench.test_scaling_law_pilot -v
