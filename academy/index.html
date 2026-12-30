@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi" data-academy-shell>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#08101f" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Neuralese Academy — a bilingual, offline-first learning path for vector states, latent relay, NTP wire frames, SSPJ limits, and evidence cards." />
+<title>Neuralese Academy</title>
+<link rel="stylesheet" href="./styles.css" />
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a class="academy-skip" href="#academy-content">Skip to lesson content</a>
+<div class="academy-shell">
+  <header class="academy-header">
+    <div class="academy-brand">
+      <p class="academy-eyebrow">Neuralese Academy</p>
+      <h1 id="academy-title" data-i18n="title">Học tín hiệu phía sau con số</h1>
+      <p class="academy-lede" data-i18n="lede">Năm bài ngắn. Thí nghiệm mẫu có thể lặp lại, nhãn bằng chứng trung thực và tiến độ chỉ lưu trên máy này.</p>
+      <form class="academy-start-row" data-academy-form>
+        <button class="academy-button academy-button--primary" id="academy-start" type="button" data-action="start">Bắt đầu lộ trình</button>
+        <a class="academy-button academy-button--ghost" id="academy-lab-link" href="./lab.html" data-i18n="lab">Khám phá phòng thí nghiệm</a>
+        <a class="academy-button academy-button--ghost" href="../index.html" data-i18n="hub">Về trang chính</a>
+      </form>
+    </div>
+    <div class="academy-controls" data-academy-controls>
+      <fieldset class="academy-language" id="academy-language" data-control="language">
+        <legend>Language / Ngôn ngữ</legend>
+        <noscript><p class="academy-noscript-note">Language switching, experiments, and progress require JavaScript. Lesson text remains readable below.</p></noscript>
+        <label class="academy-language-option">
+          <input type="radio" name="language" value="vi" checked />
+          <span>Tiếng Việt</span>
+        </label>
+        <label class="academy-language-option">
+          <input type="radio" name="language" value="en" />
+          <span>English</span>
+        </label>
+      </fieldset>
+      <div class="academy-progress" id="academy-progress" role="status" aria-live="polite" data-control="progress">
+        <span class="academy-progress__label">Progress / Tiến độ</span>
+        <strong class="academy-progress__value" data-progress-text>0 / 5 lessons</strong>
+        <span class="academy-progress__meter"><span data-progress-bar></span></span>
+      </div>
+      <form data-academy-form>
+        <button class="academy-button academy-button--quiet" id="academy-reset" type="button" data-action="reset">Đặt lại tiến độ</button>
+      </form>
+    </div>
+  </header>
+
+  <div class="academy-layout">
+    <nav class="academy-nav" id="academy-nav" aria-label="Các bài học Academy" data-control="nav">
+      <a href="#lesson/vectors">01 · Vector states</a>
+      <a href="#lesson/relay">02 · Latent relay</a>
+      <a href="#lesson/wire">03 · NTP wire frames</a>
+      <a href="#lesson/firewall">04 · SSPJ firewall</a>
+      <a href="#lesson/evidence">05 · Evidence cards</a>
+    </nav>
+
+    <main class="academy-main" id="academy-content" tabindex="-1" data-academy-content>
+      <section class="academy-panel" aria-labelledby="academy-lesson-title">
+        <p class="academy-kicker" data-lesson-meta>Lesson 1 of 5</p>
+        <h2 id="academy-lesson-title" data-lesson-title>Trạng thái vectơ</h2>
+        <p class="academy-summary" data-lesson-summary>Thông tin nào được truyền đi?</p>
+        <noscript>
+          <p><strong>JavaScript is off.</strong> The lessons still read as text below; interactive checks and progress need JavaScript.</p>
+        </noscript>
+        <p class="academy-notice" data-fallback hidden></p>
+        <article class="academy-step" data-step="concept" aria-labelledby="academy-concept-title">
+          <p class="academy-step-label">1 · Khái niệm</p>
+          <h3 id="academy-concept-title" data-concept-title>Khái niệm</h3>
+          <p data-concept-text>Một mô hình có thể biểu diễn trạng thái bên trong bằng một dãy số gọi là vectơ.</p>
+        </article>
+        <article class="academy-step" id="academy-experiment" data-step="experiment" aria-labelledby="academy-experiment-title">
+          <p class="academy-step-label">2 · Thí nghiệm</p>
+          <h3 id="academy-experiment-title" data-experiment-title>Thí nghiệm</h3>
+          <p data-experiment-text>Di chuyển một vectơ nhỏ, so sánh khoảng cách và hướng, rồi quan sát điều gì mất đi khi giảm số chiều.</p>
+          <div class="academy-experiment-body" data-experiment-body>
+            <p>Hãy bật JavaScript để chạy thí nghiệm mẫu có thể lặp lại.</p>
+          </div>
+        </article>
+        <article class="academy-step" id="academy-evidence" data-step="evidence" aria-labelledby="academy-evidence-title">
+          <p class="academy-step-label">3 · Bằng chứng</p>
+          <h3 id="academy-evidence-title" data-evidence-title>Bằng chứng</h3>
+          <p data-evidence-text>Vectơ hai chiều này giúp hình dung phép đo. Các số đo trên mô hình thật có phạm vi riêng trong bảng kết quả.</p>
+          <div class="academy-evidence-cards" data-evidence-cards>
+            <p>Thẻ bằng chứng xuất hiện khi bật JavaScript; siêu dữ liệu nguồn nằm trong <code>academy/content.mjs</code>.</p>
+          </div>
+        </article>
+        <article class="academy-step" data-step="check" aria-labelledby="academy-check-title">
+          <p class="academy-step-label" data-i18n="continue">Tiếp tục</p>
+          <h3 id="academy-check-title" data-check-title>Kiểm tra</h3>
+          <p data-check-text></p>
+          <p class="academy-check-status" data-check-status role="status" aria-live="polite"></p>
+          <div class="academy-next" id="academy-next" data-control="next">
+            <button class="academy-button academy-button--primary" type="button" data-action="next">Bài tiếp theo</button>
+          </div>
+        </article>
+      </section>
+      <section class="academy-panel academy-summary-panel" id="academy-checkpoint" aria-labelledby="academy-summary-title">
+        <p class="academy-kicker" data-i18n="checkpoint">Điểm dừng cuối</p>
+        <h2 id="academy-summary-title" tabindex="-1" data-i18n="summaryTitle">Tổng kết hoàn thành</h2>
+        <p data-completion-text>Đây là sổ theo dõi cục bộ, không phải bài thi. Năm bài chỉ hoàn thành khi mỗi kiểm tra đạt.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="academy-footer">
+    <p>Progress is stored locally in this browser under <code>neuralese.academy.progress.v1</code>. No account, telemetry, or remote calls.</p>
+  </footer>
+</div>
+</body>
+</html>
