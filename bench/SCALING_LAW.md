@@ -18,7 +18,9 @@ physics, or security evidence.
 
 A geometry-proxy pilot on the 12 neutral cells is documented in
 [`SCALING_LAW_PILOT.md`](SCALING_LAW_PILOT.md): weak/inconclusive held-out result (MAE 0.1097 vs
-constant 0.1223, Spearman 0.429; alignment R² proxy only). Tests:
+constant 0.1223, Spearman 0.429; alignment R² proxy only). A committed-reports OOT pilot is
+documented in [`SCALING_LAW_REPORTS_PILOT.md`](SCALING_LAW_REPORTS_PILOT.md): negative result
+(MAE 0.532 vs constant 0.334, Spearman −0.80). Tests:
 
 ```bash
 python3 -m unittest bench.test_scaling_law bench.test_scaling_law_pilot -v
