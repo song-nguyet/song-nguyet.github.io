@@ -24,6 +24,8 @@ This page is the single entry point for **what is frozen, what is measured inter
 
 ## Next priorities
 
+Detailed checkboxes, owners/issues, and exit criteria live in [docs/PHASE1_CHECKLIST.md](docs/PHASE1_CHECKLIST.md).
+
 1. **Clean and verify repository state** — keep local checkouts synced to `main`, run the relevant test suites before each push.
 2. **Keep this status page current** — update the snapshot whenever a claim, pilot, or pre-registration changes state.
 3. **External reproduction pack** — make one-command reruns and the independent-report path as clear as possible, then recruit ≥1 external rerun.
