@@ -1,0 +1,50 @@
+name: Neuralese Academy Verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "academy/**"
+      - "tests/academy/**"
+      - "sw.js"
+      - "manifest.webmanifest"
+      - "README.md"
+      - "MEASURED.md"
+      - "MEASURED.vi.md"
+      - ".github/workflows/academy.yml"
+  pull_request:
+    paths:
+      - "academy/**"
+      - "tests/academy/**"
+      - "sw.js"
+      - "manifest.webmanifest"
+      - "README.md"
+      - "MEASURED.md"
+      - "MEASURED.vi.md"
+      - ".github/workflows/academy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: academy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  academy:
+    name: Academy unit, static, link, and asset checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the hub
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Run Academy unit, static, documentation, and link checks
+        run: node --test tests/academy/*.test.mjs

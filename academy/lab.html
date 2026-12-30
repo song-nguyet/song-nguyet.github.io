@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#08101f" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Neuralese Academy — Explore the lab: the existing 8-mode observatory, WASM audit, split-privacy demo, NTP v0.1–v0.4 inspector, and Tuned Lens, with text fallbacks." />
+<title>Explore the lab · Neuralese Academy</title>
+<link rel="stylesheet" href="./styles.css" />
+<style>
+  body[data-academy-lab] .lab-header,
+  body[data-academy-lab] .lab-grid,
+  body[data-academy-lab] .lab-note,
+  body[data-academy-lab] .lab-fallback,
+  body[data-academy-lab] .lab-frame-card {
+    border: 1px solid var(--academy-border);
+    border-radius: var(--academy-radius);
+    background: linear-gradient(145deg, rgba(21, 36, 72, 0.94), rgba(16, 27, 51, 0.96));
+  }
+  body[data-academy-lab] .lab-header { padding: 1.25rem; margin-bottom: 1rem; }
+  body[data-academy-lab] .lab-header h1 { margin: 0.25rem 0 0.5rem; font-size: clamp(1.6rem, 6vw, 2.6rem); line-height: 1.1; }
+  body[data-academy-lab] .lab-header p { color: var(--academy-muted); margin: 0.4rem 0; max-width: 56rem; }
+  body[data-academy-lab] .lab-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+  body[data-academy-lab] .lab-grid { display: grid; gap: 1rem; margin-bottom: 1rem; }
+  body[data-academy-lab] .lab-card { padding: 1rem; }
+  body[data-academy-lab] .lab-card h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+  body[data-academy-lab] .lab-card p { margin: 0.35rem 0; color: var(--academy-muted); }
+  body[data-academy-lab] .lab-card strong { color: var(--academy-text); }
+  body[data-academy-lab] .lab-occurrence { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--academy-green); font-weight: 800; font-size: 0.85rem; }
+  body[data-academy-lab] .lab-frame-card { padding: 0.75rem; }
+  body[data-academy-lab] .lab-frame-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+  body[data-academy-lab] .lab-frame-bar h2 { margin: 0; font-size: 1rem; }
+  body[data-academy-lab] .lab-frame-card iframe {
+    width: 100%;
+    min-height: 30rem;
+    border: 1px solid var(--academy-border);
+    border-radius: 10px;
+    background: #050811;
+  }
+  body[data-academy-lab] .lab-note { padding: 1rem; margin-top: 1rem; }
+  body[data-academy-lab] .lab-note h2,
+  body[data-academy-lab] .lab-fallback h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  body[data-academy-lab] .lab-note p,
+  body[data-academy-lab] .lab-fallback p { margin: 0.35rem 0; color: var(--academy-muted); }
+  body[data-academy-lab] .lab-fallback { padding: 1rem; margin: 1rem 0; }
+  body[data-academy-lab] .lab-fallback ul { margin: 0.6rem 0 0.6rem 1.2rem; padding: 0; color: var(--academy-text); }
+  body[data-academy-lab] .lab-fallback li { margin: 0.3rem 0; }
+  body[data-academy-lab] .lab-start { margin-top: 1rem; min-height: 22rem; }
+  @media (min-width: 48rem) {
+    body[data-academy-lab] .lab-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body[data-academy-lab] .lab-frame-card { padding: 1rem; }
+  }
+</style>
+</head>
+<body data-academy-lab>
+<a class="academy-skip" href="#lab-frame">Skip to the embedded lab</a>
+<div class="academy-shell">
+  <header class="lab-header">
+    <p class="academy-eyebrow">Neuralese Academy · Explore the lab</p>
+    <h1>Explore the existing observatory and NTP tools</h1>
+    <p>The lab loads the package root page (<code>../index.html</code>) in a same-origin frame instead of duplicating it. It is optional: no lesson check depends on this frame, WebGL, WebGPU, WebAssembly, or the Android bridge.</p>
+    <div class="lab-actions">
+      <a class="academy-button academy-button--primary" id="lab-back" href="./">← Back to the Academy</a>
+      <a class="academy-button academy-button--ghost" href="../index.html">Open the hub page directly</a>
+      <a class="academy-button academy-button--ghost" href="#lab-text-fallback">Text-only tool guide</a>
+    </div>
+  </header>
+
+  <div class="lab-grid" aria-label="What is available in the lab">
+    <article class="lab-card">
+      <h2>8-mode 3D observatory</h2>
+      <p><strong>Math observatory:</strong> Fourier torus, Möbius band, Kramers well, Bloch sphere, Yang–Mills gauge field, hyperbolic AdS₃/CFT₂ disk, Kan horn/topos, and the Universal Cognitive Bus.</p>
+      <p class="lab-occurrence">Optional visualization · runs inside <code>../index.html</code></p>
+    </article>
+    <article class="lab-card">
+      <h2>WASM audit &amp; split-privacy demo</h2>
+      <p><strong>WASM audit:</strong> the in-browser arena reports its toy audit status and the 30-layer split-privacy redaction comparison without downloading model weights.</p>
+      <p class="lab-occurrence">Text readouts remain the source of truth</p>
+    </article>
+    <article class="lab-card">
+      <h2>NTP v0.1–v0.4 inspector</h2>
+      <p><strong>NTP frame:</strong> inspect the 52-byte v0.1 and 76-byte v0.2 HMAC-SHA-256-128 layouts, replay check, and the SDK/Pocket Lab references.</p>
+      <p class="lab-occurrence">Deterministic fixtures · no network call</p>
+    </article>
+    <article class="lab-card">
+      <h2>Tuned Lens</h2>
+      <p><strong>Human-readable lens:</strong> the L0→L29 waterfall, concept mixture slider, and the bilingual interpretation log for a fixed toy vector.</p>
+      <p class="lab-occurrence">Canvas visualization with text log</p>
+    </article>
+    <article class="lab-card">
+      <h2>Accessible text fallback</h2>
+      <p><strong>No graphics?</strong> Without WebGL or WebGPU the frame still keeps its text log and result lines. If the frame itself cannot render or is blocked, use the guide below and return to the lessons; the Academy remains usable.</p>
+      <p class="lab-occurrence">Lessons never require this frame</p>
+    </article>
+    <article class="lab-card">
+      <h2>Offline and Android</h2>
+      <p><strong>Same relative path:</strong> <code>academy/lab.html</code> loads <code>../index.html</code> both from the hub (<code>/academy/lab.html → /index.html</code>) and from Pocket Lab (<code>android_asset/academy/lab.html → android_asset/index.html</code>).</p>
+      <p class="lab-occurrence">No external lab domain</p>
+    </article>
+  </div>
+
+  <section class="academy-notice lab-fallback" id="lab-text-fallback" role="note" aria-labelledby="lab-fallback-title">
+    <h2 id="lab-fallback-title">Text fallback for unavailable graphics</h2>
+    <p>The embedded lab is a convenience. If graphics APIs (WebGL, WebGPU, WASM) are unavailable or the frame cannot render, the tools remain understandable from this text guide, and the Academy lessons and checks work without the frame or any Android bridge.</p>
+    <ul>
+      <li><strong>8-mode observatory:</strong> eight fixed 3D projections (Fourier torus, Möbius band, Kramers well, Bloch sphere, Yang–Mills gauge, hyperbolic disk, Kan horn, Universal Cognitive Bus), each with a text log describing its values and shield state.</li>
+      <li><strong>WASM audit:</strong> a toy 32-bit SSPJ/STMS probe reports bit recovery before and after filtering; the text log is the result, not the canvas.</li>
+      <li><strong>Split-privacy demo:</strong> the 30-layer redaction comparison shows the private-slot leak before and after the shield toggle; the toggle state is visible in the text log.</li>
+      <li><strong>NTP v0.1–v0.4 inspector:</strong> the 52-byte and 76-byte frame layouts, 76-byte v0.2 HMAC-SHA-256-128 tag, and replay result are shown as text in the lens log.</li>
+      <li><strong>Tuned Lens:</strong> the L0→L29 waterfall uses a canvas, while the bilingual lens log carries the layer probabilities and NTP frame text.</li>
+    </ul>
+    <p>You can also <a href="../index.html">open the package root page directly</a> in a full tab if the frame is inconvenient.</p>
+  </section>
+
+  <section class="lab-frame-card" aria-labelledby="lab-frame-title">
+    <div class="lab-frame-bar">
+      <h2 id="lab-frame-title">Embedded package root: observatory, NTP inspector, and Tuned Lens</h2>
+      <span class="academy-kicker">Source: <code>../index.html</code> · same origin</span>
+    </div>
+    <iframe
+      id="lab-frame"
+      src="../index.html"
+      title="Neuralese observatory, WASM audit, split-privacy demo, NTP inspector, and Tuned Lens"
+      sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
+      referrerpolicy="same-origin"
+      loading="lazy"
+    >
+      <p>This browser cannot display the embedded lab frame. Use the text guide on this page, or <a href="../index.html">open the observatory and NTP inspector directly</a>.</p>
+    </iframe>
+    <noscript>
+      <p><strong>JavaScript is off.</strong> The embedded lab needs JavaScript for its interactive observatory and NTP inspector. You can still read the tool guide above or <a href="../index.html">open the package root page directly</a>.</p>
+    </noscript>
+  </section>
+
+  <section class="lab-note" id="lab-notes" aria-labelledby="lab-notes-title">
+    <h2 id="lab-notes-title">Back and navigation</h2>
+    <p>The <a href="./">Back to the Academy</a> control returns to the lesson shell while preserving locally stored progress and language. In browser history or Android WebView, if the lab was opened from the Academy, the back control uses the previous entry; otherwise it loads <code>./</code> directly.</p>
+    <p>Embedded tools: existing 8-mode observatory (<code>cv3D</code>), WASM audit and split-privacy arena (<code>cvArena</code>), NTP v0.1–v0.4 inspector, and Tuned Lens (<code>cvLens</code>).</p>
+  </section>
+
+  <footer class="academy-footer">
+    <p>If the frame reports a graphics failure, nothing is lost: close or ignore it and return to <a href="./">the Academy lessons</a>; progress is stored locally and lesson checks never depend on this frame.</p>
+  </footer>
+</div>
+<noscript>
+  <p class="academy-shell"><a href="./">Back to the Academy</a></p>
+</noscript>
+<script>
+  (function () {
+    var back = document.getElementById('lab-back');
+    if (!back) return;
+    back.addEventListener('click', function (event) {
+      try {
+        var sameOriginReferrer = false;
+        var hasHistoryState = false;
+        try {
+          sameOriginReferrer = Boolean(document.referrer) && new URL(document.referrer).origin === window.location.origin;
+        } catch (_) {}
+        try {
+          hasHistoryState = window.history.state !== null && window.history.state !== undefined;
+        } catch (_) {}
+        if (window.history && window.history.length > 1 && (sameOriginReferrer || hasHistoryState)) {
+          event.preventDefault();
+          window.history.back();
+        }
+      } catch (error) {
+        window.location.assign('./');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
