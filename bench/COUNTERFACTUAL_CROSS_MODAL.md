@@ -12,3 +12,7 @@ vision encoder/planner is run; no multimodal or robotics claim is made.
 ```bash
 python3 -m unittest bench.test_counterfactual_cross_modal -v
 ```
+
+A grid-size CPU feasibility pilot is documented in
+[`COUNTERFACTUAL_CROSS_MODAL_PILOT.md`](COUNTERFACTUAL_CROSS_MODAL_PILOT.md) (still synthetic,
+no pretrained encoder/planner claim).

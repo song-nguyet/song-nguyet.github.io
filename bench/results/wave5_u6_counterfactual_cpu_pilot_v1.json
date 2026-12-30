@@ -1,0 +1,173 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U6-COUNTERFACTUAL-WORLD-MODEL",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "86c9e9f",
+  "split": {
+    "split_id": "u6-counterfactual-grid-size-cpu-pilot-v1",
+    "split_sha256": "10556eb36cc0be5920c4fecf08b89b5d30b2b2e6958dabc81e33130d708ca79d"
+  },
+  "model_manifest": [
+    {
+      "id": "synthetic-grid-state",
+      "revision": "0.1-dev",
+      "note": "deterministic grid harness; no pretrained encoder/planner"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 9,
+    "rows": [
+      {
+        "grid_size": 4,
+        "mode": "latent_relay",
+        "n_items": 6,
+        "repeats": 20,
+        "success_rate": 1.0,
+        "median_ms_per_item": 0.036,
+        "p95_ms_per_item": 0.077231,
+        "mean_ms_per_item": 0.04769615,
+        "peak_python_bytes": 4096
+      },
+      {
+        "grid_size": 4,
+        "mode": "text_caption",
+        "n_items": 6,
+        "repeats": 20,
+        "success_rate": 0.16666666666666666,
+        "median_ms_per_item": 0.004077,
+        "p95_ms_per_item": 0.004308,
+        "mean_ms_per_item": 0.0061731,
+        "peak_python_bytes": 1726
+      },
+      {
+        "grid_size": 4,
+        "mode": "no_sender",
+        "n_items": 6,
+        "repeats": 20,
+        "success_rate": 0.0,
+        "median_ms_per_item": 0.000615,
+        "p95_ms_per_item": 0.000616,
+        "mean_ms_per_item": 0.0006114166666666666,
+        "peak_python_bytes": 64
+      },
+      {
+        "grid_size": 5,
+        "mode": "latent_relay",
+        "n_items": 6,
+        "repeats": 20,
+        "success_rate": 1.0,
+        "median_ms_per_item": 0.0593075,
+        "p95_ms_per_item": 0.119307,
+        "mean_ms_per_item": 0.07726535833333334,
+        "peak_python_bytes": 4184
+      },
+      {
+        "grid_size": 5,
+        "mode": "text_caption",
+        "n_items": 6,
+        "repeats": 20,
+        "success_rate": 0.16666666666666666,
+        "median_ms_per_item": 0.004308,
+        "p95_ms_per_item": 0.004385,
+        "mean_ms_per_item": 0.004380149999999999,
+        "peak_python_bytes": 1726
+      },
+      {
+        "grid_size": 5,
+        "mode": "no_sender",
+        "n_items": 6,
+        "repeats": 20,
+        "success_rate": 0.0,
+        "median_ms_per_item": 0.000615,
+        "p95_ms_per_item": 0.000616,
+        "mean_ms_per_item": 0.000580075,
+        "peak_python_bytes": 64
+      },
+      {
+        "grid_size": 6,
+        "mode": "latent_relay",
+        "n_items": 6,
+        "repeats": 20,
+        "success_rate": 1.0,
+        "median_ms_per_item": 0.088,
+        "p95_ms_per_item": 0.171461,
+        "mean_ms_per_item": 0.11406471666666666,
+        "peak_python_bytes": 4376
+      },
+      {
+        "grid_size": 6,
+        "mode": "text_caption",
+        "n_items": 6,
+        "repeats": 20,
+        "success_rate": 0.16666666666666666,
+        "median_ms_per_item": 0.004538,
+        "p95_ms_per_item": 0.004846,
+        "mean_ms_per_item": 0.004720441666666667,
+        "peak_python_bytes": 2046
+      },
+      {
+        "grid_size": 6,
+        "mode": "no_sender",
+        "n_items": 6,
+        "repeats": 20,
+        "success_rate": 0.0,
+        "median_ms_per_item": 0.000615,
+        "p95_ms_per_item": 0.000616,
+        "mean_ms_per_item": 0.00059915,
+        "peak_python_bytes": 64
+      }
+    ],
+    "aggregate": {
+      "latent_relay": {
+        "rows": 3,
+        "mean_success_rate": 1.0,
+        "mean_median_ms_per_item": 0.0611025
+      },
+      "text_caption": {
+        "rows": 3,
+        "mean_success_rate": 0.16666666666666666,
+        "mean_median_ms_per_item": 0.004307666666666667
+      },
+      "no_sender": {
+        "rows": 3,
+        "mean_success_rate": 0.0,
+        "mean_median_ms_per_item": 0.000615
+      }
+    },
+    "environment": {
+      "python": "3.14.10",
+      "platform": "Android-13-aarch64-64bit-ELF",
+      "machine": "aarch64",
+      "processor": "",
+      "cpu_count": 8,
+      "process_rss_bytes": 35823616,
+      "system_mem_total_bytes": 7801024512,
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+    },
+    "grid_sizes": [
+      4,
+      5,
+      6
+    ],
+    "items_per_family": 2
+  },
+  "uncertainties": {
+    "method": "deterministic synthetic grid tasks; exact verifier; sample median/p95 latency without CI",
+    "note": "single-device CPU wall-clock and tracemalloc peaks are noisy; caption baseline ignores obstacle/key positions by construction"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/counterfactual_pilot.py",
+    "bench/results/wave5_u6_counterfactual_cpu_pilot_v1.json",
+    "bench/COUNTERFACTUAL_CROSS_MODAL_PILOT.md"
+  ],
+  "limits": "Development-only CPU feasibility pilot of a synthetic 4x4-6x6 grid harness: exact latent state BFS vs coarse caption baseline; no pretrained vision encoder/planner, no robotics or multimodal claim, no hidden split or confirmatory claim; JEPA synthetic track separate.",
+  "development_only": true,
+  "confirmatory_claim": false,
+  "jepa_track_separate": true
+}
