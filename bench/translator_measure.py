@@ -684,6 +684,16 @@ def measure_translator(
         return {item_id: ordered[(index + offset) % len(ordered)] for index, item_id in enumerate(ordered)}
 
     if not complete:
+        # Batch-prefill every boundary text/layer needed for controls, fits, and evaluation.
+        all_boundary_texts = list(dict.fromkeys(
+            [str(item["sender_prompt"]) for item in items]
+            + [str(item["receiver_prompt"]) for item in items]
+            + [str(sentence["text"]) for sentence in corpus["sentences"]]
+        ))
+        all_boundary_layers = sorted(set(src_layers) | set(dst_layers))
+        for model_id in ordered_models:
+            main_ctx.prefill_boundaries(models[model_id], all_boundary_texts, all_boundary_layers)
+
         # Controls: no sender, matched text, and shuffled sender slots.
         if controls_state is None:
             for receiver_id in ordered_models:
