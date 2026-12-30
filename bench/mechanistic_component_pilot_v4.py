@@ -80,6 +80,17 @@ def _validate_backend(backend: Any) -> None:
             raise ValueError(f"backend missing attribute {attr}")
 
 
+def _mlp_activations(
+    post_attn: np.ndarray, lw: Mapping[str, np.ndarray], eps: float
+) -> np.ndarray:
+    arr = np.asarray(post_attn, dtype=np.float32)
+    mn = qs.rmsnorm(arr, lw["post_norm"], eps)
+    gate = mn @ lw["gate"].T
+    silu = gate / (np.float32(1.0) + np.exp(-np.clip(gate, -20.0, 20.0)))
+    up = mn @ lw["up"].T
+    return silu * up
+
+
 def analyze_layer_components(
     states: Mapping[int, np.ndarray],
     *,
@@ -91,6 +102,7 @@ def analyze_layer_components(
     yes_id: int,
     no_id: int,
     probe_direction: np.ndarray,
+    mlp_group_count: Optional[int] = None,
 ) -> Dict[str, Any]:
     num_layers = int(backend.num_layers)
     if layer_index < 0 or layer_index >= num_layers:
@@ -202,24 +214,56 @@ def analyze_layer_components(
     )
     mlp_last = corrupt_post_attn_last + clean_mlp_last
 
-    variants: List[Tuple[str, str, Optional[int], np.ndarray]] = [
-        ("full_patch", "layer", None, full_last),
-        ("probe_direction_patch", "layer", None, probe_last),
-        ("attn_all_heads", "all_heads", None, all_last),
-        ("mlp", "mlp", None, mlp_last),
+    if mlp_group_count is not None:
+        if (
+            isinstance(mlp_group_count, bool)
+            or not isinstance(mlp_group_count, int)
+            or mlp_group_count < 1
+        ):
+            raise ValueError("mlp_group_count must be a positive int when provided")
+        inter_dim = int(lw_target["gate"].shape[0])
+        if mlp_group_count > inter_dim:
+            raise ValueError("mlp_group_count must not exceed MLP intermediate dim")
+    variants: List[Dict[str, Any]] = [
+        {"mode": "full_patch", "component_type": "layer", "head_index": None, "group_index": None, "last": full_last},
+        {"mode": "probe_direction_patch", "component_type": "layer", "head_index": None, "group_index": None, "last": probe_last},
+        {"mode": "attn_all_heads", "component_type": "all_heads", "head_index": None, "group_index": None, "last": all_last},
+        {"mode": "mlp", "component_type": "mlp", "head_index": None, "group_index": None, "last": mlp_last},
     ]
     for head in range(num_heads):
-        variants.append(
-            (f"attn_head_{head:02d}", "attn_head", head, head_last[:, head, :])
-        )
+        variants.append({
+            "mode": f"attn_head_{head:02d}",
+            "component_type": "attn_head",
+            "head_index": head,
+            "group_index": None,
+            "last": head_last[:, head, :],
+        })
+    if mlp_group_count is not None:
+        clean_post_attn_last = comp["post_attn"][clean_idx, -1, :]
+        clean_act = _mlp_activations(clean_post_attn_last, lw_target, eps)
+        corrupt_act = _mlp_activations(corrupt_post_attn_last, lw_target, eps)
+        act_diff = clean_act - corrupt_act
+        corrupt_post_layer_last = comp["post_layer"][corrupt_idx, -1, :]
+        down = np.asarray(lw_target["down"], dtype=np.float32)
+        inter_dim = int(lw_target["gate"].shape[0])
+        groups = np.array_split(np.arange(inter_dim), int(mlp_group_count))
+        for group_idx, indices in enumerate(groups):
+            delta = act_diff[:, indices] @ down[:, indices].T
+            variants.append({
+                "mode": f"mlp_group_{group_idx:02d}",
+                "component_type": "mlp_group",
+                "head_index": None,
+                "group_index": group_idx,
+                "last": corrupt_post_layer_last + delta,
+            })
 
     corrupt_post_layer_seq = comp["post_layer"][corrupt_idx]
     v_count = len(variants)
     seq_len = corrupt_post_layer_seq.shape[1]
     flat_variants = np.empty((v_count * pairs, seq_len, hidden), dtype=np.float32)
-    for v_idx, (_, _, _, last_vec) in enumerate(variants):
+    for v_idx, variant in enumerate(variants):
         block = corrupt_post_layer_seq.copy()
-        block[:, -1, :] = np.asarray(last_vec, dtype=np.float32)
+        block[:, -1, :] = np.asarray(variant["last"], dtype=np.float32)
         flat_variants[v_idx * pairs : (v_idx + 1) * pairs] = block
 
     flat = flat_variants
@@ -245,12 +289,14 @@ def analyze_layer_components(
         component_type: str,
         head_index: Optional[int],
         margins: np.ndarray,
+        group_index: Optional[int] = None,
     ) -> None:
         deltas = np.asarray(margins, dtype=np.float64) - corrupt_margins
         rows.append({
             "mode": mode,
             "component_type": component_type,
             "head_index": head_index,
+            "group_index": group_index,
             "layer": int(layer_index),
             "n_pairs": pairs,
             "mean_margin": float(np.mean(margins)),
@@ -260,8 +306,14 @@ def analyze_layer_components(
         })
 
     add_row("no_patch", "none", None, corrupt_margins)
-    for v_idx, (mode, ctype, head_index, _) in enumerate(variants):
-        add_row(mode, ctype, head_index, variant_margins[v_idx])
+    for v_idx, variant in enumerate(variants):
+        add_row(
+            str(variant["mode"]),
+            str(variant["component_type"]),
+            variant["head_index"],
+            variant_margins[v_idx],
+            group_index=variant["group_index"],
+        )
 
     test_pairs: List[Dict[str, Any]] = []
     for i, pair_id in enumerate(pair_ids):
@@ -286,6 +338,7 @@ def analyze_layer_components(
             "mean_margin_gap": float(np.mean(clean_margins - corrupt_margins)),
         },
         "component_layer_index": int(layer_index),
+        "mlp_group_count": int(mlp_group_count or 0),
         "continuation_layers": list(range(layer_index + 1, num_layers)),
         "num_heads": num_heads,
         "head_dim": head_dim,
@@ -353,6 +406,8 @@ def run_pilot(
     train_facts: Optional[Sequence[Tuple[str, str]]] = None,
     test_facts: Optional[Sequence[Tuple[str, str]]] = None,
     layer_index: Optional[int] = None,
+    mlp_group_count: Optional[int] = None,
+    artifacts: Optional[Sequence[str]] = None,
 ) -> Dict[str, Any]:
     if not isinstance(source_commit, str) or not _HEX40_RE.match(source_commit):
         raise ValueError("source_commit must be 7-40 char lowercase hex")
@@ -377,6 +432,12 @@ def run_pilot(
         raise ValueError("layer_index must be an int")
     if layer_index < 0 or layer_index >= int(backend.num_layers):
         raise ValueError("layer_index must be in [0, num_layers)")
+    if mlp_group_count is not None and (
+        isinstance(mlp_group_count, bool)
+        or not isinstance(mlp_group_count, int)
+        or mlp_group_count < 1
+    ):
+        raise ValueError("mlp_group_count must be a positive int when provided")
 
     t0 = time.perf_counter()
     yes_ids = list(backend.encode(" yes"))
@@ -449,6 +510,7 @@ def run_pilot(
         yes_id=int(yes_ids[0]),
         no_id=int(no_ids[0]),
         probe_direction=direction,
+        mlp_group_count=mlp_group_count,
     )
     metrics: Dict[str, Any] = dict(analysis)
     metrics.update({
@@ -486,7 +548,9 @@ def run_pilot(
         source_commit=source_commit,
         model_manifest=manifest,
         seeds=seeds,
-        artifacts=[
+        artifacts=list(artifacts)
+        if artifacts is not None
+        else [
             "bench/mechanistic_component_pilot_v4.py",
             "bench/results/wave5_u7_mechanistic_component_layer18_pilot_v4.json",
             "bench/MECHANISTIC_PROBE_PILOT_V4.md",
@@ -522,6 +586,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--seeds", type=int, nargs="+", default=[7])
     parser.add_argument("--layer", type=int, default=DEFAULT_COMPONENT_LAYER)
+    parser.add_argument("--mlp-groups", type=int, default=None)
+    parser.add_argument("--doc", default="bench/MECHANISTIC_PROBE_PILOT_V4.md")
     parser.add_argument("--model-dir", type=Path, default=None)
     args = parser.parse_args(argv)
     report = run_pilot(
@@ -529,6 +595,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         seeds=args.seeds,
         layer_index=args.layer,
         model_dir=args.model_dir,
+        mlp_group_count=args.mlp_groups,
+        artifacts=[
+            "bench/mechanistic_component_pilot_v4.py",
+            args.out_result.as_posix(),
+            args.doc,
+        ],
     )
     digest = write_strict_json(args.out_result, report)
     summary_rows = sorted(

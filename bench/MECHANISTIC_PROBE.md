@@ -28,4 +28,8 @@ single last-layer head/MLP localization under this protocol. A layer-18 continua
 documented in [`MECHANISTIC_PROBE_PILOT_V4.md`](MECHANISTIC_PROBE_PILOT_V4.md): layer-18
 full/probe patches replicate (+0.3162/+0.2898), best head `attn_head_02` is +0.0667 (11/12),
 all-heads +0.0414, MLP −0.0081 — more head signal than layer 23 but still no single-head
-localization. All remain development-only with no SAE baseline or mechanistic claim.
+localization. A grouped MLP neuron scan at layer 18 is documented in
+[`MECHANISTIC_PROBE_PILOT_V5.md`](MECHANISTIC_PROBE_PILOT_V5.md): 16 groups of 304 units show
+opposite-sign contributions (`mlp_group_12` +0.0365 and `mlp_group_08` +0.0304 vs group 10 −0.0567)
+that cancel under whole-MLP patching (−0.0081); no group accounts for the layer-level effect. All
+remain development-only with no SAE baseline or mechanistic claim.
