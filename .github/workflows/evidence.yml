@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "CLAIMS.md"
+      - "STATUS.md"
+      - "README.md"
       - "REPRO.md"
       - "ROADMAP.md"
       - "RESEARCH_PROGRAM_2027.md"
@@ -15,6 +17,8 @@ on:
   pull_request:
     paths:
       - "CLAIMS.md"
+      - "STATUS.md"
+      - "README.md"
       - "REPRO.md"
       - "ROADMAP.md"
       - "RESEARCH_PROGRAM_2027.md"
@@ -51,6 +55,9 @@ jobs:
 
       - name: Run gate tests (NaN, bad hash, missing artifact, split mismatch)
         run: python3 bench/test_verify_evidence.py -v
+
+      - name: Run STATUS.md consistency tests
+        run: python3 bench/test_status_consistency.py -v
 
       - name: Run signature/doc drift check (C39-C47 static pins)
         run: python3 bench/verify_signature_docs.py --root .
