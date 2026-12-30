@@ -33,3 +33,6 @@ python3 -m unittest bench.test_privacy_frontier -v
 
 Four tests cover ROC AUC/fixed-FPR TPR, separable attribute-inference AUC, dominance/frontier
 logic, and validator-clean envelope output.
+
+A synthetic defense-sweep pilot with real attacker/detector computations is documented in
+[`PRIVACY_FRONTIER_PILOT.md`](PRIVACY_FRONTIER_PILOT.md) (still no real channel or security claim).
