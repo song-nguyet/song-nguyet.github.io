@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 40
-- Valid big-bet envelopes: 31
+- JSON files scanned: 41
+- Valid big-bet envelopes: 32
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -33,6 +33,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u6_counterfactual_cpu_pilot_v1.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 9 | `86c9e9f` |
 | `wave5_u6_counterfactual_cross_modal_pilot_v1.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 12 | `f016863` |
 | `wave5_u6_cpu_vision_video_audit_v2.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 6 | `0a548ae` |
+| `wave5_u7_mechanistic_component_layer18_individual_neurons_pilot_v6.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 35 | `1b73230` |
 | `wave5_u7_mechanistic_component_layer18_neurons_pilot_v5.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 35 | `7374da5` |
 | `wave5_u7_mechanistic_component_layer18_pilot_v4.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 19 | `f3be0d0` |
 | `wave5_u7_mechanistic_component_pilot_v3.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 19 | `b1ced90` |

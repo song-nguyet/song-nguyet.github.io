@@ -31,5 +31,9 @@ all-heads +0.0414, MLP −0.0081 — more head signal than layer 23 but still no
 localization. A grouped MLP neuron scan at layer 18 is documented in
 [`MECHANISTIC_PROBE_PILOT_V5.md`](MECHANISTIC_PROBE_PILOT_V5.md): 16 groups of 304 units show
 opposite-sign contributions (`mlp_group_12` +0.0365 and `mlp_group_08` +0.0304 vs group 10 −0.0567)
-that cancel under whole-MLP patching (−0.0081); no group accounts for the layer-level effect. All
-remain development-only with no SAE baseline or mechanistic claim.
+that cancel under whole-MLP patching (−0.0081); no group accounts for the layer-level effect. A
+top-16 individual-neuron follow-up is documented in
+[`MECHANISTIC_PROBE_PILOT_V6.md`](MECHANISTIC_PROBE_PILOT_V6.md): neuron 2617 reaches Δ +0.0399
+(11/12 positive) while 15/16 candidates have |Δ| ≤ 0.013 and the largest-|train-score| candidate
+is −0.0515; no individual neuron explains the layer-level effect. All remain development-only
+with no SAE baseline or mechanistic claim.
