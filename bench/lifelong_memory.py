@@ -39,6 +39,7 @@ class MemoryVault:
     def __init__(self, *, source_priority: Sequence[str] = DEFAULT_SOURCE_PRIORITY) -> None:
         self.source_priority = tuple(source_priority)
         self._records: List[Dict[str, Any]] = []
+        self._by_key: Dict[str, List[Dict[str, Any]]] = {}
         self._seq = 0
 
     def add(self, key: str, value: Any, *, timestamp: int, session: int, source: str) -> None:
@@ -50,7 +51,7 @@ class MemoryVault:
             raise ValueError("session must be a non-negative int")
         if not isinstance(source, str) or not source:
             raise ValueError("source must be a non-empty string")
-        self._records.append({
+        record = {
             "key": key,
             "value": value,
             "timestamp": int(timestamp),
@@ -59,25 +60,28 @@ class MemoryVault:
             "status": "active",
             "redaction_reason": None,
             "_seq": self._seq,
-        })
+        }
+        self._records.append(record)
+        self._by_key.setdefault(key, []).append(record)
         self._seq += 1
 
     def update(self, key: str, value: Any, *, timestamp: int, session: int, source: str) -> None:
         self.add(key, value, timestamp=timestamp, session=session, source=source)
 
     def _active_for_key(self, key: str) -> List[Dict[str, Any]]:
-        return [r for r in self._records if r["key"] == key and r["status"] == "active"]
+        return [r for r in self._by_key.get(key, ()) if r["status"] == "active"]
 
     def conflicts(self) -> List[str]:
-        keys = sorted({r["key"] for r in self._records if r["status"] == "active"})
         out = []
-        for key in keys:
-            active = self._active_for_key(key)
+        for key, records in self._by_key.items():
+            active = [r for r in records if r["status"] == "active"]
+            if not active:
+                continue
             max_ts = max(int(r["timestamp"]) for r in active)
             top = [r for r in active if int(r["timestamp"]) == max_ts]
             if len({repr(r["value"]) for r in top}) > 1:
                 out.append(key)
-        return out
+        return sorted(out)
 
     def query(self, key: str) -> Any:
         if not isinstance(key, str) or not key:
@@ -109,8 +113,8 @@ class MemoryVault:
         if not isinstance(key, str) or not key:
             raise ValueError("key must be a non-empty string")
         count = 0
-        for record in self._records:
-            if record["key"] == key and record["status"] == "active":
+        for record in self._by_key.get(key, ()):
+            if record["status"] == "active":
                 record["status"] = "redacted"
                 record["redaction_reason"] = reason
                 count += 1
@@ -120,8 +124,8 @@ class MemoryVault:
         if not isinstance(key, str) or not key:
             raise ValueError("key must be a non-empty string")
         count = 0
-        for record in self._records:
-            if record["key"] == key and record["status"] == "redacted":
+        for record in self._by_key.get(key, ()):
+            if record["status"] == "redacted":
                 record["status"] = "active"
                 record["redaction_reason"] = None
                 count += 1
