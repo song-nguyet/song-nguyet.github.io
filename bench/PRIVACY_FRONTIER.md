@@ -50,4 +50,9 @@ direction erasure at α=1.0 drops fixed/NB/ridge/logistic AUC to 0.42–0.55 whi
 SmolLM2 hidden states, nonlinear `cluster_8_scrub` dominates linear erasure (utility 0.9778 vs
 0.9556; NB/ridge/kNN AUC 0.422/0.424/0.610 vs 0.522/0.612/0.701), `pca_16_truncate` lowers linear
 attackers to 0.29–0.46 but kNN stays 0.6844, and BCa improves coverage only to 48/60 = 0.8000 at
-nominal 95%. Still development-only with no privacy/security proof.
+nominal 95%. An expanded contextual follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V5.md`](PRIVACY_FRONTIER_PILOT_V5.md): with 120 train / 60 held-out per
+seed (3 seeds), `cluster_8_scrub` yields the lowest leakage (NB 0.3607, ridge 0.3315, kNN 0.5978)
+at utility 0.8389; `pca_16_truncate` keeps utility 0.8611 with kNN 0.6237; 200-replicate coverage
+confirms under-coverage (percentile 0.7650, BCa 0.8000 at nominal 95%). Still development-only
+with no privacy/security proof.

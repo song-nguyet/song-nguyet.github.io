@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 27,
+  "big_bet_valid": 28,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -143,13 +143,14 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 5,
+      "count": 6,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_contextual_pilot_v4.json",
+        "wave5_u8_privacy_contextual_pilot_v5.json",
         "wave5_u8_privacy_defense_sweep_v1.json",
         "wave5_u8_privacy_embedding_pilot_v3.json",
         "wave5_u8_privacy_frontier_pilot_v1.json"
@@ -541,6 +542,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_contextual_pilot_v5.json",
+      "limits": "Development-only U8 pilot: real pretrained contextual hidden states (final layer mean-pooled) of one small model on templated synthetic text; configured defense conditions (raw, linear erasure, cluster scrub variants, PCA truncation); fixed centroid plus four defense-aware attackers; percentile and BCa bootstrap intervals; synthetic coverage check; no differential privacy, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 5,
+      "source_commit": "7945097",
+      "split_id": "u8-privacy-contextual-threat-model-v5",
+      "split_sha256": "ace3a6a034e89c348340d6fb9fec30120fb0e2e361a3e5211f514051976597f2",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_defense_sweep_v1.json",
       "limits": "Development-only synthetic privacy/utility/detectability defense sweep: hand-built Gaussian features and attacker/detector models; no real latent channel, no adaptive adversary, no privacy/security proof, no hidden split or confirmatory claim.",
       "row_count": 6,
@@ -604,5 +618,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 36
+  "total_json_files": 37
 }
