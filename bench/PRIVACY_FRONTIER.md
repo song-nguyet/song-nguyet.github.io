@@ -36,3 +36,8 @@ logic, and validator-clean envelope output.
 
 A synthetic defense-sweep pilot with real attacker/detector computations is documented in
 [`PRIVACY_FRONTIER_PILOT.md`](PRIVACY_FRONTIER_PILOT.md) (still no real channel or security claim).
+An adaptive-attacker follow-up with a frozen pinned threat model, Gaussian NB / ridge-linear
+defense-aware attackers, and pooled percentile bootstrap intervals is documented in
+[`PRIVACY_FRONTIER_PILOT_V2.md`](PRIVACY_FRONTIER_PILOT_V2.md): partial scrubbing is neutralized
+by adaptive attackers (AUC ~0.99 through strength 0.90), while complete zeroing still leaves
+~0.61–0.62 AUC under label coupling. Still synthetic, development-only, with no security proof.

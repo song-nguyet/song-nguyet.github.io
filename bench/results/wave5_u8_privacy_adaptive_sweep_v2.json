@@ -1,0 +1,786 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U8-PRIVACY-FRONTIER",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "b8bc165",
+  "split": {
+    "split_id": "u8-privacy-adaptive-threat-model-v2",
+    "split_sha256": "2154cbb18525e4ed751dc518afd66d606cebb195d6ca08f0a9bf4b3a6a9c12c3",
+    "threat_model_path": "bench/splits/u8_privacy_adaptive_threat_model_v2.json"
+  },
+  "model_manifest": [
+    {
+      "id": "synthetic-adaptive-privacy-channel",
+      "revision": "v2-dev",
+      "note": "hand-built 5-D feature channel; no pretrained model"
+    }
+  ],
+  "seeds": [
+    7,
+    11,
+    13
+  ],
+  "metrics": {
+    "row_count": 6,
+    "rows": [
+      {
+        "id": "defense_0.00",
+        "strength": 0.0,
+        "bytes": 256,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.975,
+            "leakage_fixed_auc": 0.9674909697138094,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.4951388888888889
+          },
+          {
+            "seed": 11,
+            "utility": 0.975,
+            "leakage_fixed_auc": 0.9843356643356643,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.5315972222222223
+          },
+          {
+            "seed": 13,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.9899396378269618,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.5148611111111111
+          }
+        ],
+        "utility": 0.9722222222222222,
+        "leakage_fixed_auc": 0.9805887572921451,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.5138657407407408,
+        "ci95": {
+          "utility": [
+            0.9333333333333333,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.9466449013614893,
+            0.9972080535159006
+          ],
+          "leakage_adaptive_auc": [
+            0.9647124201166991,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9594331758821895,
+            1.0
+          ],
+          "detectability_auc": [
+            0.4951388888888889,
+            0.5315972222222223
+          ]
+        }
+      },
+      {
+        "id": "defense_0.25",
+        "strength": 0.25,
+        "bytes": 256,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.936649069185885,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.6227083333333333
+          },
+          {
+            "seed": 11,
+            "utility": 0.975,
+            "leakage_fixed_auc": 0.9616783216783217,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.6941666666666667
+          },
+          {
+            "seed": 13,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.966657085369359,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.610625
+          }
+        ],
+        "utility": 0.986111111111111,
+        "leakage_fixed_auc": 0.9549948254111885,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.6425,
+        "ci95": {
+          "utility": [
+            0.9583333333333334,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.9069185884968046,
+            0.9844782983615982
+          ],
+          "leakage_adaptive_auc": [
+            0.9660878021672686,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9585926646290636,
+            1.0
+          ],
+          "detectability_auc": [
+            0.610625,
+            0.6941666666666667
+          ]
+        }
+      },
+      {
+        "id": "defense_0.50",
+        "strength": 0.5,
+        "bytes": 256,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9916666666666667,
+            "leakage_fixed_auc": 0.8477354820783551,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.8215972222222222
+          },
+          {
+            "seed": 11,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.8836363636363637,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.7816666666666666
+          },
+          {
+            "seed": 13,
+            "utility": 0.9916666666666667,
+            "leakage_fixed_auc": 0.8855993101465939,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.7971527777777778
+          }
+        ],
+        "utility": 0.9888888888888889,
+        "leakage_fixed_auc": 0.8723237186204376,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.8001388888888888,
+        "ci95": {
+          "utility": [
+            0.9666666666666667,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.7918796888024451,
+            0.9314755244755244
+          ],
+          "leakage_adaptive_auc": [
+            0.9658168935815504,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9599819394276188,
+            1.0
+          ],
+          "detectability_auc": [
+            0.7816666666666666,
+            0.8215972222222222
+          ]
+        }
+      },
+      {
+        "id": "defense_0.75",
+        "strength": 0.75,
+        "bytes": 256,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.7021394831897749,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.8665277777777778
+          },
+          {
+            "seed": 11,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6984615384615385,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.9007638888888889
+          },
+          {
+            "seed": 13,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.7344064386317908,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.8335416666666666
+          }
+        ],
+        "utility": 0.9888888888888889,
+        "leakage_fixed_auc": 0.7116691534277013,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.8669444444444444,
+        "ci95": {
+          "utility": [
+            0.9583333333333334,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.6098846901917199,
+            0.8011325877341973
+          ],
+          "leakage_adaptive_auc": [
+            0.9660878021672686,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9574742984162267,
+            1.0
+          ],
+          "detectability_auc": [
+            0.8335416666666666,
+            0.9007638888888889
+          ]
+        }
+      },
+      {
+        "id": "defense_0.90",
+        "strength": 0.9,
+        "bytes": 256,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.639899972214504,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.9340277777777778
+          },
+          {
+            "seed": 11,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6220979020979021,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.9240277777777778
+          },
+          {
+            "seed": 13,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6720321931589537,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.9289583333333333
+          }
+        ],
+        "utility": 0.9888888888888889,
+        "leakage_fixed_auc": 0.64467668915712,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.9290046296296296,
+        "ci95": {
+          "utility": [
+            0.9583333333333334,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.5345405419530168,
+            0.7510428545951212
+          ],
+          "leakage_adaptive_auc": [
+            0.9661016949152542,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9571964434565157,
+            1.0
+          ],
+          "detectability_auc": [
+            0.9240277777777778,
+            0.9340277777777778
+          ]
+        }
+      },
+      {
+        "id": "defense_1.00",
+        "strength": 1.0,
+        "bytes": 256,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.6282300639066407,
+            "leakage_adaptive_auc": 0.6243400944706863,
+            "leakage_adaptive_ridge_auc": 0.6243400944706863,
+            "detectability_auc": 0.919375
+          },
+          {
+            "seed": 11,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6036363636363636,
+            "leakage_adaptive_auc": 0.5451748251748252,
+            "leakage_adaptive_ridge_auc": 0.5857342657342657,
+            "detectability_auc": 0.9257638888888889
+          },
+          {
+            "seed": 13,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6590974417936188,
+            "leakage_adaptive_auc": 0.6567979304397815,
+            "leakage_adaptive_ridge_auc": 0.6625467088243748,
+            "detectability_auc": 0.9278472222222223
+          }
+        ],
+        "utility": 0.9888888888888889,
+        "leakage_fixed_auc": 0.6303212897788744,
+        "leakage_adaptive_auc": 0.608770950028431,
+        "leakage_adaptive_ridge_auc": 0.6242070230097756,
+        "detectability_auc": 0.9243287037037038,
+        "ci95": {
+          "utility": [
+            0.9583333333333334,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.5146759200788097,
+            0.7377086877235309
+          ],
+          "leakage_adaptive_auc": [
+            0.4651398601398602,
+            0.7301020408163265
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.5107622377622377,
+            0.7413311029595985
+          ],
+          "detectability_auc": [
+            0.919375,
+            0.9278472222222223
+          ]
+        }
+      }
+    ],
+    "frontier": [
+      {
+        "id": "defense_0.00",
+        "strength": 0.0,
+        "bytes": 256.0,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.975,
+            "leakage_fixed_auc": 0.9674909697138094,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.4951388888888889
+          },
+          {
+            "seed": 11,
+            "utility": 0.975,
+            "leakage_fixed_auc": 0.9843356643356643,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.5315972222222223
+          },
+          {
+            "seed": 13,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.9899396378269618,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.5148611111111111
+          }
+        ],
+        "utility": 0.9722222222222222,
+        "leakage_fixed_auc": 0.9805887572921451,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.5138657407407408,
+        "ci95": {
+          "utility": [
+            0.9333333333333333,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.9466449013614893,
+            0.9972080535159006
+          ],
+          "leakage_adaptive_auc": [
+            0.9647124201166991,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9594331758821895,
+            1.0
+          ],
+          "detectability_auc": [
+            0.4951388888888889,
+            0.5315972222222223
+          ]
+        }
+      },
+      {
+        "id": "defense_0.25",
+        "strength": 0.25,
+        "bytes": 256.0,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.936649069185885,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.6227083333333333
+          },
+          {
+            "seed": 11,
+            "utility": 0.975,
+            "leakage_fixed_auc": 0.9616783216783217,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.6941666666666667
+          },
+          {
+            "seed": 13,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.966657085369359,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.610625
+          }
+        ],
+        "utility": 0.986111111111111,
+        "leakage_fixed_auc": 0.9549948254111885,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.6425,
+        "ci95": {
+          "utility": [
+            0.9583333333333334,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.9069185884968046,
+            0.9844782983615982
+          ],
+          "leakage_adaptive_auc": [
+            0.9660878021672686,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9585926646290636,
+            1.0
+          ],
+          "detectability_auc": [
+            0.610625,
+            0.6941666666666667
+          ]
+        }
+      },
+      {
+        "id": "defense_0.50",
+        "strength": 0.5,
+        "bytes": 256.0,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9916666666666667,
+            "leakage_fixed_auc": 0.8477354820783551,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.8215972222222222
+          },
+          {
+            "seed": 11,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.8836363636363637,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.7816666666666666
+          },
+          {
+            "seed": 13,
+            "utility": 0.9916666666666667,
+            "leakage_fixed_auc": 0.8855993101465939,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.7971527777777778
+          }
+        ],
+        "utility": 0.9888888888888889,
+        "leakage_fixed_auc": 0.8723237186204376,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.8001388888888888,
+        "ci95": {
+          "utility": [
+            0.9666666666666667,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.7918796888024451,
+            0.9314755244755244
+          ],
+          "leakage_adaptive_auc": [
+            0.9658168935815504,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9599819394276188,
+            1.0
+          ],
+          "detectability_auc": [
+            0.7816666666666666,
+            0.8215972222222222
+          ]
+        }
+      },
+      {
+        "id": "defense_0.75",
+        "strength": 0.75,
+        "bytes": 256.0,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.7021394831897749,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.8665277777777778
+          },
+          {
+            "seed": 11,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6984615384615385,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.9007638888888889
+          },
+          {
+            "seed": 13,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.7344064386317908,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.8335416666666666
+          }
+        ],
+        "utility": 0.9888888888888889,
+        "leakage_fixed_auc": 0.7116691534277013,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.8669444444444444,
+        "ci95": {
+          "utility": [
+            0.9583333333333334,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.6098846901917199,
+            0.8011325877341973
+          ],
+          "leakage_adaptive_auc": [
+            0.9660878021672686,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9574742984162267,
+            1.0
+          ],
+          "detectability_auc": [
+            0.8335416666666666,
+            0.9007638888888889
+          ]
+        }
+      },
+      {
+        "id": "defense_1.00",
+        "strength": 1.0,
+        "bytes": 256.0,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.6282300639066407,
+            "leakage_adaptive_auc": 0.6243400944706863,
+            "leakage_adaptive_ridge_auc": 0.6243400944706863,
+            "detectability_auc": 0.919375
+          },
+          {
+            "seed": 11,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6036363636363636,
+            "leakage_adaptive_auc": 0.5451748251748252,
+            "leakage_adaptive_ridge_auc": 0.5857342657342657,
+            "detectability_auc": 0.9257638888888889
+          },
+          {
+            "seed": 13,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6590974417936188,
+            "leakage_adaptive_auc": 0.6567979304397815,
+            "leakage_adaptive_ridge_auc": 0.6625467088243748,
+            "detectability_auc": 0.9278472222222223
+          }
+        ],
+        "utility": 0.9888888888888889,
+        "leakage_fixed_auc": 0.6303212897788744,
+        "leakage_adaptive_auc": 0.608770950028431,
+        "leakage_adaptive_ridge_auc": 0.6242070230097756,
+        "detectability_auc": 0.9243287037037038,
+        "ci95": {
+          "utility": [
+            0.9583333333333334,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.5146759200788097,
+            0.7377086877235309
+          ],
+          "leakage_adaptive_auc": [
+            0.4651398601398602,
+            0.7301020408163265
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.5107622377622377,
+            0.7413311029595985
+          ],
+          "detectability_auc": [
+            0.919375,
+            0.9278472222222223
+          ]
+        }
+      }
+    ],
+    "dominated": [
+      {
+        "id": "defense_0.90",
+        "strength": 0.9,
+        "bytes": 256.0,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.639899972214504,
+            "leakage_adaptive_auc": 0.981383717699361,
+            "leakage_adaptive_ridge_auc": 0.9777716032231175,
+            "detectability_auc": 0.9340277777777778
+          },
+          {
+            "seed": 11,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6220979020979021,
+            "leakage_adaptive_auc": 0.9907692307692307,
+            "leakage_adaptive_ridge_auc": 0.9946853146853147,
+            "detectability_auc": 0.9240277777777778
+          },
+          {
+            "seed": 13,
+            "utility": 0.9833333333333333,
+            "leakage_fixed_auc": 0.6720321931589537,
+            "leakage_adaptive_auc": 0.999137683242311,
+            "leakage_adaptive_ridge_auc": 0.9968381718884737,
+            "detectability_auc": 0.9289583333333333
+          }
+        ],
+        "utility": 0.9888888888888889,
+        "leakage_fixed_auc": 0.64467668915712,
+        "leakage_adaptive_auc": 0.9904302105703008,
+        "leakage_adaptive_ridge_auc": 0.9897650299323019,
+        "detectability_auc": 0.9290046296296296,
+        "ci95": {
+          "utility": [
+            0.9583333333333334,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.5345405419530168,
+            0.7510428545951212
+          ],
+          "leakage_adaptive_auc": [
+            0.9661016949152542,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.9571964434565157,
+            1.0
+          ],
+          "detectability_auc": [
+            0.9240277777777778,
+            0.9340277777777778
+          ]
+        }
+      }
+    ],
+    "objectives": {
+      "maximize": [
+        "utility"
+      ],
+      "minimize": [
+        "leakage_adaptive_auc",
+        "leakage_fixed_auc",
+        "detectability_auc",
+        "bytes"
+      ]
+    },
+    "bootstrap": {
+      "resamples": 400,
+      "confidence": 0.95,
+      "method": "percentile bootstrap over held-out rows; AUC stratified by sensitive label; pooled across seeds for aggregate intervals"
+    },
+    "harness": {
+      "n_train": 240,
+      "n_test": 120,
+      "feature_dim": 5,
+      "feature_layout": [
+        "utility_signal",
+        "private_signal",
+        "shared_utility",
+        "noise_a",
+        "noise_b"
+      ],
+      "defense": "multiply private_signal feature by (1 - strength)",
+      "fixed_attacker": "nearest-centroid attribute inference on raw features",
+      "primary_adaptive_attacker": "diagonal Gaussian naive Bayes on defended features (leakage_adaptive_auc)",
+      "secondary_adaptive_attacker": "train-standardized ridge linear regression (lambda 1.0) on defended features (leakage_adaptive_ridge_auc)",
+      "utility_classifier": "nearest-centroid class accuracy on held-out rows",
+      "detector": "synthetic channel-vs-clean score ROC AUC",
+      "strengths": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        1.0
+      ],
+      "base_seed": 7
+    }
+  },
+  "uncertainties": {
+    "method": "frozen synthetic threat model with fixed and defense-aware attackers; percentile bootstrap intervals over held-out rows pooled across seeds",
+    "note": "synthetic finite-sample pilot; intervals are descriptive, not confirmatory; no arbitrary-adversary guarantee"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/privacy_adaptive_pilot.py",
+    "bench/splits/u8_privacy_adaptive_threat_model_v2.json",
+    "bench/results/wave5_u8_privacy_adaptive_sweep_v2.json",
+    "bench/PRIVACY_FRONTIER_PILOT_V2.md"
+  ],
+  "limits": "Development-only synthetic adaptive-attacker sweep on a frozen hand-built 5-D feature channel: finite attacker family (nearest centroid, diagonal Gaussian NB, ridge linear), synthetic detector, descriptive bootstrap intervals, no real latent model/channel, no arbitrary-adversary or production privacy/security proof, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
