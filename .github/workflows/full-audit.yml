@@ -1,0 +1,64 @@
+name: 24h Comprehensive Repo Audit
+
+on:
+  schedule:
+    # Automatic full audit every 24 hours (UTC).
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "bench/full_audit.py"
+      - ".github/workflows/full-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full-audit:
+    name: Comprehensive internal audit (all checks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the hub
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Install CPU test dependencies
+        run: python -m pip install --disable-pip-version-check -q numpy==2.5.5 pillow==13.0.0 jsonschema
+
+      - name: Fetch pinned jko-neuralese sibling (read-only helpers)
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/song-nguyet/jko-neuralese.git ../jko-neuralese
+          git -C ../jko-neuralese checkout 83b9416650e1b02816496b8c913aa9ac88a91d00
+
+      - name: Fetch pinned neuralese-sdk sibling (read-only NTP oracle)
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/song-nguyet/neuralese-sdk.git ../neuralese-sdk
+          git -C ../neuralese-sdk checkout 9e7152227d3e9853cf91ab1bfdff01fe100ec78a
+
+      - name: Run comprehensive repo audit
+        run: python3 bench/full_audit.py --root . --json-out full-audit-report.json
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: full-audit-report-${{ github.run_id }}
+          path: full-audit-report.json
+          if-no-files-found: ignore
+          retention-days: 30
