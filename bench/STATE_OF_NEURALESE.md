@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 25
-- Valid big-bet envelopes: 16
+- JSON files scanned: 26
+- Valid big-bet envelopes: 17
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -21,6 +21,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u1_scaling_geometry_proxy_v1.json` | `U1-INFORMATION-SCALING` | pilot | internal_self_reported | true | false | 6 | `1977229` |
 | `wave5_u1_scaling_pilot_v1.json` | `U1-INFORMATION-SCALING` | pilot | internal_self_reported | true | false | 3 | `f016863` |
 | `wave5_u1_scaling_reports_proxy_v1.json` | `U1-INFORMATION-SCALING` | pilot | internal_self_reported | true | false | 5 | `8810237` |
+| `wave5_u1_scaling_reports_proxy_v2.json` | `U1-INFORMATION-SCALING` | pilot | internal_self_reported | true | false | 11 | `b543f1c` |
 | `geometry_probe_neutral_pilot_v1.json` | `U2-GEOMETRY-PROBE` | pilot | internal_self_reported | true | false | 12 | `193d13e` |
 | `transport_pilot_neutral_v1.json` | `U3-ANCHOR-FREE-TRANSPORT` | pilot | internal_self_reported | true | false | 180 | `7bae185` |
 | `wave5_u4_latent_economy_pilot_v1.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 18 | `f016863` |

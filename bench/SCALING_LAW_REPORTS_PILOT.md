@@ -35,6 +35,9 @@ Extracted from committed relay reports (`bench/causal_relay_16_report.json`,
 - No confirmatory claim, no `CLAIMS.md`/Baseline 2026 change; envelope has
   `development_only = true`, `confirmatory_claim = false`.
 
+An expanded C14/C15/C22/C24/C26 pilot is documented in
+[`SCALING_LAW_REPORTS_PILOT_V2.md`](SCALING_LAW_REPORTS_PILOT_V2.md).
+
 ## Reproduce
 
 ```bash

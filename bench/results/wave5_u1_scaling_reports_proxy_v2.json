@@ -1,0 +1,175 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U1-INFORMATION-SCALING",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "b543f1c",
+  "split": {
+    "split_id": "u1-scaling-reports-proxy-v1",
+    "split_sha256": "8702d9e8fb3457f2f273acf92fccd1b55e49b899ace2b67b67b589d52b0f54c4"
+  },
+  "model_manifest": [
+    {
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "hidden_dim": 896,
+      "layers": 24
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "hidden_dim": 576,
+      "layers": 30
+    }
+  ],
+  "seeds": [
+    7,
+    11,
+    13
+  ],
+  "metrics": {
+    "row_count": 11,
+    "fitted_scalar": 2.118026502311916,
+    "formulas": {
+      "mi": "-0.5*log2(1-rho^2)",
+      "capacity": "0.5*log2(1+SNR)",
+      "rate_distortion": "variance*2^(-2R)"
+    },
+    "heldout": {
+      "mi_scalar": {
+        "n": 11,
+        "mae": 0.6014363355982827,
+        "constant_baseline_mae": 0.2877205299926127,
+        "mae_improvement_vs_constant": -0.31371580560567,
+        "spearman_rho": -0.42727272727272725
+      },
+      "linear_rho": {
+        "n": 11,
+        "mae": 0.30340192963349316,
+        "constant_baseline_mae": 0.2877205299926127,
+        "mae_improvement_vs_constant": -0.015681399640880445,
+        "spearman_rho": -0.42727272727272725
+      },
+      "constant_pilot_mean": {
+        "n": 11,
+        "mae": 0.6143322357623775,
+        "constant_baseline_mae": 0.2877205299926127,
+        "mae_improvement_vs_constant": -0.3266117057697648,
+        "spearman_rho": 0.0
+      }
+    },
+    "rows": [
+      {
+        "pair_id": "causal_relay_17_report:oot_summary_5seed.Q12_orth",
+        "rho": 0.65009,
+        "observed_delta_sym": 0.982198852300644,
+        "mi_scalar_prediction": 0.8391615542715785,
+        "linear_rho_baseline": 0.65009
+      },
+      {
+        "pair_id": "causal_relay_17_report:oot_summary_5seed.Q18_orth",
+        "rho": 0.71244,
+        "observed_delta_sym": 0.601495756705602,
+        "mi_scalar_prediction": 1.082323875793929,
+        "linear_rho_baseline": 0.71244
+      },
+      {
+        "pair_id": "causal_relay_17_report:oot_summary_5seed.Q12_ridge",
+        "rho": 0.74707,
+        "observed_delta_sym": 0.8592739343643189,
+        "mi_scalar_prediction": 1.2477850274807436,
+        "linear_rho_baseline": 0.74707
+      },
+      {
+        "pair_id": "causal_relay_22_report:oot_summary_5seed.S18_orth_Q16",
+        "rho": 0.70017,
+        "observed_delta_sym": 0.08061029116312664,
+        "mi_scalar_prediction": 1.0294713822494044,
+        "linear_rho_baseline": 0.70017
+      },
+      {
+        "pair_id": "causal_relay_23_report:oot_summary_5seed.Q12_ridge_S12",
+        "rho": 0.7869,
+        "observed_delta_sym": -0.050162166666666654,
+        "mi_scalar_prediction": 1.475140438031676,
+        "linear_rho_baseline": 0.7869
+      },
+      {
+        "pair_id": "causal_relay_23_report:oot_summary_5seed.Q12_ridge_S18",
+        "rho": 0.79336,
+        "observed_delta_sym": 0.28734401666666665,
+        "mi_scalar_prediction": 1.516658861139528,
+        "linear_rho_baseline": 0.79336
+      },
+      {
+        "pair_id": "causal_relay_24_report:oot_summary_5seed.S18_orth_Q14",
+        "rho": 0.70198,
+        "observed_delta_sym": 0.8334151069323223,
+        "mi_scalar_prediction": 1.037096821853006,
+        "linear_rho_baseline": 0.70198
+      },
+      {
+        "pair_id": "causal_relay_24_report:oot_summary_5seed.S18_orth_Q18",
+        "rho": 0.6707,
+        "observed_delta_sym": 0.7193560560544332,
+        "mi_scalar_prediction": 0.91294660813226,
+        "linear_rho_baseline": 0.6707
+      },
+      {
+        "pair_id": "causal_relay_26_report:oot_summary_5seed.S18_orth_QI14",
+        "rho": 0.69822,
+        "observed_delta_sym": 0.7247096021970114,
+        "mi_scalar_prediction": 1.0213203535962694,
+        "linear_rho_baseline": 0.69822
+      },
+      {
+        "pair_id": "causal_relay_26_report:oot_summary_5seed.S18_orth_QI16",
+        "rho": 0.70271,
+        "observed_delta_sym": 0.21012889941533408,
+        "mi_scalar_prediction": 1.040188674477818,
+        "linear_rho_baseline": 0.70271
+      },
+      {
+        "pair_id": "causal_relay_26_report:oot_summary_5seed.S18_orth_QI18",
+        "rho": 0.67555,
+        "observed_delta_sym": 0.5551855285962423,
+        "mi_scalar_prediction": 0.9311873762258005,
+        "linear_rho_baseline": 0.67555
+      }
+    ],
+    "proxy": {
+      "rho": "validation centered map cosine from committed relay report metadata",
+      "observed_delta_sym": "delta_sym_mean from committed report summary arms",
+      "pilot_sources": [
+        "causal_relay_14_report.json",
+        "causal_relay_15_report.json",
+        "causal_relay_16_report.json",
+        "causal_relay_22_report.json:v2",
+        "causal_relay_23_report.json:v2",
+        "causal_relay_24_report.json:v2",
+        "causal_relay_26_report.json:v2"
+      ],
+      "heldout_sources": [
+        "causal_relay_17_report.json:oot",
+        "causal_relay_22_report.json:oot",
+        "causal_relay_23_report.json:oot",
+        "causal_relay_24_report.json:oot",
+        "causal_relay_26_report.json:oot"
+      ],
+      "note": "C22/C23/C24/C26 map cosine is shared between their v2 pilot and OOT heldout rows; not a sequestered split"
+    }
+  },
+  "uncertainties": {
+    "method": "one scalar fitted on pilot MI only; held-out point/rank metrics",
+    "note": "no confidence interval, hidden split, or confirmatory claim"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/scaling_law_reports_pilot.py",
+    "bench/results/wave5_u1_scaling_reports_proxy_v1.json",
+    "bench/SCALING_LAW_REPORTS_PILOT.md"
+  ],
+  "limits": "Development-only scaling-law pilot extracted from committed relay reports: rho is validation map cosine (not MI), outcome is reported delta_sym_mean (internal self-reported), C22/C23/C24/C26 cosine is shared across v2/OOT rows, OOT is not a hidden split; no confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
