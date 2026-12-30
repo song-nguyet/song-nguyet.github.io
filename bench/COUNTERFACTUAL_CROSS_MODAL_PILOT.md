@@ -1,6 +1,9 @@
 # U6 Counterfactual Cross-Modal — grid-size CPU feasibility pilot
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`COUNTERFACTUAL_CROSS_MODAL_PILOT_V2.md`](COUNTERFACTUAL_CROSS_MODAL_PILOT_V2.md)
+audits local CPU vision/video encoding (Pillow PNG, ffmpeg libx264 MP4) and deterministic
+patch-token reconstruction, and scans for cached pretrained vision encoders (none found).
 **Runner commit:** `86c9e9f` (`bench/counterfactual_pilot.py`)
 **Result artifact:** `bench/results/wave5_u6_counterfactual_cpu_pilot_v1.json`
 **Result SHA-256:** `008ca9e0b46fa0f9a90c7a2a1c0ebe919a32e7f6c1fd3f05b6346dbc0000bf9d`

@@ -3,7 +3,7 @@
   "study_id": "U6-COUNTERFACTUAL-WORLD-MODEL",
   "status": "pilot",
   "evidence_class": "internal_self_reported",
-  "source_commit": "defb591",
+  "source_commit": "0a548ae",
   "split": {
     "split_id": "u6-cpu-vision-video-encoder-audit-v2",
     "split_sha256": "500335cf65269d667d63e043c56817f25e41fc516a477728e958297c162e0177"
@@ -35,10 +35,10 @@
         "encoded_bytes_per_item": 204.0,
         "encoded_total_bytes": 3672,
         "compression_ratio_encoded_over_raw": 0.0166015625,
-        "encode_ms_per_item": 0.2404615,
-        "encode_p95_ms": 24.575692,
-        "decode_ms_per_item": 0.5444615,
-        "decode_p95_ms": 0.953847,
+        "encode_ms_per_item": 0.3208075,
+        "encode_p95_ms": 35.108846,
+        "decode_ms_per_item": 0.7366925,
+        "decode_p95_ms": 1.229539,
         "patch_token_accuracy": 1.0
       },
       {
@@ -54,10 +54,10 @@
         "encoded_bytes_per_item": 1609.3333333333333,
         "encoded_total_bytes": 28968,
         "compression_ratio_encoded_over_raw": 0.03274197048611111,
-        "encode_ms_per_item": 42.925308,
-        "encode_p95_ms": 46.942153,
-        "decode_ms_per_item": 48.683384,
-        "decode_p95_ms": 56.085231,
+        "encode_ms_per_item": 61.3666925,
+        "encode_p95_ms": 70.461462,
+        "decode_ms_per_item": 72.1996925,
+        "decode_p95_ms": 83.006769,
         "patch_token_accuracy": 1.0
       },
       {
@@ -73,10 +73,10 @@
         "encoded_bytes_per_item": 226.66666666666666,
         "encoded_total_bytes": 4080,
         "compression_ratio_encoded_over_raw": 0.011805555555555555,
-        "encode_ms_per_item": 0.3965,
-        "encode_p95_ms": 0.809539,
-        "decode_ms_per_item": 0.963423,
-        "decode_p95_ms": 1.525769,
+        "encode_ms_per_item": 0.410384,
+        "encode_p95_ms": 1.153846,
+        "decode_ms_per_item": 0.946769,
+        "decode_p95_ms": 2.448539,
         "patch_token_accuracy": 1.0
       },
       {
@@ -92,10 +92,10 @@
         "encoded_bytes_per_item": 1603.8333333333333,
         "encoded_total_bytes": 28869,
         "compression_ratio_encoded_over_raw": 0.020883246527777777,
-        "encode_ms_per_item": 49.329346,
-        "encode_p95_ms": 64.204385,
-        "decode_ms_per_item": 65.7990385,
-        "decode_p95_ms": 83.060307,
+        "encode_ms_per_item": 59.9142695,
+        "encode_p95_ms": 64.684,
+        "decode_ms_per_item": 67.387385,
+        "decode_p95_ms": 79.724077,
         "patch_token_accuracy": 1.0
       },
       {
@@ -111,10 +111,10 @@
         "encoded_bytes_per_item": 316.6666666666667,
         "encoded_total_bytes": 5700,
         "compression_ratio_encoded_over_raw": 0.011453510802469136,
-        "encode_ms_per_item": 0.406,
-        "encode_p95_ms": 1.524,
-        "decode_ms_per_item": 0.992769,
-        "decode_p95_ms": 3.111692,
+        "encode_ms_per_item": 0.4875,
+        "encode_p95_ms": 1.415077,
+        "decode_ms_per_item": 1.2406535,
+        "decode_p95_ms": 2.845846,
         "patch_token_accuracy": 1.0
       },
       {
@@ -130,10 +130,10 @@
         "encoded_bytes_per_item": 1614.6666666666667,
         "encoded_total_bytes": 29064,
         "compression_ratio_encoded_over_raw": 0.014600212191358026,
-        "encode_ms_per_item": 62.277846,
-        "encode_p95_ms": 72.636923,
-        "decode_ms_per_item": 74.617,
-        "decode_p95_ms": 98.671384,
+        "encode_ms_per_item": 61.5949235,
+        "encode_p95_ms": 101.165846,
+        "decode_ms_per_item": 71.9794615,
+        "decode_p95_ms": 83.132692,
         "patch_token_accuracy": 1.0
       }
     ],
@@ -143,7 +143,7 @@
       "machine": "aarch64",
       "processor": "",
       "cpu_count": 8,
-      "process_rss_bytes": 41312256,
+      "process_rss_bytes": 41844736,
       "system_mem_total_bytes": 7801024512,
       "timer": "time.perf_counter_ns",
       "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
@@ -191,18 +191,6 @@
         ".h5"
       ],
       "candidates": [
-        {
-          "name": "draft_k4_budget_power_sensitivity.json",
-          "kind": "file",
-          "weight_files": [],
-          "has_weights": false
-        },
-        {
-          "name": "draft_k4_budget_power_sensitivity.py",
-          "kind": "file",
-          "weight_files": [],
-          "has_weights": false
-        },
         {
           "name": "jepa-paper.pdf",
           "kind": "file",

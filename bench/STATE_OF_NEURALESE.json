@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 22,
+  "big_bet_valid": 23,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -109,13 +109,14 @@
     "U6-COUNTERFACTUAL-WORLD-MODEL": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 2,
+      "count": 3,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u6_counterfactual_cpu_pilot_v1.json",
-        "wave5_u6_counterfactual_cross_modal_pilot_v1.json"
+        "wave5_u6_counterfactual_cross_modal_pilot_v1.json",
+        "wave5_u6_cpu_vision_video_audit_v2.json"
       ],
       "statuses": [
         "pilot"
@@ -432,6 +433,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u6_cpu_vision_video_audit_v2.json",
+      "limits": "Development-only CPU feasibility audit on synthetic visual-grid frames: Pillow PNG and ffmpeg libx264 MP4 encoding/decoding plus deterministic patch-token reconstruction; no pretrained vision/video encoder weights found in top-level TMPDIR name scan and none run, no semantic/multimodal/robotics claim, no energy telemetry, no hidden split or confirmatory claim; JEPA synthetic track remains separate; no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 6,
+      "source_commit": "0a548ae",
+      "split_id": "u6-cpu-vision-video-encoder-audit-v2",
+      "split_sha256": "500335cf65269d667d63e043c56817f25e41fc516a477728e958297c162e0177",
+      "status": "pilot",
+      "study_id": "U6-COUNTERFACTUAL-WORLD-MODEL"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u7_mechanistic_patching_pilot_v1.json",
       "limits": "Development-only real-model activation-patching feasibility pilot on Qwen2.5-0.5B: 8 train / 6 held-out country-capital facts, one prompt template, last-token boundary patching with a centroid linear probe direction vs random direction/full/no-patch controls; no SAE baseline, no confidence interval, no hidden split, no general circuit or interpretability claim, and no confirmatory claim.",
       "row_count": 16,
@@ -534,5 +548,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 31
+  "total_json_files": 32
 }
