@@ -45,5 +45,9 @@ by adaptive attackers (AUC ~0.99 through strength 0.90), while complete zeroing 
 embeddings on templated text show near-perfect sensitive-label AUC (0.96–1.0); linear sensitive-
 direction erasure at α=1.0 drops fixed/NB/ridge/logistic AUC to 0.42–0.55 while utility stays
 1.0, but cosine kNN still retains 0.7109 AUC; a separate synthetic coverage check finds 46/60 =
-0.7667 bootstrap-CI coverage for nominal 95%. Still development-only with no privacy/security
-proof.
+0.7667 bootstrap-CI coverage for nominal 95%. A contextual hidden-state follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V4.md`](PRIVACY_FRONTIER_PILOT_V4.md): on final-layer mean-pooled
+SmolLM2 hidden states, nonlinear `cluster_8_scrub` dominates linear erasure (utility 0.9778 vs
+0.9556; NB/ridge/kNN AUC 0.422/0.424/0.610 vs 0.522/0.612/0.701), `pca_16_truncate` lowers linear
+attackers to 0.29–0.46 but kNN stays 0.6844, and BCa improves coverage only to 48/60 = 0.8000 at
+nominal 95%. Still development-only with no privacy/security proof.

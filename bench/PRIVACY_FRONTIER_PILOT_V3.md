@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — real-embedding adaptive-attacker pilot v3
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V4.md`](PRIVACY_FRONTIER_PILOT_V4.md) adds contextual
+hidden states, nonlinear cluster scrub / PCA truncation defenses, and a percentile-vs-BCa
+coverage comparison (BCa 0.8000 vs percentile 0.7667 at nominal 0.95).
 **Runner commit:** `1d7df22` (`bench/privacy_embedding_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_embedding_threat_model_v3.json`
 **Threat-model SHA-256:** `938bfa36c96b45a495d9dceb3beb9cd8fa7dd279b9550595b8f0d322b02b4abb`
