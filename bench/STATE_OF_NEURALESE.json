@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 29,
+  "big_bet_valid": 30,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -127,11 +127,12 @@
     "U7-MECHANISTIC-PROBE": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 4,
+      "count": 5,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
+        "wave5_u7_mechanistic_component_layer18_pilot_v4.json",
         "wave5_u7_mechanistic_component_pilot_v3.json",
         "wave5_u7_mechanistic_patching_pilot_v1.json",
         "wave5_u7_mechanistic_patching_pilot_v2.json",
@@ -478,6 +479,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u7_mechanistic_component_layer18_pilot_v4.json",
+      "limits": "Development-only U7 layer-18 component localization pilot on Qwen2.5-0.5B: last prompt-token per-head attention/MLP patches at layer index 18 with continuation through layers 19–23, full-residual and centroid probe-direction controls, 16 train / 12 held-out country-capital facts, one template, one seed; no SAE baseline, no causal-circuit claim, no neuron-level or multi-layer scan beyond layer 18, no confidence interval, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 19,
+      "source_commit": "f3be0d0",
+      "split_id": "u7-mechanistic-component-layer18-dev-v4",
+      "split_sha256": "ec1265bb57ce2fa1b88a438bf35dbf854ebc0f9a4e5911ace2b46cf8e3face67",
+      "status": "pilot",
+      "study_id": "U7-MECHANISTIC-PROBE"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u7_mechanistic_component_pilot_v3.json",
       "limits": "Development-only U7 final-layer component localization pilot on Qwen2.5-0.5B: last prompt-token per-head attention/MLP patches at layer index 23, full-residual and centroid probe-direction controls, 16 train / 12 held-out country-capital facts, one template, one seed; no SAE baseline, no attention-head/MLP causal circuit claim, no fine-grained multi-layer localization, no confidence interval, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
       "row_count": 19,
@@ -632,5 +646,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 38
+  "total_json_files": 39
 }

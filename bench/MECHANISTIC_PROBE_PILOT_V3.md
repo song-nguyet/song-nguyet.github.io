@@ -1,6 +1,10 @@
 # U7 Mechanistic Probe v3 — final-layer attention-head/MLP component localization pilot
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`MECHANISTIC_PROBE_PILOT_V4.md`](MECHANISTIC_PROBE_PILOT_V4.md) scans the earlier
+positive layer 18 with continuation through layers 19–23: best head `attn_head_02` +0.0667,
+all-heads +0.0414, MLP −0.0081 — more head signal than layer 23 but still no single-head
+localization.
 **Runner commit:** `b1ced90` (`bench/mechanistic_component_pilot_v3.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_component_pilot_v3.json`
 **Result SHA-256:** `d85bd684e5b82b8cb215428a73748f79046dcbc6a8bcb0c43a04d203066395ad`
