@@ -1610,7 +1610,8 @@
     "note": "Development-only two-family pilot; per-seed ranges are descriptive summaries, not confidence intervals or confirmatory inference."
   },
   "deviations": [
-    "two_family_no_unseen_pair"
+    "two_family_no_unseen_pair",
+    "seeds_reused_dev_fallback: seeds=[20261227..20261231] inherited from Atlas pilot seeds; dev-only adaptation, no confirmatory impact"
   ],
   "artifacts": {
     "suite_sha256": "dd4dcc31d939dce78eae95db906031bb40364f4781a6000f2be423002c5cf05d",

@@ -1,6 +1,6 @@
 # DRAFT-UNIVERSAL-TRANSLATOR — Training-Free and Neutral-Corpus Latent Maps vs Task-Fitted Pair Maps
 
-**Status:** development pilot planned; not frozen; confirmatory blocked · 2026-12-30
+**Status:** development pilot complete; not frozen; confirmatory blocked · 2026-12-30
 
 ## A. Identity and scope
 - **Study ID:** `DRAFT-UNIVERSAL-TRANSLATOR` (no `Cxx` until freeze).

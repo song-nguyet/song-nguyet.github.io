@@ -69,6 +69,9 @@ jobs:
       - name: Run Relay Atlas pilot tests
         run: python3 -m unittest bench.test_relay_atlas bench.test_relay_atlas_audit bench.test_relay_atlas_dev_data bench.test_relay_atlas_prediction bench.test_relay_atlas_probe bench.test_relay_atlas_measure bench.test_run_relay_atlas_pilot bench.test_relay_atlas_freeze -v
 
+      - name: Run Translator pilot tests
+        run: python3 -m unittest bench.test_translator_maps bench.test_translator_dev_data bench.test_translator_measure bench.test_run_translator_pilot bench.test_translator_freeze -v
+
       - name: Run C44 pack validator tests
         run: python3 -m unittest bench.test_verify_c44_pack bench.test_run_c44_cleanroom -v
 
