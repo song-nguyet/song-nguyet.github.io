@@ -36,3 +36,10 @@ python3 -m unittest bench.test_latent_economy -v
 
 Two tests cover deterministic split generation/families/verifiers and validator-clean envelope
 output with synergy and payload contrasts.
+
+A real small-model multi-sender feasibility pilot is documented in
+[`LATENT_ECONOMY_PILOT_V2.md`](LATENT_ECONOMY_PILOT_V2.md): with cached `SmolLM2-135M` and a
+two-option final-layer logit readout on 12 synthetic tasks, accuracy is near chance across
+`text_concat` (0.5833), single-sender (0.50–0.6667), no-sender (0.50), and an untrained
+mean-hidden latent proxy (0.4167); calls and bytes are reported separately and modes are not
+cost-matched. No synergy claim; still development-only.
