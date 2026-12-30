@@ -27,7 +27,9 @@ python3 bench/test_status_consistency.py -v
 
 ## 1. External reproduction pack — issue [#51](https://github.com/song-nguyet/song-nguyet.github.io/issues/51)
 
-- [ ] List the headline claims and the exact one-command rerun path for each.
+- [x] List the headline claims and the exact one-command rerun path for each (see `REPRO.md`).
+- [x] Add a report-draft helper: `python3 repro/external_report.py .repro/repro_report.json --out repro_draft.md`.
+- [x] Update the reproduction-report issue template through C54–C56.
 - [ ] Verify the rerun path from a fresh clone / clean CPU environment, not only the author checkout.
 - [ ] Publish a clear independent-rerun challenge and link the reproduction-report template.
 - [ ] Recruit at least 3 independent reruns; record both passes and failures in the `CLAIMS.md` external ledger.

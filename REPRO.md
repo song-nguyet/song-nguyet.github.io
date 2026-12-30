@@ -185,6 +185,14 @@ A clean “did not reproduce” is a valid row in the external ledger; every cur
 
 ## Report a result
 
+After `make repro`, generate a Markdown draft from your local report:
+
+```bash
+python3 repro/external_report.py .repro/repro_report.json --out repro_draft.md
+```
+
+The helper validates the report shape and summarises environment, run status, gating check counts, failures/info checks, and checkpoint hashes. It is only a draft: external-ledger status changes only after maintainer review of public evidence.
+
 Open a **Reproduction report** issue with the template in `.github/ISSUE_TEMPLATE/reproducibility_report.yml`. Include:
 
 - claim ID and repository/tag;

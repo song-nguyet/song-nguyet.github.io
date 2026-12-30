@@ -59,6 +59,16 @@ body:
         - C42 — CAUSAL-RELAY-19 depth restoration
         - C43 — CAUSAL-RELAY-20 regularized L12
         - C44 — CAUSAL-RELAY-21 cross-family depth restoration (clean-room pack)
+        - C45 — CAUSAL-RELAY-22 cross-family sweet-spot depth ladder
+        - C46 — CAUSAL-RELAY-23 symmetric Q→S depth ladder
+        - C47 — CAUSAL-RELAY-24 fine-grid S18→Q{14,16,18} & Ridge vs Orth
+        - C48 — CAUSAL-RELAY-25 DRAFT-K4-BUDGET dev pilot v0.3
+        - C49 — CAUSAL-RELAY-26 Qwen2.5-0.5B-Instruct transfer
+        - C50 — CAUSAL-RELAY-27 Pythia-70M GPT-NeoX → Qwen2.5 transfer
+        - C51 — CAUSAL-RELAY-28 C48b shared-codebook 2-family pilot
+        - C52 — CAUSAL-RELAY-29 Pythia-70M → SmolLM2 + Q16 Ridge/Orth
+        - C53 — CAUSAL-RELAY-30 DRAFT-K4-BUDGET v0.4 ordered pilot
+        - C54–C56 — pre-registered only; results not yet claimed
         - Other / not listed
     validations:
       required: true
