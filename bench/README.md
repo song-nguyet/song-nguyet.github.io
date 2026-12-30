@@ -2,7 +2,7 @@
 
 > **Status:** design draft `v0.1`, 2026-12-17. **Not a live leaderboard.** No external submissions yet.
 > **Replaces:** the single opaque composite score in Bench v1. The headline is a set of separate, checkable metrics.
-> **Related:** [CLAIMS.md](../CLAIMS.md) · [REPRO.md](../REPRO.md) · [MEASURED.md](../MEASURED.md) · [ROADMAP.md](../ROADMAP.md) · [Research Program 2027](../RESEARCH_PROGRAM_2027.md) · [State of Neuralese](STATE_OF_NEURALESE.md) · [Preregistration template](PREREGISTRATION_TEMPLATE.md)
+> **Related:** [CLAIMS.md](../CLAIMS.md) · [REPRO.md](../REPRO.md) · [MEASURED.md](../MEASURED.md) · [ROADMAP.md](../ROADMAP.md) · [Research Program 2027](../RESEARCH_PROGRAM_2027.md) · [State of Neuralese](STATE_OF_NEURALESE.md) · [Wave-5 Synthesis](WAVE5_SYNTHESIS.md) · [Preregistration template](PREREGISTRATION_TEMPLATE.md)
 
 ## Why v2 exists
 

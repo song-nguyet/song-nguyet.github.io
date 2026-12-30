@@ -1,0 +1,40 @@
+# Wave-5 Big Universe — synthesis and keep/park/retire decisions
+
+**Status:** development synthesis · 2026-12-30
+**Scope:** Wave-5 U1–U9 scaffolds, synthetic pilot envelopes, and real/proxy pilots on cached
+Qwen2.5-0.5B ↔ SmolLM2-135M neutral activations.
+**Evidence rule:** every result below is development-only/internal self-reported; external
+independent reproductions remain **0** and no confirmatory claim is created.
+
+## Decision table
+
+| ID | Direction | Evidence produced | Decision | Next gate before any claim |
+| :--- | :--- | :--- | :--- | :--- |
+| U1 | Information Scaling Law | Synthetic scalar fit passes; geometry-proxy held-out weak (MAE 0.1097 vs constant 0.1223); committed-reports OOT negative (MAE 0.532 vs constant 0.334, Spearman −0.80) | **Park** simple `a·I(ρ)` law | More model pairs + real task `Δ_sym` + preregistered prediction; do not tune on same reports |
+| U2 | Geometry Probe | 12-cell neutral pilot mostly negative/inconclusive (best single-feature MAE 0.0994 vs constant 0.1191, Spearman 0.133); multivariate skipped (12 cells < 13 required) | **Park** single-metric prediction | ≥13 cells/more families, fixed feature set, task-utility outcome, prereg |
+| U3 | Anchor-Free Transport | 12-cell neutral pilot negative: paired ridge R² 0.6061, paired orthogonal 0.5978, anchor-free Gaussian OT R² −0.9242 (near random −0.9996) | **Park** anchor-free claim; keep paired maps | Anchor-free identifiability theory/fresh model pairs; report negative first |
+| U4 | Multi-Agent Latent Economy | Deterministic synthetic sender-fragment harness + validator-clean envelope; synergy only for simulated exact slots | **Keep as scaffold** | Real small-model multi-sender feasibility + matched bytes/calls; no synergy claim |
+| U5 | Lifelong Memory + Redaction | Synthetic split + Android CPU pilot; indexed `MemoryVault` repair (3,000-key test RED 0.97 s → GREEN 0.04 s); full 1.0 success/leak 0 vs no_redact 0.6667/leak 12 | **Keep/pilot** | Physical phone RSS/energy, real embeddings, adversarial leak tests, cryptographic redaction only if separately built |
+| U6 | Counterfactual Cross-Modal | Synthetic 4×4 grid counterfactual harness; exact latent BFS 1.0 vs coarse caption 0.0 | **Keep as scaffold** | CPU vision/video encoder feasibility audit; JEPA synthetic track separate; no multimodal claim |
+| U7 | Mechanistic Probe | Toy two-signal-index circuit; oracle/probe patch 1.0 vs random <1/no_patch 0 | **Keep as scaffold** | Real-model activation patching/SAE baseline; held-out interventions; no real-circuit claim |
+| U8 | Privacy–Utility–Detectability Frontier | Synthetic defense sweep: utility 0.9875→0.9750, leakage AUC 1.0000→0.5713, detectability AUC 0.4395→0.9364; all 6 points Pareto | **Keep as scaffold** | Frozen threat model, adaptive attacker, calibration intervals; no privacy/security proof |
+| U9 | Latent Distillation / Recurrent Reasoning | Deterministic operation-trace harness; full trace 1.0 vs shallow/final/no-trace controls | **Park** as scaffold only | Costed teacher-student training gate and held-out reasoning families; no model claim |
+
+## Cross-cutting status
+
+- **Structural validation:** all big-bet envelopes pass `bench/big_bets/validate_result.py`; the
+  automated [`STATE_OF_NEURALESE.md`](STATE_OF_NEURALESE.md) report tracks the current inventory.
+- **Replication:** independent external reproductions remain **0**; all numeric results are
+  single-device/internal and must be labelled as such.
+- **What would be needed to unpark:** frozen preregistration after an independent development
+  pilot, sequestered split/custodian, ≥4 model families where the claim is model-level, task
+  utility separate from alignment/geometry proxies, and an external rerun request.
+- **Do not add more bets before these gates:** Wave-5 stops at scaffolds plus honest negative/weak
+  pilots; adding scope now would violate the program stop rules.
+
+## Artifacts
+
+Scaffolds and docs: `bench/{scaling_law,geometry_probe,transport_maps,latent_economy,
+lifelong_memory,counterfactual_cross_modal,mechanistic_probe,privacy_frontier,
+latent_distillation}.py` and their `.md` files. Pilot artifacts live under `bench/results/` and
+are indexed in `bench/STATE_OF_NEURALESE.json`.
