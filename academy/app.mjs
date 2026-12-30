@@ -178,19 +178,20 @@ function slug(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
+let hDocument = globalThis.document;
 function h(tag, attributes = {}, ...children) {
-  const node = document.createElement(tag);
+  const node = hDocument.createElement(tag);
   for (const [name, value] of Object.entries(attributes)) {
     if (value === false || value === null || value === undefined) continue;
     if (name === 'className') node.className = value;
     else if (name === 'text') node.textContent = value;
-    else if (name.startsWith('on') && typeof value === 'function') node.addEventListener(name.slice(2), value);
+    else if (name.startsWith('on') && typeof value === 'function') node.addEventListener(name.slice(2).toLowerCase(), value);
     else if (name === 'checked' || name === 'disabled' || name === 'hidden') node[name] = Boolean(value);
     else node.setAttribute(name, value === true ? '' : String(value));
   }
   for (const child of children.flat()) {
     if (child === null || child === undefined || child === false) continue;
-    node.append(typeof child === 'string' || typeof child === 'number' ? document.createTextNode(String(child)) : child);
+    node.append(typeof child === 'string' || typeof child === 'number' ? hDocument.createTextNode(String(child)) : child);
   }
   return node;
 }
@@ -244,14 +245,14 @@ function renderVector(body, lesson, language, input, onChange) {
       h('label', { for: 'vector-x', text: text.vectorX }),
       h('input', {
         id: 'vector-x', className: 'academy-input', type: 'number', step: '0.5', value: input.x ?? 1,
-        onInput: event => onChange({ ...input, x: Number(event.currentTarget.value), reset: false }),
+        onInput: event => onChange({ ...input, x: Number(event.target.value), reset: false }),
       }),
     ),
     h('div', { className: 'academy-field' },
       h('label', { for: 'vector-y', text: text.vectorY }),
       h('input', {
         id: 'vector-y', className: 'academy-input', type: 'number', step: '0.5', value: input.y ?? 0,
-        onInput: event => onChange({ ...input, y: Number(event.currentTarget.value), reset: false }),
+        onInput: event => onChange({ ...input, y: Number(event.target.value), reset: false }),
       }),
     ),
     h('div', { className: 'academy-actions' },
@@ -313,13 +314,13 @@ function renderWire(body, lesson, language, input, onChange) {
       h('label', { for: 'wire-size', text: text.wireSize }),
       h('select', {
         id: 'wire-size', className: 'academy-select', value: String(frameSize),
-        onChange: event => onChange({ ...input, frameSize: Number(event.currentTarget.value) }),
+        onChange: event => onChange({ ...input, frameSize: Number(event.target.value) }),
       }, h('option', { value: '52', text: '52 bytes' }), h('option', { value: '76', text: '76 bytes' })),
     ),
     h('label', { className: 'academy-choice' },
       h('input', {
         type: 'checkbox', checked: input.tamper === true,
-        onChange: event => onChange({ ...input, tamper: event.currentTarget.checked }),
+        onChange: event => onChange({ ...input, tamper: event.target.checked }),
       }),
       h('span', { text: text.wireTamper }),
     ),
@@ -329,14 +330,14 @@ function renderWire(body, lesson, language, input, onChange) {
         h('label', { for: 'wire-before', text: text.wireBefore }),
         h('select', {
           id: 'wire-before', className: 'academy-select', value: answer.before ?? '',
-          onChange: event => onChange({ ...input, answer: { ...answer, before: event.currentTarget.value } }),
+          onChange: event => onChange({ ...input, answer: { ...answer, before: event.target.value } }),
         }, h('option', { value: '', text: '—' }), h('option', { value: 'accepted', text: text.wireAccepted }), h('option', { value: 'rejected', text: text.wireRejected })),
       ),
       h('div', { className: 'academy-field' },
         h('label', { for: 'wire-after', text: text.wireAfter }),
         h('select', {
           id: 'wire-after', className: 'academy-select', value: answer.after ?? '',
-          onChange: event => onChange({ ...input, answer: { ...answer, after: event.currentTarget.value } }),
+          onChange: event => onChange({ ...input, answer: { ...answer, after: event.target.value } }),
         }, h('option', { value: '', text: '—' }), h('option', { value: 'accepted', text: text.wireAccepted }), h('option', { value: 'rejected', text: text.wireRejected })),
       ),
     ),
@@ -389,13 +390,16 @@ function renderEvidenceExperiment(body, lesson, language, state, onChange) {
   const cards = lesson.evidence;
   const cardIndex = Number.isInteger(state.cardIndex) && state.cardIndex >= 0 && state.cardIndex < cards.length ? state.cardIndex : null;
   const choices = cardIndex === null ? [] : cards.map((card, index) => ({ index, card }));
+  const answerIndex = Number.isInteger(state.answerIndex) && state.answerIndex >= 0 && state.answerIndex < cards.length
+    ? state.answerIndex
+    : (state.answer ? cards.findIndex(card => card === state.answer) : -1);
   const result = runExperiment('evidence', { cardIndex: cardIndex ?? -1, answer: state.answer });
   body.replaceChildren(
     h('div', { className: 'academy-field' },
       h('label', { for: 'evidence-card', text: text.evidenceChoose }),
       h('select', {
         id: 'evidence-card', className: 'academy-select', value: cardIndex === null ? '' : String(cardIndex),
-        onChange: event => onChange({ cardIndex: event.currentTarget.value === '' ? null : Number(event.currentTarget.value), answer: null }),
+        onChange: event => onChange({ cardIndex: event.target.value === '' ? null : Number(event.target.value), answer: null, answerIndex: null }),
       }, h('option', { value: '', text: '—' }), cards.map((_, index) => h('option', { value: String(index), text: text.evidenceCard(index) }))),
     ),
     cardIndex !== null && choices.length ? h('fieldset', { className: 'academy-fieldset' },
@@ -403,7 +407,7 @@ function renderEvidenceExperiment(body, lesson, language, state, onChange) {
       cards.map((card, index) => h('label', { className: 'academy-choice' },
         h('input', {
           type: 'radio', name: 'evidence-answer', value: String(index),
-          checked: state.answerIndex === index,
+          checked: answerIndex === index,
           onChange: () => onChange({ cardIndex, answer: card, answerIndex: index }),
         }),
         h('span', {}, `${text.evidenceCard(index)} · `, statusBadge(card.status), ` · ${card.sourceRef}`),
@@ -450,6 +454,7 @@ export function createAcademyApp({
   platform = createPlatformAdapter({ storage: window?.localStorage ?? null }) ?? {},
   lessons = LESSON_MANIFEST,
 } = {}) {
+  hDocument = document;
   const progressStore = createProgressStore(platform.storage ?? null);
   const state = {
     lessonId: null,
@@ -607,8 +612,10 @@ export function createAcademyApp({
     if (id === 'wire') return experimentState?.tamper === true ? { ...experimentState } : null;
     if (id === 'firewall') return experimentState?.conclusion ? { conclusion: experimentState.conclusion } : null;
     if (id === 'evidence') {
-      return Number.isInteger(experimentState?.cardIndex) && experimentState.answer
-        ? { cardIndex: experimentState.cardIndex, answer: experimentState.answer }
+      const cards = lesson.evidence;
+      const card = experimentState?.answer ?? (Number.isInteger(experimentState?.answerIndex) ? cards[experimentState.answerIndex] : null);
+      return Number.isInteger(experimentState?.cardIndex) && card
+        ? { cardIndex: experimentState.cardIndex, answer: card }
         : null;
     }
     return null;
@@ -684,12 +691,15 @@ export function createAcademyApp({
     renderSummary();
   }
 
-  elements.language.addEventListener('change', event => {
-    if (event.target?.name === 'language') {
-      progressStore.setLanguage(event.target.value);
-      renderLesson();
-      renderSummary();
-    }
+  const changeLanguage = language => {
+    progressStore.setLanguage(language);
+    renderLesson();
+    renderSummary();
+  };
+  const languageInputs = elements.language.querySelectorAll('input[name="language"]');
+  const languageFields = [elements.language, ...languageInputs];
+  for (const field of languageFields) field.addEventListener('change', event => {
+    if (event.target?.name === 'language') changeLanguage(event.target.value);
   });
   elements.reset.addEventListener('click', goReset);
   for (const button of document.querySelectorAll('[data-action="start"]')) button.addEventListener('click', goStart);
