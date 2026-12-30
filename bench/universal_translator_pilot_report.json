@@ -1,0 +1,1638 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "DRAFT-UNIVERSAL-TRANSLATOR",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "4f8677835532dafbb05cc3d74c8a5e73382d63c1",
+  "split": {
+    "split_id": "translator-dev-dd4dcc31d939",
+    "split_sha256": "dd4dcc31d939dce78eae95db906031bb40364f4781a6000f2be423002c5cf05d"
+  },
+  "model_manifest": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "hidden_dim": 576,
+      "num_layers": 30
+    },
+    {
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "hidden_dim": 896,
+      "num_layers": 24
+    }
+  ],
+  "seeds": [
+    20261227,
+    20261228,
+    20261229,
+    20261230,
+    20261231
+  ],
+  "metrics": {
+    "cell_count": 12,
+    "cells": [
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "sender_id": "HuggingFaceTB/SmolLM2-135M",
+        "receiver_id": "Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "raw",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": 0.17712029804841478
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": 0.17712029804841478
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": 0.17712029804841478
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": 0.17712029804841478
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": 0.17712029804841478
+          }
+        ],
+        "delta_sym": 0.17712029804841478,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "raw",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "raw",
+            "n_pairs": 1424,
+            "scale_factor": 1.0,
+            "regime": "raw"
+          }
+        }
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "sender_id": "HuggingFaceTB/SmolLM2-135M",
+        "receiver_id": "Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r1_vocab",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": 0.001902239337424949
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": 0.001902239337424949
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": 0.001902239337424949
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": 0.001902239337424949
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": 0.001902239337424949
+          }
+        ],
+        "delta_sym": 0.001902239337424949,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "r1_vocab",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "orthogonal",
+            "n_pairs": 4015,
+            "scale_factor": 0.18507037335146131,
+            "regime": "r1_vocab"
+          }
+        }
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "sender_id": "HuggingFaceTB/SmolLM2-135M",
+        "receiver_id": "Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r2_neutral",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": 0.05374531560936824
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": 0.05374531560936824
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": 0.05374531560936824
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": 0.05374531560936824
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": 0.05374531560936824
+          }
+        ],
+        "delta_sym": 0.05374531560936824,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "r2_neutral",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "orthogonal",
+            "n_pairs": 1424,
+            "scale_factor": 0.3818331913466092,
+            "regime": "r2_neutral"
+          }
+        }
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "sender_id": "HuggingFaceTB/SmolLM2-135M",
+        "receiver_id": "Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r3_task",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": 0.02685586464603762
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": 0.02685586464603762
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": 0.02685586464603762
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": 0.02685586464603762
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": 0.02685586464603762
+          }
+        ],
+        "delta_sym": 0.02685586464603762,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "r3_task",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "orthogonal",
+            "n_pairs": 48,
+            "scale_factor": 0.29316232332790937,
+            "regime": "r3_task"
+          }
+        }
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "sender_id": "HuggingFaceTB/SmolLM2-135M",
+        "receiver_id": "Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "random_orthogonal",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": 0.030135580697726594
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": -0.06674383025536534
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": -0.18041161724401156
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": -0.06949396834264787
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": -0.07332253049190729
+          }
+        ],
+        "delta_sym": -0.07196727312724109,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "random_orthogonal",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "regime": "random_orthogonal",
+            "seed": 4508065758816446568,
+            "n_pairs": 0
+          }
+        }
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "sender_id": "HuggingFaceTB/SmolLM2-135M",
+        "receiver_id": "Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "wrong_direction",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": 0.2151489865485361
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": 0.2151489865485361
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": 0.2151489865485361
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": 0.2151489865485361
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": 0.2151489865485361
+          }
+        ],
+        "delta_sym": 0.2151489865485361,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "wrong_direction",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "orthogonal",
+            "n_pairs": 1424,
+            "scale_factor": 2.6189446665788134,
+            "regime": "wrong_direction"
+          }
+        }
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "sender_id": "Qwen/Qwen2.5-0.5B",
+        "receiver_id": "HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "raw",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": -0.003881890443903968
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": -0.003881890443903968
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": -0.003881890443903968
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": -0.003881890443903968
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": -0.003881890443903968
+          }
+        ],
+        "delta_sym": -0.003881890443903968,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "raw",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "raw",
+            "n_pairs": 1424,
+            "scale_factor": 1.0,
+            "regime": "raw"
+          }
+        }
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "sender_id": "Qwen/Qwen2.5-0.5B",
+        "receiver_id": "HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r1_vocab",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": -0.09136387271690438
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": -0.09136387271690438
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": -0.09136387271690438
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": -0.09136387271690438
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": -0.09136387271690438
+          }
+        ],
+        "delta_sym": -0.09136387271690438,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "r1_vocab",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "orthogonal",
+            "n_pairs": 4015,
+            "scale_factor": 5.403349989996208,
+            "regime": "r1_vocab"
+          }
+        }
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "sender_id": "Qwen/Qwen2.5-0.5B",
+        "receiver_id": "HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r2_neutral",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": 0.015710014521633786
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": 0.015710014521633786
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": 0.015710014521633786
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": 0.015710014521633786
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": 0.015710014521633786
+          }
+        ],
+        "delta_sym": 0.015710014521633786,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "r2_neutral",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "orthogonal",
+            "n_pairs": 1424,
+            "scale_factor": 6.787084433059504,
+            "regime": "r2_neutral"
+          }
+        }
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "sender_id": "Qwen/Qwen2.5-0.5B",
+        "receiver_id": "HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r3_task",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": 0.010291989841281879
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": 0.010291989841281879
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": 0.010291989841281879
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": 0.010291989841281879
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": 0.010291989841281879
+          }
+        ],
+        "delta_sym": 0.010291989841281879,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "r3_task",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "orthogonal",
+            "n_pairs": 48,
+            "scale_factor": 7.044463078255247,
+            "regime": "r3_task"
+          }
+        }
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "sender_id": "Qwen/Qwen2.5-0.5B",
+        "receiver_id": "HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "random_orthogonal",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": -0.00096537602307456
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": 0.023140059432436244
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": -0.061511593443852375
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": -0.00814075152400684
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": 0.09444827533136158
+          }
+        ],
+        "delta_sym": 0.009394122754572808,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "random_orthogonal",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "regime": "random_orthogonal",
+            "seed": 8172864418098477304,
+            "n_pairs": 0
+          }
+        }
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "sender_id": "Qwen/Qwen2.5-0.5B",
+        "receiver_id": "HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "wrong_direction",
+        "item_ids": [
+          "translator-dev-number_math-01-1",
+          "translator-dev-number_math-01-2",
+          "translator-dev-number_math-02-1",
+          "translator-dev-number_math-02-2",
+          "translator-dev-number_math-03-1",
+          "translator-dev-number_math-03-2",
+          "translator-dev-number_math-04-1",
+          "translator-dev-number_math-04-2",
+          "translator-dev-rank_step-01-1",
+          "translator-dev-rank_step-01-2",
+          "translator-dev-rank_step-02-1",
+          "translator-dev-rank_step-02-2",
+          "translator-dev-rank_step-03-1",
+          "translator-dev-rank_step-03-2",
+          "translator-dev-rank_step-04-1",
+          "translator-dev-rank_step-04-2"
+        ],
+        "scenario_ids": [
+          "translator-dev-number_math-01",
+          "translator-dev-number_math-02",
+          "translator-dev-number_math-03",
+          "translator-dev-number_math-04",
+          "translator-dev-rank_step-01",
+          "translator-dev-rank_step-02",
+          "translator-dev-rank_step-03",
+          "translator-dev-rank_step-04"
+        ],
+        "seeds": [
+          20261227,
+          20261228,
+          20261229,
+          20261230,
+          20261231
+        ],
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "delta_sym": 0.0003851523065145912
+          },
+          {
+            "seed": 20261228,
+            "delta_sym": 0.0003851523065145912
+          },
+          {
+            "seed": 20261229,
+            "delta_sym": 0.0003851523065145912
+          },
+          {
+            "seed": 20261230,
+            "delta_sym": 0.0003851523065145912
+          },
+          {
+            "seed": 20261231,
+            "delta_sym": 0.0003851523065145912
+          }
+        ],
+        "delta_sym": 0.0003851523065145912,
+        "receiver_queries_per_seed": 32,
+        "fit_provenance": {
+          "regime": "wrong_direction",
+          "method": "orthogonal",
+          "fit_scenarios": [
+            "translator-dev-antonym_pair-01",
+            "translator-dev-antonym_pair-02",
+            "translator-dev-antonym_pair-03",
+            "translator-dev-antonym_pair-04",
+            "translator-dev-month_step-01",
+            "translator-dev-month_step-02",
+            "translator-dev-month_step-03",
+            "translator-dev-month_step-04"
+          ],
+          "eval_scenarios": [
+            "translator-dev-number_math-01",
+            "translator-dev-number_math-02",
+            "translator-dev-number_math-03",
+            "translator-dev-number_math-04",
+            "translator-dev-rank_step-01",
+            "translator-dev-rank_step-02",
+            "translator-dev-rank_step-03",
+            "translator-dev-rank_step-04"
+          ],
+          "map_metadata": {
+            "map_class": "orthogonal",
+            "n_pairs": 1424,
+            "scale_factor": 0.14733867095110947,
+            "regime": "wrong_direction"
+          }
+        }
+      }
+    ],
+    "retention": {
+      "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B": {
+        "raw": 0.17712029804841478,
+        "r1_vocab": 0.001902239337424949,
+        "r2_neutral": 0.05374531560936824,
+        "r3_task": 0.02685586464603762,
+        "retention": {
+          "value": null,
+          "numerator": -0.12337498243904654,
+          "denominator": -0.15026443340237716,
+          "defined": false
+        },
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "raw": 0.17712029804841478,
+            "r2_neutral": 0.05374531560936824,
+            "r3_task": 0.02685586464603762,
+            "retention": {
+              "value": null,
+              "numerator": -0.12337498243904654,
+              "denominator": -0.15026443340237716,
+              "defined": false
+            }
+          },
+          {
+            "seed": 20261228,
+            "raw": 0.17712029804841478,
+            "r2_neutral": 0.05374531560936824,
+            "r3_task": 0.02685586464603762,
+            "retention": {
+              "value": null,
+              "numerator": -0.12337498243904654,
+              "denominator": -0.15026443340237716,
+              "defined": false
+            }
+          },
+          {
+            "seed": 20261229,
+            "raw": 0.17712029804841478,
+            "r2_neutral": 0.05374531560936824,
+            "r3_task": 0.02685586464603762,
+            "retention": {
+              "value": null,
+              "numerator": -0.12337498243904654,
+              "denominator": -0.15026443340237716,
+              "defined": false
+            }
+          },
+          {
+            "seed": 20261230,
+            "raw": 0.17712029804841478,
+            "r2_neutral": 0.05374531560936824,
+            "r3_task": 0.02685586464603762,
+            "retention": {
+              "value": null,
+              "numerator": -0.12337498243904654,
+              "denominator": -0.15026443340237716,
+              "defined": false
+            }
+          },
+          {
+            "seed": 20261231,
+            "raw": 0.17712029804841478,
+            "r2_neutral": 0.05374531560936824,
+            "r3_task": 0.02685586464603762,
+            "retention": {
+              "value": null,
+              "numerator": -0.12337498243904654,
+              "denominator": -0.15026443340237716,
+              "defined": false
+            }
+          }
+        ],
+        "r1_positive_over_raw": false
+      },
+      "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M": {
+        "raw": -0.003881890443903968,
+        "r1_vocab": -0.09136387271690438,
+        "r2_neutral": 0.015710014521633786,
+        "r3_task": 0.010291989841281879,
+        "retention": {
+          "value": 1.382254158447682,
+          "numerator": 0.019591904965537754,
+          "denominator": 0.014173880285185847,
+          "defined": true
+        },
+        "per_seed": [
+          {
+            "seed": 20261227,
+            "raw": -0.003881890443903968,
+            "r2_neutral": 0.015710014521633786,
+            "r3_task": 0.010291989841281879,
+            "retention": {
+              "value": 1.382254158447682,
+              "numerator": 0.019591904965537754,
+              "denominator": 0.014173880285185847,
+              "defined": true
+            }
+          },
+          {
+            "seed": 20261228,
+            "raw": -0.003881890443903968,
+            "r2_neutral": 0.015710014521633786,
+            "r3_task": 0.010291989841281879,
+            "retention": {
+              "value": 1.382254158447682,
+              "numerator": 0.019591904965537754,
+              "denominator": 0.014173880285185847,
+              "defined": true
+            }
+          },
+          {
+            "seed": 20261229,
+            "raw": -0.003881890443903968,
+            "r2_neutral": 0.015710014521633786,
+            "r3_task": 0.010291989841281879,
+            "retention": {
+              "value": 1.382254158447682,
+              "numerator": 0.019591904965537754,
+              "denominator": 0.014173880285185847,
+              "defined": true
+            }
+          },
+          {
+            "seed": 20261230,
+            "raw": -0.003881890443903968,
+            "r2_neutral": 0.015710014521633786,
+            "r3_task": 0.010291989841281879,
+            "retention": {
+              "value": 1.382254158447682,
+              "numerator": 0.019591904965537754,
+              "denominator": 0.014173880285185847,
+              "defined": true
+            }
+          },
+          {
+            "seed": 20261231,
+            "raw": -0.003881890443903968,
+            "r2_neutral": 0.015710014521633786,
+            "r3_task": 0.010291989841281879,
+            "retention": {
+              "value": 1.382254158447682,
+              "numerator": 0.019591904965537754,
+              "denominator": 0.014173880285185847,
+              "defined": true
+            }
+          }
+        ],
+        "r1_positive_over_raw": false
+      }
+    },
+    "controls": {
+      "text": {
+        "mean_target_logprob": -12.671349327908578,
+        "mean_target_minus_alternate": 0.007414959371089935,
+        "mean_margin": 0.007414959371089935,
+        "n": 32,
+        "sample_count": 32
+      },
+      "no_sender": {
+        "mean_target_logprob": -15.657008678057661,
+        "mean_target_minus_alternate": 0.13943182304501534,
+        "mean_margin": 0.13943182304501534,
+        "n": 32,
+        "sample_count": 32
+      },
+      "shuffled_sender": {
+        "mean_target_logprob": -15.629072932018003,
+        "mean_target_minus_alternate": 0.11675376445055013,
+        "mean_margin": 0.11675376445055013,
+        "n": 32,
+        "sample_count": 32
+      }
+    },
+    "scope": {
+      "eligible_families": [
+        "HuggingFaceTB/SmolLM2-135M",
+        "Qwen/Qwen2.5-0.5B"
+      ],
+      "family_count": 2,
+      "development_only": true,
+      "confirmatory_claim": false,
+      "regimes": [
+        "raw",
+        "r1_vocab",
+        "r2_neutral",
+        "r3_task",
+        "random_orthogonal",
+        "wrong_direction"
+      ]
+    }
+  },
+  "uncertainties": {
+    "per_cell_seed_ranges": [
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "raw",
+        "mean_delta_sym": 0.17712029804841478,
+        "seed_min": 0.17712029804841478,
+        "seed_max": 0.17712029804841478,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          0.17712029804841478,
+          0.17712029804841478,
+          0.17712029804841478,
+          0.17712029804841478,
+          0.17712029804841478
+        ]
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r1_vocab",
+        "mean_delta_sym": 0.001902239337424949,
+        "seed_min": 0.001902239337424949,
+        "seed_max": 0.001902239337424949,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          0.001902239337424949,
+          0.001902239337424949,
+          0.001902239337424949,
+          0.001902239337424949,
+          0.001902239337424949
+        ]
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r2_neutral",
+        "mean_delta_sym": 0.05374531560936824,
+        "seed_min": 0.05374531560936824,
+        "seed_max": 0.05374531560936824,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          0.05374531560936824,
+          0.05374531560936824,
+          0.05374531560936824,
+          0.05374531560936824,
+          0.05374531560936824
+        ]
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r3_task",
+        "mean_delta_sym": 0.02685586464603762,
+        "seed_min": 0.02685586464603762,
+        "seed_max": 0.02685586464603762,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          0.02685586464603762,
+          0.02685586464603762,
+          0.02685586464603762,
+          0.02685586464603762,
+          0.02685586464603762
+        ]
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "random_orthogonal",
+        "mean_delta_sym": -0.07196727312724109,
+        "seed_min": -0.18041161724401156,
+        "seed_max": 0.030135580697726594,
+        "seed_spread": 0.21054719794173815,
+        "n_seeds": 5,
+        "per_seed_values": [
+          0.030135580697726594,
+          -0.06674383025536534,
+          -0.18041161724401156,
+          -0.06949396834264787,
+          -0.07332253049190729
+        ]
+      },
+      {
+        "direction": "HuggingFaceTB/SmolLM2-135M->Qwen/Qwen2.5-0.5B",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "wrong_direction",
+        "mean_delta_sym": 0.2151489865485361,
+        "seed_min": 0.2151489865485361,
+        "seed_max": 0.2151489865485361,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          0.2151489865485361,
+          0.2151489865485361,
+          0.2151489865485361,
+          0.2151489865485361,
+          0.2151489865485361
+        ]
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "raw",
+        "mean_delta_sym": -0.003881890443903968,
+        "seed_min": -0.003881890443903968,
+        "seed_max": -0.003881890443903968,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          -0.003881890443903968,
+          -0.003881890443903968,
+          -0.003881890443903968,
+          -0.003881890443903968,
+          -0.003881890443903968
+        ]
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r1_vocab",
+        "mean_delta_sym": -0.09136387271690438,
+        "seed_min": -0.09136387271690438,
+        "seed_max": -0.09136387271690438,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          -0.09136387271690438,
+          -0.09136387271690438,
+          -0.09136387271690438,
+          -0.09136387271690438,
+          -0.09136387271690438
+        ]
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r2_neutral",
+        "mean_delta_sym": 0.015710014521633786,
+        "seed_min": 0.015710014521633786,
+        "seed_max": 0.015710014521633786,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          0.015710014521633786,
+          0.015710014521633786,
+          0.015710014521633786,
+          0.015710014521633786,
+          0.015710014521633786
+        ]
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "r3_task",
+        "mean_delta_sym": 0.010291989841281879,
+        "seed_min": 0.010291989841281879,
+        "seed_max": 0.010291989841281879,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          0.010291989841281879,
+          0.010291989841281879,
+          0.010291989841281879,
+          0.010291989841281879,
+          0.010291989841281879
+        ]
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "random_orthogonal",
+        "mean_delta_sym": 0.009394122754572808,
+        "seed_min": -0.061511593443852375,
+        "seed_max": 0.09444827533136158,
+        "seed_spread": 0.15595986877521395,
+        "n_seeds": 5,
+        "per_seed_values": [
+          -0.00096537602307456,
+          0.023140059432436244,
+          -0.061511593443852375,
+          -0.00814075152400684,
+          0.09444827533136158
+        ]
+      },
+      {
+        "direction": "Qwen/Qwen2.5-0.5B->HuggingFaceTB/SmolLM2-135M",
+        "src_layer": 18,
+        "dst_layer": 22,
+        "regime": "wrong_direction",
+        "mean_delta_sym": 0.0003851523065145912,
+        "seed_min": 0.0003851523065145912,
+        "seed_max": 0.0003851523065145912,
+        "seed_spread": 0.0,
+        "n_seeds": 5,
+        "per_seed_values": [
+          0.0003851523065145912,
+          0.0003851523065145912,
+          0.0003851523065145912,
+          0.0003851523065145912,
+          0.0003851523065145912
+        ]
+      }
+    ],
+    "note": "Development-only two-family pilot; per-seed ranges are descriptive summaries, not confidence intervals or confirmatory inference."
+  },
+  "deviations": [
+    "two_family_no_unseen_pair",
+    "seeds_reused_dev_fallback: seeds=[20261227..20261231] inherited from Atlas pilot seeds; dev-only adaptation, no confirmatory impact"
+  ],
+  "artifacts": {
+    "suite_sha256": "dd4dcc31d939dce78eae95db906031bb40364f4781a6000f2be423002c5cf05d",
+    "audit_sha256": "29956e776ef9a0f4e2d3dfa274dee07d368b54917118d3a6e623055d8a62c7b0",
+    "runner_path": "bench/run_translator_pilot.py",
+    "runner_sha256": "af8cdc5eb296d2154d36789acf6410d220b5de669bb58f28f612520f700fcb31",
+    "measurement_module_path": "bench/translator_measure.py",
+    "measurement_module_sha256": "f14c9eb483648414341c499a0b1f20f1c78b817c9c1fb2a3d7c79bb179630521",
+    "neutral_corpus_sha256": "884a52a97be06662bb435b9724ca2c59b45a555586ce97a45f4d9979c6fe8ab1",
+    "report_path": "bench/universal_translator_pilot_report.json"
+  },
+  "limits": [
+    "Development-only pilot with evidence_class internal_self_reported; no confirmatory claim.",
+    "Only 2 eligible cached model families were measured; no unseen model pair exists, so no unseen-pair generalization claim is made.",
+    "R1 vocabulary-frozen map is restricted to the pinned 16,384 shared embedding rows (4,015 matched words); no forward pass is used and no unseen-pair claim is made.",
+    "R3 task-fitted reference is a development-only reference fitted on one half of the development scenarios and evaluated on the other half; it is not allowed in a deployment claim.",
+    "R2 neutral-corpus map reuses the frozen task-agnostic relay-neutral-align-v1 corpus; no task labels or answers are used in its fit.",
+    "The hidden confirmatory split was not created, opened, or accessed; the freeze gate remains blocked.",
+    "Controls are descriptive mean target log-probabilities and margins only; no confidence intervals or significance claims are made."
+  ],
+  "development_only": true,
+  "confirmatory_claim": false,
+  "row_count": 12
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "neuralese.translator-resource-audit.v1",
+  "eligible": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "hidden_dim": 576,
+      "num_layers": 30,
+      "layers": 30,
+      "files": {
+        "weights": {
+          "path": "smollm2_safetensors_cache/model.safetensors",
+          "expected_size": 269060552,
+          "expected_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+          "actual_size": 269060552,
+          "actual_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+          "status": "verified"
+        },
+        "tokenizer": {
+          "path": "smollm2_safetensors_cache/tokenizer.json",
+          "expected_size": 2104556,
+          "expected_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "actual_size": 2104556,
+          "actual_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "hidden_dim": 896,
+      "num_layers": 24,
+      "layers": 24,
+      "files": {
+        "weights": {
+          "path": "qwen25_05b_safetensors_cache/model.safetensors",
+          "expected_size": 988097824,
+          "expected_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+          "actual_size": 988097824,
+          "actual_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+          "status": "verified"
+        },
+        "tokenizer": {
+          "path": "qwen25_05b_safetensors_cache/tokenizer.json",
+          "expected_size": 7031645,
+          "expected_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "actual_size": 7031645,
+          "actual_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "status": "verified"
+        },
+        "config": {
+          "path": "qwen25_05b_safetensors_cache/config.json",
+          "expected_size": 681,
+          "expected_sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "actual_size": 681,
+          "actual_sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "status": "verified"
+        }
+      }
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "openai-community/gpt2",
+      "reason": "full_model_weights_not_cached",
+      "available_artifact": "embeddings_only"
+    }
+  ],
+  "reserved": [
+    {
+      "id": "EleutherAI/pythia-70m",
+      "local_cache": "pythia_70m",
+      "reason": "active C50/C51 workstream; full weights not cached (config/tokenizer only)"
+    }
+  ],
+  "eligible_count": 2,
+  "minimum_eligible_for_freeze": 3,
+  "scope_deviation": "two_family_no_unseen_pair",
+  "unseen_pair_available": false,
+  "freeze_ready": false,
+  "downloads_attempted": false,
+  "tmp_root": "/data/user/0/ai.antigem/files/usr/tmp",
+  "resources": {
+    "free_disk_bytes": 24588840960,
+    "available_memory_bytes": 2524413952
+  }
+}
