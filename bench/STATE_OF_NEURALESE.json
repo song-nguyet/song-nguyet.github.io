@@ -445,9 +445,10 @@
     "nb2-internal-t04b-shadow-scrub-5seed.json",
     "nb2-internal-t05-superposition-5seed.json",
     "nb2-internal-t05b-multislot-k2-5seed.json",
-    "nb2-internal-t06-bridge-matrix-8model-5seed.json"
+    "nb2-internal-t06-bridge-matrix-8model-5seed.json",
+    "wave5_reproduction_check_v1.json"
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 24
+  "total_json_files": 25
 }
