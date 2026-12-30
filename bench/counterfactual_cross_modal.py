@@ -211,7 +211,13 @@ def wilson_ci95(successes: int, n: int) -> List[float]:
     denom = 1.0 + z2 / n
     center = (p + z2 / (2 * n)) / denom
     half = _Z_95 * math.sqrt((p * (1 - p) + z2 / (4 * n)) / n) / denom
-    return [max(0.0, center - half), min(1.0, center + half)]
+    lower = max(0.0, center - half)
+    upper = min(1.0, center + half)
+    if successes == 0:
+        lower = 0.0
+    if successes == n:
+        upper = 1.0
+    return [lower, upper]
 
 
 def evaluate_cross_modal(
