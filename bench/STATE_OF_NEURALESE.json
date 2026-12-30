@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 28,
+  "big_bet_valid": 29,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -79,12 +79,13 @@
     "U4-LATENT-ECONOMY": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 2,
+      "count": 3,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u4_latent_economy_pilot_v1.json",
+        "wave5_u4_latent_economy_qwen_pilot_v3.json",
         "wave5_u4_latent_economy_small_model_pilot_v2.json"
       ],
       "statuses": [
@@ -373,6 +374,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u4_latent_economy_qwen_pilot_v3.json",
+      "limits": "Development-only U4 small-model feasibility pilot: one 135M model, synthetic multi-sender tasks, two-option final-layer logit readout; latent_mean_hidden is an untrained mean-of-residual proxy, not a trained latent bus; modes are not call/byte matched; no multi-agent synergy claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 5,
+      "source_commit": "a87f462",
+      "split_id": "latent-economy-dev-v1-seed20261229",
+      "split_sha256": "6757957c0bc846e4e9131ab0fd2a31b81c5173e23503fd05c011ffd145698210",
+      "status": "pilot",
+      "study_id": "U4-LATENT-ECONOMY"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u4_latent_economy_small_model_pilot_v2.json",
       "limits": "Development-only U4 small-model feasibility pilot: one 135M model, synthetic multi-sender tasks, two-option final-layer logit readout; latent_mean_hidden is an untrained mean-of-residual proxy, not a trained latent bus; modes are not call/byte matched; no multi-agent synergy claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
       "row_count": 5,
@@ -618,5 +632,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 37
+  "total_json_files": 38
 }

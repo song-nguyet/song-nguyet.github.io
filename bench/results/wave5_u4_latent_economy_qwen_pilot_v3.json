@@ -1,0 +1,677 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "pilot_schema": "neuralese.latent-economy.small-model-pilot.v2",
+  "study_id": "U4-LATENT-ECONOMY",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "a87f462",
+  "split": {
+    "split_id": "latent-economy-dev-v1-seed20261229",
+    "split_sha256": "6757957c0bc846e4e9131ab0fd2a31b81c5173e23503fd05c011ffd145698210"
+  },
+  "model_manifest": [
+    {
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "runtime": "pure-numpy-bf16-streaming-batched",
+      "note": "real 24-layer model multiple-choice readout; untrained mean-hidden proxy"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 5,
+    "rows": [
+      {
+        "mode": "text_concat",
+        "n_items": 12,
+        "correct": 6,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ],
+        "model_calls_per_item": 1.0,
+        "model_calls_total": 12,
+        "text_prompt_bytes_per_item": 220.25,
+        "sender_fragment_bytes_per_item": 44.0,
+        "latent_payload_bytes_per_item": 0.0,
+        "total_accounted_bytes_per_item": 220.25,
+        "mean_option_margin": 1.645422379175822,
+        "predicted_A_rate": 1.0,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.185209
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.21295
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.164646
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.27063
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.889771
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.227654
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.122885
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.354615
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 2.532896
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 2.761593
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 2.161816
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 2.860405
+          }
+        ]
+      },
+      {
+        "mode": "single_sender_0",
+        "n_items": 12,
+        "correct": 6,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ],
+        "model_calls_per_item": 1.0,
+        "model_calls_total": 12,
+        "text_prompt_bytes_per_item": 191.58333333333334,
+        "sender_fragment_bytes_per_item": 19.333333333333332,
+        "latent_payload_bytes_per_item": 0.0,
+        "total_accounted_bytes_per_item": 191.58333333333334,
+        "mean_option_margin": 1.5429724057515461,
+        "predicted_A_rate": 1.0,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.052319
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.111414
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.12896
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.181522
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.990432
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.372536
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.792305
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.534471
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.985321
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 2.79355
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 2.02865
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 2.544189
+          }
+        ]
+      },
+      {
+        "mode": "single_sender_1",
+        "n_items": 12,
+        "correct": 6,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ],
+        "model_calls_per_item": 1.0,
+        "model_calls_total": 12,
+        "text_prompt_bytes_per_item": 191.25,
+        "sender_fragment_bytes_per_item": 19.0,
+        "latent_payload_bytes_per_item": 0.0,
+        "total_accounted_bytes_per_item": 191.25,
+        "mean_option_margin": 1.5249567031860352,
+        "predicted_A_rate": 1.0,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.019077
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.076128
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.045334
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.175238
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.699846
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.383645
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.774458
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.391117
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 2.620389
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 2.254407
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 2.22385
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 2.635991
+          }
+        ]
+      },
+      {
+        "mode": "no_sender",
+        "n_items": 12,
+        "correct": 6,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ],
+        "model_calls_per_item": 1.0,
+        "model_calls_total": 12,
+        "text_prompt_bytes_per_item": 176.25,
+        "sender_fragment_bytes_per_item": 0.0,
+        "latent_payload_bytes_per_item": 0.0,
+        "total_accounted_bytes_per_item": 176.25,
+        "mean_option_margin": 1.5100304285685222,
+        "predicted_A_rate": 1.0,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.285851
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.251526
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.316818
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.338699
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.926409
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.390121
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.991399
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.355069
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 2.181469
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 2.096772
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.781396
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 2.204837
+          }
+        ]
+      },
+      {
+        "mode": "latent_mean_hidden",
+        "n_items": 12,
+        "correct": 6,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ],
+        "model_calls_per_item": 2.3333333333333335,
+        "model_calls_total": 28,
+        "text_prompt_bytes_per_item": 0.0,
+        "sender_fragment_bytes_per_item": 0.0,
+        "latent_payload_bytes_per_item": 8362.666666666666,
+        "total_accounted_bytes_per_item": 8362.666666666666,
+        "mean_option_margin": 0.3939657012621562,
+        "predicted_A_rate": 0.6666666666666666,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -1.489665
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -1.304012
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -1.154072
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -1.138521
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.504917
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.958238
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 1.825343
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.553541
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.689085
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.637272
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.326578
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 1.318885
+          }
+        ]
+      }
+    ],
+    "by_family": {
+      "text_concat": {
+        "sum_chain": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "set_intersection": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        }
+      },
+      "single_sender_0": {
+        "sum_chain": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "set_intersection": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        }
+      },
+      "single_sender_1": {
+        "sum_chain": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "set_intersection": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        }
+      },
+      "no_sender": {
+        "sum_chain": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "set_intersection": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        }
+      },
+      "latent_mean_hidden": {
+        "sum_chain": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "set_intersection": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        }
+      }
+    },
+    "environment": {
+      "python": "3.14.10",
+      "platform": "Android-13-aarch64-64bit-ELF",
+      "machine": "aarch64",
+      "processor": "",
+      "cpu_count": 8,
+      "process_rss_bytes": 747696128,
+      "system_mem_total_bytes": 7801024512,
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+    },
+    "option_scoring": {
+      "method": "final-boundary logit-lens margin logit(' A') - logit(' B') after all layers, final RMSNorm, and tied unembedding",
+      "option_token_ids": {
+        "A": 362,
+        "B": 425
+      },
+      "final_layer": 24,
+      "hidden_size": 896
+    },
+    "accounting": {
+      "model_call_definition": "one forward pass over the full text prompt for text modes; one forward pass per sender fragment for latent_mean_hidden",
+      "text_prompt_bytes": "UTF-8 bytes of the full prompt passed to the model (text modes; 0 for latent)",
+      "sender_fragment_bytes": "UTF-8 bytes of included sender fragment texts only (text modes; 0 for latent)",
+      "latent_payload_bytes": "sender_count * hidden_size * 4 bytes: raw float32 last-layer residual vectors averaged by an untrained mean combiner",
+      "total_accounted_bytes": "text_prompt_bytes + latent_payload_bytes",
+      "cost_matched": false,
+      "note": "Modes are not call/byte matched; calls and bytes are reported separately and no multi-agent synergy claim is made."
+    }
+  },
+  "uncertainties": {
+    "method": "deterministic 3-family synthetic multiple-choice tasks; Wilson 95% CI on accuracy per mode; option order alternates A/B by item index",
+    "note": "single small model and 12 items at default size; accuracy is a development descriptive readout, not a confirmatory estimate"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/latent_economy_small_model_pilot.py",
+    "bench/results/wave5_u4_latent_economy_qwen_pilot_v3.json",
+    "bench/LATENT_ECONOMY_PILOT_V3.md"
+  ],
+  "limits": "Development-only U4 small-model feasibility pilot: one 135M model, synthetic multi-sender tasks, two-option final-layer logit readout; latent_mean_hidden is an untrained mean-of-residual proxy, not a trained latent bus; modes are not call/byte matched; no multi-agent synergy claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

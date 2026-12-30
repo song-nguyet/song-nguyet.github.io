@@ -190,6 +190,7 @@ def run_pilot(
     seeds: Sequence[int] = DEFAULT_SEEDS,
     items_per_family: int = 4,
     backend: Any = None,
+    artifacts: Optional[Sequence[str]] = None,
 ) -> Dict[str, Any]:
     seed_list = _validate_inputs(
         source_commit=source_commit,
@@ -418,7 +419,9 @@ def run_pilot(
             ),
         },
         "deviations": [],
-        "artifacts": [
+        "artifacts": list(artifacts)
+        if artifacts is not None
+        else [
             "bench/latent_economy_small_model_pilot.py",
             "bench/results/wave5_u4_latent_economy_small_model_pilot_v2.json",
             "bench/LATENT_ECONOMY_PILOT_V2.md",
@@ -441,11 +444,38 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--items-per-family", type=int, default=4)
     parser.add_argument("--seeds", type=int, nargs="+", default=list(DEFAULT_SEEDS))
+    parser.add_argument("--model", choices=("smol", "qwen"), default="smol")
+    parser.add_argument("--doc", default="bench/LATENT_ECONOMY_PILOT_V2.md")
     args = parser.parse_args(argv)
+    backend = None
+    manifest = None
+    if args.model == "qwen":
+        try:
+            from .mechanistic_patching_pilot import QwenPatchingBackend
+        except ImportError:  # executed as a script
+            from mechanistic_patching_pilot import QwenPatchingBackend  # type: ignore
+        backend = QwenPatchingBackend()
+        manifest = [
+            {
+                "id": "Qwen/Qwen2.5-0.5B",
+                "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+                "runtime": "pure-numpy-bf16-streaming-batched",
+                "note": (
+                    "real 24-layer model multiple-choice readout; untrained mean-hidden proxy"
+                ),
+            }
+        ]
     report = run_pilot(
         source_commit=args.source_commit,
+        model_manifest=manifest,
         items_per_family=args.items_per_family,
         seeds=args.seeds,
+        backend=backend,
+        artifacts=[
+            "bench/latent_economy_small_model_pilot.py",
+            args.out_result.as_posix(),
+            args.doc,
+        ],
     )
     digest = write_strict_json(args.out_result, report)
     print(json.dumps({

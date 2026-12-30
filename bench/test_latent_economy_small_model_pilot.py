@@ -128,6 +128,37 @@ class TestLatentEconomySmallModelPilot(unittest.TestCase):
         )
         self.assertEqual(len(report["artifacts"]), 3)
 
+    def test_artifacts_override(self):
+        artifacts = ["bench/a.py", "bench/results/a.json", "bench/A.md"]
+        report = lesm.run_pilot(
+            source_commit="abcdef1",
+            model_manifest=[{"id": "fake-backend", "revision": "unit"}],
+            seeds=(7,),
+            items_per_family=1,
+            backend=FakeBackend(),
+            artifacts=artifacts,
+        )
+        self.assertEqual(report["artifacts"], artifacts)
+
+    def test_qwen_option_tokens_if_cached(self):
+        model_dir = Path(
+            os.environ.get("TMPDIR", "/data/user/0/ai.antigem/files/usr/tmp")
+        ) / "qwen25_05b_safetensors_cache"
+        if not (model_dir / "model.safetensors").is_file() or not (
+            model_dir / "tokenizer.json"
+        ).is_file():
+            self.skipTest("Qwen2.5-0.5B cache not present")
+        from bench import mechanistic_patching_pilot as mpp
+
+        backend = mpp.QwenPatchingBackend(model_dir=model_dir)
+        a_ids = backend.encode(" A")
+        b_ids = backend.encode(" B")
+        self.assertEqual(len(a_ids), 1)
+        self.assertEqual(len(b_ids), 1)
+        self.assertNotEqual(a_ids[0], b_ids[0])
+        self.assertEqual(backend.num_layers, 24)
+        self.assertEqual(backend.hidden_size, 896)
+
     def test_real_smollm2_if_cached(self):
         model_dir = Path(
             os.environ.get("TMPDIR", "/data/user/0/ai.antigem/files/usr/tmp")
