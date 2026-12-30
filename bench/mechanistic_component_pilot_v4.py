@@ -103,6 +103,9 @@ def analyze_layer_components(
     no_id: int,
     probe_direction: np.ndarray,
     mlp_group_count: Optional[int] = None,
+    selection_clean_indices: Optional[Sequence[int]] = None,
+    selection_corrupt_indices: Optional[Sequence[int]] = None,
+    neuron_scan_top_k: Optional[int] = None,
 ) -> Dict[str, Any]:
     num_layers = int(backend.num_layers)
     if layer_index < 0 or layer_index >= num_layers:
@@ -224,6 +227,16 @@ def analyze_layer_components(
         inter_dim = int(lw_target["gate"].shape[0])
         if mlp_group_count > inter_dim:
             raise ValueError("mlp_group_count must not exceed MLP intermediate dim")
+    if neuron_scan_top_k is not None:
+        if (
+            isinstance(neuron_scan_top_k, bool)
+            or not isinstance(neuron_scan_top_k, int)
+            or neuron_scan_top_k < 1
+        ):
+            raise ValueError("neuron_scan_top_k must be a positive int when provided")
+        inter_dim = int(lw_target["gate"].shape[0])
+        if neuron_scan_top_k > inter_dim:
+            raise ValueError("neuron_scan_top_k must not exceed MLP intermediate dim")
     variants: List[Dict[str, Any]] = [
         {"mode": "full_patch", "component_type": "layer", "head_index": None, "group_index": None, "last": full_last},
         {"mode": "probe_direction_patch", "component_type": "layer", "head_index": None, "group_index": None, "last": probe_last},
@@ -254,6 +267,54 @@ def analyze_layer_components(
                 "component_type": "mlp_group",
                 "head_index": None,
                 "group_index": group_idx,
+                "neuron_index": None,
+                "selection_score": None,
+                "last": corrupt_post_layer_last + delta,
+            })
+    if neuron_scan_top_k is not None:
+        sel_clean = (
+            [int(i) for i in selection_clean_indices]
+            if selection_clean_indices is not None
+            else clean_idx
+        )
+        sel_corrupt = (
+            [int(i) for i in selection_corrupt_indices]
+            if selection_corrupt_indices is not None
+            else corrupt_idx
+        )
+        if len(sel_clean) != len(sel_corrupt) or not sel_clean:
+            raise ValueError("selection indices must be non-empty and equal length")
+        sel_clean_act = _mlp_activations(
+            comp["post_attn"][sel_clean, -1, :], lw_target, eps
+        )
+        sel_corrupt_act = _mlp_activations(
+            comp["post_attn"][sel_corrupt, -1, :], lw_target, eps
+        )
+        sel_act_diff = sel_clean_act - sel_corrupt_act
+        down = np.asarray(lw_target["down"], dtype=np.float32)
+        direction = np.asarray(probe_direction, dtype=np.float32)
+        neuron_proj = down.T @ direction
+        selection_vector = (sel_act_diff * neuron_proj[None, :]).mean(axis=0)
+        order = np.argsort(-np.abs(selection_vector), kind="stable")
+        selected = order[: int(neuron_scan_top_k)]
+        clean_post_attn_last = comp["post_attn"][clean_idx, -1, :]
+        test_act_diff = _mlp_activations(
+            clean_post_attn_last, lw_target, eps
+        ) - _mlp_activations(corrupt_post_attn_last, lw_target, eps)
+        corrupt_post_layer_last = comp["post_layer"][corrupt_idx, -1, :]
+        for rank, neuron_idx in enumerate(selected):
+            neuron_i = int(neuron_idx)
+            delta = (
+                test_act_diff[:, neuron_i][:, None]
+                * down[:, neuron_i][None, :]
+            )
+            variants.append({
+                "mode": f"mlp_neuron_{rank:02d}",
+                "component_type": "mlp_neuron",
+                "head_index": None,
+                "group_index": None,
+                "neuron_index": neuron_i,
+                "selection_score": float(selection_vector[neuron_i]),
                 "last": corrupt_post_layer_last + delta,
             })
 
@@ -290,6 +351,8 @@ def analyze_layer_components(
         head_index: Optional[int],
         margins: np.ndarray,
         group_index: Optional[int] = None,
+        neuron_index: Optional[int] = None,
+        selection_score: Optional[float] = None,
     ) -> None:
         deltas = np.asarray(margins, dtype=np.float64) - corrupt_margins
         rows.append({
@@ -297,6 +360,8 @@ def analyze_layer_components(
             "component_type": component_type,
             "head_index": head_index,
             "group_index": group_index,
+            "neuron_index": neuron_index,
+            "selection_score": selection_score,
             "layer": int(layer_index),
             "n_pairs": pairs,
             "mean_margin": float(np.mean(margins)),
@@ -313,6 +378,8 @@ def analyze_layer_components(
             variant["head_index"],
             variant_margins[v_idx],
             group_index=variant["group_index"],
+            neuron_index=variant.get("neuron_index"),
+            selection_score=variant.get("selection_score"),
         )
 
     test_pairs: List[Dict[str, Any]] = []
@@ -339,6 +406,7 @@ def analyze_layer_components(
         },
         "component_layer_index": int(layer_index),
         "mlp_group_count": int(mlp_group_count or 0),
+        "neuron_scan_top_k": int(neuron_scan_top_k or 0),
         "continuation_layers": list(range(layer_index + 1, num_layers)),
         "num_heads": num_heads,
         "head_dim": head_dim,
@@ -407,6 +475,7 @@ def run_pilot(
     test_facts: Optional[Sequence[Tuple[str, str]]] = None,
     layer_index: Optional[int] = None,
     mlp_group_count: Optional[int] = None,
+    neuron_scan_top_k: Optional[int] = None,
     artifacts: Optional[Sequence[str]] = None,
 ) -> Dict[str, Any]:
     if not isinstance(source_commit, str) or not _HEX40_RE.match(source_commit):
@@ -438,6 +507,12 @@ def run_pilot(
         or mlp_group_count < 1
     ):
         raise ValueError("mlp_group_count must be a positive int when provided")
+    if neuron_scan_top_k is not None and (
+        isinstance(neuron_scan_top_k, bool)
+        or not isinstance(neuron_scan_top_k, int)
+        or neuron_scan_top_k < 1
+    ):
+        raise ValueError("neuron_scan_top_k must be a positive int when provided")
 
     t0 = time.perf_counter()
     yes_ids = list(backend.encode(" yes"))
@@ -511,6 +586,9 @@ def run_pilot(
         no_id=int(no_ids[0]),
         probe_direction=direction,
         mlp_group_count=mlp_group_count,
+        selection_clean_indices=train_clean_idx,
+        selection_corrupt_indices=train_corrupt_idx,
+        neuron_scan_top_k=neuron_scan_top_k,
     )
     metrics: Dict[str, Any] = dict(analysis)
     metrics.update({
@@ -587,6 +665,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--seeds", type=int, nargs="+", default=[7])
     parser.add_argument("--layer", type=int, default=DEFAULT_COMPONENT_LAYER)
     parser.add_argument("--mlp-groups", type=int, default=None)
+    parser.add_argument("--neuron-top-k", type=int, default=None)
     parser.add_argument("--doc", default="bench/MECHANISTIC_PROBE_PILOT_V4.md")
     parser.add_argument("--model-dir", type=Path, default=None)
     args = parser.parse_args(argv)
@@ -596,6 +675,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         layer_index=args.layer,
         model_dir=args.model_dir,
         mlp_group_count=args.mlp_groups,
+        neuron_scan_top_k=args.neuron_top_k,
         artifacts=[
             "bench/mechanistic_component_pilot_v4.py",
             args.out_result.as_posix(),

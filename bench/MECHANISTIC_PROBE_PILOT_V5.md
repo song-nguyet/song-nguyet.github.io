@@ -1,6 +1,9 @@
 # U7 Mechanistic Probe v5 — layer-18 MLP neuron-group scan pilot
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`MECHANISTIC_PROBE_PILOT_V6.md`](MECHANISTIC_PROBE_PILOT_V6.md) scans the top-16
+individual MLP neurons selected on training pairs: neuron 2617 +0.0399 (11/12), 15/16 ≤0.013,
+largest train-score candidate −0.0515; still no individual-neuron localization.
 **Runner commit:** `7374da5` (`bench/mechanistic_component_pilot_v4.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_component_layer18_neurons_pilot_v5.json`
 **Result SHA-256:** `b776cc1190318bbed420612d160c624dc9bf78e78c30da2c62f7b72aaa34002d`
