@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 27
-- Valid big-bet envelopes: 18
+- JSON files scanned: 28
+- Valid big-bet envelopes: 19
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -29,6 +29,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u5_lifelong_memory_pilot_v1.json` | `U5-LIFELONG-MEMORY` | pilot | internal_self_reported | true | false | 12 | `f016863` |
 | `wave5_u6_counterfactual_cpu_pilot_v1.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 9 | `86c9e9f` |
 | `wave5_u6_counterfactual_cross_modal_pilot_v1.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 12 | `f016863` |
+| `wave5_u7_mechanistic_patching_pilot_v1.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 16 | `6c9d472` |
 | `wave5_u7_mechanistic_probe_pilot_v1.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 4 | `f016863` |
 | `wave5_u8_privacy_defense_sweep_v1.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 6 | `76506f3` |
 | `wave5_u8_privacy_frontier_pilot_v1.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 3 | `f016863` |
