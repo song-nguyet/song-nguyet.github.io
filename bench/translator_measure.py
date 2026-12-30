@@ -29,7 +29,7 @@ except ImportError:  # script mode
 
 BENCH_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BENCH_DIR.parent
-PILOT_SEEDS = relay.PILOT_SEEDS
+PILOT_SEEDS = (20261230, 20261231, 20260101, 20260102, 20260103)
 REGIMES = (
     "raw",
     "r1_vocab",

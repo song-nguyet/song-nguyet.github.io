@@ -135,6 +135,14 @@ class TestTranslatorPilotRunner(unittest.TestCase):
         self.assertTrue(report["artifacts"])
         self.assertEqual(report["split"]["split_sha256"], runner.measure.canonical_json_sha256(fake_suite()))
 
+
+    def test_default_seeds_match_plan(self):
+        self.assertEqual(
+            tuple(runner.PILOT_SEEDS),
+            (20261230, 20261231, 20260101, 20260102, 20260103),
+        )
+        self.assertEqual(tuple(runner.measure.PILOT_SEEDS), tuple(runner.PILOT_SEEDS))
+
     def test_one_or_zero_eligible_family_raises(self):
         models = fake_models()
         audit = _audit_for_models(models)
