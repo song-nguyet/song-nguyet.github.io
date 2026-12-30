@@ -14,8 +14,12 @@ emitting a `U1-INFORMATION-SCALING` development envelope (`development_only=true
 `confirmatory_claim=false`).
 
 Development-only: synthetic rows/formal proxies only; not empirical neuralese, entanglement/
-physics, or security evidence. Tests:
+physics, or security evidence.
+
+A geometry-proxy pilot on the 12 neutral cells is documented in
+[`SCALING_LAW_PILOT.md`](SCALING_LAW_PILOT.md): weak/inconclusive held-out result (MAE 0.1097 vs
+constant 0.1223, Spearman 0.429; alignment R² proxy only). Tests:
 
 ```bash
-python3 -m unittest bench.test_scaling_law -v
+python3 -m unittest bench.test_scaling_law bench.test_scaling_law_pilot -v
 ```
