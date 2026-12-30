@@ -12,3 +12,9 @@ circuits or mechanistic interpretability.
 ```bash
 python3 -m unittest bench.test_mechanistic_probe -v
 ```
+
+A real-model Qwen2.5-0.5B activation-patching feasibility pilot is documented in
+[`MECHANISTIC_PROBE_PILOT.md`](MECHANISTIC_PROBE_PILOT.md): at last-token boundaries 18/23 a
+centroid probe direction patch recovers most of the true/false margin versus random-direction
+control, while layers 6/12 do not help; still development-only with no SAE baseline or
+mechanistic claim.
