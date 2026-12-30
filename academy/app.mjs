@@ -35,6 +35,7 @@ const copy = {
     checkPassed: '✓ Đã đạt kiểm tra của bài này.',
     checkPending: 'Chưa đạt. Hoàn thành thí nghiệm và kiểm tra để mở khóa bài tiếp theo.',
     checkComplete: 'Bài này đã hoàn thành.',
+    lessonLocked: 'Bài này đã khóa. Hoàn thành bài trước để mở khóa.',
     fallback: 'Một số khả năng của trình duyệt không khả dụng. Bài học vẫn đọc và làm được bằng chữ cùng các điều khiển thông thường.',
     source: 'Nguồn',
     limitation: 'Giới hạn',
@@ -75,6 +76,7 @@ const copy = {
     firewallConclusion: 'Kết luận được phép',
     firewallScoped: 'Chỉ trong phép thử này',
     firewallGeneral: 'Quyền riêng tư chung',
+    firewallScope: 'Minh họa 8-bit đơn giản hóa, không phải phép thử C02 16-bit.',
     firewallBefore: 'Trước khi lọc',
     firewallAfter: 'Sau khi lọc',
     firewallRecovered: 'bit đọc được',
@@ -114,6 +116,7 @@ const copy = {
     checkPassed: '✓ This lesson’s check is complete.',
     checkPending: 'Not yet. Finish the experiment and check to unlock the next lesson.',
     checkComplete: 'This lesson is complete.',
+    lessonLocked: 'This lesson is locked. Complete earlier lessons to unlock.',
     fallback: 'Some browser capabilities are unavailable. Lessons remain usable as text with ordinary controls.',
     source: 'Source',
     limitation: 'Limitation',
@@ -154,6 +157,7 @@ const copy = {
     firewallConclusion: 'Allowed conclusion',
     firewallScoped: 'Only within this probe',
     firewallGeneral: 'General privacy',
+    firewallScope: 'Simplified 8-bit illustration, not the measured 16-bit C02 probe.',
     firewallBefore: 'Before filtering',
     firewallAfter: 'After filtering',
     firewallRecovered: 'bits recovered',
@@ -202,15 +206,30 @@ export function lessonFromHash(hash, lessons = LESSON_MANIFEST) {
   return lessons.find(lesson => lesson.id === id) ?? null;
 }
 
+function isLessonComplete(progressStore, lesson) {
+  return lesson.completion.stepIds.every(stepId => progressStore.load().completedSteps[lesson.id]?.includes(stepId));
+}
+
+function isLessonLocked(progressStore, lesson, lessons = LESSON_MANIFEST) {
+  const index = lessons.findIndex(item => item.id === lesson.id);
+  if (index <= 0) return false;
+  return lessons.slice(0, index).some(previous => !isLessonComplete(progressStore, previous));
+}
+
 function firstIncompleteLesson(progressStore, lessons = LESSON_MANIFEST) {
   const progress = progressStore.load();
-  return lessons.find(lesson => (
-    lesson.completion.stepIds.some(stepId => !progress.completedSteps[lesson.id]?.includes(stepId))
+  const lesson = lessons.find(item => (
+    item.completion.stepIds.some(stepId => !progress.completedSteps[item.id]?.includes(stepId))
   )) ?? lessons[lessons.length - 1];
+  // If stored progress has gaps, never select a lesson whose prerequisite is incomplete.
+  return lessons.find(item => !isLessonLocked(progressStore, item, lessons) &&
+    item.completion.stepIds.some(stepId => !progress.completedSteps[item.id]?.includes(stepId))) ?? lesson;
 }
 
 function resolveLesson(hash, progressStore, lessons = LESSON_MANIFEST) {
-  return lessonFromHash(hash, lessons) ?? firstIncompleteLesson(progressStore, lessons);
+  const requested = lessonFromHash(hash, lessons);
+  if (requested && !isLessonLocked(progressStore, requested, lessons)) return requested;
+  return firstIncompleteLesson(progressStore, lessons);
 }
 
 function statusBadge(status) {
@@ -380,6 +399,7 @@ function renderFirewall(body, lesson, language, input, onChange) {
         [text.firewallBefore, `${result.before.bits.join('')} · ${result.before.recovered}/${result.totalBits} ${text.firewallRecovered}`],
         [text.firewallAfter, `${result.after.bits.join('')} · ${result.after.recovered}/${result.totalBits} ${text.firewallRecovered}`],
       ]),
+      h('p', { text: text.firewallScope }),
       h('p', { text: result.limitation[language] }),
     ),
   );
@@ -526,12 +546,18 @@ export function createAcademyApp({
     fallback.textContent = fallbackMessages.join(' ');
 
     elements.nav.replaceChildren(...lessons.map((lesson, index) => {
+      const locked = isLessonLocked(progressStore, lesson, lessons);
       const link = h('a', {
         href: `#lesson/${encodeURIComponent(lesson.id)}`,
-        text: `${String(index + 1).padStart(2, '0')} · ${lesson.title[language]}`,
+        text: `${String(index + 1).padStart(2, '0')} · ${lesson.title[language]}${locked ? ' · 🔒' : ''}`,
       });
       if (lesson.id === current.id) link.setAttribute('aria-current', 'page');
       if (completedLessons.includes(lesson.id)) link.classList.add('is-complete');
+      if (locked) {
+        link.classList.add('is-locked');
+        link.setAttribute('aria-disabled', 'true');
+        link.setAttribute('title', copyForLanguage.lessonLocked);
+      }
       return link;
     }));
     elements.nav.setAttribute('aria-label', copyForLanguage.nav);
@@ -644,9 +670,14 @@ export function createAcademyApp({
   }
 
   function navigate(lessonId, { updateHash = true } = {}) {
-    const lesson = lessons.find(item => item.id === lessonId) ?? firstIncompleteLesson(progressStore, lessons);
+    const requested = lessons.find(item => item.id === lessonId);
+    const locked = Boolean(requested && isLessonLocked(progressStore, requested, lessons));
+    const lesson = requested && !locked ? requested : firstIncompleteLesson(progressStore, lessons);
     state.lessonId = lesson.id;
-    if (updateHash) window.location.hash = `#lesson/${lesson.id}`;
+    state.notice = locked ? copy[progressStore.load().language].lessonLocked : '';
+    if (updateHash && window.location.hash !== `#lesson/${lesson.id}`) {
+      window.location.hash = `#lesson/${lesson.id}`;
+    }
     progressStore.setLastLesson(lesson.id);
     renderLesson();
     renderSummary();
@@ -659,22 +690,39 @@ export function createAcademyApp({
   }
 
   function goReset() {
-    const lessonId = state.lessonId;
     const removed = progressStore.reset();
     state.experiment = {};
     state.notice = removed ? copy[progressStore.load().language].resetDone : copy[progressStore.load().language].resetFailed;
-    state.lessonId = lessonId && lessons.some(lesson => lesson.id === lessonId) ? lessonId : lessons[0].id;
+    state.lessonId = lessons[0].id;
+    const targetHash = `#lesson/${lessons[0].id}`;
+    const needsHash = window.location.hash !== targetHash;
     renderLesson();
     renderSummary();
+    if (needsHash) {
+      // Render before hashchange; the following hashchange persists only the default lesson.
+      window.location.hash = targetHash;
+      if (removed) progressStore.reset();
+    }
   }
 
   function goNext() {
     const index = lessons.findIndex(lesson => lesson.id === state.lessonId);
+    const current = lessons[index];
+    if (current && !isLessonComplete(progressStore, current)) {
+      state.notice = copy[progressStore.load().language].checkPending;
+      renderLesson();
+      return;
+    }
     const next = lessons[Math.min(index + 1, lessons.length - 1)];
     if (next.id === state.lessonId) {
       const summary = document.querySelector('.academy-summary-panel');
       summary?.scrollIntoView({ behavior: 'auto', block: 'start' });
       summary?.querySelector('h2')?.focus({ preventScroll: true });
+      return;
+    }
+    if (isLessonLocked(progressStore, next, lessons)) {
+      state.notice = copy[progressStore.load().language].lessonLocked;
+      renderLesson();
       return;
     }
     navigate(next.id);
@@ -685,7 +733,29 @@ export function createAcademyApp({
   }
 
   function handleHashChange() {
+    const requested = lessonFromHash(window.location.hash, lessons);
+    if (requested && isLessonLocked(progressStore, requested, lessons)) {
+      const lockedNotice = copy[progressStore.load().language].lessonLocked;
+      const fallback = firstIncompleteLesson(progressStore, lessons);
+      state.notice = lockedNotice;
+      state.lessonId = fallback.id;
+      progressStore.setLastLesson(fallback.id);
+      const fallbackHash = `#lesson/${fallback.id}`;
+      if (window.location.hash !== fallbackHash) {
+        renderLesson();
+        renderSummary();
+        window.location.hash = fallbackHash;
+      } else {
+        renderLesson();
+        renderSummary();
+      }
+      state.notice = lockedNotice;
+      renderLesson();
+      return;
+    }
+    const wasLockedNotice = state.notice === copy[progressStore.load().language].lessonLocked;
     const lessonId = lessonIdFromLocation();
+    if (!wasLockedNotice) state.notice = '';
     progressStore.setLastLesson(lessonId);
     renderLesson();
     renderSummary();
@@ -710,10 +780,14 @@ export function createAcademyApp({
   window.addEventListener('hashchange', handleHashChange);
 
   const initialState = progressStore.load();
+  const requestedInitial = lessonFromHash(window.location.hash, lessons);
   const initialLesson = resolveLesson(window.location.hash, progressStore, lessons);
   state.lessonId = initialLesson.id;
+  state.notice = requestedInitial && isLessonLocked(progressStore, requestedInitial, lessons)
+    ? copy[progressStore.load().language].lessonLocked
+    : '';
   progressStore.setLastLesson(initialLesson.id);
-  if (!lessonFromHash(window.location.hash, lessons) && window.location.hash !== `#lesson/${initialLesson.id}`) {
+  if (window.location.hash !== `#lesson/${initialLesson.id}`) {
     window.location.hash = `#lesson/${initialLesson.id}`;
   }
   // Load language before the first chrome render so a saved `en` choice is applied immediately.

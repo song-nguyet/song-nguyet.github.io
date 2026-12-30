@@ -145,6 +145,11 @@ test('firewall demo limits observable bit recovery to its toy probe', () => {
   assert.equal(result.after.recovered, 4);
   assert.equal(result.totalBits, 8);
   assert.match(result.limitation.en, /specific probe.*does not establish general privacy/i);
+  assert.match(result.limitation.en, /simplified 8-bit illustration.*distinct from the measured 16-bit C02 probe/i);
+  assert.match(result.limitation.vi, /minh họa 8-bit đơn giản hóa.*C02 16-bit/i);
+  assert.equal(result.totalBits, 8);
+  assert.equal(result.scope.simplifiedBits, 8);
+  assert.match(result.scope.measuredProbe, /16-bit/);
   assert.equal(result.complete, false);
   assert.equal(runExperiment('firewall', { conclusion: 'general-privacy' }).complete, false);
   assert.equal(runExperiment('firewall', { conclusion: 'scoped-probe' }).complete, true);

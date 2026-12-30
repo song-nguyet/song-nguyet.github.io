@@ -143,8 +143,8 @@ export const LESSON_MANIFEST = [
         en: 'A vector can carry both intended and unintended signals. A probe checks whether a specific hidden signal can still be read after filtering.',
       },
       experiment: {
-        vi: 'Trong minh họa này, hãy so sánh số bit ẩn đọc được trước và sau khi lọc với cùng một đầu vào mẫu.',
-        en: 'In this demo, compare the recovery of hidden bits before and after filtering the same toy input.',
+        vi: 'Trong minh họa 8-bit đơn giản hóa này (không phải phép thử C02 16-bit), hãy so sánh số bit ẩn đọc được trước và sau khi lọc với cùng một đầu vào mẫu.',
+        en: 'In this simplified 8-bit illustration (not the measured 16-bit C02 probe), compare the recovery of hidden bits before and after filtering the same toy input.',
       },
       evidence: {
         vi: 'Trong phép thử nội bộ C02, độ chính xác đọc bit giảm từ 98,54% xuống 49,71%, gần mức đoán ngẫu nhiên của phép thử đó.',

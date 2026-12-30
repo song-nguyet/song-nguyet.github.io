@@ -130,6 +130,8 @@ code { font-family: var(--academy-mono); font-size: 0.92em; }
 .academy-nav a:hover { background: rgba(56, 189, 248, 0.1); }
 .academy-nav a[aria-current="page"] { background: rgba(56, 189, 248, 0.18); color: #fff; font-weight: 800; }
 .academy-nav a.is-complete::after { content: " ✓"; color: var(--academy-green); font-weight: 800; }
+.academy-nav a.is-locked { color: var(--academy-muted); cursor: not-allowed; opacity: 0.62; background: transparent; }
+.academy-nav a.is-locked:hover { background: transparent; }
 .academy-main { display: grid; gap: 1rem; min-width: 0; }
 .academy-panel { padding: 1.1rem; }
 .academy-panel h2 { margin: 0; font-size: clamp(1.45rem, 5vw, 2.1rem); line-height: 1.15; }

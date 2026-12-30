@@ -334,6 +334,8 @@ test('language, all five lessons, checks, keyboard activation, reload persistenc
 
   click(next);
   assert.equal(window.location.hash, '#lesson/firewall');
+  assert.match(document.querySelector('[data-experiment-body]').textContent, /simplified 8-bit illustration/i);
+  assert.match(document.querySelector('[data-experiment-body]').textContent, /not the measured 16-bit C02 probe/i);
   const conclusion = document.querySelector('input[name="firewall-conclusion"][value="scoped-probe"]');
   conclusion.checked = true;
   conclusion.dispatchEvent({ type: 'change', target: conclusion, currentTarget: conclusion });
@@ -354,30 +356,57 @@ test('language, all five lessons, checks, keyboard activation, reload persistenc
   click(document.getElementById('academy-reset'));
   assert.equal(storage.getItem('neuralese.academy.progress.v1'), null);
   assert.equal(document.documentElement.lang, 'vi');
-  assert.equal(document.querySelector('[data-lesson-title]').textContent, 'Đọc thẻ bằng chứng');
-  assert.equal(document.querySelector('[data-check-status]').textContent, 'Chưa đạt. Hoàn thành thí nghiệm và kiểm tra để mở khóa bài tiếp theo.');
-  // Re-select an evidence answer after reset to prove the radio state survives a rerender.
-  const navLinks = document.querySelectorAll('#academy-nav a');
-  assert.equal(navLinks.length, 5);
-  click(navLinks[4]);
+  assert.equal(document.querySelector('[data-lesson-title]').textContent, 'Trạng thái vectơ');
+  assert.equal(window.location.hash, '#lesson/vectors');
+  const resetNav = document.querySelectorAll('#academy-nav a');
+  assert.equal(resetNav[0].getAttribute('aria-disabled'), null);
+  assert.equal(resetNav[1].getAttribute('aria-disabled'), 'true');
+  assert.equal(resetNav[4].getAttribute('aria-disabled'), 'true');
+  assert.equal(resetNav[4].classList.contains('is-locked'), true);
+  assert.match(resetNav[4].textContent, /🔒/);
+  // Direct deep link to a locked lesson falls back instead of rendering locked content.
   window.location.hash = '#lesson/evidence';
-  change(document.getElementById('evidence-card'), '1');
-  const afterResetAnswer = document.querySelectorAll('input[name="evidence-answer"]')[1];
-  afterResetAnswer.checked = true;
-  afterResetAnswer.dispatchEvent({ type: 'change', target: afterResetAnswer, currentTarget: afterResetAnswer });
-  assert.equal(document.querySelectorAll('input[name="evidence-answer"]')[1].checked, true);
-  assert.equal(JSON.parse(storage.getItem('neuralese.academy.progress.v1')).completedLessons.includes('evidence'), true);
+  assert.equal(window.location.hash, '#lesson/vectors');
+  assert.equal(document.querySelector('[data-lesson-title]').textContent, 'Trạng thái vectơ');
+  assert.match(document.querySelector('[data-fallback]').textContent, /khóa/i);
+  // Completing vectors reveals relay in the nav and lets it be opened by direct hash.
+  const resetX = document.getElementById('vector-x');
+  resetX.value = '4';
+  resetX.dispatchEvent({ type: 'input', target: resetX, currentTarget: resetX });
+  const afterUnlockNav = document.querySelectorAll('#academy-nav a');
+  assert.equal(afterUnlockNav[1].getAttribute('aria-disabled'), null);
+  assert.equal(afterUnlockNav[2].getAttribute('aria-disabled'), 'true');
+  window.location.hash = '#lesson/relay';
+  assert.equal(window.location.hash, '#lesson/relay');
+  assert.equal(document.querySelector('[data-lesson-title]').textContent, 'Tiếp sức trạng thái ẩn');
+  // Locked navigation is guarded; direct locked hash falls back to the first incomplete unlocked lesson.
+  window.location.hash = '#lesson/evidence';
+  assert.equal(window.location.hash, '#lesson/relay');
+  assert.equal(document.querySelector('[data-lesson-title]').textContent, 'Tiếp sức trạng thái ẩn');
 
-  click(document.querySelector('[data-action="next"]'));
-  assert.equal(document.querySelector('.academy-summary-panel').textContent.includes('Điểm dừng cuối'), true);
-
-  ({ document, window } = makeDom(academyHtml, storage, '#lesson/evidence'));
+  // Completion unlocks/reveals the next lesson, and reload preserves the unlocked state.
+  const relayBoxes = document.querySelectorAll('input[type="checkbox"]');
+  assert.equal(relayBoxes.length, 3);
+  for (const index of [0, 2]) {
+    const relayBox = document.querySelectorAll('input[type="checkbox"]')[index];
+    relayBox.checked = true;
+    relayBox.dispatchEvent({ type: 'change', target: relayBox, currentTarget: relayBox });
+  }
+  assert.equal(JSON.parse(storage.getItem('neuralese.academy.progress.v1')).completedLessons.includes('relay'), true);
+  const unlockedNav = document.querySelectorAll('#academy-nav a');
+  assert.equal(unlockedNav[2].getAttribute('aria-disabled'), null);
+  assert.equal(unlockedNav[3].getAttribute('aria-disabled'), 'true');
+  ({ document, window } = makeDom(academyHtml, storage, '#lesson/wire'));
   const reloaded = createAcademyApp({ document, window, platform: { storage, capabilities: { webAssembly: true, webGL: true, webGPU: true, androidBridge: false } } });
-  assert.equal(document.documentElement.lang, 'vi');
-  assert.equal(reloaded.getState().lessonId, 'evidence');
-  assert.equal(JSON.parse(storage.getItem('neuralese.academy.progress.v1')).completedLessons.includes('evidence'), true);
+  assert.equal(reloaded.getState().lessonId, 'wire');
+  assert.equal(document.querySelector('[data-lesson-title]').textContent, 'Khung dữ liệu NTP');
 
+  // Reset relocks every lesson beyond the first and returns to lesson 1.
   click(document.getElementById('academy-reset'));
   assert.equal(storage.getItem('neuralese.academy.progress.v1'), null);
-  assert.equal(document.documentElement.lang, 'vi');
+  assert.equal(window.location.hash, '#lesson/vectors');
+  assert.equal(document.querySelector('[data-lesson-title]').textContent, 'Trạng thái vectơ');
+  const lockedAgain = document.querySelectorAll('#academy-nav a');
+  assert.equal(lockedAgain[1].getAttribute('aria-disabled'), 'true');
+  assert.equal(lockedAgain[4].getAttribute('aria-disabled'), 'true');
 });

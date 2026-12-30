@@ -86,9 +86,13 @@ function firewall({ conclusion }) {
     totalBits: hiddenBits.length,
     before: { bits: hiddenBits, recovered: hiddenBits.length },
     after: { bits: afterBits, recovered: recoveredAfter },
+    scope: {
+      simplifiedBits: hiddenBits.length,
+      measuredProbe: 'C02 16-bit synthetic probe',
+    },
     limitation: {
-      vi: 'Minh họa chỉ áp dụng cho phép thử và tín hiệu ẩn mẫu này; nó không chứng minh quyền riêng tư chung hay loại trừ các kênh ẩn khác.',
-      en: 'This toy result applies to this specific probe and hidden signal; it does not establish general privacy or rule out other covert channels.',
+      vi: 'Đây là minh họa 8-bit đơn giản hóa, tách biệt với phép thử C02 16-bit đo được ở thẻ bằng chứng; chỉ áp dụng cho phép thử và tín hiệu ẩn mẫu này, không chứng minh quyền riêng tư chung hay loại trừ các kênh ẩn khác.',
+      en: 'This is a simplified 8-bit illustration, distinct from the measured 16-bit C02 probe on the evidence card; it applies to this specific probe and hidden signal and does not establish general privacy or rule out other covert channels.',
     },
     complete: conclusion === 'scoped-probe',
   };
