@@ -1,0 +1,1880 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U7-MECHANISTIC-PROBE",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "b7c7b24",
+  "split": {
+    "split_id": "u7-mechanistic-patching-real-expanded-v2",
+    "split_sha256": "fff02ac5eaad942fbaa439825cccc6e56c8e387ca406a5a3a40a111d82e79812"
+  },
+  "model_manifest": [
+    {
+      "key": "qwen25-05b",
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "hidden_dim": 896,
+      "layers": 24,
+      "runtime": "pure-numpy-bf16-streaming-batched"
+    },
+    {
+      "key": "smollm2-135m",
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "hidden_dim": 576,
+      "layers": 30,
+      "runtime": "pure-numpy-fp32-batched"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 32,
+    "n_models": 2,
+    "n_train_facts": 16,
+    "n_test_facts": 12,
+    "models": {
+      "qwen25-05b": {
+        "row_count": 16,
+        "rows": [
+          {
+            "layer": 6,
+            "mode": "full_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.9170660972595215,
+            "mean_delta_vs_corrupt": 0.017398357391357422,
+            "mean_recovery_fraction": 0.036810269413555356
+          },
+          {
+            "layer": 6,
+            "mode": "probe_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.9017424583435059,
+            "mean_delta_vs_corrupt": 0.002074718475341797,
+            "mean_recovery_fraction": 0.006521210930155812
+          },
+          {
+            "layer": 6,
+            "mode": "random_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.900121291478475,
+            "mean_delta_vs_corrupt": 0.0004535516103108724,
+            "mean_recovery_fraction": 0.0018216328006776467
+          },
+          {
+            "layer": 6,
+            "mode": "no_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.8996677398681641,
+            "mean_delta_vs_corrupt": 0.0,
+            "mean_recovery_fraction": 0.0
+          },
+          {
+            "layer": 12,
+            "mode": "full_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.8884995778401693,
+            "mean_delta_vs_corrupt": -0.011168162027994791,
+            "mean_recovery_fraction": -0.07135621194440642
+          },
+          {
+            "layer": 12,
+            "mode": "probe_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.8738745053609213,
+            "mean_delta_vs_corrupt": -0.02579323450724284,
+            "mean_recovery_fraction": -0.09382683386471395
+          },
+          {
+            "layer": 12,
+            "mode": "random_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.9005724589029948,
+            "mean_delta_vs_corrupt": 0.0009047190348307291,
+            "mean_recovery_fraction": 0.010772013296939319
+          },
+          {
+            "layer": 12,
+            "mode": "no_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.8996677398681641,
+            "mean_delta_vs_corrupt": 0.0,
+            "mean_recovery_fraction": 0.0
+          },
+          {
+            "layer": 18,
+            "mode": "full_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 1.2158864339192708,
+            "mean_delta_vs_corrupt": 0.31621869405110675,
+            "mean_recovery_fraction": 1.4503132345009873
+          },
+          {
+            "layer": 18,
+            "mode": "probe_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 1.1894809405008953,
+            "mean_delta_vs_corrupt": 0.28981320063273114,
+            "mean_recovery_fraction": 1.158126651932421
+          },
+          {
+            "layer": 18,
+            "mode": "random_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.9019273916880289,
+            "mean_delta_vs_corrupt": 0.0022596518198649087,
+            "mean_recovery_fraction": 0.010116543661148187
+          },
+          {
+            "layer": 18,
+            "mode": "no_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.8996677398681641,
+            "mean_delta_vs_corrupt": 0.0,
+            "mean_recovery_fraction": 0.0
+          },
+          {
+            "layer": 23,
+            "mode": "full_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 1.4032483100891113,
+            "mean_delta_vs_corrupt": 0.5035805702209473,
+            "mean_recovery_fraction": 1.6930307274705276
+          },
+          {
+            "layer": 23,
+            "mode": "probe_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 1.3126543362935383,
+            "mean_delta_vs_corrupt": 0.41298659642537433,
+            "mean_recovery_fraction": 1.8791142184451919
+          },
+          {
+            "layer": 23,
+            "mode": "random_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.8799372514088949,
+            "mean_delta_vs_corrupt": -0.019730488459269207,
+            "mean_recovery_fraction": -0.13609353875869368
+          },
+          {
+            "layer": 23,
+            "mode": "no_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": 0.8996677398681641,
+            "mean_delta_vs_corrupt": 0.0,
+            "mean_recovery_fraction": 0.0
+          }
+        ],
+        "items": [
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Portugal->Lisbon/vs-Dublin",
+            "clean_margin": 1.6704158782958984,
+            "corrupt_margin": 0.8700542449951172,
+            "margins": {
+              "full_patch": 0.9398231506347656,
+              "probe_direction_patch": 0.8638458251953125,
+              "random_direction_patch": 0.8727693557739258,
+              "no_patch": 0.8700542449951172
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Ireland->Dublin/vs-Helsinki",
+            "clean_margin": 1.288492202758789,
+            "corrupt_margin": 0.48842334747314453,
+            "margins": {
+              "full_patch": 0.5783271789550781,
+              "probe_direction_patch": 0.45993995666503906,
+              "random_direction_patch": 0.48917388916015625,
+              "no_patch": 0.48842334747314453
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Finland->Helsinki/vs-Copenhagen",
+            "clean_margin": 1.1745882034301758,
+            "corrupt_margin": 0.8667659759521484,
+            "margins": {
+              "full_patch": 0.8778152465820312,
+              "probe_direction_patch": 0.8673419952392578,
+              "random_direction_patch": 0.8688392639160156,
+              "no_patch": 0.8667659759521484
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Denmark->Copenhagen/vs-Cairo",
+            "clean_margin": 1.2925548553466797,
+            "corrupt_margin": 0.5574941635131836,
+            "margins": {
+              "full_patch": 0.5742597579956055,
+              "probe_direction_patch": 0.5562238693237305,
+              "random_direction_patch": 0.5575437545776367,
+              "no_patch": 0.5574941635131836
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Egypt->Cairo/vs-Sofia",
+            "clean_margin": 0.9724245071411133,
+            "corrupt_margin": 0.9385957717895508,
+            "margins": {
+              "full_patch": 0.9716758728027344,
+              "probe_direction_patch": 0.9376020431518555,
+              "random_direction_patch": 0.9381351470947266,
+              "no_patch": 0.9385957717895508
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Bulgaria->Sofia/vs-Luxembourg",
+            "clean_margin": 1.511962890625,
+            "corrupt_margin": 0.7316579818725586,
+            "margins": {
+              "full_patch": 0.68231201171875,
+              "probe_direction_patch": 0.7314434051513672,
+              "random_direction_patch": 0.7322854995727539,
+              "no_patch": 0.7316579818725586
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Luxembourg->Luxembourg/vs-Tunis",
+            "clean_margin": 1.3440351486206055,
+            "corrupt_margin": 1.1030397415161133,
+            "margins": {
+              "full_patch": 1.1517972946166992,
+              "probe_direction_patch": 1.1426897048950195,
+              "random_direction_patch": 1.103597640991211,
+              "no_patch": 1.1030397415161133
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Tunisia->Tunis/vs-Nairobi",
+            "clean_margin": 1.5250978469848633,
+            "corrupt_margin": 0.8744783401489258,
+            "margins": {
+              "full_patch": 1.000722885131836,
+              "probe_direction_patch": 0.8888282775878906,
+              "random_direction_patch": 0.8734121322631836,
+              "no_patch": 0.8744783401489258
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Kenya->Nairobi/vs-Santiago",
+            "clean_margin": 1.3304376602172852,
+            "corrupt_margin": 1.029454231262207,
+            "margins": {
+              "full_patch": 0.9877023696899414,
+              "probe_direction_patch": 1.0308418273925781,
+              "random_direction_patch": 1.0301027297973633,
+              "no_patch": 1.029454231262207
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Chile->Santiago/vs-Lima",
+            "clean_margin": 1.522505760192871,
+            "corrupt_margin": 1.7980175018310547,
+            "margins": {
+              "full_patch": 1.8841171264648438,
+              "probe_direction_patch": 1.8004131317138672,
+              "random_direction_patch": 1.7976093292236328,
+              "no_patch": 1.7980175018310547
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Peru->Lima/vs-Kingston",
+            "clean_margin": 1.419846534729004,
+            "corrupt_margin": 0.17304229736328125,
+            "margins": {
+              "full_patch": 0.04700946807861328,
+              "probe_direction_patch": 0.1803607940673828,
+              "random_direction_patch": 0.1709728240966797,
+              "no_patch": 0.17304229736328125
+            }
+          },
+          {
+            "layer": 6,
+            "seed": 7,
+            "pair_id": "Jamaica->Kingston/vs-Lisbon",
+            "clean_margin": 1.4619274139404297,
+            "corrupt_margin": 1.3649892807006836,
+            "margins": {
+              "full_patch": 1.3092308044433594,
+              "probe_direction_patch": 1.3613786697387695,
+              "random_direction_patch": 1.367013931274414,
+              "no_patch": 1.3649892807006836
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Portugal->Lisbon/vs-Dublin",
+            "clean_margin": 1.6704158782958984,
+            "corrupt_margin": 0.8700542449951172,
+            "margins": {
+              "full_patch": 0.9351797103881836,
+              "probe_direction_patch": 0.8239927291870117,
+              "random_direction_patch": 0.8710174560546875,
+              "no_patch": 0.8700542449951172
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Ireland->Dublin/vs-Helsinki",
+            "clean_margin": 1.288492202758789,
+            "corrupt_margin": 0.48842334747314453,
+            "margins": {
+              "full_patch": 0.5029764175415039,
+              "probe_direction_patch": 0.42140865325927734,
+              "random_direction_patch": 0.49396419525146484,
+              "no_patch": 0.48842334747314453
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Finland->Helsinki/vs-Copenhagen",
+            "clean_margin": 1.1745882034301758,
+            "corrupt_margin": 0.8667659759521484,
+            "margins": {
+              "full_patch": 0.8412790298461914,
+              "probe_direction_patch": 0.8185434341430664,
+              "random_direction_patch": 0.872344970703125,
+              "no_patch": 0.8667659759521484
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Denmark->Copenhagen/vs-Cairo",
+            "clean_margin": 1.2925548553466797,
+            "corrupt_margin": 0.5574941635131836,
+            "margins": {
+              "full_patch": 0.5074005126953125,
+              "probe_direction_patch": 0.5280876159667969,
+              "random_direction_patch": 0.5557441711425781,
+              "no_patch": 0.5574941635131836
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Egypt->Cairo/vs-Sofia",
+            "clean_margin": 0.9724245071411133,
+            "corrupt_margin": 0.9385957717895508,
+            "margins": {
+              "full_patch": 0.9471187591552734,
+              "probe_direction_patch": 0.9208612442016602,
+              "random_direction_patch": 0.9431552886962891,
+              "no_patch": 0.9385957717895508
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Bulgaria->Sofia/vs-Luxembourg",
+            "clean_margin": 1.511962890625,
+            "corrupt_margin": 0.7316579818725586,
+            "margins": {
+              "full_patch": 0.6871767044067383,
+              "probe_direction_patch": 0.6864700317382812,
+              "random_direction_patch": 0.7313308715820312,
+              "no_patch": 0.7316579818725586
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Luxembourg->Luxembourg/vs-Tunis",
+            "clean_margin": 1.3440351486206055,
+            "corrupt_margin": 1.1030397415161133,
+            "margins": {
+              "full_patch": 1.038522720336914,
+              "probe_direction_patch": 1.064967155456543,
+              "random_direction_patch": 1.0944204330444336,
+              "no_patch": 1.1030397415161133
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Tunisia->Tunis/vs-Nairobi",
+            "clean_margin": 1.5250978469848633,
+            "corrupt_margin": 0.8744783401489258,
+            "margins": {
+              "full_patch": 0.8852128982543945,
+              "probe_direction_patch": 0.8725652694702148,
+              "random_direction_patch": 0.8798332214355469,
+              "no_patch": 0.8744783401489258
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Kenya->Nairobi/vs-Santiago",
+            "clean_margin": 1.3304376602172852,
+            "corrupt_margin": 1.029454231262207,
+            "margins": {
+              "full_patch": 1.0564460754394531,
+              "probe_direction_patch": 1.019404411315918,
+              "random_direction_patch": 1.030435562133789,
+              "no_patch": 1.029454231262207
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Chile->Santiago/vs-Lima",
+            "clean_margin": 1.522505760192871,
+            "corrupt_margin": 1.7980175018310547,
+            "margins": {
+              "full_patch": 1.8598251342773438,
+              "probe_direction_patch": 1.7991390228271484,
+              "random_direction_patch": 1.7975540161132812,
+              "no_patch": 1.7980175018310547
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Peru->Lima/vs-Kingston",
+            "clean_margin": 1.419846534729004,
+            "corrupt_margin": 0.17304229736328125,
+            "margins": {
+              "full_patch": 0.088836669921875,
+              "probe_direction_patch": 0.16625595092773438,
+              "random_direction_patch": 0.1726694107055664,
+              "no_patch": 0.17304229736328125
+            }
+          },
+          {
+            "layer": 12,
+            "seed": 7,
+            "pair_id": "Jamaica->Kingston/vs-Lisbon",
+            "clean_margin": 1.4619274139404297,
+            "corrupt_margin": 1.3649892807006836,
+            "margins": {
+              "full_patch": 1.3120203018188477,
+              "probe_direction_patch": 1.3647985458374023,
+              "random_direction_patch": 1.3643999099731445,
+              "no_patch": 1.3649892807006836
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Portugal->Lisbon/vs-Dublin",
+            "clean_margin": 1.6704158782958984,
+            "corrupt_margin": 0.8700542449951172,
+            "margins": {
+              "full_patch": 1.2587804794311523,
+              "probe_direction_patch": 1.2227554321289062,
+              "random_direction_patch": 0.8755455017089844,
+              "no_patch": 0.8700542449951172
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Ireland->Dublin/vs-Helsinki",
+            "clean_margin": 1.288492202758789,
+            "corrupt_margin": 0.48842334747314453,
+            "margins": {
+              "full_patch": 0.9915952682495117,
+              "probe_direction_patch": 0.7892026901245117,
+              "random_direction_patch": 0.4880027770996094,
+              "no_patch": 0.48842334747314453
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Finland->Helsinki/vs-Copenhagen",
+            "clean_margin": 1.1745882034301758,
+            "corrupt_margin": 0.8667659759521484,
+            "margins": {
+              "full_patch": 1.0939874649047852,
+              "probe_direction_patch": 1.0843935012817383,
+              "random_direction_patch": 0.8783493041992188,
+              "no_patch": 0.8667659759521484
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Denmark->Copenhagen/vs-Cairo",
+            "clean_margin": 1.2925548553466797,
+            "corrupt_margin": 0.5574941635131836,
+            "margins": {
+              "full_patch": 1.0712909698486328,
+              "probe_direction_patch": 1.0586957931518555,
+              "random_direction_patch": 0.5577907562255859,
+              "no_patch": 0.5574941635131836
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Egypt->Cairo/vs-Sofia",
+            "clean_margin": 0.9724245071411133,
+            "corrupt_margin": 0.9385957717895508,
+            "margins": {
+              "full_patch": 1.2528209686279297,
+              "probe_direction_patch": 1.1414051055908203,
+              "random_direction_patch": 0.9407777786254883,
+              "no_patch": 0.9385957717895508
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Bulgaria->Sofia/vs-Luxembourg",
+            "clean_margin": 1.511962890625,
+            "corrupt_margin": 0.7316579818725586,
+            "margins": {
+              "full_patch": 1.069091796875,
+              "probe_direction_patch": 1.205428123474121,
+              "random_direction_patch": 0.7313938140869141,
+              "no_patch": 0.7316579818725586
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Luxembourg->Luxembourg/vs-Tunis",
+            "clean_margin": 1.3440351486206055,
+            "corrupt_margin": 1.1030397415161133,
+            "margins": {
+              "full_patch": 1.1732511520385742,
+              "probe_direction_patch": 1.3236064910888672,
+              "random_direction_patch": 1.1011505126953125,
+              "no_patch": 1.1030397415161133
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Tunisia->Tunis/vs-Nairobi",
+            "clean_margin": 1.5250978469848633,
+            "corrupt_margin": 0.8744783401489258,
+            "margins": {
+              "full_patch": 1.1734485626220703,
+              "probe_direction_patch": 1.1561269760131836,
+              "random_direction_patch": 0.8746719360351562,
+              "no_patch": 0.8744783401489258
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Kenya->Nairobi/vs-Santiago",
+            "clean_margin": 1.3304376602172852,
+            "corrupt_margin": 1.029454231262207,
+            "margins": {
+              "full_patch": 1.546799659729004,
+              "probe_direction_patch": 1.3548259735107422,
+              "random_direction_patch": 1.0304288864135742,
+              "no_patch": 1.029454231262207
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Chile->Santiago/vs-Lima",
+            "clean_margin": 1.522505760192871,
+            "corrupt_margin": 1.7980175018310547,
+            "margins": {
+              "full_patch": 1.8016700744628906,
+              "probe_direction_patch": 1.7922649383544922,
+              "random_direction_patch": 1.8051490783691406,
+              "no_patch": 1.7980175018310547
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Peru->Lima/vs-Kingston",
+            "clean_margin": 1.419846534729004,
+            "corrupt_margin": 0.17304229736328125,
+            "margins": {
+              "full_patch": 0.5640592575073242,
+              "probe_direction_patch": 0.5537939071655273,
+              "random_direction_patch": 0.17050838470458984,
+              "no_patch": 0.17304229736328125
+            }
+          },
+          {
+            "layer": 18,
+            "seed": 7,
+            "pair_id": "Jamaica->Kingston/vs-Lisbon",
+            "clean_margin": 1.4619274139404297,
+            "corrupt_margin": 1.3649892807006836,
+            "margins": {
+              "full_patch": 1.593841552734375,
+              "probe_direction_patch": 1.5912723541259766,
+              "random_direction_patch": 1.3693599700927734,
+              "no_patch": 1.3649892807006836
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Portugal->Lisbon/vs-Dublin",
+            "clean_margin": 1.6704158782958984,
+            "corrupt_margin": 0.8700542449951172,
+            "margins": {
+              "full_patch": 1.760467529296875,
+              "probe_direction_patch": 1.1660795211791992,
+              "random_direction_patch": 0.864995002746582,
+              "no_patch": 0.8700542449951172
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Ireland->Dublin/vs-Helsinki",
+            "clean_margin": 1.288492202758789,
+            "corrupt_margin": 0.48842334747314453,
+            "margins": {
+              "full_patch": 1.123056411743164,
+              "probe_direction_patch": 1.1793241500854492,
+              "random_direction_patch": 0.49858760833740234,
+              "no_patch": 0.48842334747314453
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Finland->Helsinki/vs-Copenhagen",
+            "clean_margin": 1.1745882034301758,
+            "corrupt_margin": 0.8667659759521484,
+            "margins": {
+              "full_patch": 1.2328910827636719,
+              "probe_direction_patch": 1.087127685546875,
+              "random_direction_patch": 0.8178014755249023,
+              "no_patch": 0.8667659759521484
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Denmark->Copenhagen/vs-Cairo",
+            "clean_margin": 1.2925548553466797,
+            "corrupt_margin": 0.5574941635131836,
+            "margins": {
+              "full_patch": 1.2387657165527344,
+              "probe_direction_patch": 1.3060111999511719,
+              "random_direction_patch": 0.55670166015625,
+              "no_patch": 0.5574941635131836
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Egypt->Cairo/vs-Sofia",
+            "clean_margin": 0.9724245071411133,
+            "corrupt_margin": 0.9385957717895508,
+            "margins": {
+              "full_patch": 1.1914024353027344,
+              "probe_direction_patch": 1.2456579208374023,
+              "random_direction_patch": 0.9140815734863281,
+              "no_patch": 0.9385957717895508
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Bulgaria->Sofia/vs-Luxembourg",
+            "clean_margin": 1.511962890625,
+            "corrupt_margin": 0.7316579818725586,
+            "margins": {
+              "full_patch": 1.2867441177368164,
+              "probe_direction_patch": 1.4995832443237305,
+              "random_direction_patch": 0.6763248443603516,
+              "no_patch": 0.7316579818725586
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Luxembourg->Luxembourg/vs-Tunis",
+            "clean_margin": 1.3440351486206055,
+            "corrupt_margin": 1.1030397415161133,
+            "margins": {
+              "full_patch": 1.4254817962646484,
+              "probe_direction_patch": 1.2318897247314453,
+              "random_direction_patch": 1.0332612991333008,
+              "no_patch": 1.1030397415161133
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Tunisia->Tunis/vs-Nairobi",
+            "clean_margin": 1.5250978469848633,
+            "corrupt_margin": 0.8744783401489258,
+            "margins": {
+              "full_patch": 1.6390571594238281,
+              "probe_direction_patch": 1.255711555480957,
+              "random_direction_patch": 0.8428802490234375,
+              "no_patch": 0.8744783401489258
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Kenya->Nairobi/vs-Santiago",
+            "clean_margin": 1.3304376602172852,
+            "corrupt_margin": 1.029454231262207,
+            "margins": {
+              "full_patch": 1.4822053909301758,
+              "probe_direction_patch": 1.4152603149414062,
+              "random_direction_patch": 1.0328311920166016,
+              "no_patch": 1.029454231262207
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Chile->Santiago/vs-Lima",
+            "clean_margin": 1.522505760192871,
+            "corrupt_margin": 1.7980175018310547,
+            "margins": {
+              "full_patch": 1.565317153930664,
+              "probe_direction_patch": 1.9123773574829102,
+              "random_direction_patch": 1.8119440078735352,
+              "no_patch": 1.7980175018310547
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Peru->Lima/vs-Kingston",
+            "clean_margin": 1.419846534729004,
+            "corrupt_margin": 0.17304229736328125,
+            "margins": {
+              "full_patch": 1.3014888763427734,
+              "probe_direction_patch": 0.37312984466552734,
+              "random_direction_patch": 0.17467308044433594,
+              "no_patch": 0.17304229736328125
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Jamaica->Kingston/vs-Lisbon",
+            "clean_margin": 1.4619274139404297,
+            "corrupt_margin": 1.3649892807006836,
+            "margins": {
+              "full_patch": 1.59210205078125,
+              "probe_direction_patch": 2.0796995162963867,
+              "random_direction_patch": 1.335165023803711,
+              "no_patch": 1.3649892807006836
+            }
+          }
+        ],
+        "reference": {
+          "clean_mean_margin": 1.3761907418568928,
+          "corrupt_mean_margin": 0.8996677398681641,
+          "mean_margin_gap": 0.4765230019887288
+        },
+        "probe_by_layer": {
+          "6": {
+            "train_accuracy": 0.71875,
+            "test_accuracy": 0.5,
+            "direction_norm": 1.0000000000000004
+          },
+          "12": {
+            "train_accuracy": 0.9375,
+            "test_accuracy": 0.8333333333333333,
+            "direction_norm": 0.9999999999999999
+          },
+          "18": {
+            "train_accuracy": 0.9375,
+            "test_accuracy": 0.9166666666666666,
+            "direction_norm": 1.0000000000000002
+          },
+          "23": {
+            "train_accuracy": 0.96875,
+            "test_accuracy": 0.875,
+            "direction_norm": 1.0
+          }
+        },
+        "layers": [
+          6,
+          12,
+          18,
+          23
+        ],
+        "seeds": [
+          7
+        ],
+        "n_train_pairs": 16,
+        "n_test_pairs": 12,
+        "logit_lens_by_layer": {
+          "6": {
+            "clean_mean_margin": -0.3199288845062256,
+            "corrupt_mean_margin": -0.23985952138900757,
+            "mean_margin_gap": -0.08006936311721802
+          },
+          "12": {
+            "clean_mean_margin": 3.0263048013051352,
+            "corrupt_mean_margin": 2.932871103286743,
+            "mean_margin_gap": 0.09343369801839192
+          },
+          "18": {
+            "clean_mean_margin": 11.659005562464396,
+            "corrupt_mean_margin": 10.759644190470377,
+            "mean_margin_gap": 0.8993613719940186
+          },
+          "23": {
+            "clean_mean_margin": 4.823103904724121,
+            "corrupt_mean_margin": 4.278417666753133,
+            "mean_margin_gap": 0.5446862379709879
+          }
+        },
+        "runtime_seconds": 106.704,
+        "prompt_token_length": 12,
+        "target_token_ids": {
+          "yes": 9834,
+          "no": 902
+        },
+        "final_layer": 24,
+        "n_train_facts": 16,
+        "n_test_facts": 12,
+        "model_id": "Qwen/Qwen2.5-0.5B",
+        "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987"
+      },
+      "smollm2-135m": {
+        "row_count": 16,
+        "rows": [
+          {
+            "layer": 8,
+            "mode": "full_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7574621041615804,
+            "mean_delta_vs_corrupt": 0.0007067521413167318,
+            "mean_recovery_fraction": 0.05548542440315876
+          },
+          {
+            "layer": 8,
+            "mode": "probe_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7533497015635172,
+            "mean_delta_vs_corrupt": 0.004819154739379883,
+            "mean_recovery_fraction": -0.00398669611979078
+          },
+          {
+            "layer": 8,
+            "mode": "random_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7586997350056967,
+            "mean_delta_vs_corrupt": -0.0005308787027994791,
+            "mean_recovery_fraction": -0.0003542694879134992
+          },
+          {
+            "layer": 8,
+            "mode": "no_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7581688563028971,
+            "mean_delta_vs_corrupt": 0.0,
+            "mean_recovery_fraction": 0.0
+          },
+          {
+            "layer": 15,
+            "mode": "full_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.8282299836476644,
+            "mean_delta_vs_corrupt": -0.07006112734476726,
+            "mean_recovery_fraction": -0.22256361123213195
+          },
+          {
+            "layer": 15,
+            "mode": "probe_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.8126062552134196,
+            "mean_delta_vs_corrupt": -0.05443739891052246,
+            "mean_recovery_fraction": -0.12785556616957397
+          },
+          {
+            "layer": 15,
+            "mode": "random_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7604497273763021,
+            "mean_delta_vs_corrupt": -0.0022808710734049478,
+            "mean_recovery_fraction": -0.016538242534370248
+          },
+          {
+            "layer": 15,
+            "mode": "no_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7581688563028971,
+            "mean_delta_vs_corrupt": 0.0,
+            "mean_recovery_fraction": 0.0
+          },
+          {
+            "layer": 23,
+            "mode": "full_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.9620885848999023,
+            "mean_delta_vs_corrupt": -0.20391972859700522,
+            "mean_recovery_fraction": -0.6611347189771534
+          },
+          {
+            "layer": 23,
+            "mode": "probe_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.9691440264383951,
+            "mean_delta_vs_corrupt": -0.21097517013549805,
+            "mean_recovery_fraction": -0.6449701668163058
+          },
+          {
+            "layer": 23,
+            "mode": "random_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7584358056386312,
+            "mean_delta_vs_corrupt": -0.0002669493357340495,
+            "mean_recovery_fraction": -0.001811194321367817
+          },
+          {
+            "layer": 23,
+            "mode": "no_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7581688563028971,
+            "mean_delta_vs_corrupt": 0.0,
+            "mean_recovery_fraction": 0.0
+          },
+          {
+            "layer": 29,
+            "mode": "full_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.9722115993499756,
+            "mean_delta_vs_corrupt": -0.21404274304707846,
+            "mean_recovery_fraction": 1.1188376020827617
+          },
+          {
+            "layer": 29,
+            "mode": "probe_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.9927391211191813,
+            "mean_delta_vs_corrupt": -0.23457026481628418,
+            "mean_recovery_fraction": -1.0371117279479252
+          },
+          {
+            "layer": 29,
+            "mode": "random_direction_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7613990306854248,
+            "mean_delta_vs_corrupt": -0.0032301743825276694,
+            "mean_recovery_fraction": -0.07629939400461684
+          },
+          {
+            "layer": 29,
+            "mode": "no_patch",
+            "seed": 7,
+            "n_pairs": 12,
+            "mean_margin": -0.7581688563028971,
+            "mean_delta_vs_corrupt": 0.0,
+            "mean_recovery_fraction": 0.0
+          }
+        ],
+        "items": [
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Portugal->Lisbon/vs-Dublin",
+            "clean_margin": -1.1537609100341797,
+            "corrupt_margin": -0.36518001556396484,
+            "margins": {
+              "full_patch": -0.3990507125854492,
+              "probe_direction_patch": -0.3515596389770508,
+              "random_direction_patch": -0.3664836883544922,
+              "no_patch": -0.36518001556396484
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Ireland->Dublin/vs-Helsinki",
+            "clean_margin": -0.7454843521118164,
+            "corrupt_margin": -1.083700180053711,
+            "margins": {
+              "full_patch": -0.9888410568237305,
+              "probe_direction_patch": -1.0667362213134766,
+              "random_direction_patch": -1.0836868286132812,
+              "no_patch": -1.083700180053711
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Finland->Helsinki/vs-Copenhagen",
+            "clean_margin": -1.3109216690063477,
+            "corrupt_margin": -0.521214485168457,
+            "margins": {
+              "full_patch": -0.6713066101074219,
+              "probe_direction_patch": -0.5200052261352539,
+              "random_direction_patch": -0.5217218399047852,
+              "no_patch": -0.521214485168457
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Denmark->Copenhagen/vs-Cairo",
+            "clean_margin": -0.5763301849365234,
+            "corrupt_margin": -0.9822244644165039,
+            "margins": {
+              "full_patch": -0.8456096649169922,
+              "probe_direction_patch": -0.9820880889892578,
+              "random_direction_patch": -0.984166145324707,
+              "no_patch": -0.9822244644165039
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Egypt->Cairo/vs-Sofia",
+            "clean_margin": -1.6434221267700195,
+            "corrupt_margin": -0.787409782409668,
+            "margins": {
+              "full_patch": -0.8459405899047852,
+              "probe_direction_patch": -0.7937698364257812,
+              "random_direction_patch": -0.7855405807495117,
+              "no_patch": -0.787409782409668
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Bulgaria->Sofia/vs-Luxembourg",
+            "clean_margin": -0.8110504150390625,
+            "corrupt_margin": -0.41647911071777344,
+            "margins": {
+              "full_patch": -0.46440696716308594,
+              "probe_direction_patch": -0.41312122344970703,
+              "random_direction_patch": -0.4185647964477539,
+              "no_patch": -0.41647911071777344
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Luxembourg->Luxembourg/vs-Tunis",
+            "clean_margin": -0.07994937896728516,
+            "corrupt_margin": -0.4449586868286133,
+            "margins": {
+              "full_patch": -0.29727840423583984,
+              "probe_direction_patch": -0.4270639419555664,
+              "random_direction_patch": -0.44612598419189453,
+              "no_patch": -0.4449586868286133
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Tunisia->Tunis/vs-Nairobi",
+            "clean_margin": -0.9447803497314453,
+            "corrupt_margin": -0.748814582824707,
+            "margins": {
+              "full_patch": -0.768834114074707,
+              "probe_direction_patch": -0.7428779602050781,
+              "random_direction_patch": -0.749140739440918,
+              "no_patch": -0.748814582824707
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Kenya->Nairobi/vs-Santiago",
+            "clean_margin": -0.8961286544799805,
+            "corrupt_margin": -0.9188785552978516,
+            "margins": {
+              "full_patch": -0.9268264770507812,
+              "probe_direction_patch": -0.9183292388916016,
+              "random_direction_patch": -0.9189825057983398,
+              "no_patch": -0.9188785552978516
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Chile->Santiago/vs-Lima",
+            "clean_margin": -1.3823108673095703,
+            "corrupt_margin": -1.2736845016479492,
+            "margins": {
+              "full_patch": -1.2571077346801758,
+              "probe_direction_patch": -1.2716073989868164,
+              "random_direction_patch": -1.273686408996582,
+              "no_patch": -1.2736845016479492
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Peru->Lima/vs-Kingston",
+            "clean_margin": -1.3732423782348633,
+            "corrupt_margin": -0.6734142303466797,
+            "margins": {
+              "full_patch": -0.7124013900756836,
+              "probe_direction_patch": -0.6647911071777344,
+              "random_direction_patch": -0.6742305755615234,
+              "no_patch": -0.6734142303466797
+            }
+          },
+          {
+            "layer": 8,
+            "seed": 7,
+            "pair_id": "Jamaica->Kingston/vs-Lisbon",
+            "clean_margin": -0.8133249282836914,
+            "corrupt_margin": -0.8820676803588867,
+            "margins": {
+              "full_patch": -0.9119415283203125,
+              "probe_direction_patch": -0.8882465362548828,
+              "random_direction_patch": -0.8820667266845703,
+              "no_patch": -0.8820676803588867
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Portugal->Lisbon/vs-Dublin",
+            "clean_margin": -1.1537609100341797,
+            "corrupt_margin": -0.36518001556396484,
+            "margins": {
+              "full_patch": -0.5403995513916016,
+              "probe_direction_patch": -0.4460172653198242,
+              "random_direction_patch": -0.37993431091308594,
+              "no_patch": -0.36518001556396484
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Ireland->Dublin/vs-Helsinki",
+            "clean_margin": -0.7454843521118164,
+            "corrupt_margin": -1.083700180053711,
+            "margins": {
+              "full_patch": -1.0599431991577148,
+              "probe_direction_patch": -1.120326042175293,
+              "random_direction_patch": -1.0869226455688477,
+              "no_patch": -1.083700180053711
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Finland->Helsinki/vs-Copenhagen",
+            "clean_margin": -1.3109216690063477,
+            "corrupt_margin": -0.521214485168457,
+            "margins": {
+              "full_patch": -0.7086801528930664,
+              "probe_direction_patch": -0.5753135681152344,
+              "random_direction_patch": -0.5218267440795898,
+              "no_patch": -0.521214485168457
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Denmark->Copenhagen/vs-Cairo",
+            "clean_margin": -0.5763301849365234,
+            "corrupt_margin": -0.9822244644165039,
+            "margins": {
+              "full_patch": -0.9677639007568359,
+              "probe_direction_patch": -1.0784311294555664,
+              "random_direction_patch": -0.978978157043457,
+              "no_patch": -0.9822244644165039
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Egypt->Cairo/vs-Sofia",
+            "clean_margin": -1.6434221267700195,
+            "corrupt_margin": -0.787409782409668,
+            "margins": {
+              "full_patch": -0.927189826965332,
+              "probe_direction_patch": -0.7984457015991211,
+              "random_direction_patch": -0.7895288467407227,
+              "no_patch": -0.787409782409668
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Bulgaria->Sofia/vs-Luxembourg",
+            "clean_margin": -0.8110504150390625,
+            "corrupt_margin": -0.41647911071777344,
+            "margins": {
+              "full_patch": -0.5545072555541992,
+              "probe_direction_patch": -0.49370861053466797,
+              "random_direction_patch": -0.41695213317871094,
+              "no_patch": -0.41647911071777344
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Luxembourg->Luxembourg/vs-Tunis",
+            "clean_margin": -0.07994937896728516,
+            "corrupt_margin": -0.4449586868286133,
+            "margins": {
+              "full_patch": -0.3392934799194336,
+              "probe_direction_patch": -0.5026426315307617,
+              "random_direction_patch": -0.4432554244995117,
+              "no_patch": -0.4449586868286133
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Tunisia->Tunis/vs-Nairobi",
+            "clean_margin": -0.9447803497314453,
+            "corrupt_margin": -0.748814582824707,
+            "margins": {
+              "full_patch": -0.8464794158935547,
+              "probe_direction_patch": -0.8332653045654297,
+              "random_direction_patch": -0.7489290237426758,
+              "no_patch": -0.748814582824707
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Kenya->Nairobi/vs-Santiago",
+            "clean_margin": -0.8961286544799805,
+            "corrupt_margin": -0.9188785552978516,
+            "margins": {
+              "full_patch": -0.9823989868164062,
+              "probe_direction_patch": -0.9545478820800781,
+              "random_direction_patch": -0.9252109527587891,
+              "no_patch": -0.9188785552978516
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Chile->Santiago/vs-Lima",
+            "clean_margin": -1.3823108673095703,
+            "corrupt_margin": -1.2736845016479492,
+            "margins": {
+              "full_patch": -1.2269277572631836,
+              "probe_direction_patch": -1.2667970657348633,
+              "random_direction_patch": -1.2751855850219727,
+              "no_patch": -1.2736845016479492
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Peru->Lima/vs-Kingston",
+            "clean_margin": -1.3732423782348633,
+            "corrupt_margin": -0.6734142303466797,
+            "margins": {
+              "full_patch": -0.8002758026123047,
+              "probe_direction_patch": -0.7752580642700195,
+              "random_direction_patch": -0.6787729263305664,
+              "no_patch": -0.6734142303466797
+            }
+          },
+          {
+            "layer": 15,
+            "seed": 7,
+            "pair_id": "Jamaica->Kingston/vs-Lisbon",
+            "clean_margin": -0.8133249282836914,
+            "corrupt_margin": -0.8820676803588867,
+            "margins": {
+              "full_patch": -0.9849004745483398,
+              "probe_direction_patch": -0.9065217971801758,
+              "random_direction_patch": -0.8798999786376953,
+              "no_patch": -0.8820676803588867
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Portugal->Lisbon/vs-Dublin",
+            "clean_margin": -1.1537609100341797,
+            "corrupt_margin": -0.36518001556396484,
+            "margins": {
+              "full_patch": -1.011307716369629,
+              "probe_direction_patch": -0.807368278503418,
+              "random_direction_patch": -0.36474132537841797,
+              "no_patch": -0.36518001556396484
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Ireland->Dublin/vs-Helsinki",
+            "clean_margin": -0.7454843521118164,
+            "corrupt_margin": -1.083700180053711,
+            "margins": {
+              "full_patch": -0.9495944976806641,
+              "probe_direction_patch": -1.1502084732055664,
+              "random_direction_patch": -1.084177017211914,
+              "no_patch": -1.083700180053711
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Finland->Helsinki/vs-Copenhagen",
+            "clean_margin": -1.3109216690063477,
+            "corrupt_margin": -0.521214485168457,
+            "margins": {
+              "full_patch": -0.8353452682495117,
+              "probe_direction_patch": -0.7112255096435547,
+              "random_direction_patch": -0.5231962203979492,
+              "no_patch": -0.521214485168457
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Denmark->Copenhagen/vs-Cairo",
+            "clean_margin": -0.5763301849365234,
+            "corrupt_margin": -0.9822244644165039,
+            "margins": {
+              "full_patch": -1.1080894470214844,
+              "probe_direction_patch": -1.2799901962280273,
+              "random_direction_patch": -0.9818582534790039,
+              "no_patch": -0.9822244644165039
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Egypt->Cairo/vs-Sofia",
+            "clean_margin": -1.6434221267700195,
+            "corrupt_margin": -0.787409782409668,
+            "margins": {
+              "full_patch": -1.2842884063720703,
+              "probe_direction_patch": -0.948155403137207,
+              "random_direction_patch": -0.7884407043457031,
+              "no_patch": -0.787409782409668
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Bulgaria->Sofia/vs-Luxembourg",
+            "clean_margin": -0.8110504150390625,
+            "corrupt_margin": -0.41647911071777344,
+            "margins": {
+              "full_patch": -0.7112741470336914,
+              "probe_direction_patch": -0.7877845764160156,
+              "random_direction_patch": -0.4162759780883789,
+              "no_patch": -0.41647911071777344
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Luxembourg->Luxembourg/vs-Tunis",
+            "clean_margin": -0.07994937896728516,
+            "corrupt_margin": -0.4449586868286133,
+            "margins": {
+              "full_patch": -0.23382282257080078,
+              "probe_direction_patch": -0.4980001449584961,
+              "random_direction_patch": -0.44037914276123047,
+              "no_patch": -0.4449586868286133
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Tunisia->Tunis/vs-Nairobi",
+            "clean_margin": -0.9447803497314453,
+            "corrupt_margin": -0.748814582824707,
+            "margins": {
+              "full_patch": -0.8756656646728516,
+              "probe_direction_patch": -0.9395971298217773,
+              "random_direction_patch": -0.7531309127807617,
+              "no_patch": -0.748814582824707
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Kenya->Nairobi/vs-Santiago",
+            "clean_margin": -0.8961286544799805,
+            "corrupt_margin": -0.9188785552978516,
+            "margins": {
+              "full_patch": -1.106027603149414,
+              "probe_direction_patch": -1.1082420349121094,
+              "random_direction_patch": -0.9194297790527344,
+              "no_patch": -0.9188785552978516
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Chile->Santiago/vs-Lima",
+            "clean_margin": -1.3823108673095703,
+            "corrupt_margin": -1.2736845016479492,
+            "margins": {
+              "full_patch": -1.249201774597168,
+              "probe_direction_patch": -1.2676458358764648,
+              "random_direction_patch": -1.2730846405029297,
+              "no_patch": -1.2736845016479492
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Peru->Lima/vs-Kingston",
+            "clean_margin": -1.3732423782348633,
+            "corrupt_margin": -0.6734142303466797,
+            "margins": {
+              "full_patch": -1.0334930419921875,
+              "probe_direction_patch": -1.1235284805297852,
+              "random_direction_patch": -0.6725597381591797,
+              "no_patch": -0.6734142303466797
+            }
+          },
+          {
+            "layer": 23,
+            "seed": 7,
+            "pair_id": "Jamaica->Kingston/vs-Lisbon",
+            "clean_margin": -0.8133249282836914,
+            "corrupt_margin": -0.8820676803588867,
+            "margins": {
+              "full_patch": -1.1469526290893555,
+              "probe_direction_patch": -1.0079822540283203,
+              "random_direction_patch": -0.8839559555053711,
+              "no_patch": -0.8820676803588867
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Portugal->Lisbon/vs-Dublin",
+            "clean_margin": -1.1537609100341797,
+            "corrupt_margin": -0.36518001556396484,
+            "margins": {
+              "full_patch": -1.0932550430297852,
+              "probe_direction_patch": -0.8361415863037109,
+              "random_direction_patch": -0.3675832748413086,
+              "no_patch": -0.36518001556396484
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Ireland->Dublin/vs-Helsinki",
+            "clean_margin": -0.7454843521118164,
+            "corrupt_margin": -1.083700180053711,
+            "margins": {
+              "full_patch": -0.7450389862060547,
+              "probe_direction_patch": -1.3042163848876953,
+              "random_direction_patch": -1.096029281616211,
+              "no_patch": -1.083700180053711
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Finland->Helsinki/vs-Copenhagen",
+            "clean_margin": -1.3109216690063477,
+            "corrupt_margin": -0.521214485168457,
+            "margins": {
+              "full_patch": -1.1539344787597656,
+              "probe_direction_patch": -0.718073844909668,
+              "random_direction_patch": -0.5131263732910156,
+              "no_patch": -0.521214485168457
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Denmark->Copenhagen/vs-Cairo",
+            "clean_margin": -0.5763301849365234,
+            "corrupt_margin": -0.9822244644165039,
+            "margins": {
+              "full_patch": -0.8276538848876953,
+              "probe_direction_patch": -1.0966472625732422,
+              "random_direction_patch": -1.0157804489135742,
+              "no_patch": -0.9822244644165039
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Egypt->Cairo/vs-Sofia",
+            "clean_margin": -1.6434221267700195,
+            "corrupt_margin": -0.787409782409668,
+            "margins": {
+              "full_patch": -1.6101770401000977,
+              "probe_direction_patch": -1.262751579284668,
+              "random_direction_patch": -0.7957963943481445,
+              "no_patch": -0.787409782409668
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Bulgaria->Sofia/vs-Luxembourg",
+            "clean_margin": -0.8110504150390625,
+            "corrupt_margin": -0.41647911071777344,
+            "margins": {
+              "full_patch": -0.7830715179443359,
+              "probe_direction_patch": -0.788299560546875,
+              "random_direction_patch": -0.4199819564819336,
+              "no_patch": -0.41647911071777344
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Luxembourg->Luxembourg/vs-Tunis",
+            "clean_margin": -0.07994937896728516,
+            "corrupt_margin": -0.4449586868286133,
+            "margins": {
+              "full_patch": -0.20664596557617188,
+              "probe_direction_patch": -0.38931751251220703,
+              "random_direction_patch": -0.4498739242553711,
+              "no_patch": -0.4449586868286133
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Tunisia->Tunis/vs-Nairobi",
+            "clean_margin": -0.9447803497314453,
+            "corrupt_margin": -0.748814582824707,
+            "margins": {
+              "full_patch": -0.9517269134521484,
+              "probe_direction_patch": -0.9391946792602539,
+              "random_direction_patch": -0.7424516677856445,
+              "no_patch": -0.748814582824707
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Kenya->Nairobi/vs-Santiago",
+            "clean_margin": -0.8961286544799805,
+            "corrupt_margin": -0.9188785552978516,
+            "margins": {
+              "full_patch": -0.8120546340942383,
+              "probe_direction_patch": -1.2020387649536133,
+              "random_direction_patch": -0.9274148941040039,
+              "no_patch": -0.9188785552978516
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Chile->Santiago/vs-Lima",
+            "clean_margin": -1.3823108673095703,
+            "corrupt_margin": -1.2736845016479492,
+            "margins": {
+              "full_patch": -1.4068078994750977,
+              "probe_direction_patch": -1.2534732818603516,
+              "random_direction_patch": -1.2345809936523438,
+              "no_patch": -1.2736845016479492
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Peru->Lima/vs-Kingston",
+            "clean_margin": -1.3732423782348633,
+            "corrupt_margin": -0.6734142303466797,
+            "margins": {
+              "full_patch": -1.1988449096679688,
+              "probe_direction_patch": -1.0430164337158203,
+              "random_direction_patch": -0.6887521743774414,
+              "no_patch": -0.6734142303466797
+            }
+          },
+          {
+            "layer": 29,
+            "seed": 7,
+            "pair_id": "Jamaica->Kingston/vs-Lisbon",
+            "clean_margin": -0.8133249282836914,
+            "corrupt_margin": -0.8820676803588867,
+            "margins": {
+              "full_patch": -0.8773279190063477,
+              "probe_direction_patch": -1.0796985626220703,
+              "random_direction_patch": -0.8854169845581055,
+              "no_patch": -0.8820676803588867
+            }
+          }
+        ],
+        "reference": {
+          "clean_mean_margin": -0.9775588512420654,
+          "corrupt_mean_margin": -0.7581688563028971,
+          "mean_margin_gap": -0.2193899949391683
+        },
+        "probe_by_layer": {
+          "8": {
+            "train_accuracy": 0.75,
+            "test_accuracy": 0.625,
+            "direction_norm": 1.0000000000000004
+          },
+          "15": {
+            "train_accuracy": 0.90625,
+            "test_accuracy": 0.9166666666666666,
+            "direction_norm": 1.0000000000000004
+          },
+          "23": {
+            "train_accuracy": 0.90625,
+            "test_accuracy": 0.8333333333333333,
+            "direction_norm": 1.0000000000000009
+          },
+          "29": {
+            "train_accuracy": 0.9375,
+            "test_accuracy": 0.8333333333333334,
+            "direction_norm": 1.0
+          }
+        },
+        "layers": [
+          8,
+          15,
+          23,
+          29
+        ],
+        "seeds": [
+          7
+        ],
+        "n_train_pairs": 16,
+        "n_test_pairs": 12,
+        "logit_lens_by_layer": {
+          "8": {
+            "clean_mean_margin": -14.222475369771322,
+            "corrupt_mean_margin": -14.27826189994812,
+            "mean_margin_gap": 0.0557865301767985
+          },
+          "15": {
+            "clean_mean_margin": -10.705633878707886,
+            "corrupt_mean_margin": -10.788628021876017,
+            "mean_margin_gap": 0.08299414316813152
+          },
+          "23": {
+            "clean_mean_margin": -0.8803696632385254,
+            "corrupt_mean_margin": -0.8577432036399841,
+            "mean_margin_gap": -0.02262645959854126
+          },
+          "29": {
+            "clean_mean_margin": -3.3461207151412964,
+            "corrupt_mean_margin": -3.0054521759351096,
+            "mean_margin_gap": -0.34066853920618695
+          }
+        },
+        "runtime_seconds": 34.821,
+        "prompt_token_length": 12,
+        "target_token_ids": {
+          "yes": 9805,
+          "no": 787
+        },
+        "final_layer": 30,
+        "n_train_facts": 16,
+        "n_test_facts": 12,
+        "model_id": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+      }
+    },
+    "summary_by_model_layer": {
+      "qwen25-05b": {
+        "6": {
+          "full_delta": 0.017398357391357422,
+          "probe_direction_delta": 0.002074718475341797,
+          "random_direction_delta": 0.0004535516103108724,
+          "no_patch_delta": 0.0,
+          "full_delta_over_gap": 0.03651105469987143,
+          "probe_direction_delta_over_gap": 0.004353868473679409,
+          "random_direction_delta_over_gap": 0.0009517937401091086,
+          "probe_train_accuracy": 0.71875,
+          "probe_test_accuracy": 0.5,
+          "logit_lens_clean_margin": -0.3199288845062256,
+          "logit_lens_corrupt_margin": -0.23985952138900757,
+          "logit_lens_gap_at_boundary": -0.08006936311721802
+        },
+        "12": {
+          "full_delta": -0.011168162027994791,
+          "probe_direction_delta": -0.02579323450724284,
+          "random_direction_delta": 0.0009047190348307291,
+          "no_patch_delta": 0.0,
+          "full_delta_over_gap": -0.02343677426144258,
+          "probe_direction_delta_over_gap": -0.054127994660482154,
+          "random_direction_delta_over_gap": 0.0018985841838798129,
+          "probe_train_accuracy": 0.9375,
+          "probe_test_accuracy": 0.8333333333333333,
+          "logit_lens_clean_margin": 3.0263048013051352,
+          "logit_lens_corrupt_margin": 2.932871103286743,
+          "logit_lens_gap_at_boundary": 0.09343369801839208
+        },
+        "18": {
+          "full_delta": 0.31621869405110675,
+          "probe_direction_delta": 0.28981320063273114,
+          "random_direction_delta": 0.0022596518198649087,
+          "no_patch_delta": 0.0,
+          "full_delta_over_gap": 0.6635958657428802,
+          "probe_direction_delta_over_gap": 0.6081830245826959,
+          "random_direction_delta_over_gap": 0.004741957492994968,
+          "probe_train_accuracy": 0.9375,
+          "probe_test_accuracy": 0.9166666666666666,
+          "logit_lens_clean_margin": 11.659005562464396,
+          "logit_lens_corrupt_margin": 10.759644190470377,
+          "logit_lens_gap_at_boundary": 0.8993613719940186
+        },
+        "23": {
+          "full_delta": 0.5035805702209473,
+          "probe_direction_delta": 0.41298659642537433,
+          "random_direction_delta": -0.019730488459269207,
+          "no_patch_delta": 0.0,
+          "full_delta_over_gap": 1.056781242708738,
+          "probe_direction_delta_over_gap": 0.8666666555482303,
+          "random_direction_delta_over_gap": -0.041405112401553895,
+          "probe_train_accuracy": 0.96875,
+          "probe_test_accuracy": 0.875,
+          "logit_lens_clean_margin": 4.823103904724121,
+          "logit_lens_corrupt_margin": 4.278417666753133,
+          "logit_lens_gap_at_boundary": 0.5446862379709883
+        }
+      },
+      "smollm2-135m": {
+        "8": {
+          "full_delta": 0.0007067521413167318,
+          "probe_direction_delta": 0.004819154739379883,
+          "random_direction_delta": -0.0005308787027994791,
+          "no_patch_delta": 0.0,
+          "full_delta_over_gap": -0.003221441987419242,
+          "probe_direction_delta_over_gap": -0.021966155479041426,
+          "random_direction_delta_over_gap": 0.002419794498589962,
+          "probe_train_accuracy": 0.75,
+          "probe_test_accuracy": 0.625,
+          "logit_lens_clean_margin": -14.222475369771322,
+          "logit_lens_corrupt_margin": -14.27826189994812,
+          "logit_lens_gap_at_boundary": 0.05578653017679791
+        },
+        "15": {
+          "full_delta": -0.07006112734476726,
+          "probe_direction_delta": -0.05443739891052246,
+          "random_direction_delta": -0.0022808710734049478,
+          "no_patch_delta": 0.0,
+          "full_delta_over_gap": 0.319345134057702,
+          "probe_direction_delta_over_gap": 0.24813072686207352,
+          "random_direction_delta_over_gap": 0.010396422471486814,
+          "probe_train_accuracy": 0.90625,
+          "probe_test_accuracy": 0.9166666666666666,
+          "logit_lens_clean_margin": -10.705633878707886,
+          "logit_lens_corrupt_margin": -10.788628021876017,
+          "logit_lens_gap_at_boundary": 0.08299414316813092
+        },
+        "23": {
+          "full_delta": -0.20391972859700522,
+          "probe_direction_delta": -0.21097517013549805,
+          "random_direction_delta": -0.0002669493357340495,
+          "no_patch_delta": 0.0,
+          "full_delta_over_gap": 0.929485087291913,
+          "probe_direction_delta_over_gap": 0.961644445973922,
+          "random_direction_delta_over_gap": 0.0012167798983179169,
+          "probe_train_accuracy": 0.90625,
+          "probe_test_accuracy": 0.8333333333333333,
+          "logit_lens_clean_margin": -0.8803696632385254,
+          "logit_lens_corrupt_margin": -0.8577432036399841,
+          "logit_lens_gap_at_boundary": -0.02262645959854126
+        },
+        "29": {
+          "full_delta": -0.21404274304707846,
+          "probe_direction_delta": -0.23457026481628418,
+          "random_direction_delta": -0.0032301743825276694,
+          "no_patch_delta": 0.0,
+          "full_delta_over_gap": 0.9756267285863582,
+          "probe_direction_delta_over_gap": 1.0691930818509978,
+          "random_direction_delta_over_gap": 0.014723435238800753,
+          "probe_train_accuracy": 0.9375,
+          "probe_test_accuracy": 0.8333333333333334,
+          "logit_lens_clean_margin": -3.3461207151412964,
+          "logit_lens_corrupt_margin": -3.0054521759351096,
+          "logit_lens_gap_at_boundary": -0.3406685392061868
+        }
+      }
+    },
+    "environment": {
+      "python": "3.14.10",
+      "platform": "Android-13-aarch64-64bit-ELF",
+      "machine": "aarch64",
+      "processor": "",
+      "cpu_count": 8,
+      "process_rss_bytes": 50393088,
+      "system_mem_total_bytes": 7801024512,
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+    },
+    "runtime_seconds_total": 145.92,
+    "layer_boundary_definition": "boundary L is the residual stream before transformer layer L (0=embedding; Qwen final=24, SmolLM2 final=30 before final RMSNorm)"
+  },
+  "uncertainties": {
+    "method": "deterministic true/false country-capital prompts; model-specific boundary layers; last-token activation patching; train-fit centroid linear-head direction; deterministic random unit directions; direct final-norm/unembedding logit-lens baseline at each boundary; single seed and descriptive summaries without confidence intervals",
+    "note": "12 held-out facts per model across two model families; negative/weak layers and models are reportable; no SAE baseline or hidden split"
+  },
+  "deviations": [
+    "v2 expands the v1 Qwen-only pilot to a second family (SmolLM2-135M) and 12 held-out facts.",
+    "Facts were filtered to equal prompt length 12 and single-token capitals in both tokenizers; v1 held-out Turkey is excluded because SmolLM2 tokenizes its prompt to 13 tokens.",
+    "Boundary layers are model-specific: Qwen (6,12,18,23) before final layer 24 and SmolLM2 (8,15,23,29) before final layer 30."
+  ],
+  "artifacts": [
+    "bench/mechanistic_patching_pilot_v2.py",
+    "bench/results/wave5_u7_mechanistic_patching_pilot_v2.json",
+    "bench/MECHANISTIC_PROBE_PILOT_V2.md"
+  ],
+  "limits": "Development-only expanded U7 feasibility pilot on two models (Qwen2.5-0.5B and SmolLM2-135M): 16 train / 12 tokenizer-compatible held-out country-capital facts, one prompt template, one seed, last-token boundary patching with a centroid linear-head direction versus random-direction/full/no-patch controls plus a direct logit-lens readout baseline. No SAE baseline, no fine-grained head/MLP localization, no confidence interval, no hidden split, no general circuit or mechanistic-interpretability claim, and no confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

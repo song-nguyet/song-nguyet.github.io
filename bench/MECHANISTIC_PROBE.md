@@ -16,5 +16,8 @@ python3 -m unittest bench.test_mechanistic_probe -v
 A real-model Qwen2.5-0.5B activation-patching feasibility pilot is documented in
 [`MECHANISTIC_PROBE_PILOT.md`](MECHANISTIC_PROBE_PILOT.md): at last-token boundaries 18/23 a
 centroid probe direction patch recovers most of the true/false margin versus random-direction
-control, while layers 6/12 do not help; still development-only with no SAE baseline or
-mechanistic claim.
+control, while layers 6/12 do not help. An expanded two-model pilot is documented in
+[`MECHANISTIC_PROBE_PILOT_V2.md`](MECHANISTIC_PROBE_PILOT_V2.md): Qwen replicates at layers
+18/23 on 12 held-out facts (probe-direction Δ +0.290/+0.413 vs random ~0), while SmolLM2-135M is
+a cross-family negative (clean−corrupt gap −0.219, 7/12 pairs negative). Both remain
+development-only with no SAE baseline or mechanistic claim.

@@ -1,6 +1,8 @@
 # U7 Mechanistic Probe — real-model activation-patching feasibility pilot
 
 **Status:** development-only pilot · 2026-12-30
+**Expanded follow-up:** [`MECHANISTIC_PROBE_PILOT_V2.md`](MECHANISTIC_PROBE_PILOT_V2.md) adds a
+second model family (SmolLM2-135M), 12 held-out facts and a logit-lens readout baseline.
 **Runner commit:** `6c9d472` (`bench/mechanistic_patching_pilot.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_patching_pilot_v1.json`
 **Result SHA-256:** `74b3edc2dd02452c817ce194e2bdb1d7394756ae023ef420351663820fae8514`

@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 19,
+  "big_bet_valid": 20,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -123,12 +123,13 @@
     "U7-MECHANISTIC-PROBE": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 2,
+      "count": 3,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u7_mechanistic_patching_pilot_v1.json",
+        "wave5_u7_mechanistic_patching_pilot_v2.json",
         "wave5_u7_mechanistic_probe_pilot_v1.json"
       ],
       "statuses": [
@@ -429,6 +430,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u7_mechanistic_patching_pilot_v2.json",
+      "limits": "Development-only expanded U7 feasibility pilot on two models (Qwen2.5-0.5B and SmolLM2-135M): 16 train / 12 tokenizer-compatible held-out country-capital facts, one prompt template, one seed, last-token boundary patching with a centroid linear-head direction versus random-direction/full/no-patch controls plus a direct logit-lens readout baseline. No SAE baseline, no fine-grained head/MLP localization, no confidence interval, no hidden split, no general circuit or mechanistic-interpretability claim, and no confirmatory claim.",
+      "row_count": 32,
+      "source_commit": "b7c7b24",
+      "split_id": "u7-mechanistic-patching-real-expanded-v2",
+      "split_sha256": "fff02ac5eaad942fbaa439825cccc6e56c8e387ca406a5a3a40a111d82e79812",
+      "status": "pilot",
+      "study_id": "U7-MECHANISTIC-PROBE"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u7_mechanistic_probe_pilot_v1.json",
       "limits": "Development-only synthetic activation-patching scaffold: a toy two-index linear circuit, not a real mechanistic interpretability claim or hidden split.",
       "row_count": 4,
@@ -492,5 +506,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 28
+  "total_json_files": 29
 }
