@@ -14,5 +14,11 @@ python3 -m unittest bench.test_counterfactual_cross_modal -v
 ```
 
 A grid-size CPU feasibility pilot is documented in
-[`COUNTERFACTUAL_CROSS_MODAL_PILOT.md`](COUNTERFACTUAL_CROSS_MODAL_PILOT.md) (still synthetic,
-no pretrained encoder/planner claim).
+[`COUNTERFACTUAL_CROSS_MODAL_PILOT.md`](COUNTERFACTUAL_CROSS_MODAL_PILOT.md). A CPU
+vision/video encoder feasibility audit is documented in
+[`COUNTERFACTUAL_CROSS_MODAL_PILOT_V2.md`](COUNTERFACTUAL_CROSS_MODAL_PILOT_V2.md): Pillow PNG
+and ffmpeg libx264 MP4 encode/decode of synthetic 4×4–6×6 grid frames/clips is CPU-feasible
+(PNG ~0.3–1.2 ms median, MP4 ~60–72 ms/item including subprocess startup), deterministic
+patch-token reconstruction is 1.0 in all rows, and no pretrained vision/video encoder weights
+were found in the scoped cache scan. Still synthetic, with no pretrained encoder/planner or
+multimodal claim and `jepa_track_separate = true`.
