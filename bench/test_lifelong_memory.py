@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 import unittest
 
 from bench import lifelong_memory as lm
@@ -40,6 +41,21 @@ class TestMemoryVault(unittest.TestCase):
         with self.assertRaises(ValueError):
             vault.add("", "v", timestamp=1, session=1, source="auditor")
         self.assertIsNone(vault.query("missing"))
+
+    def test_many_distinct_keys_conflict_and_repair_scale(self):
+        vault = lm.MemoryVault()
+        n = 3000
+        for i in range(n - 2):
+            vault.add(f"key.{i}", f"v{i}", timestamp=i + 1, session=0, source="courier")
+        vault.add("target.key", "loser", timestamp=n, session=0, source="courier")
+        vault.add("target.key", "winner", timestamp=n, session=0, source="auditor")
+        start = time.perf_counter()
+        self.assertEqual(vault.conflicts(), ["target.key"])
+        self.assertEqual(vault.repair(), ["target.key"])
+        elapsed = time.perf_counter() - start
+        self.assertEqual(vault.query("target.key"), "winner")
+        self.assertEqual(vault.conflicts(), [])
+        self.assertLess(elapsed, 0.5)
 
 
 class TestLifelongHarness(unittest.TestCase):
