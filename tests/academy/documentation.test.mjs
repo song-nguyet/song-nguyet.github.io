@@ -38,10 +38,54 @@ test('academy README, hub links, workflow, and measured links document the learn
   assert.match(workflow, /actions\/setup-node@[0-9a-f]{40}/);
   assert.match(workflow, /node-version:/);
   assert.match(workflow, /link|asset/i, 'Academy workflow must mention link/asset validation');
-  assert.match(workflow, /node tests\/academy\/documentation\.test\.mjs/);
+  assert.doesNotMatch(workflow, /^\s*run:\s*node\s+tests\/academy\/documentation\.test\.mjs\s*$/m, 'documentation test must not run a second time; the Node test suite already includes it');
 });
 
-test('academy source links resolve locally or to known public repository URLs', async () => {
+function stripUrlSuffix(value) {
+  return value.split('#')[0].split('?')[0];
+}
+
+async function assertLocalTarget(file, value) {
+  if (!value || value.startsWith('#') || /^(?:https?:)?\/\//i.test(value) || /^mailto:/i.test(value) || /^tel:/i.test(value)) return;
+  const relative = stripUrlSuffix(value);
+  if (!relative) return;
+  const base = new URL(file, root);
+  const resolved = relative.startsWith('/')
+    ? new URL(`.${relative}`, root)
+    : new URL(relative, base);
+  const pathname = decodeURIComponent(resolved.pathname);
+  const repoRoot = new URL('.', root).pathname;
+  assert.ok(pathname.startsWith(repoRoot), `${file}: link escapes the hub repository: ${value}`);
+  await access(resolved).catch(() => {
+    assert.fail(`${file}: broken local link ${value}`);
+  });
+}
+
+test('all local links in Academy pages, Academy README, and hub docs resolve to files', async () => {
+  const htmlFiles = ['academy/index.html', 'academy/lab.html'];
+  for (const file of htmlFiles) {
+    const html = await readFile(new URL(file, root), 'utf8');
+    for (const match of html.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) {
+      await assertLocalTarget(file, match[1]);
+    }
+  }
+
+  const markdownFiles = ['academy/README.md', 'README.md', 'MEASURED.md', 'MEASURED.vi.md'];
+  for (const file of markdownFiles) {
+    const text = await readFile(new URL(file, root), 'utf8');
+    for (const match of text.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      const value = match[1];
+      if (/^(?:https?:)?\/\//i.test(value) || /^mailto:/i.test(value)) continue;
+      if (value === '/academy/') {
+        await access(new URL('academy/index.html', root));
+        continue;
+      }
+      await assertLocalTarget(file, value);
+    }
+  }
+});
+
+test('academy source URLs are local files or known public repository URLs', async () => {
   const content = await readFile(contentUrl, 'utf8');
   const urls = [];
   for (const match of content.matchAll(/https:\/\/[^\s'"`]+/g)) urls.push(match[0]);
@@ -57,13 +101,10 @@ test('academy source links resolve locally or to known public repository URLs', 
   }
   assert.ok(urls.length >= 4, 'expected Academy source URLs');
 
-  for (const file of ['academy/index.html', 'academy/lab.html']) {
-    const html = await readFile(new URL(file, root), 'utf8');
-    for (const match of html.matchAll(/\b(?:href|src)=["']([^"'#?]+)(?:[?#][^"']*)?["']/gi)) {
-      const value = match[1];
-      if (/^(?:https?:)?\/\//i.test(value)) continue;
-      const target = new URL(value, new URL(file, root));
-      await access(target);
-    }
+  const readme = await readFile(readmeUrl, 'utf8');
+  const readmeUrls = [];
+  for (const match of readme.matchAll(/https:\/\/[^\s)>'"`]+/g)) readmeUrls.push(match[0]);
+  for (const url of readmeUrls) {
+    assert.match(url, knownPublicUrls, `unknown public Academy README URL: ${url}`);
   }
 });

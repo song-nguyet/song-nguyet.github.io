@@ -46,8 +46,5 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Run Academy unit and static tests
+      - name: Run Academy unit, static, documentation, and link checks
         run: node --test tests/academy/*.test.mjs
-
-      - name: Run Academy documentation, source-link, and local-asset checks
-        run: node tests/academy/documentation.test.mjs
