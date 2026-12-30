@@ -1,0 +1,141 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U1-INFORMATION-SCALING",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "1977229",
+  "split": {
+    "split_id": "u1-scaling-geometry-proxy-dev-v1",
+    "split_sha256": "1ce12484c608c106106bbda22f711fe2f22c72fe08190f41eab453b487b8a76c"
+  },
+  "model_manifest": [
+    {
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "hidden_dim": 896,
+      "layers": 24
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "hidden_dim": 576,
+      "layers": 30
+    }
+  ],
+  "seeds": [
+    7,
+    11,
+    13
+  ],
+  "metrics": {
+    "row_count": 6,
+    "fitted_scalar": 0.3610842357666973,
+    "formulas": {
+      "mi": "-0.5*log2(1-rho^2)",
+      "capacity": "0.5*log2(1+SNR)",
+      "rate_distortion": "variance*2^(-2R)"
+    },
+    "heldout": {
+      "mi_scalar": {
+        "n": 6,
+        "mae": 0.1096983359503542,
+        "constant_baseline_mae": 0.1222696754013393,
+        "mae_improvement_vs_constant": 0.012571339450985097,
+        "spearman_rho": 0.42857142857142855
+      },
+      "linear_rho": {
+        "n": 6,
+        "mae": 0.5931224044564184,
+        "constant_baseline_mae": 0.1222696754013393,
+        "mae_improvement_vs_constant": -0.4708527290550791,
+        "spearman_rho": 0.42857142857142855
+      },
+      "constant_pilot_mean": {
+        "n": 6,
+        "mae": 0.11824138289000785,
+        "constant_baseline_mae": 0.1222696754013393,
+        "mae_improvement_vs_constant": 0.004028292511331452,
+        "spearman_rho": 0.0
+      }
+    },
+    "rows": [
+      {
+        "pair_id": "smol_to_qwen_l18_to_l12",
+        "rho": 0.8284180414083863,
+        "observed_delta_sym": 0.38639890548873634,
+        "mi_scalar_prediction": 0.3019448251782285,
+        "linear_rho_baseline": 0.8284180414083863
+      },
+      {
+        "pair_id": "smol_to_qwen_l18_to_l18",
+        "rho": 0.8302544102792776,
+        "observed_delta_sym": 0.32311713843351075,
+        "mi_scalar_prediction": 0.3044860516047828,
+        "linear_rho_baseline": 0.8302544102792776
+      },
+      {
+        "pair_id": "smol_to_qwen_l24_to_l12",
+        "rho": 0.820421689979175,
+        "observed_delta_sym": 0.2463329077807368,
+        "mi_scalar_prediction": 0.29122207418564355,
+        "linear_rho_baseline": 0.820421689979175
+      },
+      {
+        "pair_id": "smol_to_qwen_l24_to_l18",
+        "rho": 0.8423491508800978,
+        "observed_delta_sym": 0.3479521954880037,
+        "mi_scalar_prediction": 0.3220237059479841,
+        "linear_rho_baseline": 0.8423491508800978
+      },
+      {
+        "pair_id": "smol_to_qwen_l30_to_l12",
+        "rho": 0.8104329029736598,
+        "observed_delta_sym": -0.005498080442801756,
+        "mi_scalar_prediction": 0.27855569060594276,
+        "linear_rho_baseline": 0.8104329029736598
+      },
+      {
+        "pair_id": "smol_to_qwen_l30_to_l18",
+        "rho": 0.8323464126983682,
+        "observed_delta_sym": 0.10718511473226866,
+        "mi_scalar_prediction": 0.30741853630148713,
+        "linear_rho_baseline": 0.8323464126983682
+      }
+    ],
+    "proxy": {
+      "rho": "mean_canonical_correlation from geometry probe fit block",
+      "observed_delta_sym": "orthogonal-map validation centered R² (alignment proxy, not task utility)",
+      "split_rule": "lexicographic first half pilot / second half heldout",
+      "pilot_cells": [
+        "qwen_to_smol_l12_to_l18",
+        "qwen_to_smol_l12_to_l24",
+        "qwen_to_smol_l12_to_l30",
+        "qwen_to_smol_l18_to_l18",
+        "qwen_to_smol_l18_to_l24",
+        "qwen_to_smol_l18_to_l30"
+      ],
+      "heldout_cells": [
+        "smol_to_qwen_l18_to_l12",
+        "smol_to_qwen_l18_to_l18",
+        "smol_to_qwen_l24_to_l12",
+        "smol_to_qwen_l24_to_l18",
+        "smol_to_qwen_l30_to_l12",
+        "smol_to_qwen_l30_to_l18"
+      ],
+      "geometry_report": "geometry_probe_neutral_pilot_v1.json"
+    }
+  },
+  "uncertainties": {
+    "method": "one scalar fitted on pilot MI only; held-out point/rank metrics",
+    "note": "no confidence interval, hidden split, or confirmatory claim"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/scaling_law_pilot.py",
+    "bench/results/wave5_u1_scaling_geometry_proxy_v1.json",
+    "bench/SCALING_LAW_PILOT.md"
+  ],
+  "limits": "Development-only scaling-law real-proxy pilot: rho is a geometry canonical correlation and observed_delta_sym is orthogonal validation R², not task utility; 12 cells from 2 models, lexicographic directional split, no hidden split, no confirmatory claim, no physics/security implication.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

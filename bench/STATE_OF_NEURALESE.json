@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 12,
+  "big_bet_valid": 13,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -34,11 +34,12 @@
     "U1-INFORMATION-SCALING": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 1,
+      "count": 2,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
+        "wave5_u1_scaling_geometry_proxy_v1.json",
         "wave5_u1_scaling_pilot_v1.json"
       ],
       "statuses": [
@@ -266,6 +267,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u1_scaling_geometry_proxy_v1.json",
+      "limits": "Development-only scaling-law real-proxy pilot: rho is a geometry canonical correlation and observed_delta_sym is orthogonal validation R², not task utility; 12 cells from 2 models, lexicographic directional split, no hidden split, no confirmatory claim, no physics/security implication.",
+      "row_count": 6,
+      "source_commit": "1977229",
+      "split_id": "u1-scaling-geometry-proxy-dev-v1",
+      "split_sha256": "1ce12484c608c106106bbda22f711fe2f22c72fe08190f41eab453b487b8a76c",
+      "status": "pilot",
+      "study_id": "U1-INFORMATION-SCALING"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u1_scaling_pilot_v1.json",
       "limits": "Development-only formal-definition + synthetic pilot-scalar scaffold: synthetic rows only; not empirical neuralese evidence, entanglement/physics evidence, or a security proof.",
       "row_count": 3,
@@ -393,5 +407,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 20
+  "total_json_files": 21
 }
