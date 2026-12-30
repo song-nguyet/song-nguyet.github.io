@@ -24,5 +24,8 @@ attention-head/MLP component-localization follow-up is documented in
 [`MECHANISTIC_PROBE_PILOT_V3.md`](MECHANISTIC_PROBE_PILOT_V3.md): on Qwen2.5-0.5B, layer-23
 `full_patch` (+0.5036) and `probe_direction_patch` (+0.4130) replicate v2, but the best single
 head (`attn_head_01`) is only +0.0274, `attn_all_heads` is −0.0167, and `mlp` is −0.1127 — no
-single last-layer head/MLP localization under this protocol. All remain development-only with no
-SAE baseline or mechanistic claim.
+single last-layer head/MLP localization under this protocol. A layer-18 continuation scan is
+documented in [`MECHANISTIC_PROBE_PILOT_V4.md`](MECHANISTIC_PROBE_PILOT_V4.md): layer-18
+full/probe patches replicate (+0.3162/+0.2898), best head `attn_head_02` is +0.0667 (11/12),
+all-heads +0.0414, MLP −0.0081 — more head signal than layer 23 but still no single-head
+localization. All remain development-only with no SAE baseline or mechanistic claim.
