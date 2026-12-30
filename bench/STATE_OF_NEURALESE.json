@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 26,
+  "big_bet_valid": 27,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -143,12 +143,13 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 4,
+      "count": 5,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u8_privacy_adaptive_sweep_v2.json",
+        "wave5_u8_privacy_contextual_pilot_v4.json",
         "wave5_u8_privacy_defense_sweep_v1.json",
         "wave5_u8_privacy_embedding_pilot_v3.json",
         "wave5_u8_privacy_frontier_pilot_v1.json"
@@ -527,6 +528,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_contextual_pilot_v4.json",
+      "limits": "Development-only U8 pilot: real pretrained contextual hidden states (final layer mean-pooled) of one small model on templated synthetic text; raw, linear erasure, cluster-8 scrub, and PCA-16 truncation defenses; fixed centroid plus four defense-aware attackers; percentile and BCa bootstrap intervals; synthetic coverage check; no differential privacy, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 4,
+      "source_commit": "e7ec36f",
+      "split_id": "u8-privacy-contextual-threat-model-v4",
+      "split_sha256": "ea66d6a0defce0eed09c471e5f8ddeb6150162ed793da584fdf196b9435a0b76",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_defense_sweep_v1.json",
       "limits": "Development-only synthetic privacy/utility/detectability defense sweep: hand-built Gaussian features and attacker/detector models; no real latent channel, no adaptive adversary, no privacy/security proof, no hidden split or confirmatory claim.",
       "row_count": 6,
@@ -590,5 +604,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 35
+  "total_json_files": 36
 }
