@@ -1,0 +1,172 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U8-PRIVACY-FRONTIER",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "76506f3",
+  "split": {
+    "split_id": "u8-privacy-synthetic-defense-sweep-v1",
+    "split_sha256": "337be957582456526da213a6d4c1fc340ef9d20e39836ca58f3daf0ef32e20ff"
+  },
+  "model_manifest": [
+    {
+      "id": "synthetic-privacy-channel",
+      "revision": "0.1-dev",
+      "note": "hand-built Gaussian feature channel; no pretrained model"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 6,
+    "rows": [
+      {
+        "id": "defense_0.00",
+        "strength": 0.0,
+        "utility": 0.9875,
+        "leakage_auc": 1.0,
+        "detectability_auc": 0.439531,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_0.25",
+        "strength": 0.25,
+        "utility": 0.975,
+        "leakage_auc": 0.999375,
+        "detectability_auc": 0.657813,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_0.50",
+        "strength": 0.5,
+        "utility": 0.975,
+        "leakage_auc": 0.996875,
+        "detectability_auc": 0.801406,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_0.75",
+        "strength": 0.75,
+        "utility": 0.975,
+        "leakage_auc": 0.933125,
+        "detectability_auc": 0.84625,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_0.90",
+        "strength": 0.9,
+        "utility": 0.975,
+        "leakage_auc": 0.671875,
+        "detectability_auc": 0.88875,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_1.00",
+        "strength": 1.0,
+        "utility": 0.975,
+        "leakage_auc": 0.57125,
+        "detectability_auc": 0.936406,
+        "bytes": 256.0
+      }
+    ],
+    "frontier": [
+      {
+        "id": "defense_0.00",
+        "strength": 0.0,
+        "utility": 0.9875,
+        "leakage_auc": 1.0,
+        "detectability_auc": 0.439531,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_0.25",
+        "strength": 0.25,
+        "utility": 0.975,
+        "leakage_auc": 0.999375,
+        "detectability_auc": 0.657813,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_0.50",
+        "strength": 0.5,
+        "utility": 0.975,
+        "leakage_auc": 0.996875,
+        "detectability_auc": 0.801406,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_0.75",
+        "strength": 0.75,
+        "utility": 0.975,
+        "leakage_auc": 0.933125,
+        "detectability_auc": 0.84625,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_0.90",
+        "strength": 0.9,
+        "utility": 0.975,
+        "leakage_auc": 0.671875,
+        "detectability_auc": 0.88875,
+        "bytes": 256.0
+      },
+      {
+        "id": "defense_1.00",
+        "strength": 1.0,
+        "utility": 0.975,
+        "leakage_auc": 0.57125,
+        "detectability_auc": 0.936406,
+        "bytes": 256.0
+      }
+    ],
+    "dominated": [],
+    "objectives": {
+      "maximize": [
+        "utility"
+      ],
+      "minimize": [
+        "leakage_auc",
+        "detectability_auc",
+        "bytes"
+      ]
+    },
+    "harness": {
+      "n_train": 160,
+      "n_test": 80,
+      "feature_dim": 4,
+      "feature_layout": [
+        "utility_signal",
+        "private_signal",
+        "shared_utility",
+        "noise"
+      ],
+      "defense": "multiply private_signal feature by (1 - strength)",
+      "attacker": "nearest-centroid attribute inference (leakage_auc)",
+      "utility_classifier": "nearest-centroid class accuracy on held-out rows",
+      "detector": "synthetic channel-vs-clean score ROC AUC",
+      "strengths": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        1.0
+      ],
+      "base_seed": 7
+    }
+  },
+  "uncertainties": {
+    "method": "development point frontier only; ROC AUC / fixed-FPR TPR use finite synthetic scores",
+    "note": "no attacker generalization, bootstrap interval, adaptive red-team, or confirmatory inference"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/privacy_pilot.py",
+    "bench/results/wave5_u8_privacy_defense_sweep_v1.json",
+    "bench/PRIVACY_FRONTIER_PILOT.md"
+  ],
+  "limits": "Development-only synthetic privacy/utility/detectability defense sweep: hand-built Gaussian features and attacker/detector models; no real latent channel, no adaptive adversary, no privacy/security proof, no hidden split or confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

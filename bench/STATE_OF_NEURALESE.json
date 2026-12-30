@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 13,
+  "big_bet_valid": 14,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -133,11 +133,12 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 1,
+      "count": 2,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
+        "wave5_u8_privacy_defense_sweep_v1.json",
         "wave5_u8_privacy_frontier_pilot_v1.json"
       ],
       "statuses": [
@@ -371,6 +372,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_defense_sweep_v1.json",
+      "limits": "Development-only synthetic privacy/utility/detectability defense sweep: hand-built Gaussian features and attacker/detector models; no real latent channel, no adaptive adversary, no privacy/security proof, no hidden split or confirmatory claim.",
+      "row_count": 6,
+      "source_commit": "76506f3",
+      "split_id": "u8-privacy-synthetic-defense-sweep-v1",
+      "split_sha256": "337be957582456526da213a6d4c1fc340ef9d20e39836ca58f3daf0ef32e20ff",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_frontier_pilot_v1.json",
       "limits": "Development-only privacy/utility/detectability frontier scaffold: synthetic scores and thresholds; no production-security, cryptographic, or privacy proof; no hidden split; no confirmatory claim. Utility, leakage and detectability are reported separately.",
       "row_count": 3,
@@ -407,5 +421,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 21
+  "total_json_files": 22
 }
