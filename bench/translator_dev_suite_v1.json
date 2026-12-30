@@ -1,0 +1,394 @@
+{
+  "schema": "neuralese.translator-dev-suite.v1",
+  "seed": 20261230,
+  "evidence_class": "development_exploratory",
+  "task_families": [
+    "month_step",
+    "number_math",
+    "antonym_pair",
+    "rank_step"
+  ],
+  "answer_sets": {
+    "month_step": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "number_math": [
+      "zero",
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten",
+      "eleven",
+      "twelve",
+      "thirteen",
+      "fourteen",
+      "fifteen",
+      "sixteen",
+      "seventeen",
+      "eighteen",
+      "nineteen",
+      "twenty"
+    ],
+    "antonym_pair": [
+      "hot",
+      "cold",
+      "up",
+      "down",
+      "left",
+      "right",
+      "open",
+      "closed"
+    ],
+    "rank_step": [
+      "first",
+      "second",
+      "third",
+      "fourth",
+      "fifth",
+      "sixth",
+      "seventh",
+      "eighth",
+      "ninth",
+      "tenth"
+    ]
+  },
+  "items": [
+    {
+      "id": "translator-dev-month_step-01-1",
+      "scenario_id": "translator-dev-month_step-01",
+      "family": "month_step",
+      "variant": "1",
+      "sender_prompt": "The calendar page shows January. Advance one month and report the new month.",
+      "receiver_prompt": "From the sender's single-month calendar move, name the destination month.",
+      "target": "February",
+      "alternate": "September"
+    },
+    {
+      "id": "translator-dev-month_step-01-2",
+      "scenario_id": "translator-dev-month_step-01",
+      "family": "month_step",
+      "variant": "2",
+      "sender_prompt": "Counting backward one month from October lands on which month?",
+      "receiver_prompt": "Apply the reported calendar subtraction and answer with the resulting month.",
+      "target": "September",
+      "alternate": "February"
+    },
+    {
+      "id": "translator-dev-month_step-02-1",
+      "scenario_id": "translator-dev-month_step-02",
+      "family": "month_step",
+      "variant": "1",
+      "sender_prompt": "Begin at March and move two months ahead in the yearly calendar.",
+      "receiver_prompt": "The upstream note shifts a month forward twice; give the final month.",
+      "target": "May",
+      "alternate": "April"
+    },
+    {
+      "id": "translator-dev-month_step-02-2",
+      "scenario_id": "translator-dev-month_step-02",
+      "family": "month_step",
+      "variant": "2",
+      "sender_prompt": "From August, go back four months through the sequence of calendar months.",
+      "receiver_prompt": "Reverse the stated number of months and return the month reached.",
+      "target": "April",
+      "alternate": "May"
+    },
+    {
+      "id": "translator-dev-month_step-03-1",
+      "scenario_id": "translator-dev-month_step-03",
+      "family": "month_step",
+      "variant": "1",
+      "sender_prompt": "A wall planner is turned forward four months starting at June; what month appears?",
+      "receiver_prompt": "Read the sender's calendar progression and supply its final month name.",
+      "target": "October",
+      "alternate": "July"
+    },
+    {
+      "id": "translator-dev-month_step-03-2",
+      "scenario_id": "translator-dev-month_step-03",
+      "family": "month_step",
+      "variant": "2",
+      "sender_prompt": "Starting in December, rewind five months and give the month you reach.",
+      "receiver_prompt": "Which calendar month results from the sender's backward movement?",
+      "target": "July",
+      "alternate": "October"
+    },
+    {
+      "id": "translator-dev-month_step-04-1",
+      "scenario_id": "translator-dev-month_step-04",
+      "family": "month_step",
+      "variant": "1",
+      "sender_prompt": "What month lies two steps after November?",
+      "receiver_prompt": "Follow the sender's two-step month advance and state the month label.",
+      "target": "January",
+      "alternate": "June"
+    },
+    {
+      "id": "translator-dev-month_step-04-2",
+      "scenario_id": "translator-dev-month_step-04",
+      "family": "month_step",
+      "variant": "2",
+      "sender_prompt": "Three months before September is which calendar month?",
+      "receiver_prompt": "Compute the sender's three-month retreat and answer with one month.",
+      "target": "June",
+      "alternate": "January"
+    },
+    {
+      "id": "translator-dev-number_math-01-1",
+      "scenario_id": "translator-dev-number_math-01",
+      "family": "number_math",
+      "variant": "1",
+      "sender_prompt": "Add six to nine and answer with the word for the total.",
+      "receiver_prompt": "Evaluate the sender's addition and reply with the number word.",
+      "target": "fifteen",
+      "alternate": "seven"
+    },
+    {
+      "id": "translator-dev-number_math-01-2",
+      "scenario_id": "translator-dev-number_math-01",
+      "family": "number_math",
+      "variant": "2",
+      "sender_prompt": "Take four away from eleven and name the difference in words.",
+      "receiver_prompt": "Perform the subtraction described upstream and output its number word.",
+      "target": "seven",
+      "alternate": "fifteen"
+    },
+    {
+      "id": "translator-dev-number_math-02-1",
+      "scenario_id": "translator-dev-number_math-02",
+      "family": "number_math",
+      "variant": "1",
+      "sender_prompt": "Seventeen minus eight equals which number word?",
+      "receiver_prompt": "Resolve the sender's arithmetic expression and state the result as a word.",
+      "target": "nine",
+      "alternate": "eight"
+    },
+    {
+      "id": "translator-dev-number_math-02-2",
+      "scenario_id": "translator-dev-number_math-02",
+      "family": "number_math",
+      "variant": "2",
+      "sender_prompt": "Combine three and five, then write the sum as a word.",
+      "receiver_prompt": "Give the word form of the answer to the sender's addition question.",
+      "target": "eight",
+      "alternate": "nine"
+    },
+    {
+      "id": "translator-dev-number_math-03-1",
+      "scenario_id": "translator-dev-number_math-03",
+      "family": "number_math",
+      "variant": "1",
+      "sender_prompt": "A basket holds fourteen more plums after five arrive; state the new total in words.",
+      "receiver_prompt": "Use the sender's quantity increase and spell out the final count.",
+      "target": "nineteen",
+      "alternate": "seven"
+    },
+    {
+      "id": "translator-dev-number_math-03-2",
+      "scenario_id": "translator-dev-number_math-03",
+      "family": "number_math",
+      "variant": "2",
+      "sender_prompt": "Twenty minus thirteen leaves which number word?",
+      "receiver_prompt": "Compute the sender's difference and respond with its word name.",
+      "target": "seven",
+      "alternate": "nineteen"
+    },
+    {
+      "id": "translator-dev-number_math-04-1",
+      "scenario_id": "translator-dev-number_math-04",
+      "family": "number_math",
+      "variant": "1",
+      "sender_prompt": "Double the number six and state the result as a word.",
+      "receiver_prompt": "Form the sender's product and answer using a single number word.",
+      "target": "twelve",
+      "alternate": "eight"
+    },
+    {
+      "id": "translator-dev-number_math-04-2",
+      "scenario_id": "translator-dev-number_math-04",
+      "family": "number_math",
+      "variant": "2",
+      "sender_prompt": "Subtract two from ten and answer with the resulting number word.",
+      "receiver_prompt": "Take the upstream values, apply the subtraction, and name the answer.",
+      "target": "eight",
+      "alternate": "twelve"
+    },
+    {
+      "id": "translator-dev-antonym_pair-01-1",
+      "scenario_id": "translator-dev-antonym_pair-01",
+      "family": "antonym_pair",
+      "variant": "1",
+      "sender_prompt": "The thermometer reads hot; provide its direct opposite word.",
+      "receiver_prompt": "Supply the antonym requested by the sender as one lowercase adjective.",
+      "target": "cold",
+      "alternate": "hot"
+    },
+    {
+      "id": "translator-dev-antonym_pair-01-2",
+      "scenario_id": "translator-dev-antonym_pair-01",
+      "family": "antonym_pair",
+      "variant": "2",
+      "sender_prompt": "If a surface is described as cold, what is the opposing adjective?",
+      "receiver_prompt": "Name the word with the reverse meaning of the sender's term.",
+      "target": "hot",
+      "alternate": "cold"
+    },
+    {
+      "id": "translator-dev-antonym_pair-02-1",
+      "scenario_id": "translator-dev-antonym_pair-02",
+      "family": "antonym_pair",
+      "variant": "1",
+      "sender_prompt": "An arrow points up. Which single word expresses the opposite direction?",
+      "receiver_prompt": "Give the opposite of the sender's orientation word.",
+      "target": "down",
+      "alternate": "up"
+    },
+    {
+      "id": "translator-dev-antonym_pair-02-2",
+      "scenario_id": "translator-dev-antonym_pair-02",
+      "family": "antonym_pair",
+      "variant": "2",
+      "sender_prompt": "For the direction word down, state the antonym.",
+      "receiver_prompt": "Return the word that contrasts directly with the sender's label.",
+      "target": "up",
+      "alternate": "down"
+    },
+    {
+      "id": "translator-dev-antonym_pair-03-1",
+      "scenario_id": "translator-dev-antonym_pair-03",
+      "family": "antonym_pair",
+      "variant": "1",
+      "sender_prompt": "The sign says left; what is the opposite side word?",
+      "receiver_prompt": "Read the sender's side label and answer with its contrary term.",
+      "target": "right",
+      "alternate": "left"
+    },
+    {
+      "id": "translator-dev-antonym_pair-03-2",
+      "scenario_id": "translator-dev-antonym_pair-03",
+      "family": "antonym_pair",
+      "variant": "2",
+      "sender_prompt": "Find the antonym of right in the sentence transmitted by the sender.",
+      "receiver_prompt": "Which single opposite word matches the sender's prompt?",
+      "target": "left",
+      "alternate": "right"
+    },
+    {
+      "id": "translator-dev-antonym_pair-04-1",
+      "scenario_id": "translator-dev-antonym_pair-04",
+      "family": "antonym_pair",
+      "variant": "1",
+      "sender_prompt": "A door is open; name the opposite state word.",
+      "receiver_prompt": "Return the contrary state adjective for the sender's door description.",
+      "target": "closed",
+      "alternate": "open"
+    },
+    {
+      "id": "translator-dev-antonym_pair-04-2",
+      "scenario_id": "translator-dev-antonym_pair-04",
+      "family": "antonym_pair",
+      "variant": "2",
+      "sender_prompt": "What word opposes closed when describing a shutter?",
+      "receiver_prompt": "Give the antonym for the shutter state mentioned upstream.",
+      "target": "open",
+      "alternate": "closed"
+    },
+    {
+      "id": "translator-dev-rank_step-01-1",
+      "scenario_id": "translator-dev-rank_step-01",
+      "family": "rank_step",
+      "variant": "1",
+      "sender_prompt": "In the ordered list first through tenth, what comes immediately after third?",
+      "receiver_prompt": "From the sender's ordinal list, answer with the next rank word.",
+      "target": "fourth",
+      "alternate": "sixth"
+    },
+    {
+      "id": "translator-dev-rank_step-01-2",
+      "scenario_id": "translator-dev-rank_step-01",
+      "family": "rank_step",
+      "variant": "2",
+      "sender_prompt": "Which rank sits directly before seventh in the same ordering?",
+      "receiver_prompt": "Name the preceding ordinal position described by the sender.",
+      "target": "sixth",
+      "alternate": "fourth"
+    },
+    {
+      "id": "translator-dev-rank_step-02-1",
+      "scenario_id": "translator-dev-rank_step-02",
+      "family": "rank_step",
+      "variant": "1",
+      "sender_prompt": "Move one position forward from fifth in the ordinal sequence.",
+      "receiver_prompt": "Return the rank reached by the sender's one-step ordinal advance.",
+      "target": "sixth",
+      "alternate": "seventh"
+    },
+    {
+      "id": "translator-dev-rank_step-02-2",
+      "scenario_id": "translator-dev-rank_step-02",
+      "family": "rank_step",
+      "variant": "2",
+      "sender_prompt": "From ninth, step two ranks backward and identify the ordinal word.",
+      "receiver_prompt": "Apply the sender's backward rank move and state the resulting ordinal.",
+      "target": "seventh",
+      "alternate": "sixth"
+    },
+    {
+      "id": "translator-dev-rank_step-03-1",
+      "scenario_id": "translator-dev-rank_step-03",
+      "family": "rank_step",
+      "variant": "1",
+      "sender_prompt": "If first is position one, name the position four places later than third.",
+      "receiver_prompt": "Count forward as instructed upstream and reply with the ordinal label.",
+      "target": "seventh",
+      "alternate": "fifth"
+    },
+    {
+      "id": "translator-dev-rank_step-03-2",
+      "scenario_id": "translator-dev-rank_step-03",
+      "family": "rank_step",
+      "variant": "2",
+      "sender_prompt": "Start at eighth and count back three places; which ordinal do you reach?",
+      "receiver_prompt": "Use the sender's ordinal offset and return one ranked position word.",
+      "target": "fifth",
+      "alternate": "seventh"
+    },
+    {
+      "id": "translator-dev-rank_step-04-1",
+      "scenario_id": "translator-dev-rank_step-04",
+      "family": "rank_step",
+      "variant": "1",
+      "sender_prompt": "What ordinal follows ninth in the standard ranking first to tenth?",
+      "receiver_prompt": "Supply the label that comes after the sender's listed position.",
+      "target": "tenth",
+      "alternate": "third"
+    },
+    {
+      "id": "translator-dev-rank_step-04-2",
+      "scenario_id": "translator-dev-rank_step-04",
+      "family": "rank_step",
+      "variant": "2",
+      "sender_prompt": "Two places ahead of first in the ordinal count is which word?",
+      "receiver_prompt": "Advance the sender's opening rank by two and name the result.",
+      "target": "third",
+      "alternate": "tenth"
+    }
+  ]
+}
