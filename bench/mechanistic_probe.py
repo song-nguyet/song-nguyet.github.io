@@ -208,7 +208,7 @@ def evaluate_mechanistic_split(
             "rows": rows,
             "aggregate": aggregate,
             "probe_top_indices": [int(i) for i in probe_top],
-            "probe_weights": [float(w) for w in weights],
+            "probe_weights": [round(float(w), 12) for w in weights],
         },
         "uncertainties": {
             "method": "exact synthetic verifier; Wilson 95% CI per mode/seed row and aggregate",
