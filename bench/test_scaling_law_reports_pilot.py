@@ -14,8 +14,9 @@ class TestScalingLawReportsPilot(unittest.TestCase):
     def test_extracts_and_evaluates_committed_reports(self):
         bench_dir = Path(__file__).resolve().parent
         pilot_rows, heldout_rows = slr.extract_rows(bench_dir)
-        self.assertGreaterEqual(len(pilot_rows), 4)
-        self.assertGreaterEqual(len(heldout_rows), 3)
+        self.assertGreaterEqual(len(pilot_rows), 15)
+        self.assertGreaterEqual(len(heldout_rows), 10)
+        self.assertTrue(any("causal_relay_26_report" in row["pair_id"] for row in heldout_rows))
         for row in pilot_rows + heldout_rows:
             self.assertGreater(row["rho"], 0.0)
             self.assertLess(row["rho"], 1.0)

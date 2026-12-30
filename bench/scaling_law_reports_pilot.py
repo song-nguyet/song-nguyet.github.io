@@ -41,19 +41,37 @@ DEFAULT_MODEL_MANIFEST = [
 ]
 
 PILOT_SPECS: Tuple[Tuple[str, str, str, str, str, str], ...] = (
+    ("causal_relay_14_report.json", "arm_summary_5seed", "L30_orth", "w_ctx_rev_meta", "", "orth_val_cos_centered"),
+    ("causal_relay_14_report.json", "arm_summary_5seed", "L30_ridge", "w_ctx_rev_meta", "", "ridge_val_cos_centered"),
+    ("causal_relay_15_report.json", "arm_summary_5seed", "S18_orth", "w_ctx_rev_mid_meta", "S18_to_Q24", "orth_val_cos_centered"),
+    ("causal_relay_15_report.json", "arm_summary_5seed", "S18_ridge", "w_ctx_rev_mid_meta", "S18_to_Q24", "ridge_val_cos_centered"),
+    ("causal_relay_15_report.json", "arm_summary_5seed", "S24_orth", "w_ctx_rev_mid_meta", "S24_to_Q24", "orth_val_cos_centered"),
+    ("causal_relay_15_report.json", "arm_summary_5seed", "S24_ridge", "w_ctx_rev_mid_meta", "S24_to_Q24", "ridge_val_cos_centered"),
     ("causal_relay_16_report.json", "arm_summary_5seed", "Q12_orth", "w_ctx_qs_mid_meta", "Q12_to_S24", "orth_val_cos_centered"),
     ("causal_relay_16_report.json", "arm_summary_5seed", "Q18_orth", "w_ctx_qs_mid_meta", "Q18_to_S24", "orth_val_cos_centered"),
     ("causal_relay_16_report.json", "arm_summary_5seed", "Q12_ridge", "w_ctx_qs_mid_meta", "Q12_to_S24", "ridge_val_cos_centered"),
     ("causal_relay_16_report.json", "arm_summary_5seed", "Q18_ridge", "w_ctx_qs_mid_meta", "Q18_to_S24", "ridge_val_cos_centered"),
+    ("causal_relay_22_report.json", "v2_summary_5seed", "S18_orth_Q16", "map_S18_to_Q16_meta", "", "orth_val_cos_centered"),
     ("causal_relay_23_report.json", "v2_summary_5seed", "Q12_ridge_S12", "maps_meta", "Q12_to_S12", "ridge_val_cos_centered"),
     ("causal_relay_23_report.json", "v2_summary_5seed", "Q12_ridge_S18", "maps_meta", "Q12_to_S18", "ridge_val_cos_centered"),
+    ("causal_relay_24_report.json", "v2_summary_5seed", "S18_orth_Q14", "maps_meta", "S18_to_Q14", "orth_val_cos_centered"),
+    ("causal_relay_24_report.json", "v2_summary_5seed", "S18_orth_Q18", "maps_meta", "S18_to_Q18", "orth_val_cos_centered"),
+    ("causal_relay_26_report.json", "v2_summary_5seed", "S18_orth_QI14", "maps_meta", "S18_to_QI14", "orth_val_cos_centered"),
+    ("causal_relay_26_report.json", "v2_summary_5seed", "S18_orth_QI16", "maps_meta", "S18_to_QI16", "orth_val_cos_centered"),
+    ("causal_relay_26_report.json", "v2_summary_5seed", "S18_orth_QI18", "maps_meta", "S18_to_QI18", "orth_val_cos_centered"),
 )
 HELDOUT_SPECS: Tuple[Tuple[str, str, str, str, str, str], ...] = (
     ("causal_relay_17_report.json", "oot_summary_5seed", "Q12_orth", "w_ctx_qs_mid_meta", "Q12_to_S24", "orth_val_cos_centered"),
     ("causal_relay_17_report.json", "oot_summary_5seed", "Q18_orth", "w_ctx_qs_mid_meta", "Q18_to_S24", "orth_val_cos_centered"),
     ("causal_relay_17_report.json", "oot_summary_5seed", "Q12_ridge", "w_ctx_qs_mid_meta", "Q12_to_S24", "ridge_val_cos_centered"),
+    ("causal_relay_22_report.json", "oot_summary_5seed", "S18_orth_Q16", "map_S18_to_Q16_meta", "", "orth_val_cos_centered"),
     ("causal_relay_23_report.json", "oot_summary_5seed", "Q12_ridge_S12", "maps_meta", "Q12_to_S12", "ridge_val_cos_centered"),
     ("causal_relay_23_report.json", "oot_summary_5seed", "Q12_ridge_S18", "maps_meta", "Q12_to_S18", "ridge_val_cos_centered"),
+    ("causal_relay_24_report.json", "oot_summary_5seed", "S18_orth_Q14", "maps_meta", "S18_to_Q14", "orth_val_cos_centered"),
+    ("causal_relay_24_report.json", "oot_summary_5seed", "S18_orth_Q18", "maps_meta", "S18_to_Q18", "orth_val_cos_centered"),
+    ("causal_relay_26_report.json", "oot_summary_5seed", "S18_orth_QI14", "maps_meta", "S18_to_QI14", "orth_val_cos_centered"),
+    ("causal_relay_26_report.json", "oot_summary_5seed", "S18_orth_QI16", "maps_meta", "S18_to_QI16", "orth_val_cos_centered"),
+    ("causal_relay_26_report.json", "oot_summary_5seed", "S18_orth_QI18", "maps_meta", "S18_to_QI18", "orth_val_cos_centered"),
 )
 
 
@@ -73,14 +91,16 @@ def _meta_block(report: Mapping[str, Any], meta_name: str, layer_key: str, field
     design = report.get("design")
     if not isinstance(design, Mapping):
         raise ValueError("report missing design block")
-    if meta_name == "w_ctx_qs_mid_meta":
-        container = design.get("w_ctx_qs_mid_meta")
-        layers = container.get("layers") if isinstance(container, Mapping) else None
-    else:
-        layers = design.get("maps_meta")
-    if not isinstance(layers, Mapping):
+    container = design.get(meta_name)
+    if not isinstance(container, Mapping):
         raise ValueError(f"report missing meta container {meta_name!r}")
-    layer = layers.get(layer_key)
+    if meta_name in ("w_ctx_qs_mid_meta", "w_ctx_rev_mid_meta"):
+        layers = container.get("layers")
+        if not isinstance(layers, Mapping):
+            raise ValueError(f"report missing layers in {meta_name!r}")
+        layer = layers.get(layer_key)
+    else:
+        layer = container if not layer_key else container.get(layer_key)
     if not isinstance(layer, Mapping) or field not in layer:
         raise ValueError(f"report missing {meta_name}.{layer_key}.{field}")
     value = layer[field]
@@ -150,14 +170,28 @@ def run_pilot(
     report["metrics"]["proxy"] = {
         "rho": "validation centered map cosine from committed relay report metadata",
         "observed_delta_sym": "delta_sym_mean from committed report summary arms",
-        "pilot_sources": ["causal_relay_16_report.json", "causal_relay_23_report.json:v2"],
-        "heldout_sources": ["causal_relay_17_report.json:oot", "causal_relay_23_report.json:oot"],
-        "note": "C23 map cosine is shared between its v2 pilot and OOT heldout rows; not a sequestered split",
+        "pilot_sources": [
+            "causal_relay_14_report.json",
+            "causal_relay_15_report.json",
+            "causal_relay_16_report.json",
+            "causal_relay_22_report.json:v2",
+            "causal_relay_23_report.json:v2",
+            "causal_relay_24_report.json:v2",
+            "causal_relay_26_report.json:v2",
+        ],
+        "heldout_sources": [
+            "causal_relay_17_report.json:oot",
+            "causal_relay_22_report.json:oot",
+            "causal_relay_23_report.json:oot",
+            "causal_relay_24_report.json:oot",
+            "causal_relay_26_report.json:oot",
+        ],
+        "note": "C22/C23/C24/C26 map cosine is shared between their v2 pilot and OOT heldout rows; not a sequestered split",
     }
     report["limits"] = (
         "Development-only scaling-law pilot extracted from committed relay reports: rho is validation "
-        "map cosine (not MI), outcome is reported delta_sym_mean (internal self-reported), C23 cosine "
-        "is shared across v2/OOT rows, OOT is not a hidden split; no confirmatory claim."
+        "map cosine (not MI), outcome is reported delta_sym_mean (internal self-reported), C22/C23/C24/C26 "
+        "cosine is shared across v2/OOT rows, OOT is not a hidden split; no confirmatory claim."
     )
     report["artifacts"] = [
         "bench/scaling_law_reports_pilot.py",
