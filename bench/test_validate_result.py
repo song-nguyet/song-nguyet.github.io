@@ -49,6 +49,48 @@ class TestValidateResultDispatch(unittest.TestCase):
             errors = vr.validate(p, {"required": ["schema_version", "task"]})
         self.assertTrue(errors)
 
+    def test_wave5_reproduction_check_envelope_is_supported(self):
+        payload = {
+            "schema": "neuralese.wave5-reproduce-check.v1",
+            "source_commit": "f016863",
+            "seeds": [7],
+            "checked": 1,
+            "matched": ["a.json"],
+            "mismatched": [],
+            "missing": [],
+            "all_matched": True,
+            "scope": "internal check",
+            "limits": "internal only",
+            "development_only": True,
+            "confirmatory_claim": False,
+        }
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "repro.json"
+            p.write_text(json.dumps(payload), encoding="utf-8")
+            errors = vr.validate(p, {})
+        self.assertEqual(errors, [])
+
+    def test_wave5_reproduction_check_invalid_fails_closed(self):
+        payload = {
+            "schema": "neuralese.wave5-reproduce-check.v1",
+            "source_commit": "not-hex",
+            "seeds": "not-a-list",
+            "checked": -1,
+            "matched": "not-a-list",
+            "mismatched": [],
+            "missing": [],
+            "all_matched": "yes",
+            "scope": "",
+            "limits": "",
+            "development_only": False,
+            "confirmatory_claim": True,
+        }
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "repro.json"
+            p.write_text(json.dumps(payload), encoding="utf-8")
+            errors = vr.validate(p, {})
+        self.assertTrue(errors)
+
 
 if __name__ == "__main__":
     unittest.main()
