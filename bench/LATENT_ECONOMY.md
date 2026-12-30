@@ -42,4 +42,7 @@ A real small-model multi-sender feasibility pilot is documented in
 two-option final-layer logit readout on 12 synthetic tasks, accuracy is near chance across
 `text_concat` (0.5833), single-sender (0.50–0.6667), no-sender (0.50), and an untrained
 mean-hidden latent proxy (0.4167); calls and bytes are reported separately and modes are not
-cost-matched. No synergy claim; still development-only.
+cost-matched. A second-model follow-up is documented in
+[`LATENT_ECONOMY_PILOT_V3.md`](LATENT_ECONOMY_PILOT_V3.md): Qwen2.5-0.5B scores exactly 0.5000
+in every mode on the same 12 tasks, with a strong A-option bias on text modes and an untrained
+mean-hidden proxy costing 8,362.7 bytes/item. No synergy claim; still development-only.

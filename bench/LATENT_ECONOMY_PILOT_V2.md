@@ -1,6 +1,8 @@
 # U4 Multi-Agent Latent Economy — real small-model multi-sender feasibility pilot
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`LATENT_ECONOMY_PILOT_V3.md`](LATENT_ECONOMY_PILOT_V3.md) runs the same tasks with
+Qwen2.5-0.5B: all modes 0.5000 accuracy, with text modes always predicting option A.
 **Runner commit:** `c58c365` (`bench/latent_economy_small_model_pilot.py`)
 **Result artifact:** `bench/results/wave5_u4_latent_economy_small_model_pilot_v2.json`
 **Result SHA-256:** `b151b1187db4305da62a1fef5d46027f3c4ef03257b30b050bb71779424d50dc`
