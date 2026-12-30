@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 21,
+  "big_bet_valid": 22,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -93,11 +93,12 @@
     "U5-LIFELONG-MEMORY": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 2,
+      "count": 3,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
+        "wave5_u5_lifelong_adversarial_pilot_v2.json",
         "wave5_u5_lifelong_cpu_pilot_v1.json",
         "wave5_u5_lifelong_memory_pilot_v1.json"
       ],
@@ -366,6 +367,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u5_lifelong_adversarial_pilot_v2.json",
+      "limits": "Development-only U5 follow-up: deterministic synthetic memory split, string/restore leak probes, toy nearest-neighbor retrieval over real SmolLM2-135M mean token embeddings (not a deployed vector store or inversion attack), process VmRSS/VmHWM only (no battery/energy telemetry), no cryptographic redaction, no hidden split, no security proof, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 23,
+      "source_commit": "0fcc188",
+      "split_id": "lifelong-memory-dev-v1-seed20261229",
+      "split_sha256": "1ace9a4d4b3f11b7b62081614a009204381376314e525ff729ae1b1eff741e10",
+      "status": "pilot",
+      "study_id": "U5-LIFELONG-MEMORY"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u5_lifelong_cpu_pilot_v1.json",
       "limits": "Development-only pure-Python lifelong-memory resource pilot: deterministic synthetic events, no model embeddings, no physical RSS/energy/thermal claim, string-based leak scan, single device, no hidden split, and no confirmatory claim.",
       "row_count": 20,
@@ -520,5 +534,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 30
+  "total_json_files": 31
 }

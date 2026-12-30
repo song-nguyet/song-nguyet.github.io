@@ -1,6 +1,9 @@
 # U5 Lifelong Memory — CPU resource + redaction pilot
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`LIFELONG_MEMORY_PILOT_V2.md`](LIFELONG_MEMORY_PILOT_V2.md) adds adversarial
+string/restore probes, a real SmolLM2-135M token-embedding index leak probe, and process
+VmRSS/VmHWM scaling (no energy telemetry available).
 **Runner commit:** `1b8bf6b` (`bench/lifelong_memory_pilot.py`, `bench/lifelong_memory.py`)
 **Result artifact:** `bench/results/wave5_u5_lifelong_cpu_pilot_v1.json`
 **Result SHA-256:** `6947ac1cd6ff71fb003a93a66c36504fdc0f554f226899fafefc297eaddb8514`

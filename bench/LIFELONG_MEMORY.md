@@ -40,5 +40,10 @@ python3 -m unittest bench.test_lifelong_memory -v
 
 Two tests cover add/update/repair/redact/restore/purge/leak-scan behavior and validator-clean
 envelope output with redaction/leak contrasts. A CPU resource + redaction development pilot is
-documented in [`LIFELONG_MEMORY_PILOT.md`](LIFELONG_MEMORY_PILOT.md) (still no real model or
-confirmatory claim).
+documented in [`LIFELONG_MEMORY_PILOT.md`](LIFELONG_MEMORY_PILOT.md). A follow-up covering
+adversarial string/restore probes, a real SmolLM2-135M token-embedding index leak probe, and
+process VmRSS/VmHWM scaling is documented in
+[`LIFELONG_MEMORY_PILOT_V2.md`](LIFELONG_MEMORY_PILOT_V2.md): full/ no-repair remove secret values
+and block restore, but all modes retain secret-key metadata; leaving embeddings unpurged gives
+12/12 top-1 secret retrieval vs 0/12 after purging; no battery/energy telemetry is available.
+Both remain development-only with no security proof or confirmatory claim.
