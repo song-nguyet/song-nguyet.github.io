@@ -1,6 +1,9 @@
 # U7 Mechanistic Probe v2 — expanded two-model activation-patching pilot
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`MECHANISTIC_PROBE_PILOT_V3.md`](MECHANISTIC_PROBE_PILOT_V3.md) adds a final-layer
+attention-head/MLP component-patching baseline on Qwen2.5-0.5B: layer-23 full/probe patches
+replicate, but no single head (best +0.0274) or MLP (−0.1127) localizes the effect.
 **Runner commit:** `b7c7b24` (`bench/mechanistic_patching_pilot_v2.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_patching_pilot_v2.json`
 **Result SHA-256:** `7cd081df63e54f00e2d98546736e4da3172065c3481c07172c3e65d53ee9ba5b`

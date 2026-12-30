@@ -19,5 +19,10 @@ centroid probe direction patch recovers most of the true/false margin versus ran
 control, while layers 6/12 do not help. An expanded two-model pilot is documented in
 [`MECHANISTIC_PROBE_PILOT_V2.md`](MECHANISTIC_PROBE_PILOT_V2.md): Qwen replicates at layers
 18/23 on 12 held-out facts (probe-direction Δ +0.290/+0.413 vs random ~0), while SmolLM2-135M is
-a cross-family negative (clean−corrupt gap −0.219, 7/12 pairs negative). Both remain
-development-only with no SAE baseline or mechanistic claim.
+a cross-family negative (clean−corrupt gap −0.219, 7/12 pairs negative). A final-layer
+attention-head/MLP component-localization follow-up is documented in
+[`MECHANISTIC_PROBE_PILOT_V3.md`](MECHANISTIC_PROBE_PILOT_V3.md): on Qwen2.5-0.5B, layer-23
+`full_patch` (+0.5036) and `probe_direction_patch` (+0.4130) replicate v2, but the best single
+head (`attn_head_01`) is only +0.0274, `attn_all_heads` is −0.0167, and `mlp` is −0.1127 — no
+single last-layer head/MLP localization under this protocol. All remain development-only with no
+SAE baseline or mechanistic claim.
