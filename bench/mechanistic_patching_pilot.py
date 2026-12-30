@@ -251,16 +251,21 @@ def analyze_patching(
     continue_margin: Callable[[int, np.ndarray], np.ndarray],
     layers: Sequence[int] = PATCH_LAYERS,
     seeds: Sequence[int] = (7,),
+    final_layer: int = 24,
 ) -> Dict[str, Any]:
     if not layers:
         raise ValueError("layers must be non-empty")
+    if isinstance(final_layer, bool) or not isinstance(final_layer, int) or final_layer < 1:
+        raise ValueError("final_layer must be a positive integer")
     layer_list = [int(layer) for layer in layers]
-    if len(set(layer_list)) != len(layer_list) or any(layer < 0 or layer >= 24 for layer in layer_list):
-        raise ValueError("layers must be unique integers in [0, 24)")
+    if len(set(layer_list)) != len(layer_list) or any(
+        layer < 0 or layer >= final_layer for layer in layer_list
+    ):
+        raise ValueError(f"layers must be unique integers in [0, {final_layer})")
     if not seeds or any(isinstance(s, bool) or not isinstance(s, int) for s in seeds):
         raise ValueError("seeds must be a non-empty list of ints")
-    if 24 not in boundary_states:
-        raise ValueError("boundary_states must include layer 24 for final readout")
+    if final_layer not in boundary_states:
+        raise ValueError(f"boundary_states must include layer {final_layer} for final readout")
     train_clean_idx = list(train_clean_indices)
     train_corrupt_idx = list(train_corrupt_indices)
     test_clean_idx = list(test_clean_indices)
@@ -275,11 +280,11 @@ def analyze_patching(
             raise ValueError(f"boundary_states missing layer {layer}")
 
     clean_ref = np.asarray(
-        continue_margin(24, np.asarray(boundary_states[24])[test_clean_idx].copy()),
+        continue_margin(final_layer, np.asarray(boundary_states[final_layer])[test_clean_idx].copy()),
         dtype=np.float64,
     )
     corrupt_ref = np.asarray(
-        continue_margin(24, np.asarray(boundary_states[24])[test_corrupt_idx].copy()),
+        continue_margin(final_layer, np.asarray(boundary_states[final_layer])[test_corrupt_idx].copy()),
         dtype=np.float64,
     )
     if clean_ref.shape != (len(pair_ids),) or corrupt_ref.shape != (len(pair_ids),):
@@ -545,6 +550,19 @@ class QwenPatchingBackend:
                 self.eps,
             )
             del layer
+        last = qs.rmsnorm(h[:, -1, :], self._final_norm, self.eps)
+        embed_rows = qs.bf16_rows_to_f32(
+            self._raw_mm, self._base_offset, self._emb_meta, [int(yes_id), int(no_id)]
+        )
+        logits = last @ embed_rows.T
+        return (logits[:, 0] - logits[:, 1]).astype(np.float64)
+
+    def logit_lens_margin(
+        self, hidden_batch: np.ndarray, yes_id: int, no_id: int
+    ) -> np.ndarray:
+        h = np.asarray(hidden_batch, dtype=np.float32)
+        if h.ndim != 3 or h.shape[2] != self.hidden_size:
+            raise ValueError("hidden_batch must have shape [batch, seq, hidden_size]")
         last = qs.rmsnorm(h[:, -1, :], self._final_norm, self.eps)
         embed_rows = qs.bf16_rows_to_f32(
             self._raw_mm, self._base_offset, self._emb_meta, [int(yes_id), int(no_id)]
