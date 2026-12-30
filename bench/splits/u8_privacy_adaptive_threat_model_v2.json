@@ -1,0 +1,73 @@
+{
+  "schema": "neuralese.u8-adaptive-threat-model.v2",
+  "split_id": "u8-privacy-adaptive-threat-model-v2",
+  "created": "2026-12-30",
+  "status": "development_frozen_threat_model",
+  "development_only": true,
+  "confirmatory_claim": false,
+  "data": {
+    "n_train": 240,
+    "n_test": 120,
+    "feature_dim": 5,
+    "feature_layout": [
+      "utility_signal",
+      "private_signal",
+      "shared_utility",
+      "noise_a",
+      "noise_b"
+    ],
+    "generator": "hand-built 5-D Gaussian-like synthetic features; per-seed deterministic train/test draws from local random.Random",
+    "label_coupling": "sensitive label s equals utility label y with probability 0.25, otherwise an independent balanced label; utility and sensitive labels stay balanced",
+    "seeds": [7, 11, 13]
+  },
+  "defense": {
+    "family": "multiplicative feature scrub on private_signal column",
+    "policy": "multiply feature column 1 by (1 - strength); other features and wire bytes unchanged",
+    "strengths": [0.0, 0.25, 0.5, 0.75, 0.9, 1.0],
+    "bytes": 256
+  },
+  "attacker_family": {
+    "fixed": {
+      "name": "nearest-centroid attribute inference on raw features",
+      "role": "same fixed Euclidean centroid attacker as v1"
+    },
+    "adaptive": {
+      "primary": "diagonal_gaussian_nb",
+      "primary_metric": "leakage_adaptive_auc",
+      "definition": "per-class feature means/variances fitted on the defended training split, log-likelihood-ratio score on defended held-out rows",
+      "secondary": "ridge_linear",
+      "secondary_metric": "leakage_adaptive_ridge_auc",
+      "secondary_definition": "train-standardized ridge linear regression fitted on defended train rows with lambda 1.0, score on defended held-out rows"
+    },
+    "budget": "one labelled train/test split per seed; no query access to raw features or hidden labels",
+    "knowledge": "adaptive attacker knows the defense transform (column and strength) and retrains on defended rows"
+  },
+  "metrics": [
+    "utility",
+    "leakage_fixed_auc",
+    "leakage_adaptive_auc",
+    "leakage_adaptive_ridge_auc",
+    "detectability_auc",
+    "bytes"
+  ],
+  "detector": {
+    "name": "synthetic channel-vs-clean score detector",
+    "note": "descriptive score AUC; not an optimized adaptive detector and not a security claim"
+  },
+  "bootstrap": {
+    "resamples": 400,
+    "confidence": 0.95,
+    "method": "percentile bootstrap over held-out rows; ordinary resampling for utility accuracy and stratified-by-sensitive-label resampling for ROC AUC; deterministic per seed/strength; pooled across seeds for aggregate intervals"
+  },
+  "objectives": {
+    "maximize": ["utility"],
+    "minimize": ["leakage_adaptive_auc", "leakage_fixed_auc", "detectability_auc", "bytes"]
+  },
+  "decision_rule": "development-only descriptive frontier; no pass/fail privacy or security claim; utility, fixed leakage, adaptive leakage and detectability are reported separately",
+  "limits": [
+    "synthetic feature channel, not a real latent model or deployed protocol",
+    "finite-sample synthetic attacker family; not a proof against arbitrary adaptive adversaries",
+    "bootstrap intervals are descriptive only and do not convert this pilot into a confirmatory result",
+    "no hidden split and no CLAIMS.md or Baseline 2026 change"
+  ]
+}
