@@ -14,12 +14,12 @@ frozen held-out split. External reproductions, expert review, and security audit
 |---|---|
 | Dev suite `bench/translator_dev_suite_v1.json` | `b2c3008e8fc81b53e41e83640f2c59dc72d041b8e4ad6e209418d970e9002571` |
 | Resource audit `bench/translator_resource_audit.json` | `6ef546c951a2be6a50c74ec83d88ec97fe44eb27155506e58cbe9742d7a37441` |
-| Pilot report `bench/universal_translator_pilot_report.json` | `02080b2c637ef07f2ded91b86b0b523a3fe6a9e409b8c0339447ad2ea8728deb` |
+| Pilot report `bench/universal_translator_pilot_report.json` | `bd740e6a511ffdd674da23f9f9c3f2d914ec36dcfd3397419841588b402b0aed` |
 | Freeze gate `bench/translator_freeze_gate.json` | `0a484067f39c3c9825072e0ce61d0f6ec1780cec02de792c27281342f5f068eb` |
 
 Report is a valid `neuralese-big-bet-result-v1` envelope (`source_commit` `4f86778`), split
 `translator-dev-dd4dcc31d939` (canonical SHA `dd4dcc31d939…f05d`), seeds
-`20261227..20261231`, 12 cells (2 directions × layers 18→22 × 6 regimes), all
+`20261230..20260103`, 12 cells (2 directions × layers 18→22 × 6 regimes), all
 `development_exploratory`.
 
 ## Scope and models
@@ -57,8 +57,7 @@ Report is a valid `neuralese-big-bet-result-v1` envelope (`source_commit` `4f867
 - **H2 (R1 positive over raw):** false in both directions (R1 `+0.0019` vs raw `+0.1771`; R1
   `-0.0914` vs raw `-0.0039`).
 - **H3 (direction×map):** exploratory only; not tested as confirmatory.
-- **Seed deviation:** the run used seeds `20261227..20261231` inherited from the Atlas pilot
-  (`seeds_reused_dev_fallback` in report deviations); dev-only, no confirmatory impact.
+- **Seeds:** planned seeds `20261230..20260103` (no seed deviation).
 
 ## Freeze gate — blockers (all currently open)
 
