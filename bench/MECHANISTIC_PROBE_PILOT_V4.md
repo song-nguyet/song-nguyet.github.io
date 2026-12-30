@@ -1,6 +1,9 @@
 # U7 Mechanistic Probe v4 — layer-18 attention-head/MLP component localization pilot
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`MECHANISTIC_PROBE_PILOT_V5.md`](MECHANISTIC_PROBE_PILOT_V5.md) adds a grouped
+MLP neuron scan at layer 18 (16 groups × 304 units): opposite-sign group effects cancel under
+whole-MLP patching; best group +0.0365, still far below the layer-level patch.
 **Runner commit:** `f3be0d0` (`bench/mechanistic_component_pilot_v4.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_component_layer18_pilot_v4.json`
 **Result SHA-256:** `c8a5973c7ac799276a7420cfb0bbcc741efe9fcc45f14897cb3faa7d06f890d3`
