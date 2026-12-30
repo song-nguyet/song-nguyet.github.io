@@ -40,4 +40,10 @@ An adaptive-attacker follow-up with a frozen pinned threat model, Gaussian NB / 
 defense-aware attackers, and pooled percentile bootstrap intervals is documented in
 [`PRIVACY_FRONTIER_PILOT_V2.md`](PRIVACY_FRONTIER_PILOT_V2.md): partial scrubbing is neutralized
 by adaptive attackers (AUC ~0.99 through strength 0.90), while complete zeroing still leaves
-~0.61–0.62 AUC under label coupling. Still synthetic, development-only, with no security proof.
+~0.61–0.62 AUC under label coupling. A real-embedding follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V3.md`](PRIVACY_FRONTIER_PILOT_V3.md): mean-pooled SmolLM2-135M token
+embeddings on templated text show near-perfect sensitive-label AUC (0.96–1.0); linear sensitive-
+direction erasure at α=1.0 drops fixed/NB/ridge/logistic AUC to 0.42–0.55 while utility stays
+1.0, but cosine kNN still retains 0.7109 AUC; a separate synthetic coverage check finds 46/60 =
+0.7667 bootstrap-CI coverage for nominal 95%. Still development-only with no privacy/security
+proof.

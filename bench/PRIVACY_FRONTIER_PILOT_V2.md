@@ -1,6 +1,10 @@
 # U8 Privacy–Utility–Detectability — adaptive-attacker sweep with frozen threat model
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V3.md`](PRIVACY_FRONTIER_PILOT_V3.md) replaces the
+synthetic feature channel with real mean-pooled SmolLM2-135M token embeddings, adds logistic and
+kNN adaptive attackers, and reports a bootstrap calibration-coverage check (0.7667 coverage at
+nominal 0.95).
 **Runner commit:** `b8bc165` (`bench/privacy_adaptive_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_adaptive_threat_model_v2.json`
 **Threat-model SHA-256:** `2154cbb18525e4ed751dc518afd66d606cebb195d6ca08f0a9bf4b3a6a9c12c3`

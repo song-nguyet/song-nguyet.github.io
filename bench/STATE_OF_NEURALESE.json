@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 24,
+  "big_bet_valid": 25,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -142,13 +142,14 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 3,
+      "count": 4,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_defense_sweep_v1.json",
+        "wave5_u8_privacy_embedding_pilot_v3.json",
         "wave5_u8_privacy_frontier_pilot_v1.json"
       ],
       "statuses": [
@@ -525,6 +526,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_embedding_pilot_v3.json",
+      "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text records (not contextual hidden states), linear sensitive-direction erasure defense, four defense-aware attackers plus fixed nearest centroid, pooled percentile bootstrap intervals and a synthetic coverage check; no differential privacy, security/privacy proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 5,
+      "source_commit": "1d7df22",
+      "split_id": "u8-privacy-embedding-threat-model-v3",
+      "split_sha256": "938bfa36c96b45a495d9dceb3beb9cd8fa7dd279b9550595b8f0d322b02b4abb",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_frontier_pilot_v1.json",
       "limits": "Development-only privacy/utility/detectability frontier scaffold: synthetic scores and thresholds; no production-security, cryptographic, or privacy proof; no hidden split; no confirmatory claim. Utility, leakage and detectability are reported separately.",
       "row_count": 3,
@@ -562,5 +576,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 33
+  "total_json_files": 34
 }
