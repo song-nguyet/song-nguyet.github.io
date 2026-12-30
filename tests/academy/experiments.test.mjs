@@ -10,7 +10,7 @@ test('all experiment results are deterministic for the same input', () => {
   const cases = {
     vector: { x: 4, y: 4 },
     relay: { comparedPaths: ['raw', 'learned'] },
-    wire: { frameSize: 76, tamper: true },
+    wire: { frameSize: 76, tamper: true, answer: { before: 'accepted', after: 'rejected' } },
     firewall: { conclusion: 'scoped-probe' },
     evidence: { cardIndex: 1, answer: evidenceCards[1] },
   };
@@ -62,7 +62,12 @@ test('both educational frame sizes reject exactly one changed byte and reset cle
     assert.equal(clean.complete, false);
     assert.match(clean.limitation.en, /educational.*SDK.*NTP inspector/i);
 
-    const changed = runExperiment('wire', { frameSize, tamper: true, byteIndex: frameSize - 1 });
+    const changed = runExperiment('wire', {
+      frameSize,
+      tamper: true,
+      byteIndex: frameSize - 1,
+      answer: { before: 'accepted', after: 'rejected' },
+    });
     const changedIndices = clean.bytes.flatMap((byte, index) => byte === changed.bytes[index] ? [] : [index]);
     assert.deepEqual(changedIndices, [frameSize - 1]);
     assert.equal(changed.tamperedIndex, frameSize - 1);
@@ -72,6 +77,65 @@ test('both educational frame sizes reject exactly one changed byte and reset cle
   }
   assert.throws(() => runExperiment('wire', { frameSize: 53 }), RangeError);
   assert.throws(() => runExperiment('wire', { tamper: true, byteIndex: -1 }), RangeError);
+});
+
+test('wire completion requires the correct before/after verification answer for both frame sizes', () => {
+  const correct = { before: 'accepted', after: 'rejected' };
+  for (const [frameSize, tamperInput] of [
+    [52, { tamper: true }],
+    [76, { tamper: true, byteIndex: 75 }],
+  ]) {
+    const clean = runExperiment('wire', { frameSize });
+    assert.equal(clean.verification, 'accepted');
+    assert.equal(clean.tamperedIndex, null);
+
+    const changed = runExperiment('wire', { frameSize, ...tamperInput });
+    assert.equal(changed.verification, 'rejected');
+    assert.equal(changed.tamperedIndex, tamperInput.byteIndex ?? (frameSize === 52 ? 28 : 44));
+
+    const solved = runExperiment('wire', { frameSize, ...tamperInput, answer: correct });
+    assert.equal(solved.complete, true);
+    assert.equal(solved.verification, 'rejected');
+    assert.equal(solved.tamperedIndex, changed.tamperedIndex);
+    assert.deepEqual(solved.bytes, changed.bytes);
+
+    // Display keeps tracking the fixture even when the answer is missing.
+    assert.equal(runExperiment('wire', { frameSize }).complete, false);
+    assert.equal(runExperiment('wire', { frameSize, ...tamperInput }).complete, false);
+
+    const wrongAnswers = [
+      undefined,
+      null,
+      'rejected',
+      {},
+      { before: 'accepted' },
+      { after: 'rejected' },
+      { before: 'rejected', after: 'accepted' },
+      { before: 'accepted', after: 'accepted' },
+      { before: 'rejected', after: 'rejected' },
+      { before: 'accepted', after: 'unknown' },
+      { before: 'ACCEPTED', after: 'REJECTED' },
+    ];
+    for (const answer of wrongAnswers) {
+      const result = runExperiment('wire', { frameSize, ...tamperInput, answer });
+      assert.equal(result.complete, false, `${frameSize} ${JSON.stringify(answer)}`);
+      assert.equal(result.verification, 'rejected');
+    }
+
+    // A correct answer cannot substitute for actually tampering with the frame.
+    const untampered = runExperiment('wire', { frameSize, answer: correct });
+    assert.equal(untampered.verification, 'accepted');
+    assert.equal(untampered.complete, false);
+  }
+
+  // An explicit answer field is accepted even though display data is tamper-driven.
+  const viaAnswer = runExperiment('wire', { answer: correct, tamper: true });
+  assert.equal(viaAnswer.complete, true);
+  assert.equal(viaAnswer.verification, 'rejected');
+  assert.equal(viaAnswer.tamperedIndex, 28);
+  // Answers must match the observed state: a matching "accepted/accepted" is still wrong.
+  assert.equal(runExperiment('wire', { answer: { before: 'accepted', after: 'accepted' } }).complete, false);
+  assert.equal(runExperiment('wire', { answer: { before: 'rejected', after: 'rejected' }, tamper: true }).complete, false);
 });
 
 test('firewall demo limits observable bit recovery to its toy probe', () => {
@@ -102,7 +166,7 @@ test('manifest experiment and check configs resolve through the experiment API',
   const passingInputs = [
     { x: 0, y: 1 },
     { comparedPaths: ['raw', 'learned'] },
-    { tamper: true },
+    { tamper: true, answer: { before: 'accepted', after: 'rejected' } },
     { conclusion: 'scoped-probe' },
     { cardIndex: 0, answer: evidenceCards[0] },
   ];

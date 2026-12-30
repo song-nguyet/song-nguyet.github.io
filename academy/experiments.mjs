@@ -29,7 +29,10 @@ function relay({ comparedPaths = [] }) {
   };
 }
 
-function wire({ frameSize = 52, tamper = false, byteIndex }) {
+// The learner's identification of the frame state before and after the one-byte change.
+const WIRE_ACCEPTED_ANSWER = Object.freeze({ before: 'accepted', after: 'rejected' });
+
+function wire({ frameSize = 52, tamper = false, byteIndex, answer }) {
   if (frameSize !== 52 && frameSize !== 76) {
     throw new RangeError('The lesson supports 52- and 76-byte example frames');
   }
@@ -54,6 +57,11 @@ function wire({ frameSize = 52, tamper = false, byteIndex }) {
   }
 
   const accepted = bytes.every((byte, index) => byte === fixture[index]);
+  // The lesson asks the learner to identify the untampered state before the change
+  // and the tampered state after it; display fields still reflect the fixture.
+  const identified = Boolean(answer) &&
+    answer.before === WIRE_ACCEPTED_ANSWER.before &&
+    answer.after === WIRE_ACCEPTED_ANSWER.after;
   return {
     status: 'demo',
     frameSize,
@@ -65,7 +73,7 @@ function wire({ frameSize = 52, tamper = false, byteIndex }) {
       vi: 'Mô phỏng giáo dục chỉ so sánh với các byte mẫu. Hãy dùng SDK và trình kiểm tra NTP để kiểm tra sự tuân thủ trong ứng dụng thực tế.',
       en: 'This educational simulator only compares example bytes. Use the SDK and NTP inspector for production conformance checks.',
     },
-    complete: !accepted,
+    complete: !accepted && identified,
   };
 }
 
