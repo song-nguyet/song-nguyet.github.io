@@ -1,0 +1,24 @@
+{
+  "all_matched": true,
+  "checked": 7,
+  "confirmatory_claim": false,
+  "development_only": true,
+  "limits": "Regenerates deterministic synthetic envelopes with the same source commit/seeds; does not verify CPU timing pilots, real activation pilots, model outputs, or external independent reproduction.",
+  "matched": [
+    "wave5_u1_scaling_pilot_v1.json",
+    "wave5_u4_latent_economy_pilot_v1.json",
+    "wave5_u5_lifelong_memory_pilot_v1.json",
+    "wave5_u6_counterfactual_cross_modal_pilot_v1.json",
+    "wave5_u7_mechanistic_probe_pilot_v1.json",
+    "wave5_u8_privacy_frontier_pilot_v1.json",
+    "wave5_u9_latent_distillation_pilot_v1.json"
+  ],
+  "mismatched": [],
+  "missing": [],
+  "schema": "neuralese.wave5-reproduce-check.v1",
+  "scope": "7 deterministic synthetic Wave-5 envelopes (U1/U4/U5/U6/U7/U8/U9); excludes CPU-timed and real-activation pilots; internal check only, not an external reproduction.",
+  "seeds": [
+    7
+  ],
+  "source_commit": "f016863"
+}

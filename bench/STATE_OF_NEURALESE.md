@@ -6,10 +6,10 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 24
+- JSON files scanned: 25
 - Valid big-bet envelopes: 16
 - Invalid big-bet envelopes: 0
-- Non-big-bet result files: 8
+- Non-big-bet result files: 9
 
 ## Big-bet result envelopes
 
