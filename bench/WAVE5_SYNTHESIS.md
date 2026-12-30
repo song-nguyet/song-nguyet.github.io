@@ -10,7 +10,7 @@ independent reproductions remain **0** and no confirmatory claim is created.
 
 | ID | Direction | Evidence produced | Decision | Next gate before any claim |
 | :--- | :--- | :--- | :--- | :--- |
-| U1 | Information Scaling Law | Synthetic scalar fit passes; geometry-proxy held-out weak (MAE 0.1097 vs constant 0.1223); committed-reports OOT negative (MAE 0.532 vs constant 0.334, Spearman −0.80) | **Park** simple `a·I(ρ)` law | More model pairs + real task `Δ_sym` + preregistered prediction; do not tune on same reports |
+| U1 | Information Scaling Law | Synthetic scalar fit passes; geometry-proxy held-out weak (MAE 0.1097 vs constant 0.1223); committed-reports OOT negative v1 (MAE 0.532 vs 0.334, Spearman −0.80) and expanded C14–C26 v2 negative (MAE 0.601 vs 0.288, Spearman −0.43) | **Park** simple `a·I(ρ)` law | More model pairs + real task `Δ_sym` + preregistered prediction; do not tune on same reports |
 | U2 | Geometry Probe | 12-cell neutral pilot mostly negative/inconclusive (best single-feature MAE 0.0994 vs constant 0.1191, Spearman 0.133); multivariate skipped (12 cells < 13 required) | **Park** single-metric prediction | ≥13 cells/more families, fixed feature set, task-utility outcome, prereg |
 | U3 | Anchor-Free Transport | 12-cell neutral pilot negative: paired ridge R² 0.6061, paired orthogonal 0.5978, anchor-free Gaussian OT R² −0.9242 (near random −0.9996) | **Park** anchor-free claim; keep paired maps | Anchor-free identifiability theory/fresh model pairs; report negative first |
 | U4 | Multi-Agent Latent Economy | Deterministic synthetic sender-fragment harness + validator-clean envelope; synergy only for simulated exact slots | **Keep as scaffold** | Real small-model multi-sender feasibility + matched bytes/calls; no synergy claim |
@@ -23,7 +23,9 @@ independent reproductions remain **0** and no confirmatory claim is created.
 ## Cross-cutting status
 
 - **Structural validation:** all big-bet envelopes pass `bench/big_bets/validate_result.py`; the
-  automated [`STATE_OF_NEURALESE.md`](STATE_OF_NEURALESE.md) report tracks the current inventory.
+  automated [`STATE_OF_NEURALESE.md`](STATE_OF_NEURALESE.md) report tracks the current inventory and
+  [`WAVE5_REPRODUCTION.md`](WAVE5_REPRODUCTION.md) records 7/7 deterministic synthetic envelopes
+  matching regeneration (internal check only).
 - **Replication:** independent external reproductions remain **0**; all numeric results are
   single-device/internal and must be labelled as such.
 - **What would be needed to unpark:** frozen preregistration after an independent development
