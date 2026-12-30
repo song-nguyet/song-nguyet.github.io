@@ -4,10 +4,12 @@ on:
   push:
     branches: [main]
     paths:
+      - "*.md"
       - "CLAIMS.md"
       - "STATUS.md"
       - "README.md"
       - "REPRO.md"
+      - "docs/**"
       - "ROADMAP.md"
       - "RESEARCH_PROGRAM_2027.md"
       - "bench/**"
@@ -16,10 +18,12 @@ on:
       - ".github/workflows/evidence.yml"
   pull_request:
     paths:
+      - "*.md"
       - "CLAIMS.md"
       - "STATUS.md"
       - "README.md"
       - "REPRO.md"
+      - "docs/**"
       - "ROADMAP.md"
       - "RESEARCH_PROGRAM_2027.md"
       - "bench/**"
@@ -58,6 +62,9 @@ jobs:
 
       - name: Run STATUS.md consistency tests
         run: python3 bench/test_status_consistency.py -v
+
+      - name: Run Markdown documentation link tests
+        run: python3 bench/test_documentation_links.py -v
 
       - name: Run signature/doc drift check (C39-C47 static pins)
         run: python3 bench/verify_signature_docs.py --root .
