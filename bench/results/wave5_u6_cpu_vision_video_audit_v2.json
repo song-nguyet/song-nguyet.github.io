@@ -1,0 +1,281 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U6-COUNTERFACTUAL-WORLD-MODEL",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "defb591",
+  "split": {
+    "split_id": "u6-cpu-vision-video-encoder-audit-v2",
+    "split_sha256": "500335cf65269d667d63e043c56817f25e41fc516a477728e958297c162e0177"
+  },
+  "model_manifest": [
+    {
+      "id": "cpu-codec-patch-encoder-audit",
+      "revision": "v2-dev",
+      "runtime": "python-numpy+Pillow+ffmpeg",
+      "note": "no pretrained vision/video encoder; deterministic patch-token baseline"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 6,
+    "rows": [
+      {
+        "grid_size": 4,
+        "cell_size": 16,
+        "variant": "png_still",
+        "n_items": 6,
+        "frames_per_item": 1,
+        "repeats": 3,
+        "pixel_width": 64,
+        "pixel_height": 64,
+        "raw_bytes_per_item": 12288,
+        "encoded_bytes_per_item": 204.0,
+        "encoded_total_bytes": 3672,
+        "compression_ratio_encoded_over_raw": 0.0166015625,
+        "encode_ms_per_item": 0.2404615,
+        "encode_p95_ms": 24.575692,
+        "decode_ms_per_item": 0.5444615,
+        "decode_p95_ms": 0.953847,
+        "patch_token_accuracy": 1.0
+      },
+      {
+        "grid_size": 4,
+        "cell_size": 16,
+        "variant": "mp4_video",
+        "n_items": 6,
+        "frames_per_item": 4,
+        "repeats": 3,
+        "pixel_width": 64,
+        "pixel_height": 64,
+        "raw_bytes_per_item": 49152,
+        "encoded_bytes_per_item": 1609.3333333333333,
+        "encoded_total_bytes": 28968,
+        "compression_ratio_encoded_over_raw": 0.03274197048611111,
+        "encode_ms_per_item": 42.925308,
+        "encode_p95_ms": 46.942153,
+        "decode_ms_per_item": 48.683384,
+        "decode_p95_ms": 56.085231,
+        "patch_token_accuracy": 1.0
+      },
+      {
+        "grid_size": 5,
+        "cell_size": 16,
+        "variant": "png_still",
+        "n_items": 6,
+        "frames_per_item": 1,
+        "repeats": 3,
+        "pixel_width": 80,
+        "pixel_height": 80,
+        "raw_bytes_per_item": 19200,
+        "encoded_bytes_per_item": 226.66666666666666,
+        "encoded_total_bytes": 4080,
+        "compression_ratio_encoded_over_raw": 0.011805555555555555,
+        "encode_ms_per_item": 0.3965,
+        "encode_p95_ms": 0.809539,
+        "decode_ms_per_item": 0.963423,
+        "decode_p95_ms": 1.525769,
+        "patch_token_accuracy": 1.0
+      },
+      {
+        "grid_size": 5,
+        "cell_size": 16,
+        "variant": "mp4_video",
+        "n_items": 6,
+        "frames_per_item": 4,
+        "repeats": 3,
+        "pixel_width": 80,
+        "pixel_height": 80,
+        "raw_bytes_per_item": 76800,
+        "encoded_bytes_per_item": 1603.8333333333333,
+        "encoded_total_bytes": 28869,
+        "compression_ratio_encoded_over_raw": 0.020883246527777777,
+        "encode_ms_per_item": 49.329346,
+        "encode_p95_ms": 64.204385,
+        "decode_ms_per_item": 65.7990385,
+        "decode_p95_ms": 83.060307,
+        "patch_token_accuracy": 1.0
+      },
+      {
+        "grid_size": 6,
+        "cell_size": 16,
+        "variant": "png_still",
+        "n_items": 6,
+        "frames_per_item": 1,
+        "repeats": 3,
+        "pixel_width": 96,
+        "pixel_height": 96,
+        "raw_bytes_per_item": 27648,
+        "encoded_bytes_per_item": 316.6666666666667,
+        "encoded_total_bytes": 5700,
+        "compression_ratio_encoded_over_raw": 0.011453510802469136,
+        "encode_ms_per_item": 0.406,
+        "encode_p95_ms": 1.524,
+        "decode_ms_per_item": 0.992769,
+        "decode_p95_ms": 3.111692,
+        "patch_token_accuracy": 1.0
+      },
+      {
+        "grid_size": 6,
+        "cell_size": 16,
+        "variant": "mp4_video",
+        "n_items": 6,
+        "frames_per_item": 4,
+        "repeats": 3,
+        "pixel_width": 96,
+        "pixel_height": 96,
+        "raw_bytes_per_item": 110592,
+        "encoded_bytes_per_item": 1614.6666666666667,
+        "encoded_total_bytes": 29064,
+        "compression_ratio_encoded_over_raw": 0.014600212191358026,
+        "encode_ms_per_item": 62.277846,
+        "encode_p95_ms": 72.636923,
+        "decode_ms_per_item": 74.617,
+        "decode_p95_ms": 98.671384,
+        "patch_token_accuracy": 1.0
+      }
+    ],
+    "environment": {
+      "python": "3.14.10",
+      "platform": "Android-13-aarch64-64bit-ELF",
+      "machine": "aarch64",
+      "processor": "",
+      "cpu_count": 8,
+      "process_rss_bytes": 41312256,
+      "system_mem_total_bytes": 7801024512,
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+    },
+    "toolchain": {
+      "python": "3.14.10",
+      "pillow": "13.0.0",
+      "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "video_codec": "libx264 (ultrafast, crf=28, yuv420p, threads=1, fps=4)",
+      "image_codec": "PNG via Pillow"
+    },
+    "patch_tokenizer": {
+      "classes": {
+        "free": 0,
+        "obstacle": 1,
+        "key": 2,
+        "start": 3,
+        "goal": 4
+      },
+      "method": "uniform cell colors rendered per grid class; decoded by central-half cell mean RGB nearest-palette classification"
+    },
+    "cache_audit": {
+      "scanned_root": "/data/user/0/ai.antigem/files/usr/tmp",
+      "search_terms": [
+        "clip",
+        "siglip",
+        "vit",
+        "vision",
+        "resnet",
+        "convnext",
+        "blip",
+        "videomae",
+        "imageencoder",
+        "videoencoder",
+        "jepa"
+      ],
+      "weight_extensions": [
+        ".safetensors",
+        ".onnx",
+        ".pt",
+        ".pth",
+        ".bin",
+        ".tflite",
+        ".gguf",
+        ".h5"
+      ],
+      "candidates": [
+        {
+          "name": "draft_k4_budget_power_sensitivity.json",
+          "kind": "file",
+          "weight_files": [],
+          "has_weights": false
+        },
+        {
+          "name": "draft_k4_budget_power_sensitivity.py",
+          "kind": "file",
+          "weight_files": [],
+          "has_weights": false
+        },
+        {
+          "name": "jepa-paper.pdf",
+          "kind": "file",
+          "weight_files": [],
+          "has_weights": false
+        },
+        {
+          "name": "jepa-pdf-lib",
+          "kind": "dir",
+          "weight_files": [],
+          "has_weights": false
+        },
+        {
+          "name": "jepa-t.c",
+          "kind": "file",
+          "weight_files": [],
+          "has_weights": false
+        },
+        {
+          "name": "jepa-t.wasm",
+          "kind": "file",
+          "weight_files": [],
+          "has_weights": false
+        },
+        {
+          "name": "jepa-v7.json",
+          "kind": "file",
+          "weight_files": [],
+          "has_weights": false
+        },
+        {
+          "name": "jepa_before.json",
+          "kind": "file",
+          "weight_files": [],
+          "has_weights": false
+        },
+        {
+          "name": "jepa_studio-18ca79-e52254ed.o.tmp",
+          "kind": "file",
+          "weight_files": [],
+          "has_weights": false
+        },
+        {
+          "name": "jepa_studio-18ca79.o",
+          "kind": "file",
+          "weight_files": [],
+          "has_weights": false
+        }
+      ],
+      "pretrained_vision_encoder_cache_found": false,
+      "scan_scope": "name-based top-level TMPDIR scan for vision/encoder-like names containing model weight files; not an exhaustive device scan"
+    },
+    "grid_sizes": [
+      4,
+      5,
+      6
+    ],
+    "items_per_family": 2,
+    "cell_size": 16,
+    "frames_per_item": 4
+  },
+  "uncertainties": {
+    "method": "deterministic synthetic grid frames; single-run mean bytes per item; encode/decode sample median/p95 over repeats without confidence intervals",
+    "note": "single-device CPU wall-clock timings are noisy; ffmpeg/Pillow are external local tools; patch tokenizer is a deterministic color baseline, not a learned encoder"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/cpu_vision_video_audit.py",
+    "bench/results/wave5_u6_cpu_vision_video_audit_v2.json",
+    "bench/COUNTERFACTUAL_CROSS_MODAL_PILOT_V2.md"
+  ],
+  "limits": "Development-only CPU feasibility audit on synthetic visual-grid frames: Pillow PNG and ffmpeg libx264 MP4 encoding/decoding plus deterministic patch-token reconstruction; no pretrained vision/video encoder weights found in top-level TMPDIR name scan and none run, no semantic/multimodal/robotics claim, no energy telemetry, no hidden split or confirmatory claim; JEPA synthetic track remains separate; no CLAIMS.md or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false,
+  "jepa_track_separate": true
+}
