@@ -1,6 +1,8 @@
 # C44 clean-room reproduction (`CAUSAL-RELAY-21`)
 
-> **Evidence banner:** C44 evidence is **`internal_self_reported`**. **External independent reproductions: 0** (as of 2026-12-29). A maintainer/author rerun — including the isolated clean-room run recorded below — is still internal evidence and **does not count as external**.
+> **Evidence banner:** C44 evidence is **`internal_self_reported`**. **External independent reproductions: 0** (as of 2026-12-31). A maintainer/author rerun — including the isolated clean-room run recorded below — is still internal evidence and **does not count as external**.
+>
+> **External call (posted 2026-12-31):** [issue #51 comment](https://github.com/song-nguyet/song-nguyet.github.io/issues/51#issuecomment-8250500553) — seeking an outside runner; external count remains 0.
 
 ## Claim summary
 
