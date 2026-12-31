@@ -1,6 +1,6 @@
 # DRAFT — Call for an Independent NTP v0.1–v0.4 Implementer
 
-> **DRAFT ONLY — NOT POSTED.** This text is prepared for owner review. Do not post it to GitHub, a mailing list, or any public channel without explicit owner approval. Publishing or executing the call does not change any evidence counter: external independent implementations = 0, expert review = 0, security audit = 0, Phase 0 incomplete.
+> **Posted 2026-12-31** as a comment on [issue #53](https://github.com/song-nguyet/song-nguyet.github.io/issues/53#issuecomment-8250501325) with owner approval. This remains a call for conformance/interoperability readiness only; it does not change any evidence counter: external independent implementations = 0, expert review = 0, security audit = 0, Phase 0 incomplete.
 
 ## What we are asking for
 
@@ -54,7 +54,7 @@ For `replay` sequences the harness sends both frames in order and requires the f
 - links to raw logs/output JSON (`neuralese.ntp-fuzz.v1` report) and any deviations from this frozen recipe;
 - statement that you did not read/modify the reference SDK code for the tested versions.
 
-File as an issue on `song-nguyet/song-nguyet.github.io` referencing this call (owner will provide the issue link/approval before posting).
+Reply on [issue #53](https://github.com/song-nguyet/song-nguyet.github.io/issues/53) with the report (or open a dedicated issue referencing this call).
 
 ## Non-claims and honest limits
 
