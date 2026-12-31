@@ -335,6 +335,73 @@ def partial_fwd_bwd_pythia_prefix_batch_kl(
     return losses, lps, dh_prefixes
 
 
+def _pythia_loss_f64_gradcheck(
+    eng: Pythia70MEngine,
+    h_init64: np.ndarray,
+    start_layer: int,
+    tid: int,
+    p0: np.ndarray,
+    kl_beta: float,
+) -> float:
+    """Double-precision forward loss oracle for central finite-difference gradcheck (eliminates 50,304-vocab float32 KL cancellation)."""
+    h = h_init64.astype(np.float64)
+    seq_len = h.shape[0]
+    cos = eng.cos[:seq_len].astype(np.float64)
+    sin = eng.sin[:seq_len].astype(np.float64)
+    causal = np.triu(np.full((seq_len, seq_len), -np.inf, dtype=np.float64), k=1)
+    scale = 1.0 / math.sqrt(eng.head_dim)
+    rd = eng.rotary_dim
+    for l_idx in range(start_layer, eng.num_layers):
+        lw = eng.layers[l_idx]
+        mu = h.mean(axis=-1, keepdims=True)
+        c = h - mu
+        x_ln = c / np.sqrt((c * c).mean(axis=-1, keepdims=True) + eng.layer_norm_eps) * lw["in_w"].astype(np.float64) + lw["in_b"].astype(np.float64)
+        qkv = (x_ln @ lw["qkv_w"].astype(np.float64).T + lw["qkv_b"].astype(np.float64)).reshape(seq_len, eng.num_heads, 3, eng.head_dim)
+        qr = np.transpose(qkv[:, :, 0, :], (1, 0, 2))
+        kr = np.transpose(qkv[:, :, 1, :], (1, 0, 2))
+        v = np.transpose(qkv[:, :, 2, :], (1, 0, 2))
+
+        def _rope64(z: np.ndarray) -> np.ndarray:
+            zr, zp = z[..., :rd], z[..., rd:]
+            zh = np.concatenate((-zr[..., rd // 2 :], zr[..., : rd // 2]), axis=-1)
+            return np.concatenate((zr * cos[None, :, :] + zh * sin[None, :, :], zp), axis=-1)
+
+        q, k = _rope64(qr), _rope64(kr)
+        sc = (q @ np.transpose(k, (0, 2, 1))) * scale + causal[None, :, :]
+        sc = sc - np.max(sc, axis=-1, keepdims=True)
+        pr = np.exp(sc)
+        pr /= np.sum(pr, axis=-1, keepdims=True)
+        ctx = np.transpose(pr @ v, (1, 0, 2)).reshape(seq_len, eng.hidden_size)
+        attn = ctx @ lw["attn_w"].astype(np.float64).T + lw["attn_b"].astype(np.float64)
+
+        mu2 = h.mean(axis=-1, keepdims=True)
+        c2 = h - mu2
+        m_ln = c2 / np.sqrt((c2 * c2).mean(axis=-1, keepdims=True) + eng.layer_norm_eps) * lw["post_w"].astype(np.float64) + lw["post_b"].astype(np.float64)
+        mp = m_ln @ lw["mlp_in_w"].astype(np.float64).T + lw["mlp_in_b"].astype(np.float64)
+        # Match _gelu_exact_approx polynomial erf in float64
+        inv_s2 = 1.0 / math.sqrt(2.0)
+        z = mp * inv_s2
+        az = np.abs(z)
+        t_erf = 1.0 / (1.0 + 0.3275911 * az)
+        poly = (((((1.061405429 * t_erf - 1.453152027) * t_erf) + 1.421413741) * t_erf - 0.284496736) * t_erf + 0.254829592) * t_erf
+        erf_z = np.sign(z) * (1.0 - poly * np.exp(-(az * az)))
+        ma = 0.5 * mp * (1.0 + erf_z)
+        mlp = ma @ lw["mlp_out_w"].astype(np.float64).T + lw["mlp_out_b"].astype(np.float64)
+        h = h + attn + mlp
+
+    hl = h[-1:]
+    mu3 = hl.mean(axis=-1, keepdims=True)
+    c3 = hl - mu3
+    hn = (c3 / np.sqrt((c3 * c3).mean(axis=-1, keepdims=True) + eng.layer_norm_eps) * eng.final_norm_w.astype(np.float64) + eng.final_norm_b.astype(np.float64))[0]
+    logits = hn @ eng.embed_out.astype(np.float64).T
+    lp = log_softmax_f64(logits)
+    ce = float(-lp[int(tid)])
+    p0_64 = p0.astype(np.float64)
+    pos = p0_64 > 1e-30
+    kl = float(np.sum(p0_64[pos] * (np.log(p0_64[pos]) - lp[pos])))
+    return (1.0 - kl_beta) * ce + kl_beta * kl
+
+
 def verify_pythia_grads_at_layer(
     eng: Pythia70MEngine,
     dst_layer: int,
@@ -351,32 +418,52 @@ def verify_pythia_grads_at_layer(
     _, _, dh_ps = partial_fwd_bwd_pythia_prefix_batch_kl(eng, [h_sp], [klen], dst_layer, [tid], [p0], KL_BETA)
     grads = net.backward_slots(dh_ps[0], cache)
 
+    h_rx64 = h_rx.astype(np.float64)
+    p_s64 = p_s.astype(np.float64)
+    x64 = x_k4.astype(np.float64)
+    eps_fd = 1e-5
+
     out: Dict[str, float] = {}
-    u_dh = (dh_ps[0] / (np.linalg.norm(dh_ps[0]) + 1e-12)).astype(np.float32)
-    eps_dh = np.float32(1e-2)
-    lp_p = partial_fwd_bwd_pythia_prefix_batch_kl(eng, [splice_after_sink(h_rx, p_s + eps_dh * u_dh)], [klen], dst_layer, [tid], [p0], KL_BETA)[0][0]
-    lp_m = partial_fwd_bwd_pythia_prefix_batch_kl(eng, [splice_after_sink(h_rx, p_s - eps_dh * u_dh)], [klen], dst_layer, [tid], [p0], KL_BETA)[0][0]
-    fd_dh = (lp_p - lp_m) / (2.0 * float(eps_dh))
-    an_dh = float(np.sum(dh_ps[0] * u_dh))
-    rel_dh = abs(fd_dh - an_dh) / max(5e-2, abs(fd_dh) + abs(an_dh))
+    u_dh = dh_ps[0].astype(np.float64) / (np.linalg.norm(dh_ps[0].astype(np.float64)) + 1e-18)
+    lp_p = _pythia_loss_f64_gradcheck(eng, np.concatenate([h_rx64[:1], p_s64 + eps_fd * u_dh, h_rx64[1:]], axis=0), dst_layer, tid, p0, KL_BETA)
+    lp_m = _pythia_loss_f64_gradcheck(eng, np.concatenate([h_rx64[:1], p_s64 - eps_fd * u_dh, h_rx64[1:]], axis=0), dst_layer, tid, p0, KL_BETA)
+    fd_dh = (lp_p - lp_m) / (2.0 * eps_fd)
+    an_dh = float(np.sum(dh_ps[0].astype(np.float64) * u_dh))
+    rel_dh = abs(fd_dh - an_dh) / max(1e-4, abs(fd_dh) + abs(an_dh))
     out[f"{label}_dh_prefix_rel"] = round(rel_dh, 6)
     assert rel_dh < 0.01, f"{label}_dh_prefix failed: ana={an_dh:.6f} fd={fd_dh:.6f} rel={rel_dh:.6f}"
 
-    for pname, eps_p in (("A", 1e-2), ("B", 1e-2), ("g", 2e-2), ("log_s", 2e-2)):
-        arr = getattr(net, pname)
-        u = (grads[pname] / (np.linalg.norm(grads[pname]) + 1e-12)).astype(np.float32)
-        orig = arr.copy()
-        arr[:] = orig + np.float32(eps_p) * u
-        pp, _ = net.forward_slots(x_k4)
-        lp_p = partial_fwd_bwd_pythia_prefix_batch_kl(eng, [splice_after_sink(h_rx, pp)], [klen], dst_layer, [tid], [p0], KL_BETA)[0][0]
-        arr[:] = orig - np.float32(eps_p) * u
-        pm_, _ = net.forward_slots(x_k4)
-        lp_m = partial_fwd_bwd_pythia_prefix_batch_kl(eng, [splice_after_sink(h_rx, pm_)], [klen], dst_layer, [tid], [p0], KL_BETA)[0][0]
-        arr[:] = orig
-        fd = (lp_p - lp_m) / (2.0 * eps_p)
-        an = float(np.sum(grads[pname] * u))
-        # Combined rtol+atol floor (5e-2) prevents 0/0 false positives on LayerNorm-invariant P4 radial g/log_s (~1e-5).
-        rel = abs(fd - an) / max(5e-2, abs(fd) + abs(an))
+    n64 = {
+        "W_base": net.W_base.astype(np.float64),
+        "A": net.A.astype(np.float64),
+        "B": net.B.astype(np.float64),
+        "g": net.g.astype(np.float64),
+        "log_s": net.log_s.astype(np.float64),
+        "alpha_r": float(net.alpha_r),
+        "norm_dst": float(net.norm_dst),
+    }
+
+    def _fwd_slots64(st: Dict[str, Any]) -> np.ndarray:
+        raw = x64 @ st["W_base"] + st["alpha_r"] * ((x64 @ st["A"]) @ st["B"])
+        rn = np.sqrt(np.sum(raw * raw, axis=1, keepdims=True) + 1e-8)
+        s = math.exp(float(st["log_s"][0]))
+        a = 1.0 / (1.0 + math.exp(-float(st["g"][0])))
+        return (a * s * st["norm_dst"]) * (raw / rn)
+
+    for pname in ("A", "B", "g", "log_s"):
+        g64 = grads[pname].astype(np.float64)
+        u = g64 / (np.linalg.norm(g64) + 1e-18)
+        orig = n64[pname].copy()
+        n64[pname] = orig + eps_fd * u
+        pp = _fwd_slots64(n64)
+        lp_p = _pythia_loss_f64_gradcheck(eng, np.concatenate([h_rx64[:1], pp, h_rx64[1:]], axis=0), dst_layer, tid, p0, KL_BETA)
+        n64[pname] = orig - eps_fd * u
+        pm_ = _fwd_slots64(n64)
+        lp_m = _pythia_loss_f64_gradcheck(eng, np.concatenate([h_rx64[:1], pm_, h_rx64[1:]], axis=0), dst_layer, tid, p0, KL_BETA)
+        n64[pname] = orig
+        fd = (lp_p - lp_m) / (2.0 * eps_fd)
+        an = float(np.sum(g64 * u))
+        rel = abs(fd - an) / max(1e-4, abs(fd) + abs(an))
         out[f"{label}_{pname}_rel"] = round(rel, 6)
         assert rel < 0.01, f"{label}_{pname} failed: ana={an:.6f} fd={fd:.6f} rel={rel:.6f}"
     return out
