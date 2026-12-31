@@ -244,12 +244,16 @@ def main() -> int:
     del s_eng
     gc.collect()
 
-    # 3. Qwen2.5-0.5B: neutral L12, sender tail4 L12, and B0_train margin
+    # 3. Qwen2.5-0.5B: neutral L12, sender tail4 L12 (reusing CR11/CR17 caches if present), and B0_train margin
     print("[CR33 extract 3/3] Streaming Qwen2.5-0.5B neutral L12, tail4 L12, and B0_train...", flush=True)
+    cr11_npz = TMP_ROOT / "causal_relay_11_cache" / "qwen_blind_prefix.npz"
+    cr17_npz = TMP_ROOT / "causal_relay_17_cache" / "oot_blind_qwen_smol.npz"
+    have_q12_tail = cr11_npz.is_file() and cr17_npz.is_file()
+
     neu_q_seqs = [qi for _r, qi, _pi, _pairs in qp_align]
-    tr_q_seqs = [q_tok.encode(v2["train_tasks"][i]["sender_prompt"]) for i in tr_keep]
-    ho_q_seqs = [q_tok.encode(v2["heldout_tasks"][i]["sender_prompt"]) for i in ho_keep]
-    oo_q_seqs = [q_tok.encode(strip_oot_cue(oot["tasks"][i])) for i in oo_keep]
+    tr_q_seqs = [] if have_q12_tail else [q_tok.encode(v2["train_tasks"][i]["sender_prompt"]) for i in tr_keep]
+    ho_q_seqs = [] if have_q12_tail else [q_tok.encode(v2["heldout_tasks"][i]["sender_prompt"]) for i in ho_keep]
+    oo_q_seqs = [] if have_q12_tail else [q_tok.encode(strip_oot_cue(oot["tasks"][i])) for i in oo_keep]
     b0_q_seqs = [q_tok.encode(t["oracle_text"].rstrip()) for t in v2["train_tasks"]]
 
     cfg = json.loads((QWEN_DIR / "config.json").read_text(encoding="utf-8"))
@@ -266,21 +270,46 @@ def main() -> int:
     cos, sin = _rope_tables(max(len(s) for s in all_q_seqs), head_dim, rope_theta)
 
     l12_seqs = neu_q_seqs + tr_q_seqs + ho_q_seqs + oo_q_seqs
-    l12_states = [bf16_rows_to_f32(mm, bo, emb_meta, s) for s in l12_seqs]
-    b0_states = [bf16_rows_to_f32(mm, bo, emb_meta, s) for s in b0_q_seqs]
+    step_ckpt = CACHE_DIR / "_qwen_cr33_ckpt.npz"
+    start_l = 0
     l12_caps: List[np.ndarray] = []
+    if step_ckpt.is_file():
+        zck = np.load(step_ckpt)
+        start_l = int(zck["done_layers"][0])
+        l_lens = [int(x) for x in zck["l12_lens"]]
+        l_arr = zck["l12_arr"]
+        if start_l < 12:
+            l12_states = [l_arr[i, :l_lens[i]].astype(np.float32).copy() for i in range(len(l_lens))]
+        else:
+            l12_states = []
+            l12_caps = [l_arr[i, :l_lens[i]].astype(np.float32).copy() for i in range(len(l_lens))]
+        b_lens = [int(x) for x in zck["b0_lens"]]
+        b_arr = zck["b0_arr"]
+        b0_states = [b_arr[i, :b_lens[i]].astype(np.float32).copy() for i in range(len(b_lens))]
+        print(f"  [RESUMED CR33 Qwen streaming from layer {start_l}/{num_layers}]", flush=True)
+    else:
+        l12_states = [bf16_rows_to_f32(mm, bo, emb_meta, s) for s in l12_seqs]
+        b0_states = [bf16_rows_to_f32(mm, bo, emb_meta, s) for s in b0_q_seqs]
 
-    for l_idx in range(num_layers):
+    for l_idx in range(start_l, num_layers):
         lw = _load_qwen_layer(hdr, bo, mm, l_idx)
         if l_idx < 12:
             l12_states = [_layer_forward_single(h, lw, cos, sin, num_heads, num_kv_heads, head_dim, eps) for h in l12_states]
             if l_idx + 1 == 12:
                 l12_caps = [h.copy() for h in l12_states]
-                del l12_states
         b0_states = [_layer_forward_single(h, lw, cos, sin, num_heads, num_kv_heads, head_dim, eps) for h in b0_states]
         del lw
-        if (l_idx + 1) % 6 == 0:
-            print(f"  Qwen layer {l_idx + 1}/{num_layers} ({time.perf_counter() - t0:.1f}s)", flush=True)
+        if (l_idx + 1) % 3 == 0 or l_idx + 1 == 12 or l_idx + 1 == num_layers:
+            cur_l = l12_caps if (l_idx + 1) >= 12 else l12_states
+            la, ll = pack_ragged(cur_l)
+            ba, bl = pack_ragged(b0_states)
+            tmp_z = CACHE_DIR / "_qwen_cr33_ckpt_tmp.npz"
+            np.savez(tmp_z, done_layers=np.array([l_idx + 1], dtype=np.int32), l12_arr=la, l12_lens=ll, b0_arr=ba, b0_lens=bl)
+            tmp_z.replace(step_ckpt)
+            print(f"  Qwen layer {l_idx + 1}/{num_layers} checkpointed ({time.perf_counter() - t0:.1f}s)", flush=True)
+        if l_idx + 1 == 12 and l12_states:
+            del l12_states
+            l12_states = []
 
     es, ee = emb_meta["data_offsets"]
     V, D = (int(x) for x in emb_meta["shape"])
@@ -299,16 +328,24 @@ def main() -> int:
         q_b0_tr_margins.append(float(lp[ti] - lp[ai]))
     del mm, b0_states, logits_b0
     gc.collect()
+    step_ckpt.unlink(missing_ok=True)
 
     n_neu = len(neu_q_seqs)
-    n_tr_k, n_ho_k = len(tr_q_seqs), len(ho_q_seqs)
     q_neu_caps = l12_caps[:n_neu]
-    q_tr_caps = l12_caps[n_neu : n_neu + n_tr_k]
-    q_ho_caps = l12_caps[n_neu + n_tr_k : n_neu + n_tr_k + n_ho_k]
-    q_oo_caps = l12_caps[n_neu + n_tr_k + n_ho_k :]
-    out_npz["tr_Q12_tail4"] = np.stack([select_k4_slots(h, "tail4") for h in q_tr_caps], axis=0)
-    out_npz["ho_Q12_tail4"] = np.stack([select_k4_slots(h, "tail4") for h in q_ho_caps], axis=0)
-    out_npz["oot_Q12_tail4"] = np.stack([select_k4_slots(h, "tail4") for h in q_oo_caps], axis=0)
+    if have_q12_tail:
+        z11 = np.load(cr11_npz)
+        z17 = np.load(cr17_npz)
+        out_npz["tr_Q12_tail4"] = np.stack([select_k4_slots(z11["tr_L12"][i, : int(z11["tr_lens"][i])].astype(np.float32), "tail4") for i in tr_keep], axis=0)
+        out_npz["ho_Q12_tail4"] = np.stack([select_k4_slots(z11["ho_L12"][i, : int(z11["ho_lens"][i])].astype(np.float32), "tail4") for i in ho_keep], axis=0)
+        out_npz["oot_Q12_tail4"] = np.stack([select_k4_slots(z17["oot_L12"][i, : int(z17["oot_lens"][i])].astype(np.float32), "tail4") for i in oo_keep], axis=0)
+    else:
+        n_tr_k, n_ho_k = len(tr_q_seqs), len(ho_q_seqs)
+        q_tr_caps = l12_caps[n_neu : n_neu + n_tr_k]
+        q_ho_caps = l12_caps[n_neu + n_tr_k : n_neu + n_tr_k + n_ho_k]
+        q_oo_caps = l12_caps[n_neu + n_tr_k + n_ho_k :]
+        out_npz["tr_Q12_tail4"] = np.stack([select_k4_slots(h, "tail4") for h in q_tr_caps], axis=0)
+        out_npz["ho_Q12_tail4"] = np.stack([select_k4_slots(h, "tail4") for h in q_ho_caps], axis=0)
+        out_npz["oot_Q12_tail4"] = np.stack([select_k4_slots(h, "tail4") for h in q_oo_caps], axis=0)
 
     qf12_qp, qv12_qp = [], []
     pf_qp: Dict[int, List[np.ndarray]] = {L: [] for L in DST_LAYERS}
