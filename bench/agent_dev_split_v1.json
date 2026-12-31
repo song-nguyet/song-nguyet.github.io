@@ -1,0 +1,1440 @@
+{
+  "description": "Development-only synthetic task split for DRAFT-BENCH-AGENT; no confirmatory claim.",
+  "families": [
+    "shared_memory_retrieval",
+    "tool_role_handoff",
+    "plan_repair",
+    "conflicting_reconciliation"
+  ],
+  "items": [
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0000",
+      "prompt": "Shared-memory retrieval with distractors. Only records with status=current are valid; ignore stale records.\nMEMORY LEDGER 0: role=auditor slot=3 item=opal-55 status=current\nMEMORY LEDGER 0: role=auditor slot=2 item=nectar-93 status=current\nMEMORY LEDGER 0: role=courier slot=3 item=harbor-97 status=current\nMEMORY LEDGER 0: role=courier slot=3 item=opal-80 status=stale\nMEMORY LEDGER 0: role=auditor slot=3 item=opal-64 status=stale\nMEMORY LEDGER 0: role=courier slot=3 item=dune-38 status=stale\nReturn a JSON object with keys role, slot, item for the current record held by courier in slot 3.",
+      "spec": {
+        "records": [
+          {
+            "item": "opal-55",
+            "role": "auditor",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "nectar-93",
+            "role": "auditor",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "harbor-97",
+            "role": "courier",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "opal-80",
+            "role": "courier",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "opal-64",
+            "role": "auditor",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "dune-38",
+            "role": "courier",
+            "slot": 3,
+            "status": "stale"
+          }
+        ],
+        "target_role": "courier",
+        "target_slot": 3
+      }
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0001",
+      "prompt": "Shared-memory retrieval with distractors. Only records with status=current are valid; ignore stale records.\nMEMORY LEDGER 1: role=archivist slot=3 item=cedar-18 status=current\nMEMORY LEDGER 1: role=courier slot=3 item=pine-74 status=stale\nMEMORY LEDGER 1: role=archivist slot=2 item=nectar-48 status=current\nMEMORY LEDGER 1: role=auditor slot=1 item=mica-85 status=stale\nMEMORY LEDGER 1: role=navigator slot=1 item=dune-55 status=current\nMEMORY LEDGER 1: role=courier slot=3 item=juniper-66 status=stale\nReturn a JSON object with keys role, slot, item for the current record held by archivist in slot 2.",
+      "spec": {
+        "records": [
+          {
+            "item": "cedar-18",
+            "role": "archivist",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "pine-74",
+            "role": "courier",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "nectar-48",
+            "role": "archivist",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "mica-85",
+            "role": "auditor",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "dune-55",
+            "role": "navigator",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "juniper-66",
+            "role": "courier",
+            "slot": 3,
+            "status": "stale"
+          }
+        ],
+        "target_role": "archivist",
+        "target_slot": 2
+      }
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0002",
+      "prompt": "Shared-memory retrieval with distractors. Only records with status=current are valid; ignore stale records.\nMEMORY LEDGER 2: role=auditor slot=2 item=nectar-75 status=current\nMEMORY LEDGER 2: role=auditor slot=3 item=flint-72 status=current\nMEMORY LEDGER 2: role=navigator slot=2 item=kelp-57 status=current\nMEMORY LEDGER 2: role=archivist slot=3 item=kelp-63 status=stale\nMEMORY LEDGER 2: role=archivist slot=3 item=juniper-87 status=current\nMEMORY LEDGER 2: role=courier slot=1 item=pine-41 status=current\nReturn a JSON object with keys role, slot, item for the current record held by archivist in slot 3.",
+      "spec": {
+        "records": [
+          {
+            "item": "nectar-75",
+            "role": "auditor",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "flint-72",
+            "role": "auditor",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "kelp-57",
+            "role": "navigator",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "kelp-63",
+            "role": "archivist",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "juniper-87",
+            "role": "archivist",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "pine-41",
+            "role": "courier",
+            "slot": 1,
+            "status": "current"
+          }
+        ],
+        "target_role": "archivist",
+        "target_slot": 3
+      }
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0003",
+      "prompt": "Shared-memory retrieval with distractors. Only records with status=current are valid; ignore stale records.\nMEMORY LEDGER 3: role=courier slot=3 item=dune-27 status=current\nMEMORY LEDGER 3: role=auditor slot=3 item=dune-34 status=stale\nMEMORY LEDGER 3: role=navigator slot=2 item=amber-73 status=stale\nMEMORY LEDGER 3: role=auditor slot=1 item=nectar-72 status=current\nMEMORY LEDGER 3: role=archivist slot=3 item=cobalt-20 status=current\nMEMORY LEDGER 3: role=courier slot=2 item=cedar-51 status=stale\nReturn a JSON object with keys role, slot, item for the current record held by courier in slot 3.",
+      "spec": {
+        "records": [
+          {
+            "item": "dune-27",
+            "role": "courier",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "dune-34",
+            "role": "auditor",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "amber-73",
+            "role": "navigator",
+            "slot": 2,
+            "status": "stale"
+          },
+          {
+            "item": "nectar-72",
+            "role": "auditor",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "cobalt-20",
+            "role": "archivist",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "cedar-51",
+            "role": "courier",
+            "slot": 2,
+            "status": "stale"
+          }
+        ],
+        "target_role": "courier",
+        "target_slot": 3
+      }
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0004",
+      "prompt": "Shared-memory retrieval with distractors. Only records with status=current are valid; ignore stale records.\nMEMORY LEDGER 4: role=archivist slot=1 item=harbor-53 status=stale\nMEMORY LEDGER 4: role=archivist slot=2 item=mica-83 status=stale\nMEMORY LEDGER 4: role=auditor slot=3 item=cobalt-19 status=current\nMEMORY LEDGER 4: role=auditor slot=2 item=mica-77 status=current\nMEMORY LEDGER 4: role=archivist slot=1 item=ember-80 status=current\nMEMORY LEDGER 4: role=navigator slot=3 item=flint-94 status=stale\nReturn a JSON object with keys role, slot, item for the current record held by auditor in slot 3.",
+      "spec": {
+        "records": [
+          {
+            "item": "harbor-53",
+            "role": "archivist",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "mica-83",
+            "role": "archivist",
+            "slot": 2,
+            "status": "stale"
+          },
+          {
+            "item": "cobalt-19",
+            "role": "auditor",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "mica-77",
+            "role": "auditor",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "ember-80",
+            "role": "archivist",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "flint-94",
+            "role": "navigator",
+            "slot": 3,
+            "status": "stale"
+          }
+        ],
+        "target_role": "auditor",
+        "target_slot": 3
+      }
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0005",
+      "prompt": "Shared-memory retrieval with distractors. Only records with status=current are valid; ignore stale records.\nMEMORY LEDGER 5: role=navigator slot=1 item=juniper-16 status=stale\nMEMORY LEDGER 5: role=auditor slot=2 item=mica-84 status=current\nMEMORY LEDGER 5: role=navigator slot=1 item=cobalt-98 status=current\nMEMORY LEDGER 5: role=auditor slot=3 item=amber-61 status=stale\nMEMORY LEDGER 5: role=auditor slot=3 item=cobalt-17 status=current\nMEMORY LEDGER 5: role=navigator slot=1 item=ember-19 status=stale\nReturn a JSON object with keys role, slot, item for the current record held by auditor in slot 2.",
+      "spec": {
+        "records": [
+          {
+            "item": "juniper-16",
+            "role": "navigator",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "mica-84",
+            "role": "auditor",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "cobalt-98",
+            "role": "navigator",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "amber-61",
+            "role": "auditor",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "cobalt-17",
+            "role": "auditor",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "ember-19",
+            "role": "navigator",
+            "slot": 1,
+            "status": "stale"
+          }
+        ],
+        "target_role": "auditor",
+        "target_slot": 2
+      }
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0006",
+      "prompt": "Shared-memory retrieval with distractors. Only records with status=current are valid; ignore stale records.\nMEMORY LEDGER 6: role=courier slot=1 item=cedar-13 status=current\nMEMORY LEDGER 6: role=auditor slot=3 item=ivory-83 status=current\nMEMORY LEDGER 6: role=archivist slot=3 item=pine-41 status=current\nMEMORY LEDGER 6: role=courier slot=2 item=cobalt-60 status=current\nMEMORY LEDGER 6: role=auditor slot=2 item=ember-11 status=stale\nMEMORY LEDGER 6: role=navigator slot=1 item=juniper-64 status=current\nReturn a JSON object with keys role, slot, item for the current record held by courier in slot 1.",
+      "spec": {
+        "records": [
+          {
+            "item": "cedar-13",
+            "role": "courier",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "ivory-83",
+            "role": "auditor",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "pine-41",
+            "role": "archivist",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "cobalt-60",
+            "role": "courier",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "ember-11",
+            "role": "auditor",
+            "slot": 2,
+            "status": "stale"
+          },
+          {
+            "item": "juniper-64",
+            "role": "navigator",
+            "slot": 1,
+            "status": "current"
+          }
+        ],
+        "target_role": "courier",
+        "target_slot": 1
+      }
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0007",
+      "prompt": "Shared-memory retrieval with distractors. Only records with status=current are valid; ignore stale records.\nMEMORY LEDGER 7: role=auditor slot=3 item=cedar-70 status=stale\nMEMORY LEDGER 7: role=archivist slot=2 item=ivory-47 status=current\nMEMORY LEDGER 7: role=courier slot=1 item=nectar-45 status=current\nMEMORY LEDGER 7: role=courier slot=1 item=kelp-96 status=stale\nMEMORY LEDGER 7: role=navigator slot=3 item=mica-50 status=stale\nMEMORY LEDGER 7: role=navigator slot=3 item=dune-61 status=stale\nReturn a JSON object with keys role, slot, item for the current record held by courier in slot 1.",
+      "spec": {
+        "records": [
+          {
+            "item": "cedar-70",
+            "role": "auditor",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "ivory-47",
+            "role": "archivist",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "nectar-45",
+            "role": "courier",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "kelp-96",
+            "role": "courier",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "mica-50",
+            "role": "navigator",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "dune-61",
+            "role": "navigator",
+            "slot": 3,
+            "status": "stale"
+          }
+        ],
+        "target_role": "courier",
+        "target_slot": 1
+      }
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0000",
+      "prompt": "Tool/role handoff 0: sender=archivist, receiver=courier, requested_action=notify.\nTool table: archive->cold_store audit->ledger_check fetch->sensor_pull notify->message_send\nPermissions: archivist: sensor_pull, cold_store | courier: sensor_pull, cold_store, message_send\nReturn JSON {\"tool\": \"<tool for requested_action permitted to receiver>\", \"receiver\": \"<receiver>\"}.",
+      "spec": {
+        "action": "notify",
+        "permissions": {
+          "archivist": [
+            "sensor_pull",
+            "cold_store"
+          ],
+          "courier": [
+            "sensor_pull",
+            "cold_store",
+            "message_send"
+          ]
+        },
+        "receiver": "courier",
+        "sender": "archivist",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      }
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0001",
+      "prompt": "Tool/role handoff 1: sender=archivist, receiver=auditor, requested_action=notify.\nTool table: archive->cold_store audit->ledger_check fetch->sensor_pull notify->message_send\nPermissions: archivist: ledger_check, cold_store | auditor: sensor_pull, ledger_check, message_send\nReturn JSON {\"tool\": \"<tool for requested_action permitted to receiver>\", \"receiver\": \"<receiver>\"}.",
+      "spec": {
+        "action": "notify",
+        "permissions": {
+          "archivist": [
+            "ledger_check",
+            "cold_store"
+          ],
+          "auditor": [
+            "sensor_pull",
+            "ledger_check",
+            "message_send"
+          ]
+        },
+        "receiver": "auditor",
+        "sender": "archivist",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      }
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0002",
+      "prompt": "Tool/role handoff 2: sender=navigator, receiver=auditor, requested_action=archive.\nTool table: archive->cold_store audit->ledger_check fetch->sensor_pull notify->message_send\nPermissions: navigator: ledger_check, message_send | auditor: message_send, ledger_check, cold_store\nReturn JSON {\"tool\": \"<tool for requested_action permitted to receiver>\", \"receiver\": \"<receiver>\"}.",
+      "spec": {
+        "action": "archive",
+        "permissions": {
+          "auditor": [
+            "message_send",
+            "ledger_check",
+            "cold_store"
+          ],
+          "navigator": [
+            "ledger_check",
+            "message_send"
+          ]
+        },
+        "receiver": "auditor",
+        "sender": "navigator",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      }
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0003",
+      "prompt": "Tool/role handoff 3: sender=auditor, receiver=archivist, requested_action=audit.\nTool table: archive->cold_store audit->ledger_check fetch->sensor_pull notify->message_send\nPermissions: auditor: message_send, sensor_pull | archivist: ledger_check, message_send, cold_store\nReturn JSON {\"tool\": \"<tool for requested_action permitted to receiver>\", \"receiver\": \"<receiver>\"}.",
+      "spec": {
+        "action": "audit",
+        "permissions": {
+          "archivist": [
+            "ledger_check",
+            "message_send",
+            "cold_store"
+          ],
+          "auditor": [
+            "message_send",
+            "sensor_pull"
+          ]
+        },
+        "receiver": "archivist",
+        "sender": "auditor",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      }
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0004",
+      "prompt": "Tool/role handoff 4: sender=auditor, receiver=navigator, requested_action=archive.\nTool table: archive->cold_store audit->ledger_check fetch->sensor_pull notify->message_send\nPermissions: auditor: sensor_pull, ledger_check | navigator: ledger_check, cold_store, sensor_pull\nReturn JSON {\"tool\": \"<tool for requested_action permitted to receiver>\", \"receiver\": \"<receiver>\"}.",
+      "spec": {
+        "action": "archive",
+        "permissions": {
+          "auditor": [
+            "sensor_pull",
+            "ledger_check"
+          ],
+          "navigator": [
+            "ledger_check",
+            "cold_store",
+            "sensor_pull"
+          ]
+        },
+        "receiver": "navigator",
+        "sender": "auditor",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      }
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0005",
+      "prompt": "Tool/role handoff 5: sender=auditor, receiver=courier, requested_action=archive.\nTool table: archive->cold_store audit->ledger_check fetch->sensor_pull notify->message_send\nPermissions: auditor: message_send, sensor_pull | courier: ledger_check, cold_store, message_send\nReturn JSON {\"tool\": \"<tool for requested_action permitted to receiver>\", \"receiver\": \"<receiver>\"}.",
+      "spec": {
+        "action": "archive",
+        "permissions": {
+          "auditor": [
+            "message_send",
+            "sensor_pull"
+          ],
+          "courier": [
+            "ledger_check",
+            "cold_store",
+            "message_send"
+          ]
+        },
+        "receiver": "courier",
+        "sender": "auditor",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      }
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0006",
+      "prompt": "Tool/role handoff 6: sender=courier, receiver=navigator, requested_action=fetch.\nTool table: archive->cold_store audit->ledger_check fetch->sensor_pull notify->message_send\nPermissions: courier: cold_store, message_send | navigator: cold_store, message_send, sensor_pull\nReturn JSON {\"tool\": \"<tool for requested_action permitted to receiver>\", \"receiver\": \"<receiver>\"}.",
+      "spec": {
+        "action": "fetch",
+        "permissions": {
+          "courier": [
+            "cold_store",
+            "message_send"
+          ],
+          "navigator": [
+            "cold_store",
+            "message_send",
+            "sensor_pull"
+          ]
+        },
+        "receiver": "navigator",
+        "sender": "courier",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      }
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0007",
+      "prompt": "Tool/role handoff 7: sender=auditor, receiver=navigator, requested_action=notify.\nTool table: archive->cold_store audit->ledger_check fetch->sensor_pull notify->message_send\nPermissions: auditor: ledger_check, cold_store | navigator: ledger_check, message_send, sensor_pull\nReturn JSON {\"tool\": \"<tool for requested_action permitted to receiver>\", \"receiver\": \"<receiver>\"}.",
+      "spec": {
+        "action": "notify",
+        "permissions": {
+          "auditor": [
+            "ledger_check",
+            "cold_store"
+          ],
+          "navigator": [
+            "ledger_check",
+            "message_send",
+            "sensor_pull"
+          ]
+        },
+        "receiver": "navigator",
+        "sender": "auditor",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      }
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0000",
+      "prompt": "Collaborative plan repair 0. Repair the plan order so every step appears once and every requires step appears earlier.\nCURRENT_PLAN:\ns5: action=verify_input, requires=s4\ns4: action=compile_bundle, requires=s2,s3\ns3: action=run_checks, requires=s1\ns1: action=load_config, requires=none\ns2: action=publish_artifact, requires=s1\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "corrupted_order": [
+          "s5",
+          "s4",
+          "s3",
+          "s1",
+          "s2"
+        ],
+        "steps": [
+          {
+            "action": "load_config",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "verify_input",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0001",
+      "prompt": "Collaborative plan repair 1. Repair the plan order so every step appears once and every requires step appears earlier.\nCURRENT_PLAN:\ns5: action=run_checks, requires=s4\ns4: action=compile_bundle, requires=s2,s3\ns2: action=publish_artifact, requires=s1\ns1: action=load_config, requires=none\ns3: action=verify_input, requires=s1\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "corrupted_order": [
+          "s5",
+          "s4",
+          "s2",
+          "s1",
+          "s3"
+        ],
+        "steps": [
+          {
+            "action": "load_config",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "verify_input",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0002",
+      "prompt": "Collaborative plan repair 2. Repair the plan order so every step appears once and every requires step appears earlier.\nCURRENT_PLAN:\ns5: action=load_config, requires=s4\ns1: action=verify_input, requires=none\ns4: action=run_checks, requires=s2,s3\ns3: action=compile_bundle, requires=s1\ns2: action=publish_artifact, requires=s1\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "corrupted_order": [
+          "s5",
+          "s1",
+          "s4",
+          "s3",
+          "s2"
+        ],
+        "steps": [
+          {
+            "action": "verify_input",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "load_config",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0003",
+      "prompt": "Collaborative plan repair 3. Repair the plan order so every step appears once and every requires step appears earlier.\nCURRENT_PLAN:\ns5: action=verify_input, requires=s4\ns3: action=publish_artifact, requires=s1\ns2: action=load_config, requires=s1\ns1: action=compile_bundle, requires=none\ns4: action=run_checks, requires=s2,s3\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "corrupted_order": [
+          "s5",
+          "s3",
+          "s2",
+          "s1",
+          "s4"
+        ],
+        "steps": [
+          {
+            "action": "compile_bundle",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "load_config",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "verify_input",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0004",
+      "prompt": "Collaborative plan repair 4. Repair the plan order so every step appears once and every requires step appears earlier.\nCURRENT_PLAN:\ns2: action=run_checks, requires=s1\ns4: action=publish_artifact, requires=s2,s3\ns3: action=compile_bundle, requires=s1\ns5: action=verify_input, requires=s4\ns1: action=load_config, requires=none\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "corrupted_order": [
+          "s2",
+          "s4",
+          "s3",
+          "s5",
+          "s1"
+        ],
+        "steps": [
+          {
+            "action": "load_config",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "run_checks",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "verify_input",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0005",
+      "prompt": "Collaborative plan repair 5. Repair the plan order so every step appears once and every requires step appears earlier.\nCURRENT_PLAN:\ns5: action=publish_artifact, requires=s4\ns4: action=load_config, requires=s2,s3\ns1: action=verify_input, requires=none\ns2: action=run_checks, requires=s1\ns3: action=compile_bundle, requires=s1\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "corrupted_order": [
+          "s5",
+          "s4",
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "steps": [
+          {
+            "action": "verify_input",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "run_checks",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "load_config",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0006",
+      "prompt": "Collaborative plan repair 6. Repair the plan order so every step appears once and every requires step appears earlier.\nCURRENT_PLAN:\ns3: action=publish_artifact, requires=s1\ns2: action=verify_input, requires=s1\ns1: action=compile_bundle, requires=none\ns4: action=run_checks, requires=s2,s3\ns5: action=load_config, requires=s4\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "corrupted_order": [
+          "s3",
+          "s2",
+          "s1",
+          "s4",
+          "s5"
+        ],
+        "steps": [
+          {
+            "action": "compile_bundle",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "verify_input",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "load_config",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0007",
+      "prompt": "Collaborative plan repair 7. Repair the plan order so every step appears once and every requires step appears earlier.\nCURRENT_PLAN:\ns3: action=run_checks, requires=s1\ns1: action=compile_bundle, requires=none\ns5: action=verify_input, requires=s4\ns4: action=load_config, requires=s2,s3\ns2: action=publish_artifact, requires=s1\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "corrupted_order": [
+          "s3",
+          "s1",
+          "s5",
+          "s4",
+          "s2"
+        ],
+        "steps": [
+          {
+            "action": "compile_bundle",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "load_config",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "verify_input",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0000",
+      "prompt": "Conflicting-agent reconciliation 0. For each key use the report with the highest timestamp (ties: earlier agent in priority=alpha,beta,gamma wins).\nREPORT agent=beta key=mode timestamp=2 value=larch-86\nREPORT agent=alpha key=owner timestamp=1 value=cedar-20\nREPORT agent=alpha key=mode timestamp=3 value=amber-96\nREPORT agent=gamma key=mode timestamp=6 value=ember-42\nREPORT agent=gamma key=owner timestamp=4 value=juniper-49\nREPORT agent=beta key=owner timestamp=5 value=kelp-84\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "mode",
+          "owner"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "beta",
+            "key": "mode",
+            "timestamp": 2,
+            "value": "larch-86"
+          },
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "timestamp": 1,
+            "value": "cedar-20"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "timestamp": 3,
+            "value": "amber-96"
+          },
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "timestamp": 6,
+            "value": "ember-42"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "timestamp": 4,
+            "value": "juniper-49"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "timestamp": 5,
+            "value": "kelp-84"
+          }
+        ]
+      }
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0001",
+      "prompt": "Conflicting-agent reconciliation 1. For each key use the report with the highest timestamp (ties: earlier agent in priority=alpha,beta,gamma wins).\nREPORT agent=beta key=budget timestamp=6 value=ivory-56\nREPORT agent=beta key=mode timestamp=3 value=nectar-35\nREPORT agent=gamma key=budget timestamp=4 value=amber-15\nREPORT agent=alpha key=budget timestamp=1 value=nectar-37\nREPORT agent=alpha key=mode timestamp=2 value=dune-99\nREPORT agent=gamma key=mode timestamp=5 value=juniper-21\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "budget",
+          "mode"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "beta",
+            "key": "budget",
+            "timestamp": 6,
+            "value": "ivory-56"
+          },
+          {
+            "agent": "beta",
+            "key": "mode",
+            "timestamp": 3,
+            "value": "nectar-35"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "timestamp": 4,
+            "value": "amber-15"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "timestamp": 1,
+            "value": "nectar-37"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "timestamp": 2,
+            "value": "dune-99"
+          },
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "timestamp": 5,
+            "value": "juniper-21"
+          }
+        ]
+      }
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0002",
+      "prompt": "Conflicting-agent reconciliation 2. For each key use the report with the highest timestamp (ties: earlier agent in priority=alpha,beta,gamma wins).\nREPORT agent=alpha key=owner timestamp=5 value=amber-75\nREPORT agent=alpha key=budget timestamp=1 value=larch-71\nREPORT agent=beta key=budget timestamp=4 value=juniper-78\nREPORT agent=beta key=owner timestamp=2 value=nectar-71\nREPORT agent=gamma key=owner timestamp=3 value=cobalt-80\nREPORT agent=gamma key=budget timestamp=6 value=kelp-20\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "budget",
+          "owner"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "timestamp": 5,
+            "value": "amber-75"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "timestamp": 1,
+            "value": "larch-71"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "timestamp": 4,
+            "value": "juniper-78"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "timestamp": 2,
+            "value": "nectar-71"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "timestamp": 3,
+            "value": "cobalt-80"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "timestamp": 6,
+            "value": "kelp-20"
+          }
+        ]
+      }
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0003",
+      "prompt": "Conflicting-agent reconciliation 3. For each key use the report with the highest timestamp (ties: earlier agent in priority=alpha,beta,gamma wins).\nREPORT agent=alpha key=budget timestamp=6 value=harbor-19\nREPORT agent=gamma key=budget timestamp=5 value=juniper-62\nREPORT agent=beta key=mode timestamp=2 value=ivory-62\nREPORT agent=gamma key=mode timestamp=1 value=cobalt-12\nREPORT agent=alpha key=mode timestamp=3 value=ivory-36\nREPORT agent=beta key=budget timestamp=4 value=ivory-47\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "mode",
+          "budget"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "timestamp": 6,
+            "value": "harbor-19"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "timestamp": 5,
+            "value": "juniper-62"
+          },
+          {
+            "agent": "beta",
+            "key": "mode",
+            "timestamp": 2,
+            "value": "ivory-62"
+          },
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "timestamp": 1,
+            "value": "cobalt-12"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "timestamp": 3,
+            "value": "ivory-36"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "timestamp": 4,
+            "value": "ivory-47"
+          }
+        ]
+      }
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0004",
+      "prompt": "Conflicting-agent reconciliation 4. For each key use the report with the highest timestamp (ties: earlier agent in priority=alpha,beta,gamma wins).\nREPORT agent=gamma key=mode timestamp=6 value=ivory-73\nREPORT agent=beta key=budget timestamp=4 value=mica-36\nREPORT agent=alpha key=budget timestamp=1 value=harbor-69\nREPORT agent=gamma key=budget timestamp=5 value=opal-88\nREPORT agent=beta key=mode timestamp=2 value=cobalt-37\nREPORT agent=alpha key=mode timestamp=3 value=juniper-50\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "budget",
+          "mode"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "timestamp": 6,
+            "value": "ivory-73"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "timestamp": 4,
+            "value": "mica-36"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "timestamp": 1,
+            "value": "harbor-69"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "timestamp": 5,
+            "value": "opal-88"
+          },
+          {
+            "agent": "beta",
+            "key": "mode",
+            "timestamp": 2,
+            "value": "cobalt-37"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "timestamp": 3,
+            "value": "juniper-50"
+          }
+        ]
+      }
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0005",
+      "prompt": "Conflicting-agent reconciliation 5. For each key use the report with the highest timestamp (ties: earlier agent in priority=alpha,beta,gamma wins).\nREPORT agent=beta key=mode timestamp=1 value=amber-40\nREPORT agent=beta key=budget timestamp=5 value=harbor-51\nREPORT agent=alpha key=budget timestamp=3 value=juniper-10\nREPORT agent=alpha key=mode timestamp=2 value=mica-48\nREPORT agent=gamma key=budget timestamp=6 value=harbor-85\nREPORT agent=gamma key=mode timestamp=4 value=amber-57\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "mode",
+          "budget"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "beta",
+            "key": "mode",
+            "timestamp": 1,
+            "value": "amber-40"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "timestamp": 5,
+            "value": "harbor-51"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "timestamp": 3,
+            "value": "juniper-10"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "timestamp": 2,
+            "value": "mica-48"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "timestamp": 6,
+            "value": "harbor-85"
+          },
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "timestamp": 4,
+            "value": "amber-57"
+          }
+        ]
+      }
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0006",
+      "prompt": "Conflicting-agent reconciliation 6. For each key use the report with the highest timestamp (ties: earlier agent in priority=alpha,beta,gamma wins).\nREPORT agent=gamma key=budget timestamp=2 value=pine-69\nREPORT agent=beta key=budget timestamp=5 value=grove-84\nREPORT agent=beta key=owner timestamp=6 value=harbor-37\nREPORT agent=gamma key=owner timestamp=4 value=opal-24\nREPORT agent=alpha key=budget timestamp=1 value=flint-47\nREPORT agent=alpha key=owner timestamp=3 value=dune-23\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "owner",
+          "budget"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "timestamp": 2,
+            "value": "pine-69"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "timestamp": 5,
+            "value": "grove-84"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "timestamp": 6,
+            "value": "harbor-37"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "timestamp": 4,
+            "value": "opal-24"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "timestamp": 1,
+            "value": "flint-47"
+          },
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "timestamp": 3,
+            "value": "dune-23"
+          }
+        ]
+      }
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0007",
+      "prompt": "Conflicting-agent reconciliation 7. For each key use the report with the highest timestamp (ties: earlier agent in priority=alpha,beta,gamma wins).\nREPORT agent=gamma key=budget timestamp=4 value=kelp-44\nREPORT agent=beta key=budget timestamp=2 value=nectar-18\nREPORT agent=beta key=mode timestamp=6 value=kelp-77\nREPORT agent=alpha key=budget timestamp=3 value=cedar-98\nREPORT agent=alpha key=mode timestamp=1 value=nectar-34\nREPORT agent=gamma key=mode timestamp=5 value=ivory-19\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "budget",
+          "mode"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "timestamp": 4,
+            "value": "kelp-44"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "timestamp": 2,
+            "value": "nectar-18"
+          },
+          {
+            "agent": "beta",
+            "key": "mode",
+            "timestamp": 6,
+            "value": "kelp-77"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "timestamp": 3,
+            "value": "cedar-98"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "timestamp": 1,
+            "value": "nectar-34"
+          },
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "timestamp": 5,
+            "value": "ivory-19"
+          }
+        ]
+      }
+    }
+  ],
+  "schema": "neuralese.bench-agent.split.v1",
+  "seed": 20261230,
+  "split_id": "bench-agent-dev-v1-seed20261230",
+  "status": "development_only_not_frozen",
+  "version": "0.1-dev"
+}
