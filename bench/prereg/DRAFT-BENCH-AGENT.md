@@ -1,6 +1,6 @@
 # DRAFT-BENCH-AGENT — Latent Bus on Multi-Step Agent Tasks at Matched Budgets
 
-**Status:** design draft only · 2026-12-26 · not frozen · no claim assigned
+**Status:** development harness scaffold + frozen dev split; not frozen; confirmatory blocked · 2026-12-31
 
 ## A. Identity and scope
 - **Study ID:** `DRAFT-BENCH-AGENT` (no `Cxx` until freeze).

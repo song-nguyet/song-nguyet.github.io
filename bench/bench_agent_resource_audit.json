@@ -1,0 +1,39 @@
+{
+  "schema": "neuralese.bench-agent-resource-audit.v1",
+  "eligible": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "weights_cached": true
+    },
+    {
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "weights_cached": true
+    }
+  ],
+  "eligible_count": 2,
+  "minimum_eligible_for_freeze": 3,
+  "unavailable": [
+    {
+      "id": "Qwen/Qwen2.5-1.5B",
+      "reason": "weights_not_cached"
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-360M",
+      "reason": "weights_not_cached"
+    }
+  ],
+  "reserved": [
+    {
+      "id": "EleutherAI/pythia-70m",
+      "reason": "active C50/C51 workstream; weights not cached"
+    }
+  ],
+  "model_backend_implemented": false,
+  "dev_split_artifact": "bench/agent_dev_split_v1.json",
+  "dev_split_sha256": "69e3b831744f451d09a5c1d16f9ac98db48c4ac4c58a83a42ee5ee7cd1b49f46",
+  "downloads_attempted": false,
+  "scope_deviation": "two_family_no_model_backend",
+  "freeze_ready": false
+}
