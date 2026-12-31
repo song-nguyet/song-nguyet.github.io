@@ -571,13 +571,21 @@ def main() -> int:
         seed_means = [float(np.mean(pv)) for pv in p_by_s]
         pair_bar = np.mean(np.asarray(p_by_s, dtype=np.float64), axis=0).tolist()
         pf = {fm: round(float(np.mean([v for v, f in zip(pair_bar, pfams) if f == fm])), 6) for fm in C53_FAMILIES}
+        pl = pair_level_summary(
+            [v for v in pair_bar for _ in (0, 1)],
+            [p for p in upids for _ in (0, 1)],
+            fams=[f for f in pfams for _ in (0, 1)],
+            alternative="greater",
+            effect_index=idx,
+        )
         return {
             "seed_means": [round(v, 6) for v in seed_means],
             "positive_seeds": int(sum(1 for v in seed_means if v > 0.0)),
             "seed_t_ci95": student_t_ci95(seed_means),
             "item_bootstrap_ci95": _stratified_boot_c53(pair_bar, pfams, effect_index=idx, seed_root=20261230),
-            "pair_level": pair_level_summary(pair_bar, upids, seed=20261230 + idx, alternative="greater"),
-            "raw_sign_flip_p": sign_flip_pvalue(pair_bar, seed=20261230 + idx, alternative="greater"),
+            "pair_level": pl,
+            "two_sided_sign_flip": sign_flip_pvalue(pair_bar, idx),
+            "raw_sign_flip_p": float(pl["p_value"]),
             "per_family_means": pf,
         }
 
@@ -627,11 +635,11 @@ def main() -> int:
         ag = aggs[ek]
         ag["holm_adjusted_p"] = round(float(hp), 6)
         dec = evaluate_decision_rule(
-            mean_effect=ag["seed_t_ci95"]["mean"],
+            seed_means=ag["seed_means"],
+            seed_ci=ag["seed_t_ci95"],
+            boot_ci=ag["pair_level"]["pair_bootstrap_ci95"],
             threshold=thr,
             holm_p=hp,
-            boot_low=ag["item_bootstrap_ci95"]["low"],
-            positive_seeds=ag["positive_seeds"],
         )
         hyps[hid] = {"description": desc, "aggregate_key": ek, "holm_p": round(float(hp), 6), **dec}
 

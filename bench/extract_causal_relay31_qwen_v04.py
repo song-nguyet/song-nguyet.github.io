@@ -114,8 +114,17 @@ def main() -> int:
     va_items = [t for t in pool["tasks"] if t["split"] == "development_validation"]
     assert len(tr_items) == 128 and len(va_items) == 64
 
+    cr30_meta_path = TMP_ROOT / "causal_relay_30_cache" / "meta.json"
+    reuse_s_b0 = None
+    reuse_q_b0 = None
+    if cr30_meta_path.is_file():
+        m30 = json.loads(cr30_meta_path.read_text(encoding="utf-8"))
+        if m30.get("pool_file_sha256") == EXPECTED_POOL_FILE_SHA and m30.get("pool_canonical_sha256") == EXPECTED_POOL_CANON_SHA:
+            reuse_s_b0 = m30.get("b0_plain_text_val", {}).get("smollm2_135m")
+            reuse_q_b0 = m30.get("b0_plain_text_val", {}).get("qwen25_05b")
+
     # 1. SmolLM2-135M L24 receiver prefix (deduplicated) + plain-text B0 on 64 val oracle_texts
-    print(f"[CR31 extract 1/2] SmolLM2-135M L{DST_LAYER} rx prefix + B0 oracle_text (64 va)...", flush=True)
+    print(f"[CR31 extract 1/2] SmolLM2-135M L{DST_LAYER} rx prefix (reuse_CR30_Smol_B0={reuse_s_b0 is not None})...", flush=True)
     s_tok = ExactBPETokenizer(ensure_cached("tokenizer.json"))
     s_eng = SmolLM2Full30LayerEngine(ensure_cached("model.safetensors"))
     rx_texts = [it["receiver_prefix"] + it["receiver_bridge"].rstrip() for it in tr_items + va_items]
@@ -127,27 +136,30 @@ def main() -> int:
         _, _, bnds = forward_hooked(s_eng, s_eng.embed_tokens[r_ids].astype(np.float32), capture_boundaries=True)
         rx_l24_uniq.append(bnds[DST_LAYER].astype(np.float32))
 
-    s_b0_lps, s_tids, s_aids = [], [], []
-    for it in va_items:
-        o_ids = s_tok.encode(it["oracle_text"].rstrip())
-        logits_o, _, _ = forward_hooked(s_eng, s_eng.embed_tokens[o_ids].astype(np.float32), capture_boundaries=False)
-        s_b0_lps.append(log_softmax_f64(logits_o).astype(np.float32))
-        t_id = s_tok.encode(" " + it["target"])
-        a_id = s_tok.encode(" " + it["alt_target"])
-        assert len(t_id) == 1 and len(a_id) == 1
-        s_tids.append(int(t_id[0]))
-        s_aids.append(int(a_id[0]))
-    s_b0 = _b0_summary(s_b0_lps, va_items, s_tids, s_aids)
+    if reuse_s_b0 is not None:
+        s_b0 = reuse_s_b0
+    else:
+        s_b0_lps, s_tids, s_aids = [], [], []
+        for it in va_items:
+            o_ids = s_tok.encode(it["oracle_text"].rstrip())
+            logits_o, _, _ = forward_hooked(s_eng, s_eng.embed_tokens[o_ids].astype(np.float32), capture_boundaries=False)
+            s_b0_lps.append(log_softmax_f64(logits_o).astype(np.float32))
+            t_id = s_tok.encode(" " + it["target"])
+            a_id = s_tok.encode(" " + it["alt_target"])
+            assert len(t_id) == 1 and len(a_id) == 1
+            s_tids.append(int(t_id[0]))
+            s_aids.append(int(a_id[0]))
+        s_b0 = _b0_summary(s_b0_lps, va_items, s_tids, s_aids)
     print(f"  SmolLM2-135M B0 val: T1/T5={s_b0['top1_pct']:.1f}/{s_b0['top5_pct']:.1f}% bin={s_b0['binary_pair_acc_pct']:.1f}% logP={s_b0['mean_target_logp']:+.3f}", flush=True)
     del s_eng
     gc.collect()
 
-    # 2. Qwen2.5-0.5B BF16 streaming L0..L18 on 192 sender_prompts + L0..L24 on 64 val B0 oracle_texts
-    print(f"[CR31 extract 2/2] Streaming Qwen2.5-0.5B BF16 L0..L{SRC_LAYER} sender (128 tr + 64 va) & L0..L24 B0 (64 va)...", flush=True)
+    # 2. Qwen2.5-0.5B BF16 streaming L0..L18 on 192 sender_prompts (+ B0 reuse from CR30 if SHA-verified, else L0..L24)
+
     q_tok = ExactBPETokenizer(str(QWEN_DIR / "tokenizer.json"))
     all_items = tr_items + va_items
     snd_seqs = [q_tok.encode(it["sender_prompt"]) for it in all_items]
-    va_b0_seqs = [q_tok.encode(it["oracle_text"].rstrip()) for it in va_items]
+    va_b0_seqs = [q_tok.encode(it["oracle_text"].rstrip()) for it in va_items] if reuse_q_b0 is None else []
     q_tids = [int(q_tok.encode(" " + it["target"])[0]) for it in va_items]
     q_aids = [int(q_tok.encode(" " + it["alt_target"])[0]) for it in va_items]
 
@@ -158,36 +170,73 @@ def main() -> int:
     eps = float(cfg["rms_norm_eps"])
     rope_theta = float(cfg.get("rope_theta", 1_000_000.0))
     num_layers = int(cfg["num_hidden_layers"])
+    target_layers = SRC_LAYER if reuse_q_b0 is not None else num_layers
+    print(f"[CR31 extract 2/2] Streaming Qwen2.5-0.5B BF16 L0..L{target_layers} (reuse_CR30_B0={reuse_q_b0 is not None})...", flush=True)
     hdr, bo, mm = _load_header(QWEN_DIR / "model.safetensors")
     emb_meta = hdr["model.embed_tokens.weight"]
     final_norm = bf16_bytes_to_f32(mm, bo, hdr["model.norm.weight"])
     max_len = max(len(s) for s in snd_seqs + va_b0_seqs)
     cos, sin = _rope_tables(max_len, head_dim, rope_theta)
 
-    snd_states = [bf16_rows_to_f32(mm, bo, emb_meta, s) for s in snd_seqs]
-    b0_states = [bf16_rows_to_f32(mm, bo, emb_meta, s) for s in va_b0_seqs]
+    step_ckpt = CACHE_DIR / "_qwen_stream_ckpt.npz"
+    start_l = 0
     snd_l18: List[np.ndarray] = []
+    if step_ckpt.is_file():
+        zck = np.load(step_ckpt)
+        start_l = int(zck["done_layers"][0])
+        snd_lens = [int(x) for x in zck["snd_lens"]]
+        snd_arr = zck["snd_arr"]
+        snd_states = [snd_arr[i, :snd_lens[i]].astype(np.float32).copy() for i in range(len(snd_lens))] if start_l < SRC_LAYER else []
+        if start_l >= SRC_LAYER:
+            snd_l18 = [snd_arr[i, :snd_lens[i]].astype(np.float32).copy() for i in range(len(snd_lens))]
+        if reuse_q_b0 is None:
+            b0_lens = [int(x) for x in zck["b0_lens"]]
+            b0_arr = zck["b0_arr"]
+            b0_states = [b0_arr[i, :b0_lens[i]].astype(np.float32).copy() for i in range(len(b0_lens))]
+        else:
+            b0_states = []
+        print(f"  [RESUMED Qwen streaming from layer {start_l}/{target_layers}]", flush=True)
+    else:
+        snd_states = [bf16_rows_to_f32(mm, bo, emb_meta, s) for s in snd_seqs]
+        b0_states = [bf16_rows_to_f32(mm, bo, emb_meta, s) for s in va_b0_seqs] if reuse_q_b0 is None else []
 
-    for l_idx in range(num_layers):
+    for l_idx in range(start_l, target_layers):
         lw = _load_qwen_layer(hdr, bo, mm, l_idx)
         if l_idx < SRC_LAYER:
             snd_states = [_layer_forward_single(h, lw, cos, sin, num_heads, num_kv_heads, head_dim, eps) for h in snd_states]
             if l_idx + 1 == SRC_LAYER:
                 snd_l18 = [h.copy() for h in snd_states]
-                del snd_states
-        b0_states = [_layer_forward_single(h, lw, cos, sin, num_heads, num_kv_heads, head_dim, eps) for h in b0_states]
+        if reuse_q_b0 is None:
+            b0_states = [_layer_forward_single(h, lw, cos, sin, num_heads, num_kv_heads, head_dim, eps) for h in b0_states]
         del lw
-        if (l_idx + 1) % 6 == 0 or l_idx + 1 == SRC_LAYER or l_idx + 1 == num_layers:
-            print(f"  Qwen layer {l_idx + 1}/{num_layers} ({time.perf_counter() - t0:.1f}s)", flush=True)
+        if (l_idx + 1) % 2 == 0 or l_idx + 1 == SRC_LAYER or l_idx + 1 == target_layers:
+            cur_s = snd_l18 if (l_idx + 1) >= SRC_LAYER else snd_states
+            s_arr, s_lens = pack_ragged(cur_s)
+            save_kw: Dict[str, Any] = {"done_layers": np.array([l_idx + 1], dtype=np.int32), "snd_arr": s_arr, "snd_lens": s_lens}
+            if reuse_q_b0 is None:
+                b_arr, b_lens = pack_ragged(b0_states)
+                save_kw["b0_arr"] = b_arr
+                save_kw["b0_lens"] = b_lens
+            tmp_z = CACHE_DIR / "_qwen_stream_ckpt_tmp.npz"
+            np.savez(tmp_z, **save_kw)
+            tmp_z.replace(step_ckpt)
+            print(f"  Qwen layer {l_idx + 1}/{target_layers} checkpointed ({time.perf_counter() - t0:.1f}s)", flush=True)
+        if l_idx + 1 == SRC_LAYER and snd_states:
+            del snd_states
+            snd_states = []
 
-    es, ee = emb_meta["data_offsets"]
-    V, D = (int(x) for x in emb_meta["shape"])
-    emb_u16 = mm[bo + int(es) : bo + int(ee)].view(np.uint16).reshape(V, D)
-    q_b0_lps = _qwen_last_lps(b0_states, final_norm, emb_u16, eps)
-    q_b0 = _b0_summary(q_b0_lps, va_items, q_tids, q_aids)
+    if reuse_q_b0 is not None:
+        q_b0 = reuse_q_b0
+    else:
+        es, ee = emb_meta["data_offsets"]
+        V, D = (int(x) for x in emb_meta["shape"])
+        emb_u16 = mm[bo + int(es) : bo + int(ee)].view(np.uint16).reshape(V, D)
+        q_b0_lps = _qwen_last_lps(b0_states, final_norm, emb_u16, eps)
+        q_b0 = _b0_summary(q_b0_lps, va_items, q_tids, q_aids)
     print(f"  Qwen2.5-0.5B B0 val: T1/T5={q_b0['top1_pct']:.1f}/{q_b0['top5_pct']:.1f}% bin={q_b0['binary_pair_acc_pct']:.1f}% logP={q_b0['mean_target_logp']:+.3f}", flush=True)
     del mm
     gc.collect()
+    step_ckpt.unlink(missing_ok=True)
 
     n_tr = len(tr_items)
     tr_a4, tr_am1, tr_c4, tr_cm1 = [], [], [], []
