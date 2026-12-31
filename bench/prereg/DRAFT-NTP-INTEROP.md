@@ -1,6 +1,6 @@
 # DRAFT-NTP-INTEROP — Independent NTP v0.1–v0.4 Implementation, Conformance, and Differential Fuzzing
 
-**Status:** vector corpus + fuzz harness frozen (readiness); independent implementer sought; not frozen as study · 2026-12-29
+**Status:** vector corpus + fuzz harness frozen (readiness); independent implementer call posted 2026-12-31 (issue #53); not frozen as study · 2026-12-31
 
 ## A. Identity and scope
 - **Study ID:** `DRAFT-NTP-INTEROP` (no `Cxx` until freeze).
