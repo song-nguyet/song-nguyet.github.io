@@ -26,6 +26,7 @@ REQUIRED_CACHE_PATHS = {
     "/academy/experiments.mjs",
     "/academy/styles.css",
     "/academy/lab.html",
+    "/academy/manifest.webmanifest",
 }
 
 
@@ -93,20 +94,30 @@ def main():
                 page = context.new_page()
                 page.set_default_timeout(15000)
 
-                # First online setup: only the hub root is opened; Academy is never visited.
-                page.goto(base + "/", wait_until="load")
+                # Direct Academy first visit online: Academy must register the root
+                # service worker, expose its own install manifest, and precache everything.
+                page.goto(base + "/academy/", wait_until="load")
+                expect(page).to_have_title(re.compile(r"^Neuralese Academy"))
+                expect(page.locator('link[rel="manifest"]')).to_have_attribute(
+                    "href", "./manifest.webmanifest"
+                )
+                manifest = page.evaluate(
+                    "async () => (await fetch('./manifest.webmanifest')).json()"
+                )
+                assert manifest["name"] == "Neuralese Academy", manifest
+                assert manifest["start_url"] == "./", manifest
+                assert manifest["scope"] == "./", manifest
                 page.evaluate("async () => { await navigator.serviceWorker.ready; }")
+                page.wait_for_function(
+                    "() => navigator.serviceWorker.controller !== null"
+                )
                 wait_for_cache(page)
-                page.close()
 
                 # Everything after this point must work from the PWA cache with network off.
-                context.set_offline(True)
-                page = context.new_page()
-                page.set_default_timeout(15000)
                 page_errors = []
                 page.on("pageerror", lambda error: page_errors.append(str(error)))
-
-                page.goto(base + "/academy/", wait_until="load")
+                context.set_offline(True)
+                page.reload(wait_until="load")
                 expect(page).to_have_title(re.compile(r"^Neuralese Academy"))
                 expect(page.locator("[data-lesson-title]")).to_have_text("Trạng thái vectơ")
                 expect(page.locator("#academy-nav a").nth(1)).to_have_attribute(

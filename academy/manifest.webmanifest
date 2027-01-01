@@ -1,0 +1,18 @@
+{
+  "name": "Neuralese Academy",
+  "short_name": "Neuralese Academy",
+  "description": "Bilingual, offline-first learning path for vector states, latent relay, NTP wire frames, SSPJ limits, and evidence cards.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08101f",
+  "theme_color": "#08101f",
+  "icons": [
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ const requiredAcademyAssets = [
   './academy/experiments.mjs',
   './academy/styles.css',
   './academy/lab.html',
+  './academy/manifest.webmanifest',
 ];
 
 async function readServiceWorker() {
@@ -49,6 +50,7 @@ test('service worker cache name is versioned and distinct from the old observato
   assert.match(match[1], /v\d+(?:\.\d+)*/);
   assert.notEqual(match[1], 'neuralese-observatory-pwa-v6.1.0');
   assert.notEqual(match[1], 'neuralese-observatory-pwa-v6.2.0');
+  assert.notEqual(match[1], 'neuralese-observatory-pwa-v6.3.0');
 });
 
 test('service worker install handler calls cache.addAll(CORE_ASSETS) and keeps same-origin cache-first updates', async () => {
