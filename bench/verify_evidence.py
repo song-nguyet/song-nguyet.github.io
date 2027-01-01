@@ -63,6 +63,7 @@ EXTERNAL_EXACT = {
     "Neuralese_Pocket_Lab_v4.0.0.apk",
     "Neuralese_Pocket_Lab_v4.0.4.apk",
     "Neuralese_Pocket_Lab_v4.0.5.apk",
+    "Neuralese_Pocket_Lab_v4.0.6.apk",
 }
 
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
