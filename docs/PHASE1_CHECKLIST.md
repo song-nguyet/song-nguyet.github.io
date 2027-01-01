@@ -11,6 +11,7 @@ Use this checklist to execute the 2027 roadmap without widening scope. If more t
 - [x] Add `bench/test_status_consistency.py` and run it in the Evidence Integrity Gate workflow.
 - [x] Record project work items in project #3 (`#51`–`#55`; `#55` closed).
 - [x] Add comprehensive audit runner `bench/full_audit.py` and run it (12/12 checks passed).
+- [x] Add `bench/test_claims_structure.py` (unique contiguous Cxx IDs, status labels, non-empty Evidence lines).
 - [x] Schedule automatic comprehensive audit every 24 hours via `.github/workflows/full-audit.yml`.
 - [ ] Keep `STATUS.md` updated whenever a claim, pilot, or pre-registration changes state.
 - [ ] Run the internal audit before every release or evidence-changing push:

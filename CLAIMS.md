@@ -194,6 +194,8 @@ The project is deliberately small. Most claims below are about **small pretraine
 
 **Demo.** The hub site (`https://song-nguyet.github.io/`), film, and PDFs are communication artifacts. They explain the work; they are not evidence for any numerical claim. Links and screenshots on the site do not upgrade a row's status.
 
+**Evidence.** Communication artifacts only: live hub site, film, and repo PDFs; no numerical artifact or reproduction claim.
+
 **Not measured / limits.** No analytics claim, no citation count, no “users” claim.
 
 ## C15 — 13-repo cognitive bus (K=3 multi-slot)
