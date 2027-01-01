@@ -52,6 +52,35 @@ class TestSlotEncoderPilot(unittest.TestCase):
             self.assertTrue(3 <= item["answer"] <= 15)
         self.assertEqual(len(pilot.split_hash(s1)), 64)
 
+    def test_train_and_test_id_sets_are_disjoint(self):
+        train = pilot.generate_fragment_sum_split(seed=20261230, items_per_family=12)
+        test = pilot.generate_fragment_sum_split(seed=20270101, items_per_family=12)
+        train_item_ids = {item["id"] for item in train["items"]}
+        test_item_ids = {item["id"] for item in test["items"]}
+        train_frag_ids = {frag["id"] for item in train["items"] for frag in item["fragments"]}
+        test_frag_ids = {frag["id"] for item in test["items"] for frag in item["fragments"]}
+        self.assertFalse(train_item_ids & test_item_ids)
+        self.assertFalse(train_frag_ids & test_frag_ids)
+
+    def test_run_pilot_rejects_same_train_and_test_seed(self):
+        with self.assertRaises(ValueError):
+            pilot.run_pilot(
+                source_commit="abcdef1",
+                embedder=FakeEmbedder(),
+                train_seed=20261230,
+                test_seed=20261230,
+                train_items=4,
+                test_items=4,
+                epochs=1,
+            )
+
+    def test_slot_shuffle_control_is_not_identity_for_prone_seeds(self):
+        raw = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
+        for seed in (0, 4, 5, 17, 21, 38):
+            with self.subTest(seed=seed):
+                shuffled = pilot._mode_slots(raw, "slot_shuffle", seed, item_id=f"item-{seed}")
+                self.assertNotEqual(shuffled, raw)
+
     def test_run_pilot_fake_embedder_report_contracts_and_controls(self):
         report = pilot.run_pilot(
             source_commit="abcdef1",

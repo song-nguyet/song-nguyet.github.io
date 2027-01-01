@@ -14,7 +14,6 @@ import math
 import random
 import re
 import sys
-import time
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -74,11 +73,11 @@ def generate_fragment_sum_split(seed: int, items_per_family: int = 60) -> Dict[s
     for i in range(items_per_family):
         values = [rng.choice(VALUES) for _ in range(3)]
         fragments = [
-            {"id": f"frag-{i:04d}-{j}", "text": f"fragment {j} contributes value={value}"}
+            {"id": f"frag-{seed}-{i:04d}-{j}", "text": f"fragment {j} contributes value={value}"}
             for j, value in enumerate(values)
         ]
         items.append({
-            "id": f"fragment-sum-{i:04d}",
+            "id": f"fragment-sum-{seed}-{i:04d}",
             "fragments": fragments,
             "query": "sum all fragment values; return JSON {\"value\": total}",
             "answer": sum(values),
@@ -236,7 +235,9 @@ def _usage(mode: str) -> Dict[str, int]:
     return at.latent_usage("latent_bus_k3")
 
 
-def _mode_slots(raw_slots: Sequence[np.ndarray], mode: str, seed: int) -> List[List[float]]:
+def _mode_slots(
+    raw_slots: Sequence[np.ndarray], mode: str, seed: int, *, item_id: str = ""
+) -> List[List[float]]:
     z = [np.asarray(row, dtype=np.float64).tolist() for row in raw_slots]
     if mode == "latent_bus_k3":
         return z[:3]
@@ -245,7 +246,16 @@ def _mode_slots(raw_slots: Sequence[np.ndarray], mode: str, seed: int) -> List[L
     if mode == "repeated_k1":
         return at.repeated_k1_slots([z[0]], 3)
     if mode == "slot_shuffle":
-        return at.shuffle_slots(z[:3], seed=seed)
+        base = z[:3]
+        if all(row == base[0] for row in base):
+            return base
+        digest = hashlib.sha256(f"{int(seed)}|{item_id}".encode("utf-8")).digest()
+        derived = int.from_bytes(digest[:8], "little") % (2**31 - 1)
+        for attempt in range(100):
+            candidate = at.shuffle_slots(base, seed=derived + attempt)
+            if candidate != base:
+                return candidate
+        return at.shuffle_slots(base, seed=derived + 101)
     if mode == "random_slots":
         return at.random_slots(3, seed=seed)
     if mode == "no_sender":
@@ -264,7 +274,7 @@ def _predict_sum(
     X, masks = _slot_inputs(item, features, feature_dim)
     z = (X @ params["W_e"] + params["b_e"]) * masks[:, None]
     raw_slots = [z[s] for s in range(3)]
-    wire_slots = _mode_slots(raw_slots, mode, seed)
+    wire_slots = _mode_slots(raw_slots, mode, seed, item_id=str(item["id"]))
     wire_bytes = at.encode_slots(wire_slots) if wire_slots else b""
     decoded: List[List[float]] = []
     for offset in range(0, len(wire_bytes), at.SLOT_BYTES):
@@ -292,15 +302,21 @@ def run_pilot(
 ) -> Dict[str, Any]:
     if not isinstance(source_commit, str) or not re.fullmatch(r"[0-9a-f]{7,40}", source_commit):
         raise ValueError("source_commit must be 7-40 char lowercase hex")
+    if any(isinstance(seed, bool) or not isinstance(seed, int) for seed in seeds):
+        raise ValueError("seeds must contain ints")
     seed_list = [int(seed) for seed in seeds]
     if not seed_list:
         raise ValueError("seeds must be non-empty")
+    for name, value in (("train_seed", train_seed), ("test_seed", test_seed)):
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise ValueError(f"{name} must be an int")
+    if train_seed == test_seed:
+        raise ValueError("train_seed and test_seed must be disjoint")
     for name, value in (("train_items", train_items), ("test_items", test_items), ("epochs", epochs)):
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
             raise ValueError(f"{name} must be a positive int")
     if embedder is None:
         embedder = SmolHiddenEmbedder()
-    t0 = time.perf_counter()
     train_split = generate_fragment_sum_split(seed=train_seed, items_per_family=train_items)
     test_split = generate_fragment_sum_split(seed=test_seed, items_per_family=test_items)
     features, feature_dim = _extract_feature_map(embedder, (train_split, test_split))
@@ -429,7 +445,6 @@ def run_pilot(
                 "epochs": int(epochs),
                 "learning_rate": float(lr),
                 "seeds": training_info,
-                "runtime_seconds": round(time.perf_counter() - t0, 3),
             },
         },
         "uncertainties": {
