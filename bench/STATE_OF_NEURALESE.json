@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 33,
+  "big_bet_valid": 34,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -147,7 +147,7 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 7,
+      "count": 8,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -157,6 +157,7 @@
         "wave5_u8_privacy_contextual_pilot_v4.json",
         "wave5_u8_privacy_contextual_pilot_v5.json",
         "wave5_u8_privacy_defense_sweep_v1.json",
+        "wave5_u8_privacy_embedding_calibration_pilot_v7.json",
         "wave5_u8_privacy_embedding_pilot_v3.json",
         "wave5_u8_privacy_frontier_pilot_v1.json"
       ],
@@ -638,6 +639,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_embedding_calibration_pilot_v7.json",
+      "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text; defense sweep over linear/cluster/PCA conditions plus fixed centroid and four defense-aware attackers; interval validation on raw embedding channel with large-sample reference and sigma=0.25 smoothed bootstrap; heuristic smoothing not formal guarantee; no contextual-channel validation, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 10,
+      "source_commit": "879aeb5",
+      "split_id": "u8-privacy-embedding-calibration-v7",
+      "split_sha256": "4ffc89d2b6ff63c81d13e628996c8d52cad359065acebb44b9d6abfb1b27c446",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_embedding_pilot_v3.json",
       "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text records (not contextual hidden states), linear sensitive-direction erasure defense, four defense-aware attackers plus fixed nearest centroid, pooled percentile bootstrap intervals and a synthetic coverage check; no differential privacy, security/privacy proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 5,
@@ -688,5 +702,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 42
+  "total_json_files": 43
 }

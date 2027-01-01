@@ -59,4 +59,9 @@ audit is documented in [`PRIVACY_FRONTIER_PILOT_V6.md`](PRIVACY_FRONTIER_PILOT_V
 synthetic Gaussian benchmark, a smoothed bootstrap with sigma=0.25 calibrated on one seed raises
 independent validation coverage to 0.975 (width 0.0536) versus percentile 0.775 (0.0366) and BCa
 0.855 (0.0458) at nominal 95%, at the cost of wider intervals; not yet validated on the real
-embedding/contextual channels. Still development-only with no privacy/security proof.
+embedding/contextual channels. A real-embedding follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V7.md`](PRIVACY_FRONTIER_PILOT_V7.md): on mean-pooled SmolLM2 token
+embeddings, `pca_16_truncate` keeps utility 1.0 with kNN 0.5995 while `cluster_8_scrub` lowers
+NB 0.4402 at utility 0.9667; transferred sigma=0.25 smoothed bootstrap improves real-channel
+interval coverage only to 0.800 (percentile 0.740, BCa 0.660) vs target 0.95 — calibration does
+not transfer. Still development-only with no privacy/security proof.
