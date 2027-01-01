@@ -40,6 +40,8 @@ N_EVAL = 64
 BEACON_PAIRS = 16
 BEACON_SIZES = (0, 2, 4, 8, 16, 32)
 BEACON_NOISE = (0.0, 0.05, 0.2)
+SPECTRAL_SIZES = (32, 64, 128, 256)
+SPECTRAL_NOISE = (0.0, 0.05, 0.2)
 REGIMES = ("anisotropic", "isotropic")
 
 
@@ -197,6 +199,32 @@ def fit_spectral_third_moment(source_fit: Any, target_fit: Any) -> core.AtlasMap
     return core.AtlasMap(w, ms, mt, {"method": "spectral_third_moment", "n_pairs": int(src.shape[0])})
 
 
+def run_spectral_sweep(*, seeds=PILOT_SEEDS) -> Dict[str, Any]:
+    rows = []
+    for seed in seeds:
+        for size in SPECTRAL_SIZES:
+            for noise in SPECTRAL_NOISE:
+                data = _skewed_species(seed, n_fit=int(size))
+                if noise > 0.0:
+                    rng = np.random.default_rng(int(seed) ^ int(size) ^ int(round(noise * 1e6)))
+                    data = dict(data)
+                    data["target_fit"] = data["target_fit"] + rng.normal(scale=noise, size=data["target_fit"].shape)
+                fit = fit_spectral_third_moment(data["source_fit"], data["target_fit"])
+                score = _score(fit, data)
+                rows.append({"seed": int(seed), "n_fit": int(size), "noise": float(noise),
+                             "label": "development_exploratory", **score})
+    summary = {}
+    for size in SPECTRAL_SIZES:
+        for noise in SPECTRAL_NOISE:
+            sub = [r for r in rows if r["n_fit"] == size and r["noise"] == noise]
+            summary[f"n={size}|noise={noise}"] = {
+                "mean_cosine": round(float(np.mean([r["cosine_centered"] for r in sub])), 6),
+                "mean_r2": round(float(np.mean([r["r2_centered"] for r in sub])), 6),
+            }
+    return {"schema": "neuralese.alien-spectral-sample-sweep.v1", "sizes": list(SPECTRAL_SIZES),
+            "noise_levels": list(SPECTRAL_NOISE), "rows": rows, "summary": summary}
+
+
 def run_spectral_passive(*, seeds=PILOT_SEEDS) -> Dict[str, Any]:
     rows = []
     for seed in seeds:
@@ -280,6 +308,7 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
     ).hexdigest()
     sweep = run_beacon_sweep(seeds=tuple(seeds))
     spectral = run_spectral_passive(seeds=tuple(seeds))
+    spectral_sweep = run_spectral_sweep(seeds=tuple(seeds))
     report = {
         "schema_version": SCHEMA,
         "study_id": STUDY_ID,
@@ -295,6 +324,9 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
             "summary": summary,
             "beacon_sweep": {"sizes": sweep["sizes"], "noise_levels": sweep["noise_levels"], "summary": sweep["summary"]},
             "spectral_passive": spectral,
+            "spectral_passive_sweep": {"sizes": spectral_sweep["sizes"],
+                                       "noise_levels": spectral_sweep["noise_levels"],
+                                       "summary": spectral_sweep["summary"]},
             "hypothesis_target": {
                 "passive_ot_expected_unidentifiable": (
                     summary["anisotropic"]["mean_cosine"] < 0.5
