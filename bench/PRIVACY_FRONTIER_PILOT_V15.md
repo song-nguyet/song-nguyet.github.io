@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — strict selection on the real embedding channel v15
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V16.md`](PRIVACY_FRONTIER_PILOT_V16.md) pools two
+calibration seeds: selects floor 0.08 for Student-t df3 (val 0.99) and 0.015 for real mean
+embeddings (val 0.97, width 0.0575), avoiding strict over-correction.
 **Runner commit:** `cb62702` (`bench/privacy_embedding_strict_selection_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_embedding_strict_selection_threat_model_v15.json`
 **Threat-model SHA-256:** `09fdcf37918071658649b0b51f6dd9b662ebfbdff972c0a0a10edf653d3877bd`

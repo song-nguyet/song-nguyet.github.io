@@ -86,7 +86,11 @@ instead of ≥0.94 moves the df=3 floor 0.05→0.08 and validation 0.89→**0.99
 channel is documented in [`PRIVACY_FRONTIER_PILOT_V15.md`](PRIVACY_FRONTIER_PILOT_V15.md):
 tolerant floor 0.015 already validates at 0.97 (width 0.0575), while strict selects 0.100 and
 raises validation only to 0.99 with width 0.1236 — strict over-corrects when tolerant already
-passes. A combined cluster+PCA defense follow-up is
+passes. A pooled two-seed selection follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V16.md`](PRIVACY_FRONTIER_PILOT_V16.md): pooling two calibration seeds
+selects floor 0.08 for Student-t df3 (validation 0.99) and floor 0.015 for mean embeddings
+(validation 0.97, width 0.0575), avoiding both single-seed failure modes. A combined cluster+PCA
+defense follow-up is
 documented in [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md): `cluster_8_pca_8`
 gives kNN AUC 0.4914 at utility 0.9519 and `cluster_8_pca_12` gives NB 0.5091 / ridge 0.3998 /
 kNN 0.5175 at utility 0.9630, versus single-stage kNN 0.60–0.68. A contextual-channel
