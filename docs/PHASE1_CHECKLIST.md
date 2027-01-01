@@ -64,7 +64,8 @@ python3 bench/test_status_consistency.py -v
 ## 4. Packaging and flagship paper — issue [#54](https://github.com/song-nguyet/song-nguyet.github.io/issues/54)
 
 - [ ] Prepare the `neuralese-sdk` package/wheel (name `neuralese-sdk`; do not collide with unrelated PyPI `neuralese`).
-- [ ] Test `pip install neuralese-sdk` in a clean virtual environment and document the quickstart.
+- [x] Verify GitHub Release v4.2.0 wheel + sdist install in clean virtualenvs (see [SDK_RELEASE_VERIFICATION.md](SDK_RELEASE_VERIFICATION.md)).
+- [ ] Publish to PyPI via owner trusted publisher and test `pip install neuralese-sdk==4.2.0` from PyPI.
 - [ ] Assemble the flagship empirical paper / arXiv bundle using only claims already in `CLAIMS.md`.
 - [x] Add automated arXiv bundle consistency check (`paper/check_bundle.py`: figures, tar assets, claim range).
 - [ ] Check every headline number has a ledger row, seed, artifact/hash, and limitation.
