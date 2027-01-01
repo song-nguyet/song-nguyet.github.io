@@ -69,6 +69,8 @@ The `publish_pypi.yml` workflow was dispatched on `neuralese-sdk` `main` after t
 invalid-publisher: valid token, but no corresponding publisher (Publisher with matching claims was not found)
 ```
 
+Retried after publishing tag `v4.3.0` (run `53088701905`): same `invalid-publisher` failure, with `workflow_ref` now `...publish_pypi.yml@refs/tags/v4.3.0`.
+
 Observed claims: repository `song-nguyet/neuralese-sdk`, owner `song-nguyet`, workflow `publish_pypi.yml`, environment `pypi`. The owner still needs to add the PyPI pending publisher (PyPI account → Publishing → Add a new pending publisher):
 
 - **PyPI project name:** `neuralese-sdk`
