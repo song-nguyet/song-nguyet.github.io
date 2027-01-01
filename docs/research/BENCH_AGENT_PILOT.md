@@ -14,6 +14,21 @@
   real cached-model backend (text relay / no-sender / latent bus modes), run the development pilot on the
   frozen split, then re-evaluate the gate.
 
+
+## Harness calibration report (scripted only, 2027-01-01)
+
+`bench/bench_agent_harness_pilot.py` runs the frozen dev split through all five modes with a
+**scripted prompt→oracle calibration backend** and writes
+`bench/results/bench_agent_harness_calibration_v1.json` (20 family/mode rows, all modes 32/32 with
+zero budget failures by construction). This is **harness calibration only** — not a model run,
+not empirical agent performance, and not a latent-bus result. The real-model backend and
+`model_backend_implemented` freeze blocker remain open.
+
+```bash
+python3 -m unittest bench.test_bench_agent_harness_pilot -v
+python3 bench/big_bets/validate_result.py bench/results/bench_agent_harness_calibration_v1.json
+```
+
 ## Reproduce
 
 ```bash

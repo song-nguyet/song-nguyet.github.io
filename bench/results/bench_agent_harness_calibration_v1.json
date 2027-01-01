@@ -1,0 +1,472 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "DRAFT-BENCH-AGENT",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "b3e1d30c5f7f42bcac1ef7381624c059776153fc",
+  "split": {
+    "split_id": "bench-agent-dev-v1-seed20261230",
+    "split_sha256": "69e3b831744f451d09a5c1d16f9ac98db48c4ac4c58a83a42ee5ee7cd1b49f46"
+  },
+  "model_manifest": [
+    {
+      "id": "scripted-harness-calibration",
+      "revision": "calibration-only"
+    }
+  ],
+  "seeds": [
+    0
+  ],
+  "metrics": {
+    "row_count": 20,
+    "rows": [
+      {
+        "family": "shared_memory_retrieval",
+        "mode": "oracle",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 0.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "shared_memory_retrieval",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 46.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "shared_memory_retrieval",
+        "mode": "latent_k1",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 46.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "shared_memory_retrieval",
+        "mode": "latent_bus_k3",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 46.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "shared_memory_retrieval",
+        "mode": "no_sender",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "tool_role_handoff",
+        "mode": "oracle",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 0.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "tool_role_handoff",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 44.125,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "tool_role_handoff",
+        "mode": "latent_k1",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 44.125,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "tool_role_handoff",
+        "mode": "latent_bus_k3",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 44.125,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "tool_role_handoff",
+        "mode": "no_sender",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "plan_repair",
+        "mode": "oracle",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 0.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "plan_repair",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 36.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "plan_repair",
+        "mode": "latent_k1",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 36.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "plan_repair",
+        "mode": "latent_bus_k3",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 36.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "plan_repair",
+        "mode": "no_sender",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "conflicting_reconciliation",
+        "mode": "oracle",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 0.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "conflicting_reconciliation",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 39.125,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "conflicting_reconciliation",
+        "mode": "latent_k1",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 39.125,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "conflicting_reconciliation",
+        "mode": "latent_bus_k3",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 39.125,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "conflicting_reconciliation",
+        "mode": "no_sender",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6755924351161198,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      }
+    ],
+    "aggregate": {
+      "oracle": {
+        "successes": 32,
+        "n": 32,
+        "budget_failures": 0,
+        "success_rate": 1.0,
+        "ci95": [
+          0.8928208017449293,
+          1.0
+        ]
+      },
+      "text_relay": {
+        "successes": 32,
+        "n": 32,
+        "budget_failures": 0,
+        "success_rate": 1.0,
+        "ci95": [
+          0.8928208017449293,
+          1.0
+        ]
+      },
+      "latent_k1": {
+        "successes": 32,
+        "n": 32,
+        "budget_failures": 0,
+        "success_rate": 1.0,
+        "ci95": [
+          0.8928208017449293,
+          1.0
+        ]
+      },
+      "latent_bus_k3": {
+        "successes": 32,
+        "n": 32,
+        "budget_failures": 0,
+        "success_rate": 1.0,
+        "ci95": [
+          0.8928208017449293,
+          1.0
+        ]
+      },
+      "no_sender": {
+        "successes": 32,
+        "n": 32,
+        "budget_failures": 0,
+        "success_rate": 1.0,
+        "ci95": [
+          0.8928208017449293,
+          1.0
+        ]
+      }
+    }
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI per family/mode/seed row and mode aggregate",
+    "note": "development harness only; no confirmatory inference or multiplicity claim"
+  },
+  "deviations": [
+    "scripted_backend_harness_calibration_only"
+  ],
+  "artifacts": [
+    "bench/bench_agent_harness_pilot.py",
+    "bench/agent_harness.py",
+    "bench/agent_dev_split_v1.json"
+  ],
+  "limits": "Development-only harness calibration: scripted prompt->oracle backend with fixed answers, not a model run, not empirical agent performance, not latent-bus/security evidence, and no confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
