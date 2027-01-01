@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — calibration robustness across distributions v12
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V13.md`](PRIVACY_FRONTIER_PILOT_V13.md) tests
+non-Gaussian distributions: Student-t df=5 0.98, Laplace 0.99, uniform 1.00 validate above
+target, but heavy-tailed Student-t df=3 calibration 0.94 validates at only 0.89.
 **Runner commit:** `5aa31d0` (`bench/privacy_calibration_robustness_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_calibration_robustness_threat_model_v12.json`
 **Threat-model SHA-256:** `a310a7950fc261ef54a46d5f90e4df5b420af8f2782565b55510e2765b62b2f5`
