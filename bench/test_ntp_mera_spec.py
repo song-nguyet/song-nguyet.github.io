@@ -68,6 +68,20 @@ def _phase_norm(sanitized: list[float]) -> tuple[int, int]:
     return phase_q, norm_q
 
 
+def _keyed_mac64(data: bytes, key: int) -> int:
+    key &= MASK64
+    h = key ^ 0x9E3779B97F4A7C15 ^ ((len(data) * 0xBF58476D1CE4E5B9) & MASK64)
+    for offset in range(0, len(data), 8):
+        chunk = data[offset : offset + 8]
+        word = 0
+        for i, b in enumerate(chunk):
+            word |= (b & 0xFF) << (i * 8)
+        h ^= (word * 0x94D049BB133111EB) & MASK64
+        h = (((h << 29) | (h >> (64 - 29))) + 0xD6E8FEB86659FD93) & MASK64
+        h ^= h >> 31
+    return h & MASK64
+
+
 class TestNtpMeraPhaseSpec(unittest.TestCase):
     def test_vector_payload_and_phase_quantization(self) -> None:
         thought = [math.cos(0.23 * i) for i in range(64)]
@@ -77,6 +91,14 @@ class TestNtpMeraPhaseSpec(unittest.TestCase):
         phase_q, norm_q = _phase_norm(sanitized)
         self.assertEqual(phase_q, 0xAB1D7)
         self.assertEqual(norm_q, 0x3F7299)
+
+    def test_v01_zk_phase_tag_matches_published_vector(self) -> None:
+        thought = [math.cos(0.23 * i) for i in range(64)]
+        phase_q, norm_q = _phase_norm(_sspj_sanitize(thought))
+        session_key = 0x20261216CAFEBEEF
+        mix = (session_key ^ 0x517CC1B727220A95) & MASK64
+        tag = _keyed_mac64(struct.pack("<Q", phase_q), mix ^ norm_q)
+        self.assertEqual(tag, 0x705220C43F0951B3)
 
     def test_v03_phase_commit_matches_published_vector(self) -> None:
         thought = [math.cos(0.23 * i) for i in range(64)]
