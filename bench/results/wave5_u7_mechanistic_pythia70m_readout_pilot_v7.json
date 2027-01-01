@@ -1,0 +1,283 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U7-MECHANISTIC-PROBE",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "de8710c",
+  "split": {
+    "split_id": "u7-pythia70m-readout-feasibility-v7",
+    "split_sha256": "91be606b8af29fb9e9b9dfd4352bc6cd123e605b00ae8cbc08cc0255ccb00e03"
+  },
+  "model_manifest": [
+    {
+      "id": "EleutherAI/pythia-70m",
+      "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+      "hidden_dim": 512,
+      "layers": 6,
+      "runtime": "pure-numpy-gpt-neox-fp32",
+      "checkpoint_sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+      "note": "direct yes/no logit margin readout; no patching in this pilot"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "reference": {
+      "clean_mean_margin": 1.369384765625,
+      "corrupt_mean_margin": 1.3499247233072917,
+      "mean_margin_gap": 0.019460042317708332,
+      "positive_margin_pairs": 7,
+      "n_pairs": 12
+    },
+    "train": {
+      "n_pairs": 16,
+      "clean_mean_margin": 1.4254837036132812,
+      "corrupt_mean_margin": 1.3740921020507812,
+      "mean_margin_gap": 0.0513916015625,
+      "positive_margin_pairs": 12,
+      "pairs": [
+        {
+          "pair_id": "France->Paris/vs-Tokyo",
+          "clean_margin": 1.3763427734375,
+          "corrupt_margin": 1.3756103515625,
+          "margin_gap": 0.000732421875,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Japan->Tokyo/vs-Rome",
+          "clean_margin": 1.155517578125,
+          "corrupt_margin": 1.0728759765625,
+          "margin_gap": 0.0826416015625,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Italy->Rome/vs-Madrid",
+          "clean_margin": 1.224853515625,
+          "corrupt_margin": 1.008544921875,
+          "margin_gap": 0.21630859375,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Spain->Madrid/vs-Berlin",
+          "clean_margin": 1.0389404296875,
+          "corrupt_margin": 1.3507080078125,
+          "margin_gap": -0.311767578125,
+          "positive_gap": false
+        },
+        {
+          "pair_id": "Germany->Berlin/vs-Athens",
+          "clean_margin": 1.5673828125,
+          "corrupt_margin": 1.222900390625,
+          "margin_gap": 0.344482421875,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Greece->Athens/vs-Oslo",
+          "clean_margin": 1.241455078125,
+          "corrupt_margin": 1.4608154296875,
+          "margin_gap": -0.2193603515625,
+          "positive_gap": false
+        },
+        {
+          "pair_id": "Norway->Oslo/vs-Warsaw",
+          "clean_margin": 1.80419921875,
+          "corrupt_margin": 1.733642578125,
+          "margin_gap": 0.070556640625,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Poland->Warsaw/vs-Stockholm",
+          "clean_margin": 1.489501953125,
+          "corrupt_margin": 1.3878173828125,
+          "margin_gap": 0.1016845703125,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Sweden->Stockholm/vs-Vienna",
+          "clean_margin": 1.637939453125,
+          "corrupt_margin": 1.5589599609375,
+          "margin_gap": 0.0789794921875,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Austria->Vienna/vs-Brussels",
+          "clean_margin": 1.6693115234375,
+          "corrupt_margin": 1.587890625,
+          "margin_gap": 0.0814208984375,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Belgium->Brussels/vs-Bern",
+          "clean_margin": 1.6058349609375,
+          "corrupt_margin": 1.616455078125,
+          "margin_gap": -0.0106201171875,
+          "positive_gap": false
+        },
+        {
+          "pair_id": "Switzerland->Bern/vs-Amsterdam",
+          "clean_margin": 1.54248046875,
+          "corrupt_margin": 1.50390625,
+          "margin_gap": 0.03857421875,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Netherlands->Amsterdam/vs-Budapest",
+          "clean_margin": 1.4102783203125,
+          "corrupt_margin": 1.1650390625,
+          "margin_gap": 0.2452392578125,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Hungary->Budapest/vs-Ottawa",
+          "clean_margin": 1.2816162109375,
+          "corrupt_margin": 1.114013671875,
+          "margin_gap": 0.1676025390625,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Canada->Ottawa/vs-Beijing",
+          "clean_margin": 1.4739990234375,
+          "corrupt_margin": 1.46240234375,
+          "margin_gap": 0.0115966796875,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "China->Beijing/vs-Paris",
+          "clean_margin": 1.2880859375,
+          "corrupt_margin": 1.3638916015625,
+          "margin_gap": -0.0758056640625,
+          "positive_gap": false
+        }
+      ],
+      "prompt_token_length_min": 12,
+      "prompt_token_length_max": 12
+    },
+    "test": {
+      "n_pairs": 12,
+      "clean_mean_margin": 1.369384765625,
+      "corrupt_mean_margin": 1.3499247233072917,
+      "mean_margin_gap": 0.019460042317708332,
+      "positive_margin_pairs": 7,
+      "pairs": [
+        {
+          "pair_id": "Portugal->Lisbon/vs-Dublin",
+          "clean_margin": 1.037109375,
+          "corrupt_margin": 1.2032470703125,
+          "margin_gap": -0.1661376953125,
+          "positive_gap": false
+        },
+        {
+          "pair_id": "Ireland->Dublin/vs-Helsinki",
+          "clean_margin": 1.6025390625,
+          "corrupt_margin": 1.12109375,
+          "margin_gap": 0.4814453125,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Finland->Helsinki/vs-Copenhagen",
+          "clean_margin": 1.0169677734375,
+          "corrupt_margin": 1.5599365234375,
+          "margin_gap": -0.54296875,
+          "positive_gap": false
+        },
+        {
+          "pair_id": "Denmark->Copenhagen/vs-Cairo",
+          "clean_margin": 1.5711669921875,
+          "corrupt_margin": 1.3475341796875,
+          "margin_gap": 0.2236328125,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Egypt->Cairo/vs-Sofia",
+          "clean_margin": 1.361328125,
+          "corrupt_margin": 1.668701171875,
+          "margin_gap": -0.307373046875,
+          "positive_gap": false
+        },
+        {
+          "pair_id": "Bulgaria->Sofia/vs-Luxembourg",
+          "clean_margin": 1.858642578125,
+          "corrupt_margin": 1.436767578125,
+          "margin_gap": 0.421875,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Luxembourg->Luxembourg/vs-Tunis",
+          "clean_margin": 1.4132080078125,
+          "corrupt_margin": 1.547607421875,
+          "margin_gap": -0.1343994140625,
+          "positive_gap": false
+        },
+        {
+          "pair_id": "Tunisia->Tunis/vs-Nairobi",
+          "clean_margin": 1.498779296875,
+          "corrupt_margin": 1.4031982421875,
+          "margin_gap": 0.0955810546875,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Kenya->Nairobi/vs-Santiago",
+          "clean_margin": 1.30224609375,
+          "corrupt_margin": 1.245849609375,
+          "margin_gap": 0.056396484375,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Chile->Santiago/vs-Lima",
+          "clean_margin": 1.339111328125,
+          "corrupt_margin": 1.439208984375,
+          "margin_gap": -0.10009765625,
+          "positive_gap": false
+        },
+        {
+          "pair_id": "Peru->Lima/vs-Kingston",
+          "clean_margin": 1.2161865234375,
+          "corrupt_margin": 1.0343017578125,
+          "margin_gap": 0.181884765625,
+          "positive_gap": true
+        },
+        {
+          "pair_id": "Jamaica->Kingston/vs-Lisbon",
+          "clean_margin": 1.21533203125,
+          "corrupt_margin": 1.191650390625,
+          "margin_gap": 0.023681640625,
+          "positive_gap": true
+        }
+      ],
+      "prompt_token_length_min": 12,
+      "prompt_token_length_max": 15
+    },
+    "target_token_ids": {
+      "yes": 4754,
+      "no": 642
+    },
+    "prompt_token_length_min": 12,
+    "prompt_token_length_max": 15,
+    "environment": {
+      "python": "3.14.10",
+      "platform": "Android-13-aarch64-64bit-ELF",
+      "machine": "aarch64",
+      "processor": "",
+      "cpu_count": 8,
+      "process_rss_bytes": 492929024,
+      "system_mem_total_bytes": 7801024512,
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+    },
+    "runtime_seconds": 7.199
+  },
+  "uncertainties": {
+    "method": "deterministic true/false country-capital prompts on pinned Pythia-70M; direct final-token logit margin; single seed, descriptive pilot without confidence intervals",
+    "note": "third model family clean/corrupt readout check only; variable prompt token lengths; no boundary patching or SAE baseline"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/mechanistic_pythia_readout_pilot.py",
+    "bench/results/wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json",
+    "bench/MECHANISTIC_PROBE_PILOT_V7.md"
+  ],
+  "limits": "Development-only U7 third-family readout feasibility pilot on Pythia-70M (GPT-NeoX 6 layers, 512-D): direct final-token logit margin on 16 train / 12 held-out country-capital facts, variable prompt token lengths; no boundary patching, no centroid probe, no SAE baseline, no mechanistic/circuit claim, no confidence interval, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
