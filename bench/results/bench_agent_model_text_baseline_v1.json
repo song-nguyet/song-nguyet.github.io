@@ -1,0 +1,218 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "DRAFT-BENCH-AGENT",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "ac34290c4f46a0435a5100d98831a2159ac44cac",
+  "split": {
+    "split_id": "bench-agent-dev-v2-seed20270101",
+    "split_sha256": "5cddf8cbc5d2d1e44c21fb2928dfc4fe76f5d09d55551069122f74ae03c5f7a5"
+  },
+  "model_manifest": {
+    "id": "Qwen/Qwen2.5-0.5B",
+    "revision": "local-gguf-q4_k_m",
+    "runtime": "llama-server",
+    "quantization": "Q4_K_M",
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "path": "/data/user/0/ai.antigem/files/home/models/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  },
+  "seeds": [
+    0
+  ],
+  "metrics": {
+    "row_count": 8,
+    "rows": [
+      {
+        "family": "shared_memory_retrieval",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 50.5,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "shared_memory_retrieval",
+        "mode": "no_sender",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "tool_role_handoff",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 39.25,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "tool_role_handoff",
+        "mode": "no_sender",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "plan_repair",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 7,
+        "success_rate": 0.875,
+        "ci95": [
+          0.5291118177871464,
+          0.9775825085499433
+        ],
+        "mean_usage": {
+          "payload_bytes": 36.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "plan_repair",
+        "mode": "no_sender",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 7,
+        "success_rate": 0.875,
+        "ci95": [
+          0.5291118177871464,
+          0.9775825085499433
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "conflicting_reconciliation",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 63.25,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 1
+      },
+      {
+        "family": "conflicting_reconciliation",
+        "mode": "no_sender",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      }
+    ],
+    "aggregate": {
+      "text_relay": {
+        "successes": 7,
+        "n": 32,
+        "budget_failures": 1,
+        "success_rate": 0.21875,
+        "ci95": [
+          0.11023836252604186,
+          0.3875499364924353
+        ]
+      },
+      "no_sender": {
+        "successes": 7,
+        "n": 32,
+        "budget_failures": 0,
+        "success_rate": 0.21875,
+        "ci95": [
+          0.11023836252604186,
+          0.3875499364924353
+        ]
+      }
+    }
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI per family/mode/seed row and mode aggregate",
+    "note": "development harness only; no confirmatory inference or multiplicity claim"
+  },
+  "deviations": [
+    "quantized_gguf_qwen25_05b_text_relay_no_sender_only",
+    "single_family_cached_gguf_model"
+  ],
+  "artifacts": [
+    "bench/bench_agent_model_pilot.py",
+    "bench/bench_agent_model_backend.py",
+    "bench/agent_harness_v2.py",
+    "bench/agent_dev_split_v2.json"
+  ],
+  "limits": "Development-only Qwen2.5-0.5B GGUF Q4_K_M text_relay/no_sender baseline on the harder v2 dev split with greedy generation, one seed, and one cached family. This is not latent-bus or SmolLM2 evidence, not a hidden split, and no confirmatory claim; max_tokens=160.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
