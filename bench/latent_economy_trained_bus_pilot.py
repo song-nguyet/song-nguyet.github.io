@@ -316,9 +316,11 @@ def run_pilot(
     }
     seed_list = [int(s) for s in seeds]
     trained: Dict[int, Dict[str, Dict[str, np.ndarray]]] = {}
+    trained_losses: Dict[int, Dict[str, List[float]]] = {}
     training_info: Dict[str, Any] = {}
     for seed in seed_list:
         trained[seed] = {}
+        trained_losses[seed] = {}
         for fam_idx, fam in enumerate(le.ECONOMY_FAMILIES):
             params, losses = _train_family(
                 fam,
@@ -329,9 +331,11 @@ def run_pilot(
                 seed=seed * 10007 + fam_idx * 101,
             )
             trained[seed][fam] = params
+            trained_losses[seed][fam] = losses
         training_info[str(seed)] = {}
         for fam in le.ECONOMY_FAMILIES:
             params = trained[seed][fam]
+            losses = trained_losses[seed][fam]
             # Training diagnostic on the full latent bus with quantized messages.
             train_correct = 0
             train_sum_err: List[float] = []

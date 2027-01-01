@@ -74,6 +74,13 @@ class TestLatentEconomyTrainedBusPilot(unittest.TestCase):
                 self.assertIn(fam, summary["per_family"])
                 self.assertEqual(summary["per_family"][fam]["n"], 2)
         self.assertIn("training", metrics)
+        train_info = metrics["training"]["seeds"]["7"]
+        for fam in ("sum_chain", "role_permutation", "set_intersection"):
+            self.assertTrue(np.isfinite(train_info[fam]["final_loss"]))
+        self.assertLess(
+            train_info["role_permutation"]["initial_loss"],
+            train_info["set_intersection"]["initial_loss"],
+        )
         self.assertEqual(
             metrics["latent_budget"]["latent_dtype"], "float16"
         )
