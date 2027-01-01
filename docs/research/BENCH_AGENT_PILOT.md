@@ -45,6 +45,16 @@ python3 -m unittest bench.test_bench_agent_rule_baseline -v
 python3 bench/big_bets/validate_result.py bench/results/bench_agent_rule_text_baseline_v1.json
 ```
 
+
+## Model-backend feasibility probe (2027-01-01)
+
+A quick probe of cached `Qwen/Qwen2.5-0.5B` greedy decoding via
+`qwen25_streaming.extract_qwen25_hidden_and_greedy` on one 182-token dev prompt produced 4 tokens
+in **49.6 s** (`The role is the`) on the author CPU (~12 s/step extrapolated). A full 32-item ×
+5-mode pilot is therefore infeasible without batched/faster decoding or an explicitly scoped
+smaller pilot. The model backend remains unimplemented (`model_backend_implemented=false`);
+`bench/bench_agent_resource_audit.json` records this probe and freeze blockers stay unchanged.
+
 ## Reproduce
 
 ```bash
