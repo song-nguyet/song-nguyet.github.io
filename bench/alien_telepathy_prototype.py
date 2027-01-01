@@ -23,9 +23,11 @@ if str(BENCH_DIR) not in sys.path:
     sys.path.insert(0, str(BENCH_DIR))
 
 try:
+    from . import relay_atlas_core as core
     from . import transport_maps as tm
     from .big_bets.validate_result import validate_result
 except ImportError:  # script mode
+    import relay_atlas_core as core
     import transport_maps as tm
     from big_bets.validate_result import validate_result
 
@@ -35,6 +37,7 @@ PILOT_SEEDS = (20261230, 20261231, 20260101, 20260102, 20260103)
 DIM = 6
 N_FIT = 128
 N_EVAL = 64
+BEACON_PAIRS = 16
 REGIMES = ("anisotropic", "isotropic")
 
 
@@ -61,11 +64,16 @@ def _species(seed: int, regime: str, n_fit: int = N_FIT, n_eval: int = N_EVAL) -
     z_eval = rng.normal(size=(n_eval, d))
     src_eval = z_eval @ a
     tgt_eval = z_eval @ b
+    # Active first-contact handshake: shared beacon latent patterns observed
+    # simultaneously by both species (paired anchors, no shared tokenizer).
+    z_beacon = rng.normal(size=(BEACON_PAIRS, d))
     return {
         "source_fit": src_fit,
         "target_fit": tgt_fit,
         "source_eval": src_eval,
         "target_eval": tgt_eval,
+        "source_beacon": z_beacon @ a,
+        "target_beacon": z_beacon @ b,
     }
 
 
@@ -113,13 +121,20 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
                 raise ValueError(f"non-finite fit score ({regime}, seed={seed}): {error}")
             identity = _score(_control_identity(data), data)
             random_orth = _score(_random_orthogonal(seed, data), data)
+            beacon_fit = core.fit_atlas_map(
+                "orthogonal", data["source_beacon"], data["target_beacon"],
+                seed=int(seed),
+            )
+            beacon = _score(beacon_fit, data)
             rows.append({
                 "regime": regime,
                 "seed": int(seed),
                 "label": "development_exploratory",
                 "n_fit_unpaired_per_species": N_FIT,
                 "n_eval_paired": N_EVAL,
+        "n_beacon_pairs": BEACON_PAIRS,
                 "gaussian_ot": score,
+                "beacon_handshake": beacon,
                 "identity_control": identity,
                 "random_orthogonal_control": random_orth,
             })
@@ -131,12 +146,15 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
             "mean_r2": round(float(np.mean([r["gaussian_ot"]["r2_centered"] for r in sub])), 6),
             "mean_identity_cosine": round(float(np.mean([r["identity_control"]["cosine_centered"] for r in sub])), 6),
             "mean_random_cosine": round(float(np.mean([r["random_orthogonal_control"]["cosine_centered"] for r in sub])), 6),
+            "mean_beacon_cosine": round(float(np.mean([r["beacon_handshake"]["cosine_centered"] for r in sub])), 6),
+            "mean_beacon_r2": round(float(np.mean([r["beacon_handshake"]["r2_centered"] for r in sub])), 6),
         }
     split = {
         "split_id": "alien-telepathy-synthetic-v1",
         "dim": DIM,
         "n_fit_per_species": N_FIT,
         "n_eval_paired": N_EVAL,
+        "n_beacon_pairs": BEACON_PAIRS,
         "regimes": list(REGIMES),
         "seeds": [int(s) for s in seeds],
     }
@@ -157,8 +175,14 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
             "rows": rows,
             "summary": summary,
             "hypothesis_target": {
-                "anisotropic_expected_identifiable": summary["anisotropic"]["mean_cosine"] > 0.5,
-                "isotropic_expected_unidentifiable": summary["isotropic"]["mean_cosine"] < 0.5,
+                "passive_ot_expected_unidentifiable": (
+                    summary["anisotropic"]["mean_cosine"] < 0.5
+                    and summary["isotropic"]["mean_cosine"] < 0.5
+                ),
+                "beacon_handshake_expected_identifiable": (
+                    summary["anisotropic"]["mean_beacon_cosine"] > 0.99
+                    and summary["isotropic"]["mean_beacon_cosine"] > 0.99
+                ),
             },
         },
         "uncertainties": {
@@ -166,6 +190,7 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
         },
         "deviations": [
             "synthetic_label_free_prototype_only",
+            "synthetic_beacon_handshake_added",
             "no_real_model_latents",
             "no_shared_tokenizer_assumption_tested",
         ],
@@ -176,7 +201,9 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
         "limits": (
             "Synthetic first-contact latent-mapping prototype only: no real models, no real species, "
             "no shared tokenizer, no protocol standard, no security/privacy claim, and no confirmatory claim. "
-            "Gaussian OT mapping is unidentifiable under isotropic covariance by design."
+            "Passive Gaussian OT mapping is unidentifiable under isotropic covariance by design; "
+            "the synthetic beacon handshake assumes both species observe 16 paired beacon patterns, "
+            "which is an active protocol assumption, not passive zero-shot telepathy."
         ),
         "development_only": True,
         "confirmatory_claim": False,

@@ -3,7 +3,7 @@ export const EVIDENCE_STATUSES = Object.freeze(['measured (internal)', 'demo', '
 const hub = 'https://github.com/song-nguyet/song-nguyet.github.io/blob/main/';
 const jko = 'https://github.com/song-nguyet/jko-neuralese/releases/tag/v5.0.0';
 const sdk = 'https://github.com/song-nguyet/neuralese-sdk/blob/v4.2.0/README.md';
-const pocketLab = 'https://github.com/song-nguyet/neuralese-pocket-lab/releases/tag/v4.0.2';
+const pocketLab = 'https://github.com/song-nguyet/neuralese-pocket-lab/releases/tag/v4.0.9';
 const stepKinds = ['concept', 'experiment', 'evidence', 'check'];
 
 function lesson(id, title, summary, text, evidence, experimentId = id, resultKey = 'complete') {
@@ -127,7 +127,7 @@ export const LESSON_MANIFEST = [
       {
         status: 'demo',
         sourceUrl: pocketLab,
-        sourceRef: 'Pocket Lab v4.0.2 · offline NTP inspector',
+        sourceRef: 'Pocket Lab v4.0.9 · offline NTP inspector',
         limitation: {
           vi: 'Trình kiểm tra là công cụ trong bản phát hành của dự án, không phải báo cáo kiểm toán độc lập.',
           en: 'The inspector is a tool in the project’s release, not an independent audit report.',
