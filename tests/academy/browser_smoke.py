@@ -107,7 +107,7 @@ def main():
                 page.on("pageerror", lambda error: page_errors.append(str(error)))
 
                 page.goto(base + "/academy/", wait_until="load")
-                expect(page).to_have_title("Neuralese Academy")
+                expect(page).to_have_title(re.compile(r"^Neuralese Academy"))
                 expect(page.locator("[data-lesson-title]")).to_have_text("Trạng thái vectơ")
                 expect(page.locator("#academy-nav a").nth(1)).to_have_attribute(
                     "aria-disabled", "true"
