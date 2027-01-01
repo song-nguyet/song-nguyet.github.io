@@ -1,10 +1,13 @@
 """Tests for the DRAFT-BENCH-AGENT latent transport contract scaffold (stdlib only)."""
 from __future__ import annotations
 
+import json
 import math
 import unittest
 
 from bench import agent_transport as at
+from bench import agent_transport_pilot as pilot
+from bench.big_bets import validate_result
 
 
 class TestAgentTransport(unittest.TestCase):
@@ -81,6 +84,60 @@ class TestAgentTransport(unittest.TestCase):
             at.latent_usage("unknown_mode")
         with self.assertRaises(ValueError):
             at.latent_usage("latent_k1", payload_budget_bytes=-1)
+
+
+class TestSyntheticTransportPilot(unittest.TestCase):
+    def test_synthetic_split_is_deterministic_and_has_fragments_and_queries(self):
+        s1 = pilot.synthetic_split()
+        s2 = pilot.synthetic_split()
+        self.assertEqual(s1, s2)
+        self.assertEqual(s1["split_id"], "bench-agent-synthetic-fragment-sum-v1")
+        self.assertEqual(len(s1["items"]), 6)
+        for item in s1["items"]:
+            self.assertEqual(len(item["fragments"]), 3)
+            self.assertTrue(item["query"].startswith("sum"))
+            self.assertTrue(all("value=" in frag["text"] for frag in item["fragments"]))
+            self.assertIsInstance(item["answer"], int)
+
+    def test_sender_and_receiver_use_only_fragment_text_and_slot_bytes(self):
+        sender = pilot.SyntheticSender()
+        receiver = pilot.ExactSyntheticReceiver()
+        slots = [sender.encode_fragment("value=5", i, 0) for i in range(3)]
+        # Each sender call returns one slot vector; receiver sees only query + wire bytes.
+        slot0 = at.encode_slot(slots[0])
+        result = receiver.decode_answer("sum all fragment values", slot0)
+        self.assertEqual(result, {"value": 5})
+        with self.assertRaises(ValueError):
+            sender.encode_fragment("no value here", 0, 0)
+
+    def test_exact_beats_lossy_and_report_validates(self):
+        report = pilot.build_report(source_commit="abcdef1")
+        self.assertEqual(report, pilot.build_report(source_commit="abcdef1"))
+        self.assertEqual(validate_result.validate_result(report), [])
+        self.assertEqual(report["study_id"], "DRAFT-BENCH-AGENT")
+        self.assertTrue(report["development_only"])
+        self.assertFalse(report["confirmatory_claim"])
+        self.assertIn("synthetic_transport_only", report["deviations"])
+        self.assertIn("no_real_model_splice", report["deviations"])
+        self.assertIn("contract_scaffold_not_protocol_measurement", report["deviations"])
+        self.assertIn("not a model", report["limits"])
+        self.assertIn("not a protocol measurement", report["limits"])
+        agg = report["metrics"]["aggregate"]
+        self.assertEqual(agg["latent_bus_k3_exact"]["success_rate"], 1.0)
+        self.assertLess(agg["latent_bus_k3_lossy_mean"]["success_rate"], 1.0)
+        self.assertEqual(agg["slot_shuffle"]["success_rate"], 1.0)
+        self.assertLess(agg["latent_k1"]["success_rate"], 1.0)
+        self.assertLess(agg["no_sender"]["success_rate"], 1.0)
+
+    def test_cli_writes_valid_deterministic_report(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "report.json"
+            self.assertEqual(pilot.main(["--source-commit", "abcdef1", "--out", str(out)]), 0)
+            payload = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(validate_result.validate_result(payload), [])
+            self.assertEqual(payload, pilot.build_report(source_commit="abcdef1"))
 
 
 if __name__ == "__main__":
