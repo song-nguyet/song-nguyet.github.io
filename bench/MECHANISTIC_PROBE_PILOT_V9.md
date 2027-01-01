@@ -1,6 +1,9 @@
 # U7 Mechanistic Probe v9 — Qwen2.5-0.5B layer-18 SAE baseline pilot
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`MECHANISTIC_PROBE_PILOT_V10.md`](MECHANISTIC_PROBE_PILOT_V10.md) repeats the
+layer-18 baseline with a 2× overcomplete dictionary (1792, top-k 16): MSE 305.42→0.0203, best
+selected feature Δ +0.0107, 8/16 positive — no single-feature localization either.
 **Runner commit:** `679f716` (`bench/mechanistic_sae_pilot.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_sae_qwen_l18_v9.json`
 **Result SHA-256:** `948a87b800b1ff4a4f5b95369453556eb91d027ed5ee11273baa7a866031c424`
