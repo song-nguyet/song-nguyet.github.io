@@ -15,9 +15,13 @@
 - **H1 (candidate):** on anisotropic synthetic species, a label-free Gaussian OT map recovers
   held-out paired alignment (mean centered cosine above pilot-calibrated threshold) where raw/random
   controls do not.
-- **Null:** Gaussian OT only matches marginal covariances; unknown rotation may be unidentifiable
-  (negative kept as a finding).
-- **Stop rule:** no post-hoc side information in the confirmatory test.
+- **H2 (active beacon handshake):** if both species observe a small shared paired beacon set
+  (e.g., 16 synthetic beacon patterns), orthogonal Procrustes recovers the orthogonal correspondence
+  on held-out pairs (cosine >0.99) even in the isotropic regime.
+- **Null:** passive Gaussian OT only matches marginal covariances; unknown rotation is unidentifiable
+  without anchors (negative kept as a finding).
+- **Stop rule:** report passive and active protocols separately; never present beacon-assisted
+  alignment as passive zero-shot telepathy.
 
 ## C. Data and split
 - Synthetic species: source/target latent Gaussians with hidden orthogonal mixing + scale; unpaired

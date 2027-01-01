@@ -41,6 +41,13 @@ class TestAlienTelepathyPrototype(unittest.TestCase):
             self.assertEqual(row["label"], "development_exploratory")
         self.assertIn("synthetic_label_free_prototype_only", r["deviations"])
         self.assertIn("no real models", r["limits"])
+        for regime in ("anisotropic", "isotropic"):
+            summary = r["metrics"]["summary"][regime]
+            self.assertLess(summary["mean_cosine"], 0.5, regime)
+            self.assertGreater(summary["mean_beacon_cosine"], 0.99, regime)
+            self.assertGreater(summary["mean_beacon_r2"], 0.99, regime)
+        self.assertTrue(r["metrics"]["hypothesis_target"]["passive_ot_expected_unidentifiable"])
+        self.assertTrue(r["metrics"]["hypothesis_target"]["beacon_handshake_expected_identifiable"])
 
     def test_gate_is_blocked_and_metadata_only(self):
         r = at.run_pilot(source_commit="abcdef1", seeds=(20261230,))
