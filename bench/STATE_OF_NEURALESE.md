@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 65
-- Valid big-bet envelopes: 56
+- JSON files scanned: 70
+- Valid big-bet envelopes: 61
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -15,6 +15,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 | File | Study | Status | Evidence | Dev-only | Confirmatory | Rows | Source commit |
 | :--- | :--- | :--- | :--- | :---: | :---: | ---: | :--- |
+| `alien_telepathy_synthetic_pilot_v1.json` | `DRAFT-ALIEN-TELEPATHY` | pilot | internal_self_reported | true | false | 10 | `7c217e4ae39dfd8b5a462b8a693693f47609e2f3` |
 | `bench_agent_harness_calibration_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 20 | `b3e1d30c5f7f42bcac1ef7381624c059776153fc` |
 | `bench_agent_model_text_baseline_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 8 | `3c41cbc2d9469db4309173a2455d481864f999b3` |
 | `bench_agent_rule_text_baseline_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 4 | `057d9ccb7bcc6fc094145150e027369d089e80fe` |
@@ -35,6 +36,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u4_latent_economy_pilot_v1.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 18 | `f016863` |
 | `wave5_u4_latent_economy_qwen_pilot_v3.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 5 | `a87f462` |
 | `wave5_u4_latent_economy_small_model_pilot_v2.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 5 | `c58c365` |
+| `wave5_u4_latent_economy_text_baseline_v6.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 4 | `ce0e720` |
+| `wave5_u4_latent_economy_trained_bus_v5.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 12 | `a653867` |
 | `wave5_u4_latent_economy_yesno_pilot_v4.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 4 | `cedc715` |
 | `wave5_u5_lifelong_adversarial_pilot_v2.json` | `U5-LIFELONG-MEMORY` | pilot | internal_self_reported | true | false | 23 | `0fcc188` |
 | `wave5_u5_lifelong_cpu_pilot_v1.json` | `U5-LIFELONG-MEMORY` | pilot | internal_self_reported | true | false | 20 | `1b8bf6b` |
@@ -51,6 +54,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u7_mechanistic_probe_pilot_v1.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 4 | `f016863` |
 | `wave5_u7_mechanistic_pythia70m_patching_pilot_v8.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 24 | `663ee0d` |
 | `wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false |  | `de8710c` |
+| `wave5_u7_mechanistic_sae_qwen_l18_overcomplete_v10.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 20 | `9c3764e` |
+| `wave5_u7_mechanistic_sae_qwen_l18_v9.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 20 | `679f716` |
 | `wave5_u8_privacy_adaptive_sweep_v2.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 6 | `b8bc165` |
 | `wave5_u8_privacy_calibration_audit_v6.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 3 | `23fa0de` |
 | `wave5_u8_privacy_calibration_multi_validation_v18.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 24 | `62afeea` |
@@ -80,6 +85,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 | Draft | File | Status |
 | :--- | :--- | :--- |
+| `DRAFT-ALIEN-TELEPATHY` | `DRAFT-ALIEN-TELEPATHY.md` | pilot_result_present |
 | `DRAFT-BENCH-AGENT` | `DRAFT-BENCH-AGENT.md` | pilot_result_present |
 | `DRAFT-CROSS-MODAL` | `DRAFT-CROSS-MODAL.md` | draft_only |
 | `DRAFT-INFO-THEORY` | `DRAFT-INFO-THEORY.md` | draft_only |

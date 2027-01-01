@@ -1,6 +1,9 @@
 # U4 Multi-Agent Latent Economy — yes/no candidate-scoring format pilot v4 (A-bias control)
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`LATENT_ECONOMY_PILOT_V5.md`](LATENT_ECONOMY_PILOT_V5.md) trains a 8-byte/sender
+latent bus on frozen SmolLM2 contextual sender features: held-out mean family exact 0.533,
+role 1.00, set 0.60, sum corr 0.979 / MAE 4.83 (exact 0.00) vs single/no-sender controls.
 **Runner commit:** `cedc715` (`bench/latent_economy_yesno_pilot.py`)
 **Result artifact:** `bench/results/wave5_u4_latent_economy_yesno_pilot_v4.json`
 **Result SHA-256:** `f12cf52d5e51838325b711af34e807022d2aee25967a394c3b1fcb963242a896`

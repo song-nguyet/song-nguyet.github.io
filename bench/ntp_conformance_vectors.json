@@ -8,19 +8,19 @@
   "specs": {
     "v01": {
       "file": "NTP.md",
-      "sha256": "d4cf4f214006d66345a6df7beb3ccf706d5be78704ff01d47e9bf3c364a1a09b"
+      "sha256": "5ebb6c5e964f8f0dd7f38f94d9442413e89971d32173049c057515ec6763eee5"
     },
     "v02": {
       "file": "NTP-v0.2.md",
-      "sha256": "0b478e2fc81378f021d85234fc2205bd8d247b1dd4ff559281dc4970b7142d45"
+      "sha256": "aa7f6ede8f06f0b35b1ac199e61d781cf8138d7519c6e777a30881e2153dcdd4"
     },
     "v03": {
       "file": "NTP-v0.3.md",
-      "sha256": "100b12130a2a8a6147b4d1a75d1a7080963b61f16bf110a372213ee53ddb15d2"
+      "sha256": "17a41e58d4586036a9ee3b3520271e556632e7525db325c203751acddbe50b67"
     },
     "v04": {
       "file": "NTP-v0.4.md",
-      "sha256": "7a2c661be6fc85d1a70ec4a239dbec052a7dad51987fe8507b83d49e51591924"
+      "sha256": "a71ba313f3f058f15d260755c00ac758fb9b08b86d5d889369458e33c143da9c"
     }
   },
   "vectors": [

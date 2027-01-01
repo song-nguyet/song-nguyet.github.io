@@ -85,6 +85,8 @@ return h
 
 ## 8. Test vector
 
+The deterministic SSPJ/MERA payload and phase/norm quantization used by this vector are specified in [`docs/research/NTP_MERA_PHASE_SPEC.md`](docs/research/NTP_MERA_PHASE_SPEC.md).
+
 Input: `thought[i] = cos(0.23 × i)` for `i = 0..63`; session key `0x20261216CAFEBEEF`.
 
 Frame (52 bytes, hex):

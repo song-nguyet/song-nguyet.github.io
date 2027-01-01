@@ -1,0 +1,404 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "pilot_schema": "neuralese.latent-economy.trained-bus-pilot.v5",
+  "study_id": "U4-LATENT-ECONOMY",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "a653867",
+  "split": {
+    "split_id": "u4-latent-economy-trained-bus-v5",
+    "split_sha256": "75ceac554da3e10d0d438ef8fc2b853616f48557577bcc4d5bcc9eeb1b1e8afa"
+  },
+  "model_manifest": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "hidden_size": 576,
+      "runtime": "pure-numpy-fp32-contextual-hidden-states",
+      "note": "frozen final-layer mean-pooled contextual hidden states as sender features; trained numpy encoder/receiver latent bus"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 12,
+    "rows": [
+      {
+        "mode": "latent_bus",
+        "family": "sum_chain",
+        "n_items": 20,
+        "accuracy": 0.0,
+        "mae": 4.831918726161563,
+        "correlation": 0.9789234289409131
+      },
+      {
+        "mode": "latent_bus",
+        "family": "role_permutation",
+        "n_items": 20,
+        "accuracy": 1.0
+      },
+      {
+        "mode": "latent_bus",
+        "family": "set_intersection",
+        "n_items": 20,
+        "accuracy": 0.6
+      },
+      {
+        "mode": "single_sender_0",
+        "family": "sum_chain",
+        "n_items": 20,
+        "accuracy": 0.0,
+        "mae": 25.485136388539495,
+        "correlation": 0.6234355848218505
+      },
+      {
+        "mode": "single_sender_0",
+        "family": "role_permutation",
+        "n_items": 20,
+        "accuracy": 0.3
+      },
+      {
+        "mode": "single_sender_0",
+        "family": "set_intersection",
+        "n_items": 20,
+        "accuracy": 0.35
+      },
+      {
+        "mode": "single_sender_1",
+        "family": "sum_chain",
+        "n_items": 20,
+        "accuracy": 0.0,
+        "mae": 21.53470159582977,
+        "correlation": 0.4404151848697478
+      },
+      {
+        "mode": "single_sender_1",
+        "family": "role_permutation",
+        "n_items": 20,
+        "accuracy": 0.5
+      },
+      {
+        "mode": "single_sender_1",
+        "family": "set_intersection",
+        "n_items": 20,
+        "accuracy": 0.3
+      },
+      {
+        "mode": "no_sender",
+        "family": "sum_chain",
+        "n_items": 20,
+        "accuracy": 0.0,
+        "mae": 24.06537984426894,
+        "correlation": 0.0
+      },
+      {
+        "mode": "no_sender",
+        "family": "role_permutation",
+        "n_items": 20,
+        "accuracy": 0.35
+      },
+      {
+        "mode": "no_sender",
+        "family": "set_intersection",
+        "n_items": 20,
+        "accuracy": 0.15
+      }
+    ],
+    "modes": {
+      "latent_bus": {
+        "overall": {
+          "n_items": 60,
+          "mean_family_exact_accuracy": 0.5333333333333333,
+          "sum_exact_accuracy": 0.0,
+          "sum_mae": 4.831918726161563,
+          "sum_correlation": 0.9789234289409131,
+          "role_accuracy": 1.0,
+          "set_accuracy": 0.6
+        },
+        "per_family": {
+          "sum_chain": {
+            "n": 20,
+            "accuracy": 0.0,
+            "accuracy_ci95": [
+              0.0,
+              0.16112515805281938
+            ],
+            "mean_correct_across_seeds": 0.0,
+            "exact_accuracy": 0.0,
+            "mae": 4.831918726161563,
+            "correlation": 0.9789234289409131,
+            "tolerance_5_accuracy": 0.6
+          },
+          "role_permutation": {
+            "n": 20,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              0.8388748419471806,
+              1.0
+            ],
+            "mean_correct_across_seeds": 20.0
+          },
+          "set_intersection": {
+            "n": 20,
+            "accuracy": 0.6,
+            "accuracy_ci95": [
+              0.38658150076225317,
+              0.7811934676271829
+            ],
+            "mean_correct_across_seeds": 12.0
+          }
+        },
+        "accounting": {
+          "encoder_model_calls_per_item": 2.3333333333333335,
+          "receiver_head_calls_per_item": 1.0,
+          "latent_bytes_per_sender": 8,
+          "latent_payload_bytes_per_item": 18.666666666666668,
+          "text_fragment_bytes_per_item": 44.85,
+          "latent_dtype": "float16",
+          "latent_dim": 4,
+          "cost_matched": true,
+          "cost_matching_definition": "latent payload fixed at 8 bytes per sender (4 x float16), equal to the U4 scaffold LATENT_BYTES_PER_SENDER=8; compared against sum of active sender-fragment UTF-8 bytes per item"
+        }
+      },
+      "single_sender_0": {
+        "overall": {
+          "n_items": 60,
+          "mean_family_exact_accuracy": 0.21666666666666665,
+          "sum_exact_accuracy": 0.0,
+          "sum_mae": 25.485136388539495,
+          "sum_correlation": 0.6234355848218505,
+          "role_accuracy": 0.3,
+          "set_accuracy": 0.35
+        },
+        "per_family": {
+          "sum_chain": {
+            "n": 20,
+            "accuracy": 0.0,
+            "accuracy_ci95": [
+              0.0,
+              0.16112515805281938
+            ],
+            "mean_correct_across_seeds": 0.0,
+            "exact_accuracy": 0.0,
+            "mae": 25.485136388539495,
+            "correlation": 0.6234355848218505,
+            "tolerance_5_accuracy": 0.1
+          },
+          "role_permutation": {
+            "n": 20,
+            "accuracy": 0.3,
+            "accuracy_ci95": [
+              0.1454772448676043,
+              0.5189728183535235
+            ],
+            "mean_correct_across_seeds": 6.0
+          },
+          "set_intersection": {
+            "n": 20,
+            "accuracy": 0.35,
+            "accuracy_ci95": [
+              0.1811918241010821,
+              0.5671457233147637
+            ],
+            "mean_correct_across_seeds": 7.0
+          }
+        },
+        "accounting": {
+          "encoder_model_calls_per_item": 1.0,
+          "receiver_head_calls_per_item": 1.0,
+          "latent_bytes_per_sender": 8,
+          "latent_payload_bytes_per_item": 8.0,
+          "text_fragment_bytes_per_item": 19.75,
+          "latent_dtype": "float16",
+          "latent_dim": 4,
+          "cost_matched": true,
+          "cost_matching_definition": "latent payload fixed at 8 bytes per sender (4 x float16), equal to the U4 scaffold LATENT_BYTES_PER_SENDER=8; compared against sum of active sender-fragment UTF-8 bytes per item"
+        }
+      },
+      "single_sender_1": {
+        "overall": {
+          "n_items": 60,
+          "mean_family_exact_accuracy": 0.26666666666666666,
+          "sum_exact_accuracy": 0.0,
+          "sum_mae": 21.53470159582977,
+          "sum_correlation": 0.4404151848697478,
+          "role_accuracy": 0.5,
+          "set_accuracy": 0.3
+        },
+        "per_family": {
+          "sum_chain": {
+            "n": 20,
+            "accuracy": 0.0,
+            "accuracy_ci95": [
+              0.0,
+              0.16112515805281938
+            ],
+            "mean_correct_across_seeds": 0.0,
+            "exact_accuracy": 0.0,
+            "mae": 21.53470159582977,
+            "correlation": 0.4404151848697478,
+            "tolerance_5_accuracy": 0.05
+          },
+          "role_permutation": {
+            "n": 20,
+            "accuracy": 0.5,
+            "accuracy_ci95": [
+              0.29929800819821234,
+              0.7007019918017876
+            ],
+            "mean_correct_across_seeds": 10.0
+          },
+          "set_intersection": {
+            "n": 20,
+            "accuracy": 0.3,
+            "accuracy_ci95": [
+              0.1454772448676043,
+              0.5189728183535235
+            ],
+            "mean_correct_across_seeds": 6.0
+          }
+        },
+        "accounting": {
+          "encoder_model_calls_per_item": 1.0,
+          "receiver_head_calls_per_item": 1.0,
+          "latent_bytes_per_sender": 8,
+          "latent_payload_bytes_per_item": 8.0,
+          "text_fragment_bytes_per_item": 19.55,
+          "latent_dtype": "float16",
+          "latent_dim": 4,
+          "cost_matched": true,
+          "cost_matching_definition": "latent payload fixed at 8 bytes per sender (4 x float16), equal to the U4 scaffold LATENT_BYTES_PER_SENDER=8; compared against sum of active sender-fragment UTF-8 bytes per item"
+        }
+      },
+      "no_sender": {
+        "overall": {
+          "n_items": 60,
+          "mean_family_exact_accuracy": 0.16666666666666666,
+          "sum_exact_accuracy": 0.0,
+          "sum_mae": 24.06537984426894,
+          "sum_correlation": 0.0,
+          "role_accuracy": 0.35,
+          "set_accuracy": 0.15
+        },
+        "per_family": {
+          "sum_chain": {
+            "n": 20,
+            "accuracy": 0.0,
+            "accuracy_ci95": [
+              0.0,
+              0.16112515805281938
+            ],
+            "mean_correct_across_seeds": 0.0,
+            "exact_accuracy": 0.0,
+            "mae": 24.06537984426894,
+            "correlation": 0.0,
+            "tolerance_5_accuracy": 0.05
+          },
+          "role_permutation": {
+            "n": 20,
+            "accuracy": 0.35,
+            "accuracy_ci95": [
+              0.1811918241010821,
+              0.5671457233147637
+            ],
+            "mean_correct_across_seeds": 7.0
+          },
+          "set_intersection": {
+            "n": 20,
+            "accuracy": 0.15,
+            "accuracy_ci95": [
+              0.052368745896216595,
+              0.36041886474075696
+            ],
+            "mean_correct_across_seeds": 3.0
+          }
+        },
+        "accounting": {
+          "encoder_model_calls_per_item": 0.0,
+          "receiver_head_calls_per_item": 1.0,
+          "latent_bytes_per_sender": 8,
+          "latent_payload_bytes_per_item": 0.0,
+          "text_fragment_bytes_per_item": 0.0,
+          "latent_dtype": "float16",
+          "latent_dim": 4,
+          "cost_matched": true,
+          "cost_matching_definition": "latent payload fixed at 8 bytes per sender (4 x float16), equal to the U4 scaffold LATENT_BYTES_PER_SENDER=8; compared against sum of active sender-fragment UTF-8 bytes per item"
+        }
+      }
+    },
+    "latent_budget": {
+      "latent_dim": 4,
+      "latent_dtype": "float16",
+      "latent_bytes_per_sender": 8,
+      "feature_dim": 576,
+      "sender_feature": "frozen final-layer mean-pooled contextual hidden state of each sender fragment, L2-normalized",
+      "encoder": "per-family linear projection with slot one-hot, output 4-D latent",
+      "receiver": "per-family tanh MLP (hidden 32) over 3 x 4-D slots",
+      "quantization": "test-time latents cast to float16 (8 bytes/sender)"
+    },
+    "training": {
+      "split_seed": 20261230,
+      "test_split_seed": 20261231,
+      "train_items_per_family": 60,
+      "test_items_per_family": 20,
+      "train_epochs": 400,
+      "learning_rate": 0.01,
+      "optimizer": "full-batch Adam (beta1=0.9, beta2=0.999, eps=1e-8)",
+      "seeds": {
+        "7": {
+          "sum_chain": {
+            "final_loss": 0.0007165767702924347,
+            "initial_loss": 0.14836260873400509,
+            "epochs": 400,
+            "learning_rate": 0.01,
+            "parameter_count": 2769,
+            "train_exact_accuracy": 0.0,
+            "train_sum_mae": 4.626165018706359
+          },
+          "role_permutation": {
+            "final_loss": 0.00018189190924325268,
+            "initial_loss": 1.3858253490840047,
+            "epochs": 400,
+            "learning_rate": 0.01,
+            "parameter_count": 2868,
+            "train_exact_accuracy": 1.0
+          },
+          "set_intersection": {
+            "final_loss": 0.0009356365144183469,
+            "initial_loss": 2.301095156827484,
+            "epochs": 400,
+            "learning_rate": 0.01,
+            "parameter_count": 3066,
+            "train_exact_accuracy": 1.0
+          }
+        }
+      }
+    },
+    "environment": {
+      "python": "3.14.10",
+      "platform": "Android-13-aarch64-64bit-ELF",
+      "machine": "aarch64",
+      "processor": "",
+      "cpu_count": 8,
+      "process_rss_bytes": 615333888,
+      "system_mem_total_bytes": 7801024512,
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+    },
+    "runtime_seconds": 34.491
+  },
+  "uncertainties": {
+    "method": "held-out-seed synthetic multi-sender tasks; frozen SmolLM2-135M final-layer mean-pooled contextual sender features; per-family trained linear encoder to 4-D float16 latent slots and tanh MLP receiver; full latent bus compared with single-sender/no-sender controls using the same trained receiver",
+    "note": "60 train / 20 test items per family; sender features are frozen; test-time latent messages quantized to float16; no LLM text-receiver baseline in this run and no multi-agent synergy claim"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/latent_economy_trained_bus_pilot.py",
+    "bench/results/wave5_u4_latent_economy_trained_bus_v5.json",
+    "bench/LATENT_ECONOMY_PILOT_V5.md"
+  ],
+  "limits": "Development-only U4 trained/cost-matched latent-bus feasibility pilot: frozen SmolLM2-135M contextual hidden states of sender fragments, per-family trained linear encoder to 4 x float16 (8 bytes/sender) latent messages, per-family tanh MLP receiver, 60 train / 20 held-out items per family, single seed [7]; latent payload cost-matched to the U4 scaffold budget (8 bytes/sender) and below measured text-fragment bytes, but no LLM text-receiver run, no hidden split, no multi-agent synergy claim, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

@@ -1,4 +1,8 @@
 # CPU-only dependencies for `make repro`.
 # Python >= 3.12 is required by the pinned NumPy wheel.
+# Pillow advisory GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 (ImageMath INT32
+# divide/modulo) affects <= 13.0.0; PyPI has no newer patched release as of
+# 2027-01-01. This repo uses Image/ImageDraw/ImageFont only and never calls
+# ImageMath divide or modulo. Revisit when Pillow publishes a fixed version.
 numpy==2.5.5
 pillow==13.0.0

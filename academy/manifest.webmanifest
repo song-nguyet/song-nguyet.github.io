@@ -1,7 +1,7 @@
 {
   "name": "Neuralese Academy",
   "short_name": "Neuralese Academy",
-  "description": "Bilingual, offline-first learning path for vector states, latent relay, NTP wire frames, SSPJ limits, and evidence cards.",
+  "description": "Bilingual, offline-first learning path with seven lessons, an advanced appendix, a complete C01–C56 Claim Explorer, and local JSON progress export/import.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,10 +9,28 @@
   "theme_color": "#08101f",
   "icons": [
     {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "../icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

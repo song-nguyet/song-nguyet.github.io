@@ -49,6 +49,8 @@ AEAD nonce = `nonce_iv XOR (0x00000000 || le64(epoch_seq))`. Poly1305 tag is ver
 
 ## 4. Reference test vector (`epoch = 0, seq = 1, C2S`)
 
+The deterministic SSPJ/MERA payload and phase/norm quantization used by this vector are specified in [`docs/research/NTP_MERA_PHASE_SPEC.md`](docs/research/NTP_MERA_PHASE_SPEC.md).
+
 - **Client private scalar (RFC 7748 §6.1 Alice):** `77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a`
 - **Server private scalar (RFC 7748 §6.1 Bob):** `5dab087e624a8a4b79e17f8b83800ee66f3bb1292618b6fd1c2f8b27ff88e0eb`
 - **`c_nonce` / `s_nonce`:** `0x11 * 32` / `0x22 * 32`

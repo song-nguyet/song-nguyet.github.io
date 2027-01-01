@@ -30,14 +30,17 @@ checkpoint is only a local completion summary (no extra exam).
   disables decorative animation.
 - **PWA / offline setup:** the first successful online visit installs the
   service worker, which caches every lesson, module, stylesheet, and the
-  embedded lab page (`academy/lab.html` → `../index.html`) up front. Afterwards
+  embedded lab page (`academy/lab.html` → `../index.html`) up front, plus
+  192px/512px PNG install icons declared in the manifest. Afterwards
   `/academy/` opens even for an unopened lesson and the lab loads offline. Local
   progress is stored in `localStorage` under `neuralese.academy.progress.v1`;
   choose **Reset progress** (Đặt lại tiến độ) to clear it. Choose **Export
   progress** (Xuất tiến độ) to copy or download a versioned JSON snapshot, and
   **Import progress** (Nhập tiến độ) to paste or load that JSON on another
   device without an account. Importing validates the format and replaces local
-  progress only after an explicit **Apply import** action.
+  progress only after an explicit **Apply import** action. In the Android APK,
+  **Download JSON file** saves through the native bridge into
+  `Download/NeuraleseAcademy/` instead of relying on browser Blob downloads.
 - **Android APK:** Pocket Lab ships the same `academy/` files in its asset
   bundle, so the lessons work offline in the WebView without depending on
   WebGL, WebGPU, WebAssembly, or the optional Android bridge. The bundled

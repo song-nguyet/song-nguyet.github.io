@@ -1,7 +1,21 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 56,
+  "big_bet_valid": 61,
   "by_study": {
+    "DRAFT-ALIEN-TELEPATHY": {
+      "all_development_only": true,
+      "any_confirmatory_claim": false,
+      "count": 1,
+      "evidence_classes": [
+        "internal_self_reported"
+      ],
+      "files": [
+        "alien_telepathy_synthetic_pilot_v1.json"
+      ],
+      "statuses": [
+        "pilot"
+      ]
+    },
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
@@ -113,7 +127,7 @@
     "U4-LATENT-ECONOMY": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 4,
+      "count": 6,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -121,6 +135,8 @@
         "wave5_u4_latent_economy_pilot_v1.json",
         "wave5_u4_latent_economy_qwen_pilot_v3.json",
         "wave5_u4_latent_economy_small_model_pilot_v2.json",
+        "wave5_u4_latent_economy_text_baseline_v6.json",
+        "wave5_u4_latent_economy_trained_bus_v5.json",
         "wave5_u4_latent_economy_yesno_pilot_v4.json"
       ],
       "statuses": [
@@ -162,7 +178,7 @@
     "U7-MECHANISTIC-PROBE": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 9,
+      "count": 11,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -175,7 +191,9 @@
         "wave5_u7_mechanistic_patching_pilot_v2.json",
         "wave5_u7_mechanistic_probe_pilot_v1.json",
         "wave5_u7_mechanistic_pythia70m_patching_pilot_v8.json",
-        "wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json"
+        "wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json",
+        "wave5_u7_mechanistic_sae_qwen_l18_overcomplete_v10.json",
+        "wave5_u7_mechanistic_sae_qwen_l18_v9.json"
       ],
       "statuses": [
         "pilot"
@@ -231,6 +249,15 @@
   "confirmatory_claim": false,
   "development_only": true,
   "draft_bets": [
+    {
+      "file": "DRAFT-ALIEN-TELEPATHY.md",
+      "has_result": true,
+      "slug": "DRAFT-ALIEN-TELEPATHY",
+      "status": "pilot_result_present",
+      "study_ids": [
+        "DRAFT-ALIEN-TELEPATHY"
+      ]
+    },
     {
       "file": "DRAFT-BENCH-AGENT.md",
       "has_result": true,
@@ -297,6 +324,19 @@
     }
   ],
   "envelopes": [
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "alien_telepathy_synthetic_pilot_v1.json",
+      "limits": "Synthetic first-contact latent-mapping prototype only: no real models, no real species, no shared tokenizer, no protocol standard, no security/privacy claim, and no confirmatory claim. Passive Gaussian OT mapping is unidentifiable under isotropic covariance by design; the synthetic beacon handshake assumes both species observe 16 paired beacon patterns, which is an active protocol assumption, not passive zero-shot telepathy.",
+      "row_count": 10,
+      "source_commit": "7c217e4ae39dfd8b5a462b8a693693f47609e2f3",
+      "split_id": "alien-telepathy-synthetic-v1",
+      "split_sha256": "0aca09a1f88014219af5ed3a30ba93e15243b581d5072f3976a40725ff9ddafa",
+      "status": "pilot",
+      "study_id": "DRAFT-ALIEN-TELEPATHY"
+    },
     {
       "confirmatory_claim": false,
       "development_only": true,
@@ -561,6 +601,32 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u4_latent_economy_text_baseline_v6.json",
+      "limits": "Development-only U4 LLM text-receiver baseline: one 135M model, held-out synthetic multi-sender tasks (20 items/family), two-option final-layer readout with alternating option order, one seed; no trained latent bus in this run, no synergy claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 4,
+      "source_commit": "ce0e720",
+      "split_id": "u4-latent-economy-text-baseline-v6",
+      "split_sha256": "9119431dfb812e28fbd753f057e39e33d5a69c1fb82df696d0b868bc0bd331d6",
+      "status": "pilot",
+      "study_id": "U4-LATENT-ECONOMY"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "wave5_u4_latent_economy_trained_bus_v5.json",
+      "limits": "Development-only U4 trained/cost-matched latent-bus feasibility pilot: frozen SmolLM2-135M contextual hidden states of sender fragments, per-family trained linear encoder to 4 x float16 (8 bytes/sender) latent messages, per-family tanh MLP receiver, 60 train / 20 held-out items per family, single seed [7]; latent payload cost-matched to the U4 scaffold budget (8 bytes/sender) and below measured text-fragment bytes, but no LLM text-receiver run, no hidden split, no multi-agent synergy claim, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 12,
+      "source_commit": "a653867",
+      "split_id": "u4-latent-economy-trained-bus-v5",
+      "split_sha256": "75ceac554da3e10d0d438ef8fc2b853616f48557577bcc4d5bcc9eeb1b1e8afa",
+      "status": "pilot",
+      "study_id": "U4-LATENT-ECONOMY"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u4_latent_economy_yesno_pilot_v4.json",
       "limits": "Development-only U4 yes/no candidate-scoring pilot: one 135M model, synthetic multi-sender tasks, two-call candidate scoring to control A-option bias; no trained latent bus, no multi-agent synergy claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
       "row_count": 4,
@@ -762,6 +828,32 @@
       "source_commit": "de8710c",
       "split_id": "u7-pythia70m-readout-feasibility-v7",
       "split_sha256": "91be606b8af29fb9e9b9dfd4352bc6cd123e605b00ae8cbc08cc0255ccb00e03",
+      "status": "pilot",
+      "study_id": "U7-MECHANISTIC-PROBE"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "wave5_u7_mechanistic_sae_qwen_l18_overcomplete_v10.json",
+      "limits": "Development-only U7 SAE-baseline pilot on Qwen2.5-0.5B layer 18: 16 train / 12 held-out country-capital facts, 12-token prompts, top-k SAE trained on 32 last-token residuals, top-16 selected features patched individually at the corrupt last-token residual; single seed, no confidence interval, no feature interpretation, no multi-layer/SAE sweep, no mechanistic/circuit claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 20,
+      "source_commit": "9c3764e",
+      "split_id": "u7-mechanistic-sae-qwen-l18-overcomplete-v10",
+      "split_sha256": "eea39d15d26c3d4e704c6782abf0a2e3d9d1f52e4ba26971461ff64d174f383d",
+      "status": "pilot",
+      "study_id": "U7-MECHANISTIC-PROBE"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "wave5_u7_mechanistic_sae_qwen_l18_v9.json",
+      "limits": "Development-only U7 SAE-baseline pilot on Qwen2.5-0.5B layer 18: 16 train / 12 held-out country-capital facts, 12-token prompts, top-k SAE trained on 32 last-token residuals, top-16 selected features patched individually at the corrupt last-token residual; single seed, no confidence interval, no feature interpretation, no multi-layer/SAE sweep, no mechanistic/circuit claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 20,
+      "source_commit": "679f716",
+      "split_id": "u7-mechanistic-sae-qwen-l18-v9",
+      "split_sha256": "c591647acf65c950c1d946de23546b3eefe9e7bcd66f3b8ff1e8bdff73f834f3",
       "status": "pilot",
       "study_id": "U7-MECHANISTIC-PROBE"
     },
@@ -1040,5 +1132,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 65
+  "total_json_files": 70
 }

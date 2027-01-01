@@ -1,0 +1,1899 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "pilot_schema": "neuralese.latent-economy.text-baseline-pilot.v6",
+  "study_id": "U4-LATENT-ECONOMY",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "ce0e720",
+  "split": {
+    "split_id": "u4-latent-economy-text-baseline-v6",
+    "split_sha256": "9119431dfb812e28fbd753f057e39e33d5a69c1fb82df696d0b868bc0bd331d6"
+  },
+  "model_manifest": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "hidden_size": 576,
+      "runtime": "pure-numpy-fp32-batched",
+      "note": "LLM text-prompt multiple-choice receiver baseline"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 4,
+    "rows": [
+      {
+        "mode": "text_concat",
+        "n_items": 60,
+        "correct": 27,
+        "accuracy": 0.45,
+        "accuracy_ci95": [
+          0.3309365440675524,
+          0.5750806411466566
+        ],
+        "model_calls_per_item": 1.0,
+        "text_prompt_bytes_per_item": 220.91666666666666,
+        "sender_fragment_bytes_per_item": 44.85,
+        "latent_payload_bytes_per_item": 0.0,
+        "prompt_token_length_mean": 63.766666666666666,
+        "predicted_a_rate": 0.5833333333333334,
+        "mean_margin": 0.11139694849650066,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.803684
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.688377
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.462898
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.54907
+          },
+          {
+            "item_id": "sum_chain-0004",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.795938
+          },
+          {
+            "item_id": "sum_chain-0005",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.591051
+          },
+          {
+            "item_id": "sum_chain-0006",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.788868
+          },
+          {
+            "item_id": "sum_chain-0007",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.448433
+          },
+          {
+            "item_id": "sum_chain-0008",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.5751
+          },
+          {
+            "item_id": "sum_chain-0009",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.635252
+          },
+          {
+            "item_id": "sum_chain-0010",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.474485
+          },
+          {
+            "item_id": "sum_chain-0011",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.532146
+          },
+          {
+            "item_id": "sum_chain-0012",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.51473
+          },
+          {
+            "item_id": "sum_chain-0013",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.912107
+          },
+          {
+            "item_id": "sum_chain-0014",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.684715
+          },
+          {
+            "item_id": "sum_chain-0015",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.684776
+          },
+          {
+            "item_id": "sum_chain-0016",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.610163
+          },
+          {
+            "item_id": "sum_chain-0017",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.729856
+          },
+          {
+            "item_id": "sum_chain-0018",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.628168
+          },
+          {
+            "item_id": "sum_chain-0019",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.568411
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.965786
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.507822
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.324818
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.417759
+          },
+          {
+            "item_id": "role_permutation-0004",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.815592
+          },
+          {
+            "item_id": "role_permutation-0005",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.472317
+          },
+          {
+            "item_id": "role_permutation-0006",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.298372
+          },
+          {
+            "item_id": "role_permutation-0007",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.333405
+          },
+          {
+            "item_id": "role_permutation-0008",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.453197
+          },
+          {
+            "item_id": "role_permutation-0009",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.112801
+          },
+          {
+            "item_id": "role_permutation-0010",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.627573
+          },
+          {
+            "item_id": "role_permutation-0011",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.272701
+          },
+          {
+            "item_id": "role_permutation-0012",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.514957
+          },
+          {
+            "item_id": "role_permutation-0013",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.55723
+          },
+          {
+            "item_id": "role_permutation-0014",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.008512
+          },
+          {
+            "item_id": "role_permutation-0015",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.658165
+          },
+          {
+            "item_id": "role_permutation-0016",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.311396
+          },
+          {
+            "item_id": "role_permutation-0017",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.305788
+          },
+          {
+            "item_id": "role_permutation-0018",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.502781
+          },
+          {
+            "item_id": "role_permutation-0019",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.618599
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.270708
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.108191
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.434914
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.200285
+          },
+          {
+            "item_id": "set_intersection-0004",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.117062
+          },
+          {
+            "item_id": "set_intersection-0005",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.104128
+          },
+          {
+            "item_id": "set_intersection-0006",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.452595
+          },
+          {
+            "item_id": "set_intersection-0007",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.460236
+          },
+          {
+            "item_id": "set_intersection-0008",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.036036
+          },
+          {
+            "item_id": "set_intersection-0009",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.307228
+          },
+          {
+            "item_id": "set_intersection-0010",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.360668
+          },
+          {
+            "item_id": "set_intersection-0011",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.423122
+          },
+          {
+            "item_id": "set_intersection-0012",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.042351
+          },
+          {
+            "item_id": "set_intersection-0013",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.110672
+          },
+          {
+            "item_id": "set_intersection-0014",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.249365
+          },
+          {
+            "item_id": "set_intersection-0015",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.324081
+          },
+          {
+            "item_id": "set_intersection-0016",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.150896
+          },
+          {
+            "item_id": "set_intersection-0017",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.083965
+          },
+          {
+            "item_id": "set_intersection-0018",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.301186
+          },
+          {
+            "item_id": "set_intersection-0019",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.116159
+          }
+        ]
+      },
+      {
+        "mode": "single_sender_0",
+        "n_items": 60,
+        "correct": 24,
+        "accuracy": 0.4,
+        "accuracy_ci95": [
+          0.2856949053488255,
+          0.5263394650795924
+        ],
+        "model_calls_per_item": 1.0,
+        "text_prompt_bytes_per_item": 191.81666666666666,
+        "sender_fragment_bytes_per_item": 19.75,
+        "latent_payload_bytes_per_item": 0.0,
+        "prompt_token_length_mean": 53.21666666666667,
+        "predicted_a_rate": 0.6333333333333333,
+        "mean_margin": 0.09826574325561524,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.678011
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.613234
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.298391
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.371933
+          },
+          {
+            "item_id": "sum_chain-0004",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.675182
+          },
+          {
+            "item_id": "sum_chain-0005",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.384661
+          },
+          {
+            "item_id": "sum_chain-0006",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.644323
+          },
+          {
+            "item_id": "sum_chain-0007",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.344433
+          },
+          {
+            "item_id": "sum_chain-0008",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.445799
+          },
+          {
+            "item_id": "sum_chain-0009",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.423651
+          },
+          {
+            "item_id": "sum_chain-0010",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.274868
+          },
+          {
+            "item_id": "sum_chain-0011",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.397209
+          },
+          {
+            "item_id": "sum_chain-0012",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.382601
+          },
+          {
+            "item_id": "sum_chain-0013",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.686045
+          },
+          {
+            "item_id": "sum_chain-0014",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.504608
+          },
+          {
+            "item_id": "sum_chain-0015",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.547262
+          },
+          {
+            "item_id": "sum_chain-0016",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.428993
+          },
+          {
+            "item_id": "sum_chain-0017",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.50305
+          },
+          {
+            "item_id": "sum_chain-0018",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.475309
+          },
+          {
+            "item_id": "sum_chain-0019",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.471535
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.943964
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.007853
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.439772
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.441452
+          },
+          {
+            "item_id": "role_permutation-0004",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.67684
+          },
+          {
+            "item_id": "role_permutation-0005",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.415201
+          },
+          {
+            "item_id": "role_permutation-0006",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.359535
+          },
+          {
+            "item_id": "role_permutation-0007",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.221203
+          },
+          {
+            "item_id": "role_permutation-0008",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.458906
+          },
+          {
+            "item_id": "role_permutation-0009",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.640202
+          },
+          {
+            "item_id": "role_permutation-0010",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.712624
+          },
+          {
+            "item_id": "role_permutation-0011",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.320532
+          },
+          {
+            "item_id": "role_permutation-0012",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.87237
+          },
+          {
+            "item_id": "role_permutation-0013",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.790472
+          },
+          {
+            "item_id": "role_permutation-0014",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.082537
+          },
+          {
+            "item_id": "role_permutation-0015",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.324083
+          },
+          {
+            "item_id": "role_permutation-0016",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.710495
+          },
+          {
+            "item_id": "role_permutation-0017",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.750069
+          },
+          {
+            "item_id": "role_permutation-0018",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.720419
+          },
+          {
+            "item_id": "role_permutation-0019",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.914631
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.389179
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.327759
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.718624
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.467039
+          },
+          {
+            "item_id": "set_intersection-0004",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.030762
+          },
+          {
+            "item_id": "set_intersection-0005",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.113581
+          },
+          {
+            "item_id": "set_intersection-0006",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.104765
+          },
+          {
+            "item_id": "set_intersection-0007",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.965012
+          },
+          {
+            "item_id": "set_intersection-0008",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.186337
+          },
+          {
+            "item_id": "set_intersection-0009",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.644291
+          },
+          {
+            "item_id": "set_intersection-0010",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.292355
+          },
+          {
+            "item_id": "set_intersection-0011",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.078152
+          },
+          {
+            "item_id": "set_intersection-0012",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.036482
+          },
+          {
+            "item_id": "set_intersection-0013",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.081654
+          },
+          {
+            "item_id": "set_intersection-0014",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.216528
+          },
+          {
+            "item_id": "set_intersection-0015",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.169538
+          },
+          {
+            "item_id": "set_intersection-0016",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.113113
+          },
+          {
+            "item_id": "set_intersection-0017",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.494646
+          },
+          {
+            "item_id": "set_intersection-0018",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.465595
+          },
+          {
+            "item_id": "set_intersection-0019",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.423725
+          }
+        ]
+      },
+      {
+        "mode": "single_sender_1",
+        "n_items": 60,
+        "correct": 33,
+        "accuracy": 0.55,
+        "accuracy_ci95": [
+          0.4249193588533434,
+          0.6690634559324476
+        ],
+        "model_calls_per_item": 1.0,
+        "text_prompt_bytes_per_item": 191.61666666666667,
+        "sender_fragment_bytes_per_item": 19.55,
+        "latent_payload_bytes_per_item": 0.0,
+        "prompt_token_length_mean": 53.05,
+        "predicted_a_rate": 0.5833333333333334,
+        "mean_margin": 0.024715360005696616,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.499092
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.364117
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.024767
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.221148
+          },
+          {
+            "item_id": "sum_chain-0004",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.419115
+          },
+          {
+            "item_id": "sum_chain-0005",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.25725
+          },
+          {
+            "item_id": "sum_chain-0006",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.386553
+          },
+          {
+            "item_id": "sum_chain-0007",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.033388
+          },
+          {
+            "item_id": "sum_chain-0008",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.412546
+          },
+          {
+            "item_id": "sum_chain-0009",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.190325
+          },
+          {
+            "item_id": "sum_chain-0010",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.187244
+          },
+          {
+            "item_id": "sum_chain-0011",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.258104
+          },
+          {
+            "item_id": "sum_chain-0012",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.007673
+          },
+          {
+            "item_id": "sum_chain-0013",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.611298
+          },
+          {
+            "item_id": "sum_chain-0014",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.499908
+          },
+          {
+            "item_id": "sum_chain-0015",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.320984
+          },
+          {
+            "item_id": "sum_chain-0016",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.300034
+          },
+          {
+            "item_id": "sum_chain-0017",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.384956
+          },
+          {
+            "item_id": "sum_chain-0018",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.291224
+          },
+          {
+            "item_id": "sum_chain-0019",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.232199
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.795769
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.000824
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.446951
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.471922
+          },
+          {
+            "item_id": "role_permutation-0004",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.834951
+          },
+          {
+            "item_id": "role_permutation-0005",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.885696
+          },
+          {
+            "item_id": "role_permutation-0006",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.315958
+          },
+          {
+            "item_id": "role_permutation-0007",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.141251
+          },
+          {
+            "item_id": "role_permutation-0008",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.416082
+          },
+          {
+            "item_id": "role_permutation-0009",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.460056
+          },
+          {
+            "item_id": "role_permutation-0010",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.300194
+          },
+          {
+            "item_id": "role_permutation-0011",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.821541
+          },
+          {
+            "item_id": "role_permutation-0012",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.403364
+          },
+          {
+            "item_id": "role_permutation-0013",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.584661
+          },
+          {
+            "item_id": "role_permutation-0014",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.333162
+          },
+          {
+            "item_id": "role_permutation-0015",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.210419
+          },
+          {
+            "item_id": "role_permutation-0016",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.292519
+          },
+          {
+            "item_id": "role_permutation-0017",
+            "family": "role_permutation",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.356565
+          },
+          {
+            "item_id": "role_permutation-0018",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.827759
+          },
+          {
+            "item_id": "role_permutation-0019",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.501286
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.492235
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.24337
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.113813
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.26158
+          },
+          {
+            "item_id": "set_intersection-0004",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.565496
+          },
+          {
+            "item_id": "set_intersection-0005",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.212629
+          },
+          {
+            "item_id": "set_intersection-0006",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.217306
+          },
+          {
+            "item_id": "set_intersection-0007",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.512405
+          },
+          {
+            "item_id": "set_intersection-0008",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.282558
+          },
+          {
+            "item_id": "set_intersection-0009",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.019964
+          },
+          {
+            "item_id": "set_intersection-0010",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.15452
+          },
+          {
+            "item_id": "set_intersection-0011",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.389235
+          },
+          {
+            "item_id": "set_intersection-0012",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.505011
+          },
+          {
+            "item_id": "set_intersection-0013",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.131376
+          },
+          {
+            "item_id": "set_intersection-0014",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.119415
+          },
+          {
+            "item_id": "set_intersection-0015",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.298094
+          },
+          {
+            "item_id": "set_intersection-0016",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.015717
+          },
+          {
+            "item_id": "set_intersection-0017",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.070599
+          },
+          {
+            "item_id": "set_intersection-0018",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.219234
+          },
+          {
+            "item_id": "set_intersection-0019",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.056551
+          }
+        ]
+      },
+      {
+        "mode": "no_sender",
+        "n_items": 60,
+        "correct": 30,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.3773502424155577,
+          0.6226497575844423
+        ],
+        "model_calls_per_item": 1.0,
+        "text_prompt_bytes_per_item": 176.06666666666666,
+        "sender_fragment_bytes_per_item": 0.0,
+        "latent_payload_bytes_per_item": 0.0,
+        "prompt_token_length_mean": 46.833333333333336,
+        "predicted_a_rate": 0.23333333333333334,
+        "mean_margin": -0.39761759440104166,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.104258
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.043758
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.245556
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.073868
+          },
+          {
+            "item_id": "sum_chain-0004",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.077328
+          },
+          {
+            "item_id": "sum_chain-0005",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.062222
+          },
+          {
+            "item_id": "sum_chain-0006",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.074162
+          },
+          {
+            "item_id": "sum_chain-0007",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.112341
+          },
+          {
+            "item_id": "sum_chain-0008",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.10783
+          },
+          {
+            "item_id": "sum_chain-0009",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.236135
+          },
+          {
+            "item_id": "sum_chain-0010",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.057913
+          },
+          {
+            "item_id": "sum_chain-0011",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.032305
+          },
+          {
+            "item_id": "sum_chain-0012",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.241198
+          },
+          {
+            "item_id": "sum_chain-0013",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.264025
+          },
+          {
+            "item_id": "sum_chain-0014",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.108488
+          },
+          {
+            "item_id": "sum_chain-0015",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.017647
+          },
+          {
+            "item_id": "sum_chain-0016",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.01136
+          },
+          {
+            "item_id": "sum_chain-0017",
+            "family": "sum_chain",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.043758
+          },
+          {
+            "item_id": "sum_chain-0018",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.01136
+          },
+          {
+            "item_id": "sum_chain-0019",
+            "family": "sum_chain",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.099789
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -1.318169
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -1.163406
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.787884
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.87672
+          },
+          {
+            "item_id": "role_permutation-0004",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -1.289278
+          },
+          {
+            "item_id": "role_permutation-0005",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -1.03554
+          },
+          {
+            "item_id": "role_permutation-0006",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.673262
+          },
+          {
+            "item_id": "role_permutation-0007",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.715847
+          },
+          {
+            "item_id": "role_permutation-0008",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -1.156757
+          },
+          {
+            "item_id": "role_permutation-0009",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.596931
+          },
+          {
+            "item_id": "role_permutation-0010",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.836569
+          },
+          {
+            "item_id": "role_permutation-0011",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -1.309929
+          },
+          {
+            "item_id": "role_permutation-0012",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.896164
+          },
+          {
+            "item_id": "role_permutation-0013",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.533051
+          },
+          {
+            "item_id": "role_permutation-0014",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.295849
+          },
+          {
+            "item_id": "role_permutation-0015",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.862238
+          },
+          {
+            "item_id": "role_permutation-0016",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.715847
+          },
+          {
+            "item_id": "role_permutation-0017",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.862238
+          },
+          {
+            "item_id": "role_permutation-0018",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -1.583582
+          },
+          {
+            "item_id": "role_permutation-0019",
+            "family": "role_permutation",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.840248
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.655905
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.503685
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.113022
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.416391
+          },
+          {
+            "item_id": "set_intersection-0004",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.315321
+          },
+          {
+            "item_id": "set_intersection-0005",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.490664
+          },
+          {
+            "item_id": "set_intersection-0006",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.688311
+          },
+          {
+            "item_id": "set_intersection-0007",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.24358
+          },
+          {
+            "item_id": "set_intersection-0008",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.678843
+          },
+          {
+            "item_id": "set_intersection-0009",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.355097
+          },
+          {
+            "item_id": "set_intersection-0010",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.258114
+          },
+          {
+            "item_id": "set_intersection-0011",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.668531
+          },
+          {
+            "item_id": "set_intersection-0012",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "A",
+            "margin": 0.126446
+          },
+          {
+            "item_id": "set_intersection-0013",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.490664
+          },
+          {
+            "item_id": "set_intersection-0014",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.017056
+          },
+          {
+            "item_id": "set_intersection-0015",
+            "family": "set_intersection",
+            "predicted": "A",
+            "correct_option": "B",
+            "margin": 0.307178
+          },
+          {
+            "item_id": "set_intersection-0016",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.355097
+          },
+          {
+            "item_id": "set_intersection-0017",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.379728
+          },
+          {
+            "item_id": "set_intersection-0018",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "A",
+            "margin": -0.415976
+          },
+          {
+            "item_id": "set_intersection-0019",
+            "family": "set_intersection",
+            "predicted": "B",
+            "correct_option": "B",
+            "margin": -0.415976
+          }
+        ]
+      }
+    ],
+    "by_family": {
+      "text_concat": {
+        "sum_chain": {
+          "correct": 10,
+          "n": 20,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 7,
+          "n": 20,
+          "accuracy": 0.35
+        },
+        "set_intersection": {
+          "correct": 10,
+          "n": 20,
+          "accuracy": 0.5
+        }
+      },
+      "single_sender_0": {
+        "sum_chain": {
+          "correct": 10,
+          "n": 20,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 8,
+          "n": 20,
+          "accuracy": 0.4
+        },
+        "set_intersection": {
+          "correct": 6,
+          "n": 20,
+          "accuracy": 0.3
+        }
+      },
+      "single_sender_1": {
+        "sum_chain": {
+          "correct": 10,
+          "n": 20,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 9,
+          "n": 20,
+          "accuracy": 0.45
+        },
+        "set_intersection": {
+          "correct": 14,
+          "n": 20,
+          "accuracy": 0.7
+        }
+      },
+      "no_sender": {
+        "sum_chain": {
+          "correct": 10,
+          "n": 20,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 10,
+          "n": 20,
+          "accuracy": 0.5
+        },
+        "set_intersection": {
+          "correct": 10,
+          "n": 20,
+          "accuracy": 0.5
+        }
+      }
+    },
+    "readout": {
+      "method": "two-option multiple-choice logit lens: margin = logit(' A') - logit(' B') at the final prompt position after all layers",
+      "option_token_ids": {
+        "A": 330,
+        "B": 389
+      },
+      "final_layer": 30,
+      "hidden_size": 576
+    },
+    "accounting": {
+      "model_call_definition": "one full-sequence forward pass over the multiple-choice text prompt per item",
+      "note": "text-receiver baseline for the U4 v5 trained latent bus; latent payload is 0 for these modes; prompt bytes include instructions/options"
+    },
+    "split": {
+      "split_id": "latent-economy-dev-v1-seed20261231",
+      "split_seed": 20261231,
+      "split_hash": "1e097c8dc31c39c286a83e566732a58d7065e19633e25a075b270c820c92244c",
+      "evaluation": "held-out test split (seed 20261231), same as U4 v5"
+    },
+    "environment": {
+      "python": "3.14.10",
+      "platform": "Android-13-aarch64-64bit-ELF",
+      "machine": "aarch64",
+      "processor": "",
+      "cpu_count": 8,
+      "process_rss_bytes": 605196288,
+      "system_mem_total_bytes": 7801024512,
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+    },
+    "runtime_seconds": 171.543
+  },
+  "uncertainties": {
+    "method": "held-out-seed synthetic multi-sender text prompts scored by the two-option logit lens of a cached 135M model; option order alternates A/B by item index",
+    "note": "20 items/family (60 total); descriptive accuracy with Wilson CIs; the correct option letter depends on alternating positions, so the A-rate is reported as a position-bias diagnostic"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/latent_economy_text_baseline_pilot.py",
+    "bench/results/wave5_u4_latent_economy_text_baseline_v6.json",
+    "bench/LATENT_ECONOMY_PILOT_V6.md"
+  ],
+  "limits": "Development-only U4 LLM text-receiver baseline: one 135M model, held-out synthetic multi-sender tasks (20 items/family), two-option final-layer readout with alternating option order, one seed; no trained latent bus in this run, no synergy claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

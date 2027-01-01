@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neuralese-observatory-pwa-v6.6.0';
+const CACHE_NAME = 'neuralese-observatory-pwa-v6.6.2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,8 @@ const CORE_ASSETS = [
   './academy/styles.css',
   './academy/lab.html',
   './academy/manifest.webmanifest',
+  './academy/icon-192.png',
+  './academy/icon-512.png',
   './academy/appendix.html',
   './academy/appendix.mjs',
   './academy/reference.html',
