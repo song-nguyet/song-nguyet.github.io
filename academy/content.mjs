@@ -2,7 +2,7 @@ export const EVIDENCE_STATUSES = Object.freeze(['measured (internal)', 'demo', '
 
 const hub = 'https://github.com/song-nguyet/song-nguyet.github.io/blob/main/';
 const jko = 'https://github.com/song-nguyet/jko-neuralese/releases/tag/v5.0.0';
-const sdk = 'https://github.com/song-nguyet/neuralese-sdk/blob/v4.2.0/README.md';
+const sdk = 'https://github.com/song-nguyet/neuralese-sdk/releases/latest';
 const pocketLab = 'https://github.com/song-nguyet/neuralese-pocket-lab/releases/latest';
 const stepKinds = ['concept', 'experiment', 'evidence', 'check'];
 
@@ -118,7 +118,7 @@ export const LESSON_MANIFEST = [
       {
         status: 'demo',
         sourceUrl: sdk,
-        sourceRef: 'Neuralese SDK v4.2.0 · NTP frame documentation',
+        sourceRef: 'Neuralese SDK latest release · NTP frame documentation',
         limitation: {
           vi: 'Mô phỏng giúp đọc bố cục khung; nó không kiểm thử sự tuân thủ NTP hay bảo đảm an toàn mật mã.',
           en: 'The simulator illustrates frame layout; it does not test NTP conformance or establish cryptographic security.',
