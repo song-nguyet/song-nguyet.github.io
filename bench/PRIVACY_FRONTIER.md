@@ -72,7 +72,11 @@ reaches independent validation coverage 0.97 (width 0.0575) vs percentile 0.71 (
 is documented in [`PRIVACY_FRONTIER_PILOT_V11.md`](PRIVACY_FRONTIER_PILOT_V11.md): on boundary-6
 contextual hidden states (reference AUC 0.99845), floor 0.005 reaches validation coverage 1.000
 at width 0.0641 vs percentile 0.550, BCa 0.450, smoothed σ=0.25 0.825 (over-covers; 40
-replicates, n_test=30). A combined cluster+PCA defense follow-up is
+replicates, n_test=30). A distribution-robustness follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V12.md`](PRIVACY_FRONTIER_PILOT_V12.md): across 3/5/8-D Gaussians and
+coupling 0.0/0.25, floor 0.015 is selected in all four and validation coverage is 0.99–1.00
+(width 0.0336–0.0406) vs percentile 0.81–0.85 / BCa 0.82–0.90 / smoothed σ=0.25 0.96–0.97. A
+combined cluster+PCA defense follow-up is
 documented in [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md): `cluster_8_pca_8`
 gives kNN AUC 0.4914 at utility 0.9519 and `cluster_8_pca_12` gives NB 0.5091 / ridge 0.3998 /
 kNN 0.5175 at utility 0.9630, versus single-stage kNN 0.60–0.68. A contextual-channel
