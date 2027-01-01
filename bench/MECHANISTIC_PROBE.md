@@ -45,4 +45,7 @@ test accuracy 0.417–0.542) — no robust patching signal. An SAE baseline at Q
 documented in [`MECHANISTIC_PROBE_PILOT_V9.md`](MECHANISTIC_PROBE_PILOT_V9.md): top-k SAE
 (896 dict, top-k 16, 200 epochs; train MSE 324.31→0.0282) selected 16 features; best feature
 Δ +0.0139 (2.9% of +0.4765 gap) vs full +0.3162 / probe +0.2898 — no single SAE feature
-localizes the effect. All remain development-only with no mechanistic claim.
+localizes the effect. An overcomplete 2× SAE follow-up is documented in
+[`MECHANISTIC_PROBE_PILOT_V10.md`](MECHANISTIC_PROBE_PILOT_V10.md): dict 1792/top-k 16 (MSE
+305.42→0.0203) gives best feature Δ +0.0107 (2.2% gap), 8/16 positive — still no single
+localizing feature. All remain development-only with no mechanistic claim.
