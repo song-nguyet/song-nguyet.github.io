@@ -135,3 +135,22 @@ Freeze blockers/resource audit and historical splits/reports are unchanged.
 python3 -m unittest bench.test_agent_transport -v
 python3 bench/big_bets/validate_result.py bench/results/bench_agent_transport_contract_v1.json
 ```
+
+## SmolLM2 slot encoder–decoder pilot on fragment-sum contract (2027-01-01)
+
+`bench/agent_slot_encoder_pilot.py` trained a small linear slot encoder + tanh receiver
+MLP on frozen cached **SmolLM2-135M** mean-pooled fragment hidden states (576-D, pure NumPy)
+for a deterministic 3-fragment sum contract (values 1..5, train seed `20261230` 60 items,
+held-out seed `20270101` 40 items; train on train seed only). Slot outputs are encoded/decoded
+through `agent_transport` as 4×float32 = 16 B/slot; K=3 uses 48 B, K=1 16 B.
+
+Held-out exact accuracy (n=40): `latent_bus_k3` **16/40 = 0.40** [0.263, 0.554], MAE 0.70,
+corr 0.943; `slot_shuffle` 13/40 = 0.325; `no_sender` 5/40 = 0.125; `latent_k1` 3/40 = 0.075;
+`repeated_k1` 2/40 = 0.05; `random_slots` 0/40 = 0.0. Report
+`bench/results/bench_agent_slot_encoder_pilot_v1.json` validates. Deviations:
+`synthetic_fragment_sum_contract_only`, `one_cached_sender_model_smollm2`,
+`no_llm_text_receiver_baseline`, `small_trained_receiver_mlp`.
+
+This is development-only synthetic fragment-sum contract evidence: **not** Bench-Agent v2
+JSON-task performance, **not** a latent-bus superiority claim, no LLM text receiver baseline,
+no hidden split, no confirmatory claim; splits/reports/audit/freeze gate/CLAIMS unchanged.

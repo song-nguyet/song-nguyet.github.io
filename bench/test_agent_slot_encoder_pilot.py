@@ -1,0 +1,136 @@
+"""Model-free tests for the Bench-Agent SmolLM2 slot encoder-decoder pilot."""
+from __future__ import annotations
+
+import re
+import unittest
+
+import numpy as np
+
+from bench import agent_slot_encoder_pilot as pilot
+from bench.big_bets import validate_result
+
+
+class FakeEmbedder:
+    hidden_size = 16
+    model_id = "fake-fragment-feature-model"
+    revision = "test-only"
+    runtime = "injected-fake"
+
+    def encode_texts(self, texts):
+        rows = []
+        for text in texts:
+            match = re.search(r"fragment (\d+) contributes value=(\d+)", str(text))
+            if not match:
+                raise ValueError(f"unexpected fragment text: {text!r}")
+            idx, val = int(match.group(1)), int(match.group(2))
+            row = [0.0] * self.hidden_size
+            row[0] = val / 5.0
+            row[1] = (val / 5.0) ** 2
+            row[2 + idx] = 1.0
+            row[5 + val - 1] = 1.0
+            row[10 + idx] = float(idx)
+            row[13] = float(val)
+            row[14] = float(idx) / 2.0
+            row[15] = 1.0
+            rows.append(row)
+        return np.asarray(rows, dtype=np.float64)
+
+
+class TestSlotEncoderPilot(unittest.TestCase):
+    def test_fragment_sum_split_is_deterministic_and_answers_sum(self):
+        s1 = pilot.generate_fragment_sum_split(seed=7, items_per_family=12)
+        s2 = pilot.generate_fragment_sum_split(seed=7, items_per_family=12)
+        s3 = pilot.generate_fragment_sum_split(seed=8, items_per_family=12)
+        self.assertEqual(s1, s2)
+        self.assertNotEqual(s1, s3)
+        self.assertEqual(s1["split_id"], "bench-agent-fragment-sum-slot-v1-seed7")
+        self.assertEqual(len(s1["items"]), 12)
+        for item in s1["items"]:
+            self.assertEqual(len(item["fragments"]), 3)
+            vals = [int(re.search(r"value=(\d+)", frag["text"]).group(1)) for frag in item["fragments"]]
+            self.assertEqual(sum(vals), item["answer"])
+            self.assertTrue(3 <= item["answer"] <= 15)
+        self.assertEqual(len(pilot.split_hash(s1)), 64)
+
+    def test_train_and_test_id_sets_are_disjoint(self):
+        train = pilot.generate_fragment_sum_split(seed=20261230, items_per_family=12)
+        test = pilot.generate_fragment_sum_split(seed=20270101, items_per_family=12)
+        train_item_ids = {item["id"] for item in train["items"]}
+        test_item_ids = {item["id"] for item in test["items"]}
+        train_frag_ids = {frag["id"] for item in train["items"] for frag in item["fragments"]}
+        test_frag_ids = {frag["id"] for item in test["items"] for frag in item["fragments"]}
+        self.assertFalse(train_item_ids & test_item_ids)
+        self.assertFalse(train_frag_ids & test_frag_ids)
+
+    def test_run_pilot_rejects_same_train_and_test_seed(self):
+        with self.assertRaises(ValueError):
+            pilot.run_pilot(
+                source_commit="abcdef1",
+                embedder=FakeEmbedder(),
+                train_seed=20261230,
+                test_seed=20261230,
+                train_items=4,
+                test_items=4,
+                epochs=1,
+            )
+
+    def test_slot_shuffle_control_is_not_identity_for_prone_seeds(self):
+        raw = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
+        for seed in (0, 4, 5, 17, 21, 38):
+            with self.subTest(seed=seed):
+                shuffled = pilot._mode_slots(raw, "slot_shuffle", seed, item_id=f"item-{seed}")
+                self.assertNotEqual(shuffled, raw)
+
+    def test_run_pilot_fake_embedder_report_contracts_and_controls(self):
+        report = pilot.run_pilot(
+            source_commit="abcdef1",
+            embedder=FakeEmbedder(),
+            train_items=120,
+            test_items=20,
+            epochs=600,
+            seeds=(7,),
+        )
+        self.assertEqual(validate_result.validate_result(report), [])
+        self.assertEqual(report["study_id"], "DRAFT-BENCH-AGENT")
+        self.assertEqual(report["status"], "pilot")
+        self.assertEqual(report["evidence_class"], "internal_self_reported")
+        self.assertTrue(report["development_only"])
+        self.assertFalse(report["confirmatory_claim"])
+        expected_split = pilot.generate_fragment_sum_split(seed=20270101, items_per_family=20)
+        self.assertEqual(report["split"]["split_id"], expected_split["split_id"])
+        self.assertEqual(report["split"]["split_sha256"], pilot.split_hash(expected_split))
+        self.assertEqual(report["seeds"], [7])
+        for needle in (
+            "synthetic_fragment_sum_contract_only",
+            "one_cached_sender_model_smollm2",
+            "no_llm_text_receiver_baseline",
+            "small_trained_receiver_mlp",
+        ):
+            self.assertIn(needle, report["deviations"])
+        self.assertIn("not Bench-Agent v2", report["limits"])
+        self.assertIn("not a latent-bus superiority claim", report["limits"])
+        self.assertIn("no confirmatory claim", report["limits"])
+        modes = report["metrics"]["modes"]
+        self.assertEqual(set(modes), set(pilot.MODES))
+        self.assertEqual(modes["latent_bus_k3"]["accounting"]["latent_payload_bytes_per_item"], 48)
+        self.assertEqual(modes["latent_k1"]["accounting"]["latent_payload_bytes_per_item"], 16)
+        self.assertEqual(modes["no_sender"]["accounting"]["latent_payload_bytes_per_item"], 0)
+        agg = report["metrics"]["aggregate"]
+        self.assertGreater(agg["latent_bus_k3"]["success_rate"], agg["no_sender"]["success_rate"])
+        self.assertGreater(agg["latent_bus_k3"]["success_rate"], agg["latent_k1"]["success_rate"])
+        self.assertGreaterEqual(agg["latent_bus_k3"]["success_rate"], 0.8)
+
+    def test_run_pilot_is_deterministic_for_same_seed(self):
+        kwargs = dict(
+            source_commit="abcdef1",
+            embedder=FakeEmbedder(),
+            train_items=20,
+            test_items=10,
+            epochs=25,
+            seeds=(7,),
+        )
+        self.assertEqual(pilot.run_pilot(**kwargs), pilot.run_pilot(**kwargs))
+
+
+if __name__ == "__main__":
+    unittest.main()
