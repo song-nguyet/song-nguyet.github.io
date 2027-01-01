@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 61,
+  "big_bet_valid": 62,
   "by_study": {
     "DRAFT-ALIEN-TELEPATHY": {
       "all_development_only": true,
@@ -162,14 +162,15 @@
     "U6-COUNTERFACTUAL-WORLD-MODEL": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 3,
+      "count": 4,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u6_counterfactual_cpu_pilot_v1.json",
         "wave5_u6_counterfactual_cross_modal_pilot_v1.json",
-        "wave5_u6_cpu_vision_video_audit_v2.json"
+        "wave5_u6_cpu_vision_video_audit_v2.json",
+        "wave5_u6_vit_tiny_grid_encoder_v3.json"
       ],
       "statuses": [
         "pilot"
@@ -718,6 +719,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u6_vit_tiny_grid_encoder_v3.json",
+      "limits": "Development-only U6 pretrained vision encoder feasibility pilot on synthetic 4x4 uniform-palette grids with WinKawaks/vit-tiny-patch16-224: pure-NumPy ViT-Tiny forward pass (no PyTorch reference parity check), train-split ridge linear probe, single seed, no fine-tuning, no video encoder run, no planner model, no multimodal or robotics claim, JEPA track separate, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 4,
+      "source_commit": "f36a7a8",
+      "split_id": "u6-pretrained-vit-tiny-grid-encoder-v3",
+      "split_sha256": "24c1525383d0f7d1a3fc1828255885c96ea0e37e3cf6404ffca9149b70d0da49",
+      "status": "pilot",
+      "study_id": "U6-COUNTERFACTUAL-WORLD-MODEL"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u7_mechanistic_component_layer18_individual_neurons_pilot_v6.json",
       "limits": "Development-only U7 layer-18 component localization pilot on Qwen2.5-0.5B: last prompt-token per-head attention/MLP patches at layer index 18 with continuation through layers 19–23, full-residual and centroid probe-direction controls, 16 train / 12 held-out country-capital facts, one template, one seed; no SAE baseline, no causal-circuit claim, no neuron-level or multi-layer scan beyond layer 18, no confidence interval, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
       "row_count": 35,
@@ -1132,5 +1146,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 70
+  "total_json_files": 71
 }

@@ -1,0 +1,167 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U6-COUNTERFACTUAL-WORLD-MODEL",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "f36a7a8",
+  "split": {
+    "split_id": "u6-pretrained-vit-tiny-grid-encoder-v3",
+    "split_sha256": "24c1525383d0f7d1a3fc1828255885c96ea0e37e3cf6404ffca9149b70d0da49"
+  },
+  "model_manifest": [
+    {
+      "id": "WinKawaks/vit-tiny-patch16-224",
+      "revision": "77d1485af66b34d4ed0fe95dbb0c60c7496f950b",
+      "hidden_size": 192,
+      "layers": 12,
+      "runtime": "pure-numpy-vit-fp32",
+      "config_sha256": "7e5aeb1add0a832153071a858bb18145cafb809e54e7fea4e5dc1183c82078f5",
+      "preprocessor_sha256": "90d1ae427c27d2b9dcb01f6a62ba96aa67aac2de1697c59cd212055b5035c4a2",
+      "checkpoint_sha256": "a9146f3ee7cf6de399190132627e4aef1aeddd13692f5b333f24629dd36c37b0",
+      "note": "tiny Vision Transformer (patch16-224, 12 layers, 192-D CLS embedding), pure-NumPy inference over the pinned safetensors checkpoint"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 4,
+    "rows": [
+      {
+        "condition": "vit_raw_fp32",
+        "feature_dim": 192,
+        "bytes_per_item": 768,
+        "readout_parameter_bytes": 61760,
+        "n_train": null,
+        "n_test": 40,
+        "cell_correct": 195,
+        "cell_total": 640,
+        "cell_accuracy": 0.3046875,
+        "exact_grid_correct": 0,
+        "exact_grid_accuracy": 0.0
+      },
+      {
+        "condition": "vit_raw_fp16",
+        "feature_dim": 192,
+        "bytes_per_item": 384,
+        "readout_parameter_bytes": 61760,
+        "n_train": null,
+        "n_test": 40,
+        "cell_correct": 194,
+        "cell_total": 640,
+        "cell_accuracy": 0.303125,
+        "exact_grid_correct": 0,
+        "exact_grid_accuracy": 0.0
+      },
+      {
+        "condition": "vit_pca16_fp16",
+        "feature_dim": 16,
+        "bytes_per_item": 32,
+        "readout_parameter_bytes": 5440,
+        "n_train": null,
+        "n_test": 40,
+        "cell_correct": 227,
+        "cell_total": 640,
+        "cell_accuracy": 0.3546875,
+        "exact_grid_correct": 0,
+        "exact_grid_accuracy": 0.0
+      },
+      {
+        "condition": "vit_pca8_fp16",
+        "feature_dim": 8,
+        "bytes_per_item": 16,
+        "readout_parameter_bytes": 2880,
+        "n_train": null,
+        "n_test": 40,
+        "cell_correct": 197,
+        "cell_total": 640,
+        "cell_accuracy": 0.3078125,
+        "exact_grid_correct": 0,
+        "exact_grid_accuracy": 0.0
+      }
+    ],
+    "split": {
+      "train_seed": 20261230,
+      "test_seed": 20261231,
+      "train_items": 120,
+      "test_items": 40,
+      "grid_size": 4,
+      "cell_size": 16,
+      "frame_size_px": 64,
+      "palette_classes": 5,
+      "token_sampling": "uniform iid classes 0..4 per grid cell"
+    },
+    "encoder": {
+      "model_id": "WinKawaks/vit-tiny-patch16-224",
+      "revision": "77d1485af66b34d4ed0fe95dbb0c60c7496f950b",
+      "hidden_size": 192,
+      "num_layers": 12,
+      "num_heads": 3,
+      "image_size": 224,
+      "patch_size": 16,
+      "preprocessing": "uniform palette frame rendered at cell_size then PIL bilinear resize to 224x224; mean/std 0.5",
+      "embedding": "CLS token after final LayerNorm",
+      "runtime": "pure-numpy-vit-fp32",
+      "checkpoint_sha256": "a9146f3ee7cf6de399190132627e4aef1aeddd13692f5b333f24629dd36c37b0",
+      "config_sha256": "7e5aeb1add0a832153071a858bb18145cafb809e54e7fea4e5dc1183c82078f5",
+      "preprocessor_sha256": "90d1ae427c27d2b9dcb01f6a62ba96aa67aac2de1697c59cd212055b5035c4a2",
+      "checkpoint_bytes": 22892422,
+      "pytorch_parity_checked": false
+    },
+    "probe": {
+      "method": "ridge regression one-vs-rest linear probe from embedding to grid-cell token one-hot; argmax per cell",
+      "lambda": 1.0,
+      "standardization": "train-split feature mean/std",
+      "target": "4x4 cells x 5 classes"
+    },
+    "budgets": {
+      "raw_frame_bytes": 12288,
+      "png_bytes_mean": 218.575,
+      "png_bytes_min": 201,
+      "png_bytes_max": 229,
+      "patch_tokens_baseline": {
+        "encoding": "16 cells x 3 bits = 6 bytes/item",
+        "bytes_per_item": 6,
+        "exact_reconstruction_accuracy": 1.0,
+        "note": "deterministic palette cell-token decoder baseline, not a learned encoder"
+      },
+      "vit_payload_bytes": {
+        "vit_raw_fp32": 768,
+        "vit_raw_fp16": 384,
+        "vit_pca16_fp16": 32,
+        "vit_pca8_fp16": 16
+      }
+    },
+    "latency_ms": {
+      "n_frames_timed": 160,
+      "median": 168.6155770003097,
+      "mean": 161.75963417472303,
+      "p95": 197.55659584479872
+    },
+    "environment": {
+      "python": "3.14.10",
+      "platform": "Android-13-aarch64-64bit-ELF",
+      "machine": "aarch64",
+      "processor": "",
+      "cpu_count": 8,
+      "process_rss_bytes": 96038912,
+      "system_mem_total_bytes": 7801024512,
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+    },
+    "runtime_seconds": 25.976
+  },
+  "uncertainties": {
+    "method": "deterministic synthetic 4x4 palette grids rendered to RGB frames; pure-NumPy ViT-Tiny CLS embeddings; train-split stochastic/ridge linear probe to recover cell tokens; per-frame CPU latency measured sequentially",
+    "note": "one small synthetic 4x4 grid distribution, one pretrained checkpoint, no fine-tuning; linear probe is trained on 120 grids and tested on 40 held-out grids; no planner model or video encoder run"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/vit_tiny_grid_encoder_pilot.py",
+    "bench/results/wave5_u6_vit_tiny_grid_encoder_v3.json",
+    "bench/COUNTERFACTUAL_CROSS_MODAL_PILOT_V3.md"
+  ],
+  "limits": "Development-only U6 pretrained vision encoder feasibility pilot on synthetic 4x4 uniform-palette grids with WinKawaks/vit-tiny-patch16-224: pure-NumPy ViT-Tiny forward pass (no PyTorch reference parity check), train-split ridge linear probe, single seed, no fine-tuning, no video encoder run, no planner model, no multimodal or robotics claim, JEPA track separate, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
