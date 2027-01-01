@@ -144,7 +144,7 @@ def main() -> int:
     py = sys.executable
 
     checks: list[dict] = []
-    checks.append(run_command("Evidence integrity gate", [py, "bench/verify_evidence.py", "--root", "."], root))
+    checks.append(run_command("Evidence integrity gate (strict all claims)", [py, "bench/verify_evidence.py", "--root", ".", "--strict-all-claims"], root))
     checks.append(run_command("Evidence gate unit tests", [py, "bench/test_verify_evidence.py", "-v"], root))
     checks.append(run_command("Signature/doc drift gate", [py, "bench/verify_signature_docs.py", "--root", "."], root))
     checks.append(run_command("Signature/doc drift tests", [py, "bench/test_verify_signature_docs.py", "-v"], root))
