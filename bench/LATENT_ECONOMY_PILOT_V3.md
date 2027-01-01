@@ -1,6 +1,9 @@
 # U4 Multi-Agent Latent Economy — Qwen2.5-0.5B multi-sender feasibility pilot
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`LATENT_ECONOMY_PILOT_V4.md`](LATENT_ECONOMY_PILOT_V4.md) controls the A-option
+position bias with independent yes/no candidate scoring (2 calls/item): accuracy 0.50–0.5833,
+tiny content preference, negative yes/no margins — still chance on SmolLM2-135M.
 **Runner commit:** `a87f462` (`bench/latent_economy_small_model_pilot.py`)
 **Result artifact:** `bench/results/wave5_u4_latent_economy_qwen_pilot_v3.json`
 **Result SHA-256:** `46f91405cb6d792d65ca9d98a26e6dcf69be7a8ec3d9a872dbb364a119333dfd`
