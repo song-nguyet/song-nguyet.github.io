@@ -134,7 +134,7 @@ def main():
 
                 # 1. Vector experiment.
                 page.locator("#vector-x").fill("4")
-                expect(page.locator("#academy-progress")).to_contain_text("1 / 5 lessons")
+                expect(page.locator("#academy-progress")).to_contain_text("1 / 7 lessons")
                 expect(page.locator("[data-check-status]")).to_contain_text(
                     "This lesson is complete."
                 )
@@ -147,7 +147,7 @@ def main():
                 expect(relay_boxes).to_have_count(3)
                 relay_boxes.nth(0).check()
                 relay_boxes.nth(2).check()
-                expect(page.locator("#academy-progress")).to_contain_text("2 / 5 lessons")
+                expect(page.locator("#academy-progress")).to_contain_text("2 / 7 lessons")
                 page.locator('#academy-next [data-action="next"]').click()
                 assert_hash(page, "#lesson/wire")
 
@@ -156,7 +156,7 @@ def main():
                 page.locator('#academy-experiment input[type="checkbox"]').check()
                 page.select_option("#wire-before", "accepted")
                 page.select_option("#wire-after", "rejected")
-                expect(page.locator("#academy-progress")).to_contain_text("3 / 5 lessons")
+                expect(page.locator("#academy-progress")).to_contain_text("3 / 7 lessons")
                 page.locator('#academy-next [data-action="next"]').click()
                 assert_hash(page, "#lesson/firewall")
 
@@ -173,7 +173,7 @@ def main():
                 page.locator(
                     'input[name="firewall-conclusion"][value="scoped-probe"]'
                 ).check()
-                expect(page.locator("#academy-progress")).to_contain_text("4 / 5 lessons")
+                expect(page.locator("#academy-progress")).to_contain_text("4 / 7 lessons")
                 page.locator('#academy-next [data-action="next"]').click()
                 assert_hash(page, "#lesson/evidence")
 
@@ -183,22 +183,46 @@ def main():
                 )
                 page.select_option("#evidence-card", "0")
                 page.locator('input[name="evidence-answer"]').first.check()
-                expect(page.locator("#academy-progress")).to_contain_text("5 / 5 lessons")
+                expect(page.locator("#academy-progress")).to_contain_text("5 / 7 lessons")
+                page.locator('#academy-next [data-action="next"]').click()
+                assert_hash(page, "#lesson/depth")
+
+                # 6. Depth: try an early and a late receiver layer.
+                expect(page.locator("[data-lesson-title]")).to_have_text(
+                    "Depth and layer position"
+                )
+                page.select_option("#depth-target", "8")
+                page.select_option("#depth-target", "24")
+                expect(page.locator("#academy-progress")).to_contain_text("6 / 7 lessons")
+                page.locator('#academy-next [data-action="next"]').click()
+                assert_hash(page, "#lesson/multislot")
+
+                # 7. Multislot: compare K=4 and repeated K=1 at matched budget.
+                expect(page.locator("[data-lesson-title]")).to_have_text(
+                    "Multiple slots and matched budgets"
+                )
+                page.locator(
+                    'input[name="multislot-mode"][value="k4"]'
+                ).check()
+                page.locator(
+                    'input[name="multislot-mode"][value="repeat"]'
+                ).check()
+                expect(page.locator("#academy-progress")).to_contain_text("7 / 7 lessons")
                 page.locator('#academy-next [data-action="next"]').click()
                 expect(page.locator("#academy-checkpoint")).to_contain_text(
-                    "All five lessons and five checks are complete."
+                    "All seven lessons and seven checks are complete."
                 )
 
                 # Reload persistence while offline.
                 page.reload(wait_until="load")
-                expect(page.locator("#academy-progress")).to_contain_text("5 / 5 lessons")
+                expect(page.locator("#academy-progress")).to_contain_text("7 / 7 lessons")
                 expect(page.locator("[data-lesson-title]")).to_have_text(
-                    "Reading evidence cards"
+                    "Multiple slots and matched budgets"
                 )
 
                 # Reset clears progress/language and relocks later lessons.
                 page.locator("#academy-reset").click()
-                expect(page.locator("#academy-progress")).to_contain_text("0 / 5")
+                expect(page.locator("#academy-progress")).to_contain_text("0 / 7")
                 expect(page.locator("html")).to_have_attribute("lang", "vi")
                 page.wait_for_function("window.location.hash === '#lesson/vectors'")
                 expect(page.locator("[data-lesson-title]")).to_have_text("Trạng thái vectơ")
@@ -209,6 +233,28 @@ def main():
                 page.evaluate("window.location.hash = '#lesson/evidence'")
                 assert_hash(page, "#lesson/vectors")
                 expect(page.locator("[data-lesson-title]")).to_have_text("Trạng thái vectơ")
+                expect(page.locator("#academy-nav a").nth(6)).to_have_attribute(
+                    "aria-disabled", "true"
+                )
+
+                # Optional appendix and reference pages work offline.
+                page.goto(base + "/academy/appendix.html", wait_until="load")
+                expect(page).to_have_title(re.compile(r"Advanced appendix"))
+                expect(page.locator("#appendix-title")).to_have_text(
+                    "Phụ lục nâng cao: vị trí tầng"
+                )
+                expect(page.locator("#appendix-remaining")).to_have_text("13")
+                page.select_option("#appendix-target", "24")
+                expect(page.locator("#appendix-remaining")).to_have_text("5")
+                page.goto(base + "/academy/reference.html", wait_until="load")
+                expect(page).to_have_title(re.compile(r"Thuật ngữ"))
+                page.wait_for_function(
+                    "() => document.querySelectorAll('#reference-claims .academy-card').length > 0"
+                )
+                page.fill("#reference-search", "NTP")
+                page.wait_for_function(
+                    "() => document.querySelectorAll('#reference-glossary .academy-card').length > 0"
+                )
 
                 # Embedded lab is available offline and loads its same-origin root iframe.
                 page.goto(base + "/academy/lab.html", wait_until="load")
@@ -231,7 +277,7 @@ def main():
                     raise AssertionError(f"Academy page errors: {page_errors}")
 
                 print(
-                    "academy browser smoke: offline PWA, 5 lessons, language, "
+                    "academy browser smoke: offline PWA, 7 lessons, appendix, reference, language, "
                     "keyboard, reload, reset, lock fallback, embedded lab OK"
                 )
             finally:

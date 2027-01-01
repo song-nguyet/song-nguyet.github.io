@@ -11,10 +11,12 @@ const copy = {
     htmlLang: 'vi',
     skip: 'Chuyển tới nội dung bài học',
     title: 'Học tín hiệu phía sau con số',
-    lede: 'Năm bài ngắn. Thí nghiệm mẫu có thể lặp lại, nhãn bằng chứng trung thực và tiến độ chỉ lưu trên máy này.',
+    lede: 'Bảy bài ngắn. Thí nghiệm mẫu có thể lặp lại, nhãn bằng chứng trung thực và tiến độ chỉ lưu trên máy này.',
     start: 'Bắt đầu lộ trình',
     startResume: 'Tiếp tục lộ trình',
     lab: 'Khám phá phòng thí nghiệm',
+    appendix: 'Phụ lục nâng cao',
+    reference: 'Thuật ngữ & Bằng chứng',
     hub: 'Về trang chính',
     language: 'Ngôn ngữ',
     progress: 'Tiến độ',
@@ -42,8 +44,8 @@ const copy = {
     openSource: 'Mở nguồn gốc',
     checkpoint: 'Điểm dừng cuối',
     summaryTitle: 'Tổng kết hoàn thành',
-    summaryIntro: 'Đây là sổ theo dõi cục bộ, không phải bài thi. Năm bài chỉ hoàn thành khi mỗi kiểm tra đạt.',
-    summaryDone: 'Đã hoàn thành cả năm bài và năm kiểm tra.',
+    summaryIntro: 'Đây là sổ theo dõi cục bộ, không phải bài thi. Bảy bài chỉ hoàn thành khi mỗi kiểm tra đạt.',
+    summaryDone: 'Đã hoàn thành cả bảy bài và bảy kiểm tra.',
     summaryPending: 'Còn kiểm tra chưa đạt. Quay lại bài còn thiếu để hoàn thành.',
     summaryList: 'Trạng thái các bài học',
     passed: 'Đã đạt',
@@ -87,15 +89,33 @@ const copy = {
     evidenceMatch: 'Khớp',
     evidenceNoMatch: 'Chưa khớp',
     demoResult: 'Kết quả mẫu',
+    depthTarget: 'Tầng nhận trong mô hình mẫu 30 tầng',
+    depthRemaining: 'Số tầng còn lại sau tầng nhận',
+    depthWindow: 'Cửa sổ tín hiệu mẫu',
+    depthDistance: 'Khoảng cách tầng gửi–nhận',
+    depthTested: 'Các tầng đã thử',
+    depthHint: 'Thử ít nhất một tầng sớm (≤ 10) và một tầng muộn (≥ 22).',
+    depthScope: 'Mô hình 30 tầng chỉ là đồ họa; cửa sổ tín hiệu là công thức mẫu, không phải phép đo mô hình thật.',
+    multislotMode: 'Chế độ ngân sách khớp',
+    multislotK4: 'Bốn khe khác nhau (K=4)',
+    multislotRepeat: 'Bốn bản sao của một khe (K=1 × 4)',
+    multislotSlots: 'Các khe mẫu',
+    multislotDistinct: 'Số giá trị khác nhau',
+    multislotBytes: 'Tổng byte khớp',
+    multislotToy: 'Kết quả mẫu',
+    multislotHint: 'Xem cả hai chế độ để so sánh cùng ngân sách.',
+    multislotScope: 'Minh họa không dùng trọng số mô hình và không kết luận phương án nào luôn tốt hơn; xem thẻ bằng chứng C48/C53/C54.',
   },
   en: {
     htmlLang: 'en',
     skip: 'Skip to lesson content',
     title: 'Learn the signal behind the number',
-    lede: 'Five short lessons. Deterministic toy experiments, honest evidence labels, and progress stored only on this device.',
+    lede: 'Seven short lessons. Deterministic toy experiments, honest evidence labels, and progress stored only on this device.',
     start: 'Start the path',
     startResume: 'Continue the path',
     lab: 'Explore the lab',
+    appendix: 'Advanced appendix',
+    reference: 'Glossary & claims',
     hub: 'Back to hub',
     language: 'Language',
     progress: 'Progress',
@@ -123,8 +143,8 @@ const copy = {
     openSource: 'Open source',
     checkpoint: 'Final checkpoint',
     summaryTitle: 'Completion summary',
-    summaryIntro: 'This is local bookkeeping, not another exam. The five lessons count only when each check passes.',
-    summaryDone: 'All five lessons and five checks are complete.',
+    summaryIntro: 'This is local bookkeeping, not another exam. The seven lessons count only when each check passes.',
+    summaryDone: 'All seven lessons and seven checks are complete.',
     summaryPending: 'Some checks are still open. Return to the remaining lessons to finish.',
     summaryList: 'Lesson status',
     passed: 'Passed',
@@ -168,6 +188,22 @@ const copy = {
     evidenceMatch: 'Match',
     evidenceNoMatch: 'No match',
     demoResult: 'Toy result',
+    depthTarget: 'Receiver layer in the toy 30-layer model',
+    depthRemaining: 'Layers remaining after receiver layer',
+    depthWindow: 'Toy signal window',
+    depthDistance: 'Sender–receiver layer distance',
+    depthTested: 'Tested layers',
+    depthHint: 'Try at least one early layer (≤ 10) and one late layer (≥ 22).',
+    depthScope: 'The 30-layer model is a diagram; the signal window is a toy formula, not a real model measurement.',
+    multislotMode: 'Matched-budget mode',
+    multislotK4: 'Four distinct slots (K=4)',
+    multislotRepeat: 'Four copies of one slot (K=1 × 4)',
+    multislotSlots: 'Toy slots',
+    multislotDistinct: 'Distinct values',
+    multislotBytes: 'Matched total bytes',
+    multislotToy: 'Toy result',
+    multislotHint: 'View both modes to compare equal budgets.',
+    multislotScope: 'The illustration uses no model weights and does not claim either option always wins; read the C48/C53/C54 evidence cards.',
   },
 };
 
@@ -405,6 +441,76 @@ function renderFirewall(body, lesson, language, input, onChange) {
   );
 }
 
+function renderDepth(body, lesson, language, input, onChange) {
+  const text = copy[language];
+  const rawLayer = Number(input.targetLayer);
+  const targetLayer = Number.isInteger(rawLayer) && rawLayer >= 0 && rawLayer <= 29 ? rawLayer : 16;
+  const tested = Array.isArray(input.tested) ? input.tested : [];
+  const result = runExperiment('depth', { senderLayer: 18, targetLayer, tested });
+  const update = value => {
+    const layer = Number(value);
+    const nextTested = [...new Set([...tested, layer])].sort((a, b) => a - b);
+    onChange({ ...input, targetLayer: layer, tested: nextTested });
+  };
+  body.replaceChildren(
+    h('div', { className: 'academy-field' },
+      h('label', { for: 'depth-target', text: text.depthTarget }),
+      h('select', {
+        id: 'depth-target', className: 'academy-select', value: String(targetLayer),
+        onChange: event => update(event.target.value),
+      }, Array.from({ length: 30 }, (_, layer) => h('option', { value: String(layer), text: `L${layer}` }))),
+    ),
+    h('div', { className: 'academy-result', 'aria-live': 'polite' },
+      resultList([
+        [text.depthRemaining, String(result.remainingLayers)],
+        [text.depthWindow, `${result.toySignalWindowPct}%`],
+        [text.depthDistance, String(result.toyLayerDistance)],
+        [text.depthTested, result.tested.length ? result.tested.join(', ') : '—'],
+      ]),
+      h('p', { text: text.depthHint }),
+      h('p', { text: result.limitation[language] }),
+    ),
+  );
+}
+
+function renderMultislot(body, lesson, language, input, onChange) {
+  const text = copy[language];
+  const mode = input.mode === 'repeat' ? 'repeat' : 'k4';
+  const compared = Array.isArray(input.compared) ? input.compared : [];
+  const result = runExperiment('multislot', { mode, compared });
+  const choose = nextMode => onChange({
+    ...input,
+    mode: nextMode,
+    // The mode currently displayed counts as viewed when the learner switches.
+    compared: [...new Set([...compared, mode, nextMode])],
+  });
+  body.replaceChildren(
+    h('fieldset', { className: 'academy-fieldset' },
+      h('legend', { text: text.multislotMode }),
+      [['k4', text.multislotK4], ['repeat', text.multislotRepeat]].map(([value, label]) => (
+        h('label', { className: 'academy-choice' },
+          h('input', {
+            type: 'radio', name: 'multislot-mode', value,
+            checked: mode === value,
+            onChange: () => choose(value),
+          }),
+          h('span', { text: label }),
+        )
+      )),
+    ),
+    h('div', { className: 'academy-result', 'aria-live': 'polite' },
+      resultList([
+        [text.multislotSlots, result.slots.join(' ')],
+        [text.multislotDistinct, String(result.distinctValues)],
+        [text.multislotBytes, String(result.matchedBytes)],
+        [text.multislotToy, String(result.toyMatched)],
+      ]),
+      h('p', { text: text.multislotHint }),
+      h('p', { text: result.limitation[language] }),
+    ),
+  );
+}
+
 function renderEvidenceExperiment(body, lesson, language, state, onChange) {
   const text = copy[language];
   const cards = lesson.evidence;
@@ -448,6 +554,8 @@ function renderExperiment(body, lesson, language, state, onChange) {
     wire: renderWire,
     firewall: renderFirewall,
     evidence: renderEvidenceExperiment,
+    depth: renderDepth,
+    multislot: renderMultislot,
   };
   if (handlers[id]) handlers[id](body, lesson, language, state, onChange);
   else body.replaceChildren(h('p', { text: `Unsupported experiment: ${id}` }));
@@ -643,6 +751,16 @@ export function createAcademyApp({
       const card = experimentState?.answer ?? (Number.isInteger(experimentState?.answerIndex) ? cards[experimentState.answerIndex] : null);
       return Number.isInteger(experimentState?.cardIndex) && card
         ? { cardIndex: experimentState.cardIndex, answer: card }
+        : null;
+    }
+    if (id === 'depth') {
+      return Array.isArray(experimentState?.tested)
+        ? { senderLayer: 18, targetLayer: Number(experimentState.targetLayer ?? 16), tested: experimentState.tested }
+        : null;
+    }
+    if (id === 'multislot') {
+      return Array.isArray(experimentState?.compared)
+        ? { mode: experimentState.mode ?? 'k4', compared: experimentState.compared }
         : null;
     }
     return null;

@@ -107,7 +107,57 @@ function evidence({ cardIndex, answer }) {
   };
 }
 
-export const EXPERIMENTS = Object.freeze({ vector, relay, wire, firewall, evidence });
+function depth({ senderLayer = 18, targetLayer = 16, tested = [] } = {}) {
+  const sender = Number(senderLayer);
+  const target = Number(targetLayer);
+  for (const value of [sender, target]) {
+    if (!Number.isInteger(value) || value < 0 || value > 29) {
+      throw new RangeError('Toy layer positions must be integers from 0 to 29');
+    }
+  }
+  const seen = Array.isArray(tested)
+    ? [...new Set(tested.map(Number).filter(value => Number.isInteger(value) && value >= 0 && value <= 29))].sort((a, b) => a - b)
+    : [];
+  return {
+    status: 'demo',
+    senderLayer: sender,
+    targetLayer: target,
+    remainingLayers: 29 - target,
+    toyLayerDistance: Math.abs(target - sender),
+    toySignalWindowPct: Math.max(0, 100 - Math.abs(target - 16) * 4),
+    tested: seen,
+    limitation: {
+      vi: 'Mô hình 30 tầng chỉ là đồ họa; số tầng còn lại được tính bằng 29 trừ tầng nhận, còn cửa sổ tín hiệu là công thức mẫu không phải phép đo mô hình thật.',
+      en: 'The 30-layer model is a diagram; remaining layers are computed as 29 minus the receiver layer, and the signal window is a toy formula rather than a real model measurement.',
+    },
+    complete: seen.some(value => value <= 10) && seen.some(value => value >= 22),
+  };
+}
+
+function multislot({ mode = 'k4', compared = [] } = {}) {
+  if (mode !== 'k4' && mode !== 'repeat') {
+    throw new RangeError('The slot mode must be k4 or repeat');
+  }
+  const seen = Array.isArray(compared)
+    ? [...new Set(compared.filter(value => value === 'k4' || value === 'repeat'))]
+    : [];
+  return {
+    status: 'demo',
+    mode,
+    slots: mode === 'k4' ? ['A', 'B', 'C', 'D'] : ['A', 'A', 'A', 'A'],
+    distinctValues: mode === 'k4' ? 4 : 1,
+    matchedBytes: 16,
+    toyMatched: 2,
+    compared: seen,
+    limitation: {
+      vi: 'Minh họa mẫu so sánh cùng 16 byte và cùng sức chứa; nó không dùng trọng số mô hình và không kết luận phương án nào luôn tốt hơn.',
+      en: 'This toy compares the same 16 bytes and receiver budget; it uses no model weights and does not claim either option always wins.',
+    },
+    complete: seen.includes('k4') && seen.includes('repeat'),
+  };
+}
+
+export const EXPERIMENTS = Object.freeze({ vector, relay, wire, firewall, evidence, depth, multislot });
 
 export class UnknownExperimentError extends Error {
   constructor(id) {

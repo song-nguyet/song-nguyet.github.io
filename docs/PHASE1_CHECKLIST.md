@@ -71,11 +71,11 @@ python3 bench/test_status_consistency.py -v
 - [x] Bump SDK package/Cargo version to `4.3.0` for post-v4.2.0 features (`a8b428a`).
 - [x] Publish GitHub Release `v4.3.0` with wheel/sdist/CLI/PDF assets and verify clean-venv wheel install (`e078498b…`).
 - [ ] Publish to PyPI via owner trusted publisher and test `pip install neuralese-sdk==4.3.0` from PyPI.
-- [ ] Assemble the flagship empirical paper / arXiv bundle using only claims already in `CLAIMS.md`.
+- [x] Assemble the flagship empirical paper / arXiv bundle using only claims already in `CLAIMS.md` (workflow artifact run `53097104141` verified: PDF + self-contained tar).
 - [x] Add automated arXiv bundle consistency check (`paper/check_bundle.py`: figures, builder, claim range).
 - [x] Fix arXiv bundle to self-contained root layout (`paper/build_arxiv_bundle.py`: rewritten `assets/` paths, standalone compile verified in workflow).
 - [x] Prepare arXiv metadata and pre-upload checklist in `paper/ARXIV_SUBMISSION.md`.
-- [ ] Check every headline number has a ledger row, seed, artifact/hash, and limitation.
+- [x] Check every headline number has a ledger row, seed, artifact/hash, and limitation (automated claim-citation, claim-structure, evidence-hash and paper-bundle checks).
 - [ ] Complete the arXiv #1 submission checklist.
 
 **Done when:** package installs cleanly from a clean environment and the paper bundle passes an evidence/claims audit.

@@ -13,6 +13,8 @@ test('all experiment results are deterministic for the same input', () => {
     wire: { frameSize: 76, tamper: true, answer: { before: 'accepted', after: 'rejected' } },
     firewall: { conclusion: 'scoped-probe' },
     evidence: { cardIndex: 1, answer: evidenceCards[1] },
+    depth: { senderLayer: 18, targetLayer: 24, tested: [8, 24] },
+    multislot: { mode: 'repeat', compared: ['k4', 'repeat'] },
   };
   assert.deepEqual(Object.keys(EXPERIMENTS).sort(), Object.keys(cases).sort());
   for (const [id, input] of Object.entries(cases)) {
@@ -138,6 +140,31 @@ test('wire completion requires the correct before/after verification answer for 
   assert.equal(runExperiment('wire', { answer: { before: 'rejected', after: 'rejected' }, tamper: true }).complete, false);
 });
 
+test('depth explorer requires an early and a late layer trial and labels the toy scope', () => {
+  const baseline = runExperiment('depth');
+  assert.equal(baseline.status, 'demo');
+  assert.equal(baseline.remainingLayers, 13);
+  assert.equal(baseline.complete, false);
+  assert.equal(runExperiment('depth', { targetLayer: 8, tested: [8] }).complete, false);
+  const compared = runExperiment('depth', { targetLayer: 24, tested: [8, 24] });
+  assert.equal(compared.complete, true);
+  assert.equal(compared.remainingLayers, 5);
+  assert.match(compared.limitation.en, /toy formula/i);
+  assert.throws(() => runExperiment('depth', { targetLayer: 30 }), RangeError);
+});
+
+test('multislot explorer compares equal budgets and requires both modes', () => {
+  const k4 = runExperiment('multislot', { mode: 'k4', compared: ['k4'] });
+  const repeat = runExperiment('multislot', { mode: 'repeat', compared: ['k4', 'repeat'] });
+  assert.equal(k4.matchedBytes, repeat.matchedBytes);
+  assert.equal(k4.distinctValues, 4);
+  assert.equal(repeat.distinctValues, 1);
+  assert.equal(k4.complete, false);
+  assert.equal(repeat.complete, true);
+  assert.match(repeat.limitation.en, /does not claim/i);
+  assert.throws(() => runExperiment('multislot', { mode: 'other' }), RangeError);
+});
+
 test('firewall demo limits observable bit recovery to its toy probe', () => {
   const result = runExperiment('firewall');
   assert.equal(result.status, 'demo');
@@ -174,6 +201,8 @@ test('manifest experiment and check configs resolve through the experiment API',
     { tamper: true, answer: { before: 'accepted', after: 'rejected' } },
     { conclusion: 'scoped-probe' },
     { cardIndex: 0, answer: evidenceCards[0] },
+    { senderLayer: 18, targetLayer: 24, tested: [8, 24] },
+    { mode: 'k4', compared: ['k4', 'repeat'] },
   ];
   for (const [index, lesson] of LESSON_MANIFEST.entries()) {
     const { experimentId } = lesson.steps.find(step => step.kind === 'experiment');

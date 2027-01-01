@@ -8,8 +8,8 @@ function assertBilingual(text) {
   }
 }
 
-test('the Academy has five ordered bilingual lessons with valid steps and evidence', () => {
-  assert.deepEqual(LESSON_MANIFEST.map(({ id }) => id), ['vectors', 'relay', 'wire', 'firewall', 'evidence']);
+test('the Academy has seven ordered bilingual lessons with valid steps and evidence', () => {
+  assert.deepEqual(LESSON_MANIFEST.map(({ id }) => id), ['vectors', 'relay', 'wire', 'firewall', 'evidence', 'depth', 'multislot']);
   assert.deepEqual(EVIDENCE_STATUSES, ['measured (internal)', 'demo', 'formal model', 'open question']);
   for (const lesson of LESSON_MANIFEST) {
     assertBilingual(lesson.title);

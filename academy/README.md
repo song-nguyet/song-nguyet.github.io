@@ -7,15 +7,17 @@ under the app assets). No account, telemetry, or network call is required to
 read or complete a lesson.
 
 **Open the Academy:** [`./`](./) (hub path `/academy/`) · **Explore the lab:**
-[`./lab.html`](./lab.html) · **Back to the hub:** [`../index.html`](../index.html)
+[`./lab.html`](./lab.html) · **Advanced appendix:** [`./appendix.html`](./appendix.html) · **Glossary & claims:** [`./reference.html`](./reference.html) · **Back to the hub:** [`../index.html`](../index.html)
 
-## The five lessons
+## The seven lessons
 
 1. **Vector states** — what information is being transmitted?
 2. **Latent relay** — how can one model's state guide another?
 3. **NTP wire frames** — how does a state become a packet?
 4. **SSPJ firewall and its limits** — what does a covert-channel probe tell us?
 5. **Reading evidence cards** — how do we know what a number means?
+6. **Depth and layer position** — how does receiver layer position change remaining computation?
+7. **Multiple slots and matched budgets** — do four distinct slots beat four copies of one slot at the same budget?
 
 Each lesson has a short concept, a deterministic toy experiment, an evidence
 card, and a local check. Completing the check opens the next lesson; the final
@@ -40,8 +42,12 @@ checkpoint is only a local completion summary (no extra exam).
 
 Optional deeper tools live under **Explore the lab** (the existing 8-mode
 observatory, WASM audit, split-privacy demo, NTP v0.1–v0.4 inspector, and
-Tuned Lens). Lesson completion never requires the lab frame or graphics APIs;
-if a capability is missing, readable text fallbacks remain available.
+Tuned Lens). The **Advanced appendix** (`appendix.html`) offers a toy layer-position explorer,
+and **Glossary & claims** (`reference.html`) collects bilingual terms and all
+evidence cards with search and status filters. None of these optional pages is
+required for lesson completion. Lesson completion never requires the lab frame
+or graphics APIs; if a capability is missing, readable text fallbacks remain
+available.
 
 ## Evidence labels: demos are not measurements
 
@@ -65,6 +71,7 @@ No Academy card upgrades an internal measurement into independent validation.
 
 The lesson runtime depends only on browser-standard APIs and the local static
 files in this directory (`app.mjs`, `content.mjs`, `runtime.mjs`,
-`experiments.mjs`, `styles.css`, `index.html`, `lab.html`). The Academy opens
+`experiments.mjs`, `styles.css`, `index.html`, `lab.html`, `appendix.html`,
+`appendix.mjs`, `reference.html`, `reference.mjs`, `manifest.webmanifest`). The Academy opens
 the existing observatory and NTP inspector through `lab.html` rather than
 duplicating or rewriting them.
