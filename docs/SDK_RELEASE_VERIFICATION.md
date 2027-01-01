@@ -43,7 +43,7 @@ Observed: `4.2.0`.
 
 Two release-hygiene issues were observed before the next release:
 
-- `main` contains substantial post-`v4.2.0` changes (including NTP v0.5, interop/translator helpers) while `pyproject.toml` and `__version__` still say `4.2.0`; bump the version before building the next publish artifact.
+- ~~`main` version still `4.2.0` despite post-tag features~~ — **fixed** in `neuralese-sdk` commit `a8b428a`: package/Cargo version bumped to `4.3.0`; wheel built and clean-installed as `4.3.0`, Cargo workspace check passed.
 - ~~setuptools deprecation warnings for license metadata~~ — **fixed** in `neuralese-sdk` commit `3bfdd6d` (SPDX `license = "MIT"` + `project.license-files = ["LICENSE"]`, deprecated classifier removed); wheel rebuilt with zero warnings and clean-installed successfully.
 
 ## Remaining work before issue #54 closes
