@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 54,
+  "big_bet_valid": 55,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
@@ -183,13 +183,14 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 18,
+      "count": 19,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_calibration_audit_v6.json",
+        "wave5_u8_privacy_calibration_multi_validation_v18.json",
         "wave5_u8_privacy_calibration_nongaussian_v13.json",
         "wave5_u8_privacy_calibration_pooled_regime_v17.json",
         "wave5_u8_privacy_calibration_pooled_selection_v16.json",
@@ -780,6 +781,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_calibration_multi_validation_v18.json",
+      "limits": "Development-only U8 multi-validation-seed calibration audit across seven non-Gaussian synthetic channels and the real SmolLM2-135M mean-token-embedding channel: tolerant single-seed, strict single-seed, and pooled two-seed minimum-halfwidth floor rules scored on four independent validation seeds; heuristic correction not a formal coverage guarantee; no contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 24,
+      "source_commit": "62afeea",
+      "split_id": "u8-privacy-calibration-multi-validation-v18",
+      "split_sha256": "4c68bf98d0ec0987d6e9e014e25de17874dea30a41758b19106eff95b7cd0fb5",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_calibration_nongaussian_v13.json",
       "limits": "Development-only U8 calibration robustness audit across synthetic non-Gaussian distributions (Student-t df=3/5, Laplace, uniform): percentile, BCa, smoothed sigma=0.25, and channel-calibrated minimum-halfwidth percentile interval; heuristic correction not a formal coverage guarantee; no real embedding/contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 16,
@@ -1012,5 +1026,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 63
+  "total_json_files": 64
 }
