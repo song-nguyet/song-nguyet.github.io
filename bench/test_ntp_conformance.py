@@ -124,7 +124,8 @@ def run_unit_conformance() -> tuple[dict, dict, dict, dict]:
     py_v01 = ntp2_pack_holographic_frame(thought, DEFAULT_NTP2_KEY)
     assert len(py_v01) == 52 and py_v01.hex() == SPEC_V01_HEX
     unp01 = ntp2_verify_and_unpack(py_v01, DEFAULT_NTP2_KEY)
-    assert unp01.certified_10layer_mask == 0x03FF and unp01.heyting_triples == 729
+    mask01 = getattr(unp01, "certified_10layer_mask", getattr(unp01, "claimed_10layer_mask", None))
+    assert mask01 == 0x03FF and unp01.heyting_triples == 729
 
     neg_v01 = {}
     t1 = bytearray(py_v01); t1[31] ^= 0x01; neg_v01["tamper_1bit"] = bytes(t1)
