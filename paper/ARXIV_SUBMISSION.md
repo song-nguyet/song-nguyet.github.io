@@ -42,6 +42,14 @@ This writes a self-contained archive with the main `.tex` at the root and figure
 - [ ] Confirm author metadata and license on the arXiv submission form.
 - [ ] Upload and record the resulting arXiv ID in `README.md`, `STATUS.md`, and the external-reproduction/roadmap notes.
 
+## Latest CI artifact check (2027-01-01)
+
+Downloaded the `flagship-empirical-paper-v1` artifact from paper workflow run [`53097104141`](https://github.com/song-nguyet/song-nguyet.github.io/actions/runs/53097104141):
+
+- `Flagship_Cross_Family_Latent_Relay_v1.pdf` — 4.6 MB, SHA-256 `bf6559d059f29b700f50f8961803a46a99ff9079869169878dbc27e6c29345e4`
+- `Flagship_Empirical_arXiv_v1.tar.gz` — 4.1 MB, SHA-256 `1a515bf42450a159bd2c9143ff4824948f429cafed12d7be8c8690a5b0dd319d`
+- Archive contents: `flagship_empirical_v1.tex` at root + `assets/*.png`; 39 entries (main tex + 38 figures).
+
 ## Current bundle inputs
 
 - Main TeX: `paper/flagship_empirical_v1.tex`
