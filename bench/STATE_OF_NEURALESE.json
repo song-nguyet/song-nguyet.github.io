@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 63,
+  "big_bet_valid": 65,
   "by_study": {
     "DRAFT-ALIEN-TELEPATHY": {
       "all_development_only": true,
@@ -180,7 +180,7 @@
     "U7-MECHANISTIC-PROBE": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 11,
+      "count": 12,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -195,7 +195,8 @@
         "wave5_u7_mechanistic_pythia70m_patching_pilot_v8.json",
         "wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json",
         "wave5_u7_mechanistic_sae_qwen_l18_overcomplete_v10.json",
-        "wave5_u7_mechanistic_sae_qwen_l18_v9.json"
+        "wave5_u7_mechanistic_sae_qwen_l18_v9.json",
+        "wave5_u7_mechanistic_sae_qwen_l23_v11.json"
       ],
       "statuses": [
         "pilot"
@@ -204,13 +205,14 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 19,
+      "count": 20,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_calibration_audit_v6.json",
+        "wave5_u8_privacy_calibration_expanded_pooling_v19.json",
         "wave5_u8_privacy_calibration_multi_validation_v18.json",
         "wave5_u8_privacy_calibration_nongaussian_v13.json",
         "wave5_u8_privacy_calibration_pooled_regime_v17.json",
@@ -331,9 +333,9 @@
       "development_only": true,
       "evidence_class": "internal_self_reported",
       "file": "alien_telepathy_synthetic_pilot_v1.json",
-      "limits": "Synthetic first-contact latent-mapping prototype only: no real models, no real species, no shared tokenizer, no protocol standard, no security/privacy claim, and no confirmatory claim. Passive Gaussian OT mapping is unidentifiable under isotropic covariance by design; the synthetic beacon handshake assumes both species observe 16 paired beacon patterns, which is an active protocol assumption, not passive zero-shot telepathy.",
+      "limits": "Synthetic first-contact latent-mapping prototype only: no real models, no real species, no shared tokenizer, no protocol standard, no security/privacy claim, and no confirmatory claim. Passive Gaussian OT mapping is unidentifiable under isotropic covariance by design; the synthetic beacon handshake assumes both species observe 16 paired beacon patterns, which is an active protocol assumption, not passive zero-shot telepathy. The spectral third-moment variant assumes skewed non-Gaussian synthetic latents for sign recovery.",
       "row_count": 10,
-      "source_commit": "f2ea2b69afc6aaa663cb1ceefde9118204cb162f",
+      "source_commit": "7508ede0f750d32de31a995c4de1a1c8ed8a574c",
       "split_id": "alien-telepathy-synthetic-v1",
       "split_sha256": "0aca09a1f88014219af5ed3a30ba93e15243b581d5072f3976a40725ff9ddafa",
       "status": "pilot",
@@ -889,6 +891,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u7_mechanistic_sae_qwen_l23_v11.json",
+      "limits": "Development-only U7 SAE-baseline pilot on Qwen2.5-0.5B layer 18: 16 train / 12 held-out country-capital facts, 12-token prompts, top-k SAE trained on 32 last-token residuals, top-16 selected features patched individually at the corrupt last-token residual; single seed, no confidence interval, no feature interpretation, no multi-layer/SAE sweep, no mechanistic/circuit claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 20,
+      "source_commit": "2333f59",
+      "split_id": "u7-mechanistic-sae-qwen-l23-v11",
+      "split_sha256": "e5343e52cb8c9ca34a8d74b82a4ddfdc92af856503e4a299d34a15564799fa76",
+      "status": "pilot",
+      "study_id": "U7-MECHANISTIC-PROBE"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_adaptive_sweep_v2.json",
       "limits": "Development-only synthetic adaptive-attacker sweep on a frozen hand-built 5-D feature channel: finite attacker family (nearest centroid, diagonal Gaussian NB, ridge linear), synthetic detector, descriptive bootstrap intervals, no real latent model/channel, no arbitrary-adversary or production privacy/security proof, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
       "row_count": 6,
@@ -908,6 +923,19 @@
       "source_commit": "23fa0de",
       "split_id": "u8-privacy-calibration-v6",
       "split_sha256": "6b28d431cbd1942f38098656a9e651f35836d6e6b86eeaee3115b0f7ba0f3745",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_calibration_expanded_pooling_v19.json",
+      "limits": "Development-only U8 expanded calibration-pooling audit across seven non-Gaussian synthetic channels and the real SmolLM2-135M mean-token-embedding channel: single-seed tolerant/strict, pooled-two-seed strict, and pooled-six-seed strict minimum-halfwidth floor rules scored on four fresh validation seeds; heuristic correction not a formal coverage guarantee; no contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 32,
+      "source_commit": "ad4c730",
+      "split_id": "u8-privacy-calibration-expanded-pooling-v19",
+      "split_sha256": "0e2581cefbbdfd46989d8d734672e338003476566d7b89f9cbe7ea98d5945446",
       "status": "pilot",
       "study_id": "U8-PRIVACY-FRONTIER"
     },
@@ -1160,5 +1188,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 72
+  "total_json_files": 74
 }

@@ -17,6 +17,8 @@ Use this checklist to execute the 2027 roadmap without widening scope. If more t
 - [ ] Run the internal audit before every release or evidence-changing push:
 
 ```bash
+make audit
+# or directly:
 python3 bench/full_audit.py --root .
 # or the fast subset:
 python3 bench/verify_evidence.py --root .

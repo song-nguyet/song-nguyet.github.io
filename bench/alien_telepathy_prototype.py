@@ -40,6 +40,8 @@ N_EVAL = 64
 BEACON_PAIRS = 16
 BEACON_SIZES = (0, 2, 4, 8, 16, 32)
 BEACON_NOISE = (0.0, 0.05, 0.2)
+SPECTRAL_SIZES = (32, 64, 128, 256)
+SPECTRAL_NOISE = (0.0, 0.05, 0.2)
 REGIMES = ("anisotropic", "isotropic")
 
 
@@ -155,6 +157,97 @@ def run_beacon_sweep(*, seeds=PILOT_SEEDS) -> Dict[str, Any]:
             "noise_levels": list(BEACON_NOISE), "rows": rows, "summary": summary}
 
 
+def _skewed_species(seed: int, n_fit: int = N_FIT, n_eval: int = N_EVAL) -> Dict[str, np.ndarray]:
+    """Non-Gaussian (centered exponential) anisotropic species for third-moment sign recovery."""
+    rng = np.random.default_rng(int(seed) ^ 0x51A7)
+    d = DIM
+    scales = np.array([1.0, 1.35, 1.8, 2.4, 3.1, 4.0])
+    a = np.diag(scales)
+    rot = _orthogonal(rng, d)
+    b = a @ rot
+
+    def draw(n: int) -> np.ndarray:
+        return rng.exponential(1.0, size=(n, d)) - 1.0
+
+    z_eval = draw(n_eval)
+    return {
+        "source_fit": draw(n_fit) @ a,
+        "target_fit": draw(n_fit) @ b,
+        "source_eval": z_eval @ a,
+        "target_eval": z_eval @ b,
+    }
+
+
+def fit_spectral_third_moment(source_fit: Any, target_fit: Any) -> core.AtlasMap:
+    """Passive spectral covariance alignment with third-moment sign disambiguation."""
+    src = np.asarray(source_fit, dtype=np.float64)
+    tgt = np.asarray(target_fit, dtype=np.float64)
+    if src.ndim != 2 or tgt.ndim != 2 or src.shape[1] != tgt.shape[1] or src.shape[0] < 3 or tgt.shape[0] < 3:
+        raise ValueError("spectral alignment needs 2D matching columns and >=3 rows")
+    if not (np.isfinite(src).all() and np.isfinite(tgt).all()):
+        raise ValueError("spectral alignment inputs must be finite")
+    ms, mt = src.mean(0), tgt.mean(0)
+    cs, ct = np.cov(src, rowvar=False), np.cov(tgt, rowvar=False)
+    _, vs = np.linalg.eigh(cs)
+    _, vt = np.linalg.eigh(ct)
+    zs = (src - ms) @ vs
+    zt = (tgt - mt) @ vt
+    m3s = (zs ** 3).mean(0)
+    m3t = (zt ** 3).mean(0)
+    signs = np.where(m3s * m3t >= 0.0, 1.0, -1.0)
+    w = vs @ np.diag(signs) @ vt.T
+    return core.AtlasMap(w, ms, mt, {"method": "spectral_third_moment", "n_pairs": int(src.shape[0])})
+
+
+def run_spectral_sweep(*, seeds=PILOT_SEEDS) -> Dict[str, Any]:
+    rows = []
+    for seed in seeds:
+        for size in SPECTRAL_SIZES:
+            for noise in SPECTRAL_NOISE:
+                data = _skewed_species(seed, n_fit=int(size))
+                if noise > 0.0:
+                    rng = np.random.default_rng(int(seed) ^ int(size) ^ int(round(noise * 1e6)))
+                    data = dict(data)
+                    data["target_fit"] = data["target_fit"] + rng.normal(scale=noise, size=data["target_fit"].shape)
+                fit = fit_spectral_third_moment(data["source_fit"], data["target_fit"])
+                score = _score(fit, data)
+                rows.append({"seed": int(seed), "n_fit": int(size), "noise": float(noise),
+                             "label": "development_exploratory", **score})
+    summary = {}
+    for size in SPECTRAL_SIZES:
+        for noise in SPECTRAL_NOISE:
+            sub = [r for r in rows if r["n_fit"] == size and r["noise"] == noise]
+            summary[f"n={size}|noise={noise}"] = {
+                "mean_cosine": round(float(np.mean([r["cosine_centered"] for r in sub])), 6),
+                "mean_r2": round(float(np.mean([r["r2_centered"] for r in sub])), 6),
+            }
+    return {"schema": "neuralese.alien-spectral-sample-sweep.v1", "sizes": list(SPECTRAL_SIZES),
+            "noise_levels": list(SPECTRAL_NOISE), "rows": rows, "summary": summary}
+
+
+def run_spectral_passive(*, seeds=PILOT_SEEDS) -> Dict[str, Any]:
+    rows = []
+    for seed in seeds:
+        data = _skewed_species(seed)
+        fit = fit_spectral_third_moment(data["source_fit"], data["target_fit"])
+        score = _score(fit, data)
+        ident = _score(_control_identity(data), data)
+        rows.append({
+            "seed": int(seed), "label": "development_exploratory",
+            "spectral_third_moment": score, "identity_control": ident,
+        })
+    return {
+        "schema": "neuralese.alien-spectral-passive.v1",
+        "rows": rows,
+        "summary": {
+            "mean_cosine": round(float(np.mean([r["spectral_third_moment"]["cosine_centered"] for r in rows])), 6),
+            "mean_r2": round(float(np.mean([r["spectral_third_moment"]["r2_centered"] for r in rows])), 6),
+            "mean_identity_cosine": round(float(np.mean([r["identity_control"]["cosine_centered"] for r in rows])), 6),
+        },
+        "note": "Non-Gaussian skewed synthetic species; passive spectral covariance alignment with third-moment sign disambiguation. Not a real-model or universal claim.",
+    }
+
+
 def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
     if not isinstance(source_commit, str) or len(source_commit) < 7:
         raise ValueError("source_commit must be a hex commit string")
@@ -214,6 +307,8 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
         json.dumps(split, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
     sweep = run_beacon_sweep(seeds=tuple(seeds))
+    spectral = run_spectral_passive(seeds=tuple(seeds))
+    spectral_sweep = run_spectral_sweep(seeds=tuple(seeds))
     report = {
         "schema_version": SCHEMA,
         "study_id": STUDY_ID,
@@ -228,6 +323,10 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
             "rows": rows,
             "summary": summary,
             "beacon_sweep": {"sizes": sweep["sizes"], "noise_levels": sweep["noise_levels"], "summary": sweep["summary"]},
+            "spectral_passive": spectral,
+            "spectral_passive_sweep": {"sizes": spectral_sweep["sizes"],
+                                       "noise_levels": spectral_sweep["noise_levels"],
+                                       "summary": spectral_sweep["summary"]},
             "hypothesis_target": {
                 "passive_ot_expected_unidentifiable": (
                     summary["anisotropic"]["mean_cosine"] < 0.5
@@ -237,6 +336,7 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
                     summary["anisotropic"]["mean_beacon_cosine"] > 0.99
                     and summary["isotropic"]["mean_beacon_cosine"] > 0.99
                 ),
+                "spectral_passive_non_gaussian_expected_improved": spectral["summary"]["mean_cosine"] > 0.5,
             },
         },
         "uncertainties": {
@@ -245,6 +345,7 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
         "deviations": [
             "synthetic_label_free_prototype_only",
             "synthetic_beacon_handshake_added",
+            "synthetic_non_gaussian_spectral_protocol",
             "no_real_model_latents",
             "no_shared_tokenizer_assumption_tested",
         ],
@@ -257,7 +358,8 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
             "no shared tokenizer, no protocol standard, no security/privacy claim, and no confirmatory claim. "
             "Passive Gaussian OT mapping is unidentifiable under isotropic covariance by design; "
             "the synthetic beacon handshake assumes both species observe 16 paired beacon patterns, "
-            "which is an active protocol assumption, not passive zero-shot telepathy."
+            "which is an active protocol assumption, not passive zero-shot telepathy. "
+            "The spectral third-moment variant assumes skewed non-Gaussian synthetic latents for sign recovery."
         ),
         "development_only": True,
         "confirmatory_claim": False,

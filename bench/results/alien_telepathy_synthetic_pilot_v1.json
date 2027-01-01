@@ -3,7 +3,7 @@
   "study_id": "DRAFT-ALIEN-TELEPATHY",
   "status": "pilot",
   "evidence_class": "internal_self_reported",
-  "source_commit": "f2ea2b69afc6aaa663cb1ceefde9118204cb162f",
+  "source_commit": "7508ede0f750d32de31a995c4de1a1c8ed8a574c",
   "split": {
     "split_id": "alien-telepathy-synthetic-v1",
     "split_sha256": "0aca09a1f88014219af5ed3a30ba93e15243b581d5072f3976a40725ff9ddafa"
@@ -480,9 +480,144 @@
         }
       }
     },
+    "spectral_passive": {
+      "schema": "neuralese.alien-spectral-passive.v1",
+      "rows": [
+        {
+          "seed": 20261230,
+          "label": "development_exploratory",
+          "spectral_third_moment": {
+            "cosine_centered": 0.979482,
+            "r2_centered": 0.970002
+          },
+          "identity_control": {
+            "cosine_centered": 0.071997,
+            "r2_centered": -0.864127
+          }
+        },
+        {
+          "seed": 20261231,
+          "label": "development_exploratory",
+          "spectral_third_moment": {
+            "cosine_centered": 0.933488,
+            "r2_centered": 0.895602
+          },
+          "identity_control": {
+            "cosine_centered": -0.135312,
+            "r2_centered": -1.10165
+          }
+        },
+        {
+          "seed": 20260101,
+          "label": "development_exploratory",
+          "spectral_third_moment": {
+            "cosine_centered": 0.92263,
+            "r2_centered": 0.852733
+          },
+          "identity_control": {
+            "cosine_centered": 0.151585,
+            "r2_centered": -0.81482
+          }
+        },
+        {
+          "seed": 20260102,
+          "label": "development_exploratory",
+          "spectral_third_moment": {
+            "cosine_centered": 0.780594,
+            "r2_centered": 0.714506
+          },
+          "identity_control": {
+            "cosine_centered": -0.235709,
+            "r2_centered": -1.591039
+          }
+        },
+        {
+          "seed": 20260103,
+          "label": "development_exploratory",
+          "spectral_third_moment": {
+            "cosine_centered": 0.477197,
+            "r2_centered": -0.014709
+          },
+          "identity_control": {
+            "cosine_centered": 0.114293,
+            "r2_centered": -0.805422
+          }
+        }
+      ],
+      "summary": {
+        "mean_cosine": 0.818678,
+        "mean_r2": 0.683627,
+        "mean_identity_cosine": -0.006629
+      },
+      "note": "Non-Gaussian skewed synthetic species; passive spectral covariance alignment with third-moment sign disambiguation. Not a real-model or universal claim."
+    },
+    "spectral_passive_sweep": {
+      "sizes": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "noise_levels": [
+        0.0,
+        0.05,
+        0.2
+      ],
+      "summary": {
+        "n=32|noise=0.0": {
+          "mean_cosine": 0.513018,
+          "mean_r2": 0.014549
+        },
+        "n=32|noise=0.05": {
+          "mean_cosine": 0.512336,
+          "mean_r2": 0.014281
+        },
+        "n=32|noise=0.2": {
+          "mean_cosine": 0.519504,
+          "mean_r2": 0.025926
+        },
+        "n=64|noise=0.0": {
+          "mean_cosine": 0.575543,
+          "mean_r2": 0.166685
+        },
+        "n=64|noise=0.05": {
+          "mean_cosine": 0.576919,
+          "mean_r2": 0.169844
+        },
+        "n=64|noise=0.2": {
+          "mean_cosine": 0.56888,
+          "mean_r2": 0.149713
+        },
+        "n=128|noise=0.0": {
+          "mean_cosine": 0.818678,
+          "mean_r2": 0.683627
+        },
+        "n=128|noise=0.05": {
+          "mean_cosine": 0.818512,
+          "mean_r2": 0.683505
+        },
+        "n=128|noise=0.2": {
+          "mean_cosine": 0.821195,
+          "mean_r2": 0.690068
+        },
+        "n=256|noise=0.0": {
+          "mean_cosine": 0.865542,
+          "mean_r2": 0.754673
+        },
+        "n=256|noise=0.05": {
+          "mean_cosine": 0.864689,
+          "mean_r2": 0.753433
+        },
+        "n=256|noise=0.2": {
+          "mean_cosine": 0.865198,
+          "mean_r2": 0.752362
+        }
+      }
+    },
     "hypothesis_target": {
       "passive_ot_expected_unidentifiable": true,
-      "beacon_handshake_expected_identifiable": true
+      "beacon_handshake_expected_identifiable": true,
+      "spectral_passive_non_gaussian_expected_improved": true
     }
   },
   "uncertainties": {
@@ -491,6 +626,7 @@
   "deviations": [
     "synthetic_label_free_prototype_only",
     "synthetic_beacon_handshake_added",
+    "synthetic_non_gaussian_spectral_protocol",
     "no_real_model_latents",
     "no_shared_tokenizer_assumption_tested"
   ],
@@ -498,7 +634,7 @@
     "bench/alien_telepathy_prototype.py",
     "bench/transport_maps.py"
   ],
-  "limits": "Synthetic first-contact latent-mapping prototype only: no real models, no real species, no shared tokenizer, no protocol standard, no security/privacy claim, and no confirmatory claim. Passive Gaussian OT mapping is unidentifiable under isotropic covariance by design; the synthetic beacon handshake assumes both species observe 16 paired beacon patterns, which is an active protocol assumption, not passive zero-shot telepathy.",
+  "limits": "Synthetic first-contact latent-mapping prototype only: no real models, no real species, no shared tokenizer, no protocol standard, no security/privacy claim, and no confirmatory claim. Passive Gaussian OT mapping is unidentifiable under isotropic covariance by design; the synthetic beacon handshake assumes both species observe 16 paired beacon patterns, which is an active protocol assumption, not passive zero-shot telepathy. The spectral third-moment variant assumes skewed non-Gaussian synthetic latents for sign recovery.",
   "development_only": true,
   "confirmatory_claim": false
 }
