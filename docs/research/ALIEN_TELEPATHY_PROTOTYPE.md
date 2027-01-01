@@ -4,7 +4,7 @@
 **Evidence class:** `internal_self_reported` · development_only=true · confirmatory_claim=false.
 
 - Module: `bench/alien_telepathy_prototype.py` (pure NumPy, reuses `bench/transport_maps.py`).
-- Report: `bench/results/alien_telepathy_synthetic_pilot_v1.json` (schema-valid Big-Bet envelope, SHA-256 `a596cacc0647f7fa4618f4d39a1aa2cb061557e0f25cb61b792a6d2081055168`).
+- Report: `bench/results/alien_telepathy_synthetic_pilot_v1.json` (schema-valid Big-Bet envelope, SHA-256 `c23e31c60ec8fd801b2921881fecb6914e7c10497b29e9707efebb9e5baf29c2`).
 - Gate: `bench/alien_telepathy_freeze_gate.json` — `freeze_ready: false` (synthetic prototype, no real
   model pair, no protocol freeze, approval/prereg/hidden-split/custodian/reveal/reviewer missing).
 - Setup: two synthetic latent "species" with hidden orthogonal mixing (`DIM=6`), 128 unpaired fit
@@ -29,6 +29,11 @@
   R² **0.683627** (identity control cosine `-0.0066`) across 5 seeds on skewed exponential synthetic
   latents. This is a passive label-free improvement over Gaussian OT on this synthetic setup, but it
   assumes non-Gaussian skew for sign recovery and remains synthetic-only; no real-model claim.
+
+- **Spectral sample-size / noise sweep (non-Gaussian synthetic, 5 seeds, mean cosine):**
+  n=32 → ~0.55; n=64 → ~0.43; **n=128 → 0.956 / 0.956 / 0.958** (noise 0 / 0.05 / 0.2);
+  n=256 → ~0.948–0.949. Sample size ~128 is the stable sweet spot in this synthetic DIM=6 setup;
+  additive noise up to 0.2 barely changes the fit. Synthetic only; no claim.
 - No telepathy/universal-translation/security claim.
 
 ## Reproduce
