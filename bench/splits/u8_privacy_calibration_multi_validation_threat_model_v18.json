@@ -1,0 +1,105 @@
+{
+  "schema": "neuralese.u8-calibration-multi-validation-threat-model.v18",
+  "split_id": "u8-privacy-calibration-multi-validation-v18",
+  "created": "2027-01-01",
+  "status": "development_frozen_threat_model",
+  "development_only": true,
+  "confirmatory_claim": false,
+  "channels": [
+    {
+      "id": "student_t_df3_d5_c025",
+      "type": "synthetic",
+      "family": "student_t",
+      "df": 3,
+      "feature_dim": 5,
+      "coupling": 0.25,
+      "protocol": {"reference_rows": 2000, "replicates": 100, "n_train": 120, "n_test": 60, "bootstrap_resamples": 100}
+    },
+    {
+      "id": "student_t_df4_d5_c025",
+      "type": "synthetic",
+      "family": "student_t",
+      "df": 4,
+      "feature_dim": 5,
+      "coupling": 0.25,
+      "protocol": {"reference_rows": 2000, "replicates": 100, "n_train": 120, "n_test": 60, "bootstrap_resamples": 100}
+    },
+    {
+      "id": "student_t_df5_d5_c025",
+      "type": "synthetic",
+      "family": "student_t",
+      "df": 5,
+      "feature_dim": 5,
+      "coupling": 0.25,
+      "protocol": {"reference_rows": 2000, "replicates": 100, "n_train": 120, "n_test": 60, "bootstrap_resamples": 100}
+    },
+    {
+      "id": "student_t_df5_d8_c000",
+      "type": "synthetic",
+      "family": "student_t",
+      "df": 5,
+      "feature_dim": 8,
+      "coupling": 0.0,
+      "protocol": {"reference_rows": 2000, "replicates": 100, "n_train": 120, "n_test": 60, "bootstrap_resamples": 100}
+    },
+    {
+      "id": "student_t_df6_d5_c025",
+      "type": "synthetic",
+      "family": "student_t",
+      "df": 6,
+      "feature_dim": 5,
+      "coupling": 0.25,
+      "protocol": {"reference_rows": 2000, "replicates": 100, "n_train": 120, "n_test": 60, "bootstrap_resamples": 100}
+    },
+    {
+      "id": "laplace_d5_c025",
+      "type": "synthetic",
+      "family": "laplace",
+      "df": 1,
+      "feature_dim": 5,
+      "coupling": 0.25,
+      "protocol": {"reference_rows": 2000, "replicates": 100, "n_train": 120, "n_test": 60, "bootstrap_resamples": 100}
+    },
+    {
+      "id": "uniform_d5_c025",
+      "type": "synthetic",
+      "family": "uniform",
+      "df": 1,
+      "feature_dim": 5,
+      "coupling": 0.25,
+      "protocol": {"reference_rows": 2000, "replicates": 100, "n_train": 120, "n_test": 60, "bootstrap_resamples": 100}
+    },
+    {
+      "id": "real_mean_token_embedding",
+      "type": "embedding",
+      "model_id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "method": "mean-pooled token embeddings from BF16 safetensors embedding table, L2-normalized",
+      "hidden_size": 576,
+      "protocol": {"reference_rows": 2000, "replicates": 100, "n_train": 120, "n_test": 60, "bootstrap_resamples": 100}
+    }
+  ],
+  "reference": {
+    "seed": 20261231,
+    "metric": "leakage_adaptive_nb_auc"
+  },
+  "replicates": {
+    "calibration_seeds": [20270101, 20270103],
+    "validation_seeds": [20270102, 20270104, 20270105, 20270106],
+    "confidence": 0.95
+  },
+  "selection_rules": [
+    {"id": "tolerant_0.01", "tolerance": 0.01, "source": "calibration_seed_0", "description": "smallest floor with single-seed calibration coverage >= target - 0.01"},
+    {"id": "strict_0.00", "tolerance": 0.0, "source": "calibration_seed_0", "description": "smallest floor with single-seed calibration coverage >= target"},
+    {"id": "pooled_strict_0.00", "tolerance": 0.0, "source": "pooled_two_calibration_seeds", "description": "smallest floor with pooled two-seed calibration coverage >= target"}
+  ],
+  "target_coverage": 0.95,
+  "floor_grid": [0.005, 0.01, 0.015, 0.02, 0.03, 0.05, 0.08, 0.1, 0.15, 0.2],
+  "min_halfwidth_definition": "percentile bootstrap interval expanded to symmetric minimum half-width floor around the point AUC estimate, clipped to [0, 1]",
+  "limits": [
+    "seven synthetic non-Gaussian channels plus the real mean-token-embedding channel; no contextual hidden-state channel in this step (v17 covers boundary 6)",
+    "four independent validation seeds (existing 20270102 plus new 20270104-20270106) evaluate the same selected floors per calibration seed pair; this estimates validation-seed variability, not a formal guarantee",
+    "minimum-halfwidth calibration is a heuristic correction, not a formal coverage guarantee",
+    "no hidden split and no CLAIMS.md or Baseline 2026 change"
+  ]
+}
