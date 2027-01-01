@@ -58,6 +58,7 @@ QWEN_MODEL_ID = "Qwen/Qwen2.5-0.5B"
 QWEN_REVISION = "060db6499f32faf8b98477b0a26969ef7d8b9987"
 QWEN_DEVIATION = "one_cached_sender_model_qwen25_05b"
 DEFAULT_OUT = BENCH_DIR / "results" / "bench_agent_slot_encoder_pilot_v1.json"
+DEFAULT_QWEN_OUT = BENCH_DIR / "results" / "bench_agent_slot_encoder_qwen_pilot_v1.json"
 _FRAGMENT_RE = re.compile(r"fragment (\d+) contributes value=(\d+)")
 
 
@@ -519,7 +520,9 @@ def run_pilot(
         "artifacts": list(artifacts) if artifacts is not None else [
             "bench/agent_slot_encoder_pilot.py",
             "bench/agent_transport.py",
-            "bench/results/bench_agent_slot_encoder_pilot_v1.json",
+            "bench/results/bench_agent_slot_encoder_qwen_pilot_v1.json"
+            if "qwen" in str(getattr(embedder, "model_id", "")).lower()
+            else "bench/results/bench_agent_slot_encoder_pilot_v1.json",
         ],
         "limits": (
             "Development-only synthetic fragment-sum contract pilot: not Bench-Agent v2 JSON tasks, "
@@ -543,13 +546,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--sender-model", choices=("smol", "qwen"), default="smol")
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS)
     parser.add_argument("--train-items", type=int, default=TRAIN_ITEMS)
     parser.add_argument("--test-items", type=int, default=TEST_ITEMS)
     parser.add_argument("--seeds", default="7")
     args = parser.parse_args(argv)
     seeds = tuple(int(part) for part in args.seeds.split(",") if part.strip())
+    out = args.out if args.out is not None else (
+        DEFAULT_QWEN_OUT if args.sender_model == "qwen" else DEFAULT_OUT
+    )
+    if args.sender_model == "qwen" and out.resolve() == DEFAULT_OUT.resolve():
+        print("refusing to overwrite the protected Smol report with Qwen output", file=sys.stderr)
+        return 2
     embedder = QwenHiddenEmbedder() if args.sender_model == "qwen" else None
     report = run_pilot(
         source_commit=args.source_commit,
@@ -559,11 +568,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         test_items=args.test_items,
         seeds=seeds,
     )
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = args.out.with_name(args.out.name + ".tmp")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".tmp")
     tmp.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
-    tmp.replace(args.out)
-    print(json.dumps({"out": str(args.out), "aggregate": report["metrics"]["aggregate"]}))
+    tmp.replace(out)
+    print(json.dumps({"out": str(out), "aggregate": report["metrics"]["aggregate"]}))
     return 0
 
 
