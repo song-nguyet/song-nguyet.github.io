@@ -151,6 +151,7 @@ def main() -> int:
     checks.append(run_command("STATUS consistency tests", [py, "bench/test_status_consistency.py", "-v"], root))
     checks.append(run_command("Markdown link tests", [py, "bench/test_documentation_links.py", "-v"], root))
     checks.append(run_command("Benchmark result schema validation", [py, "bench/validate_result.py", *sorted(str(p) for p in (root / "bench" / "results").glob("*.json"))], root))
+    checks.append(run_command("Paper bundle consistency check", [py, "paper/check_bundle.py", "--root", "."], root))
     checks.append(check_state_drift(root))
     checks.append(run_command("Full Python test suite", [py, "-m", "unittest", "discover", "-s", "bench", "-p", "test_*.py"], root, timeout=900))
     node_tests = sorted((root / "tests" / "academy").glob("*.test.mjs"))

@@ -6,7 +6,7 @@ hypothesis mixture to a different model family through a continuous latent
 channel, without decoding to text? We study this question on small open models --
 Qwen2.5-0.5B, GPT-2 and SmolLM2-135M for relay and reasoning, and eight
 open-weight embedding tables from five families for cross-family geometry -- and
-on small, fully specified tasks with a pre-registered claims ledger (C01-C53),
+on small, fully specified tasks with a pre-registered claims ledger (C01-C56),
 frozen splits and five-seed 95% confidence intervals. A 30-layer relay lifts
 one-token concept accuracy from 8.33% to 33.33% Top-1 (78.33% Top-5) on 12
 held-out tasks, against a 58.33% Top-1 text baseline at rank 384. A 3-model
@@ -29,7 +29,7 @@ slots (KL 1.08 bits, Dual-Top-5 32.5%) narrows but does not close the gap. On th
 Layer-26 split-inference shadow, linear scrubbing reduces a stronger adaptive
 attacker from 13.75% to 10.0% Top-5 only by lowering utility Top-1 from 68.75%
 to 67.5%, while a weaker attacker stays at 18.75% against 0.477% chance; it is
-not a privacy guarantee. In thirty post-freeze causal-relay studies (C24-C53)
+not a privacy guarantee. In thirty-three post-freeze causal-relay studies (C24-C56)
 between Qwen2.5-0.5B and SmolLM2-135M, we map honest blind failures,
 matched-space double dissociations, mid-layer breakthroughs (up to 19.69% Top-1 /
 46.88% Top-5 / -4.294 logP without dictionary), blind out-of-template transfer
@@ -94,6 +94,29 @@ across 4 new order-sensitive families with 72/96 BPE-multiset-identical pairs
 p=0.0002, 4/4 positive families], H2 +0.003, H4 +0.020 fail): multiset identity
 collapses K1 to +0.002 / 51.3% bin while K4_chunks reaches 54.7% bin (65.6%
 peak vs SmolLM2 B0 34.4%), isolating sender B0 and chunk dilution before freeze.
+Reversing v0.4 to Strong->Weak Qwen2.5 L18 -> SmolLM2 L24 under a 2x2
+Anchor-vs-Chunk x K4-vs-4xK1 dev pilot (C54) passes 1/4 (H4 +4.710; H1 +0.018
+5/5, H2 -0.009, H3 +0.009 5/5 fail; 2x2 interaction +0.028 5/5), lifting
+K4_anchors to 8.1% T1 / 95.9% T5 / -2.12 logP (excl_v4 +0.108) while proving
+that receiver capability B0_rx (34.4%), not just sender B0_tx (68.8%),
+bottlenecks relational decoding. The first 3-family zero-text 2-hop relay
+Pythia-70M GPT-NeoX L4 -> 4L Qwen2.5-0.5B [L14..L17, 0 text] -> 6L SmolLM2 L24
+(C55, no PyTorch parity locally) passes 2/4 with 5/5 positive seeds on all 4
+hypotheses: H1 v2 d_sym +0.577 (99.4% retention of direct 1-hop +0.581 and
+higher v2 T1/T5 6.9/19.1% vs 4.1/15.0%), H4 Hop-1 ridge-orth +1.407 logP, while
+H2 OOT +0.273 (60.8% bin) and H3 2hop-lin896 +0.234 logP (+0.148 d_sym) fail at
+exact Holm p=0.0664, flipping C41's -0.633 penalty via 7.1x middle-hop capacity.
+Finally, deriving exact analytical backprop INTO parallel-residual Pythia-70M
+L{2,4} from {Qwen2.5 L12, SmolLM2 L18} (C56, completing all 6/6 directed
+3-family pairs + 6-fold Leave-One-Directed-Pair-Out Mechanistic Atlas across 30
+cells, no PyTorch parity locally) passes 3/4 (H1 Q12_ridge_P4 +0.577, H2
+S18_ridge_P4 +0.634, H3 -nosnd +3.497, pair Holm p<=0.013; H4 LOPO MAE gain
++0.068 fails Holm p=0.216 while lifting LOPO Spearman rho +0.167->+0.424 via
+34.0x causal SNR amplification) and uncovers a Depth x Geometry crossover inside
+GPT-NeoX: at P4 (2L), negative-R^2 W_orth (-0.31) crushes common-mode-collapsed
+W_ridge (+0.92), lifting Pythia-70M to 8.1/25.2% v2 (5x B0 T1) / 68.4% bin /
++1.010 d_sym (OOT 62.5% / +0.786), whereas at P2 (4L) W_ridge (+0.69) crushes
+W_orth (+1.083 / -4.880 logP vs +0.064).
 A 76-byte NTP v0.3 frame adds RFC 8439 ChaCha20-Poly1305 AEAD payload encryption
 and RFC 5869 HKDF-SHA-256 subkeys under a pre-shared key only; NTP v0.4 adds
 ephemeral X25519 forward secrecy, directional AEAD, and epoch ratcheting (still
