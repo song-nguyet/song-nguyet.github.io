@@ -1,6 +1,10 @@
 # U8 Privacy–Utility–Detectability — calibration/smoothed-bootstrap audit v6
 
 **Status:** development-only pilot · 2026-12-31
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V7.md`](PRIVACY_FRONTIER_PILOT_V7.md) tests transfer to a
+real embedding channel: sigma=0.25 smoothed bootstrap reaches validation coverage 0.800 vs
+percentile 0.740 / BCa 0.660 on mean SmolLM2 embeddings (target 0.95 not met), while
+`pca_16_truncate`/`cluster_8_scrub` reduce kNN/linear leakage.
 **Runner commit:** `23fa0de` (`bench/privacy_calibration_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_calibration_threat_model_v6.json`
 **Threat-model SHA-256:** `6b28d431cbd1942f38098656a9e651f35836d6e6b86eeaee3115b0f7ba0f3745`
