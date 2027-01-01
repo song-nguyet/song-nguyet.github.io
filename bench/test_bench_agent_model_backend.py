@@ -5,11 +5,15 @@ import json
 import subprocess
 import threading
 import unittest
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest import mock
 
 from bench import agent_harness as ah
 from bench import bench_agent_model_backend as mb
+from bench import bench_agent_model_pilot as pilot
+from bench import agent_harness_v2 as ah2
+from bench.big_bets import validate_result
 
 
 class _StubHandler(BaseHTTPRequestHandler):
@@ -127,6 +131,38 @@ class TestModelBackend(unittest.TestCase):
                     self.assertEqual(cmd[cmd.index("--port") + 1], "18095")
         fake_proc.terminate.assert_called_once()
         fake_proc.wait.assert_called_once()
+
+
+class _ReportBackend:
+    def solve(self, prompt, *, mode, budget, seed):
+        return {
+            "answer": '{"ok":true}',
+            "payload_bytes": 11 if mode == "text_relay" else 0,
+            "receiver_calls": 1,
+            "sender_calls": 1 if mode == "text_relay" else 0,
+            "slots": 0,
+        }
+
+
+class TestModelPilotReport(unittest.TestCase):
+    def test_build_report_uses_v2_two_modes_and_validates(self):
+        report = pilot.build_report(source_commit="abcdef1", backend=_ReportBackend())
+        self.assertEqual(validate_result.validate_result(report), [])
+        self.assertEqual(report["split"]["split_id"], "bench-agent-dev-v2-seed20270101")
+        self.assertEqual(report["split"]["split_sha256"], ah2.split_hash(ah2.generate_dev_split(seed=20270101, items_per_family=8)))
+        self.assertEqual(report["seeds"], [0])
+        self.assertEqual(set(report["metrics"]["aggregate"]), {"text_relay", "no_sender"})
+        self.assertIn("quantized_gguf_qwen25_05b_text_relay_no_sender_only", report["deviations"])
+        self.assertIn("single_family_cached_gguf_model", report["deviations"])
+        self.assertIn("not latent-bus", report["limits"])
+        self.assertTrue(report["development_only"])
+        self.assertFalse(report["confirmatory_claim"])
+
+    def test_default_model_manifest_and_path_are_explicit(self):
+        self.assertEqual(pilot.DEFAULT_MODEL_PATH, Path.home() / "models" / "qwen2.5-0.5b-instruct-q4_k_m.gguf")
+        self.assertEqual(pilot.DEFAULT_MODEL_MANIFEST["id"], "Qwen/Qwen2.5-0.5B")
+        self.assertEqual(pilot.DEFAULT_MODEL_MANIFEST["runtime"], "llama-server")
+        self.assertEqual(pilot.DEFAULT_MODEL_MANIFEST["quantization"], "Q4_K_M")
 
 
 if __name__ == "__main__":
