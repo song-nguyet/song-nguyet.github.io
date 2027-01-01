@@ -79,7 +79,10 @@ coupling 0.0/0.25, floor 0.015 is selected in all four and validation coverage i
 non-Gaussian follow-up is documented in
 [`PRIVACY_FRONTIER_PILOT_V13.md`](PRIVACY_FRONTIER_PILOT_V13.md): Student-t df=5 (0.98),
 Laplace (0.99), and uniform (1.00) validate above target, but heavy-tailed Student-t df=3
-calibration 0.94 validates at only 0.89 (negative transfer; all methods 0.84–0.88). A combined
+calibration 0.94 validates at only 0.89 (negative transfer; all methods 0.84–0.88). A strict-selection follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V14.md`](PRIVACY_FRONTIER_PILOT_V14.md): requiring calibration ≥0.95
+instead of ≥0.94 moves the df=3 floor 0.05→0.08 and validation 0.89→**0.99** (width
+0.148→0.158); other distributions unchanged. A combined
 cluster+PCA defense follow-up is
 documented in [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md): `cluster_8_pca_8`
 gives kNN AUC 0.4914 at utility 0.9519 and `cluster_8_pca_12` gives NB 0.5091 / ridge 0.3998 /

@@ -1,0 +1,492 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U8-PRIVACY-FRONTIER",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "2a7e939",
+  "split": {
+    "split_id": "u8-privacy-calibration-strict-selection-v14",
+    "split_sha256": "962f015251e4919ba8501c4354eaa36a69c2e602f977bf2b06c3b1392c80bbba",
+    "threat_model_path": "bench/splits/u8_privacy_calibration_strict_selection_threat_model_v14.json"
+  },
+  "model_manifest": [
+    {
+      "id": "synthetic-nongaussian-calibration",
+      "revision": "v14-dev",
+      "note": "synthetic non-Gaussian strict-selection calibration benchmark; no neural model"
+    }
+  ],
+  "seeds": [
+    20270101,
+    20270102
+  ],
+  "metrics": {
+    "row_count": 8,
+    "rows": [
+      {
+        "distribution": "student_t_df3_d5_c025",
+        "family": "student_t",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "rule": "tolerant_0.01",
+        "tolerance": 0.01,
+        "selected_floor": 0.05,
+        "calibration_coverage": 0.94,
+        "calibration_mean_width": 0.14322561233980097,
+        "validation_coverage": 0.89,
+        "validation_mean_width": 0.14802485766697704,
+        "selection_met_threshold": true,
+        "validation_met_target": false
+      },
+      {
+        "distribution": "student_t_df3_d5_c025",
+        "family": "student_t",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "rule": "strict_0.00",
+        "tolerance": 0.0,
+        "selected_floor": 0.08,
+        "calibration_coverage": 0.98,
+        "calibration_mean_width": 0.15640175707812967,
+        "validation_coverage": 0.99,
+        "validation_mean_width": 0.15811716306184675,
+        "selection_met_threshold": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "student_t_df5_d8_c000",
+        "family": "student_t",
+        "feature_dim": 8,
+        "coupling": 0.0,
+        "rule": "tolerant_0.01",
+        "tolerance": 0.01,
+        "selected_floor": 0.03,
+        "calibration_coverage": 0.97,
+        "calibration_mean_width": 0.1070614962367492,
+        "validation_coverage": 0.98,
+        "validation_mean_width": 0.107640992323908,
+        "selection_met_threshold": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "student_t_df5_d8_c000",
+        "family": "student_t",
+        "feature_dim": 8,
+        "coupling": 0.0,
+        "rule": "strict_0.00",
+        "tolerance": 0.0,
+        "selected_floor": 0.03,
+        "calibration_coverage": 0.97,
+        "calibration_mean_width": 0.1070614962367492,
+        "validation_coverage": 0.98,
+        "validation_mean_width": 0.107640992323908,
+        "selection_met_threshold": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "laplace_d5_c025",
+        "family": "laplace",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "rule": "tolerant_0.01",
+        "tolerance": 0.01,
+        "selected_floor": 0.05,
+        "calibration_coverage": 0.99,
+        "calibration_mean_width": 0.11782409416451042,
+        "validation_coverage": 0.99,
+        "validation_mean_width": 0.11954559340050704,
+        "selection_met_threshold": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "laplace_d5_c025",
+        "family": "laplace",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "rule": "strict_0.00",
+        "tolerance": 0.0,
+        "selected_floor": 0.05,
+        "calibration_coverage": 0.99,
+        "calibration_mean_width": 0.11782409416451042,
+        "validation_coverage": 0.99,
+        "validation_mean_width": 0.11954559340050704,
+        "selection_met_threshold": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "uniform_d5_c025",
+        "family": "uniform",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "rule": "tolerant_0.01",
+        "tolerance": 0.01,
+        "selected_floor": 0.01,
+        "calibration_coverage": 1.0,
+        "calibration_mean_width": 0.026445296058740225,
+        "validation_coverage": 1.0,
+        "validation_mean_width": 0.030298009696811113,
+        "selection_met_threshold": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "uniform_d5_c025",
+        "family": "uniform",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "rule": "strict_0.00",
+        "tolerance": 0.0,
+        "selected_floor": 0.01,
+        "calibration_coverage": 1.0,
+        "calibration_mean_width": 0.026445296058740225,
+        "validation_coverage": 1.0,
+        "validation_mean_width": 0.030298009696811113,
+        "selection_met_threshold": true,
+        "validation_met_target": true
+      }
+    ],
+    "distributions": {
+      "student_t_df3_d5_c025": {
+        "family": "student_t",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "reference_auc": 0.9252933105591802,
+        "rules": {
+          "tolerant_0.01": {
+            "tolerance": 0.01,
+            "selected_floor": 0.05,
+            "selection_met_threshold": true,
+            "validation_coverage": 0.89,
+            "validation_mean_width": 0.14802485766697704
+          },
+          "strict_0.00": {
+            "tolerance": 0.0,
+            "selected_floor": 0.08,
+            "selection_met_threshold": true,
+            "validation_coverage": 0.99,
+            "validation_mean_width": 0.15811716306184675
+          }
+        },
+        "floor_search": [
+          {
+            "floor": 0.005,
+            "calibration_coverage": 0.92,
+            "calibration_mean_width": 0.1410887530968702
+          },
+          {
+            "floor": 0.01,
+            "calibration_coverage": 0.92,
+            "calibration_mean_width": 0.1410887530968702
+          },
+          {
+            "floor": 0.015,
+            "calibration_coverage": 0.92,
+            "calibration_mean_width": 0.1410887530968702
+          },
+          {
+            "floor": 0.02,
+            "calibration_coverage": 0.92,
+            "calibration_mean_width": 0.14111256531406474
+          },
+          {
+            "floor": 0.03,
+            "calibration_coverage": 0.92,
+            "calibration_mean_width": 0.14125185929554626
+          },
+          {
+            "floor": 0.05,
+            "calibration_coverage": 0.94,
+            "calibration_mean_width": 0.14322561233980097
+          },
+          {
+            "floor": 0.08,
+            "calibration_coverage": 0.98,
+            "calibration_mean_width": 0.15640175707812967
+          },
+          {
+            "floor": 0.1,
+            "calibration_coverage": 0.98,
+            "calibration_mean_width": 0.1725350860198588
+          },
+          {
+            "floor": 0.15,
+            "calibration_coverage": 0.99,
+            "calibration_mean_width": 0.22491123294924048
+          },
+          {
+            "floor": 0.2,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.27596567368597286
+          }
+        ]
+      },
+      "student_t_df5_d8_c000": {
+        "family": "student_t",
+        "feature_dim": 8,
+        "coupling": 0.0,
+        "reference_auc": 0.9634264148226371,
+        "rules": {
+          "tolerant_0.01": {
+            "tolerance": 0.01,
+            "selected_floor": 0.03,
+            "selection_met_threshold": true,
+            "validation_coverage": 0.98,
+            "validation_mean_width": 0.107640992323908
+          },
+          "strict_0.00": {
+            "tolerance": 0.0,
+            "selected_floor": 0.03,
+            "selection_met_threshold": true,
+            "validation_coverage": 0.98,
+            "validation_mean_width": 0.107640992323908
+          }
+        },
+        "floor_search": [
+          {
+            "floor": 0.005,
+            "calibration_coverage": 0.91,
+            "calibration_mean_width": 0.10575669275926447
+          },
+          {
+            "floor": 0.01,
+            "calibration_coverage": 0.91,
+            "calibration_mean_width": 0.10584002609259782
+          },
+          {
+            "floor": 0.015,
+            "calibration_coverage": 0.91,
+            "calibration_mean_width": 0.10597879138736978
+          },
+          {
+            "floor": 0.02,
+            "calibration_coverage": 0.91,
+            "calibration_mean_width": 0.10612879138736979
+          },
+          {
+            "floor": 0.03,
+            "calibration_coverage": 0.97,
+            "calibration_mean_width": 0.1070614962367492
+          },
+          {
+            "floor": 0.05,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.1115729245716894
+          },
+          {
+            "floor": 0.08,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.13096116916759437
+          },
+          {
+            "floor": 0.1,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.15139261014380342
+          },
+          {
+            "floor": 0.15,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.20181054610508567
+          },
+          {
+            "floor": 0.2,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.2518105461050857
+          }
+        ]
+      },
+      "laplace_d5_c025": {
+        "family": "laplace",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "reference_auc": 0.9534113228076211,
+        "rules": {
+          "tolerant_0.01": {
+            "tolerance": 0.01,
+            "selected_floor": 0.05,
+            "selection_met_threshold": true,
+            "validation_coverage": 0.99,
+            "validation_mean_width": 0.11954559340050704
+          },
+          "strict_0.00": {
+            "tolerance": 0.0,
+            "selected_floor": 0.05,
+            "selection_met_threshold": true,
+            "validation_coverage": 0.99,
+            "validation_mean_width": 0.11954559340050704
+          }
+        },
+        "floor_search": [
+          {
+            "floor": 0.005,
+            "calibration_coverage": 0.86,
+            "calibration_mean_width": 0.11130591611051578
+          },
+          {
+            "floor": 0.01,
+            "calibration_coverage": 0.86,
+            "calibration_mean_width": 0.1114059161105158
+          },
+          {
+            "floor": 0.015,
+            "calibration_coverage": 0.86,
+            "calibration_mean_width": 0.11151478255271556
+          },
+          {
+            "floor": 0.02,
+            "calibration_coverage": 0.86,
+            "calibration_mean_width": 0.11172546353494002
+          },
+          {
+            "floor": 0.03,
+            "calibration_coverage": 0.87,
+            "calibration_mean_width": 0.11275937925186225
+          },
+          {
+            "floor": 0.05,
+            "calibration_coverage": 0.99,
+            "calibration_mean_width": 0.11782409416451042
+          },
+          {
+            "floor": 0.08,
+            "calibration_coverage": 0.99,
+            "calibration_mean_width": 0.1349649838981444
+          },
+          {
+            "floor": 0.1,
+            "calibration_coverage": 0.99,
+            "calibration_mean_width": 0.15242984933817866
+          },
+          {
+            "floor": 0.15,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.20305504248694017
+          },
+          {
+            "floor": 0.2,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.25333282026471793
+          }
+        ]
+      },
+      "uniform_d5_c025": {
+        "family": "uniform",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "reference_auc": 0.9900676424351277,
+        "rules": {
+          "tolerant_0.01": {
+            "tolerance": 0.01,
+            "selected_floor": 0.01,
+            "selection_met_threshold": true,
+            "validation_coverage": 1.0,
+            "validation_mean_width": 0.030298009696811113
+          },
+          "strict_0.00": {
+            "tolerance": 0.0,
+            "selected_floor": 0.01,
+            "selection_met_threshold": true,
+            "validation_coverage": 1.0,
+            "validation_mean_width": 0.030298009696811113
+          }
+        },
+        "floor_search": [
+          {
+            "floor": 0.005,
+            "calibration_coverage": 0.79,
+            "calibration_mean_width": 0.02539195475135423
+          },
+          {
+            "floor": 0.01,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.026445296058740225
+          },
+          {
+            "floor": 0.015,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.028191289662332843
+          },
+          {
+            "floor": 0.02,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.030824575725891975
+          },
+          {
+            "floor": 0.03,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.0388625552602571
+          },
+          {
+            "floor": 0.05,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.05834413366092032
+          },
+          {
+            "floor": 0.08,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.08834413366092024
+          },
+          {
+            "floor": 0.1,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.10834413366092027
+          },
+          {
+            "floor": 0.15,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.1583441336609203
+          },
+          {
+            "floor": 0.2,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.2083441336609203
+          }
+        ]
+      }
+    },
+    "target_coverage": 0.95,
+    "selection_rules": [
+      {
+        "id": "tolerant_0.01",
+        "tolerance": 0.01
+      },
+      {
+        "id": "strict_0.00",
+        "tolerance": 0.0
+      }
+    ],
+    "calibration": {
+      "replicates": 100,
+      "n_train": 120,
+      "n_test": 60,
+      "bootstrap_resamples": 100,
+      "reference_rows": 2000,
+      "seed": 20270101
+    },
+    "validation": {
+      "replicates": 100,
+      "n_train": 120,
+      "n_test": 60,
+      "bootstrap_resamples": 100,
+      "reference_rows": 2000,
+      "seed": 20270102
+    },
+    "harness": {
+      "min_halfwidth_definition": "percentile bootstrap interval expanded to symmetric minimum half-width floor around the point AUC estimate, clipped to [0, 1]",
+      "metric": "leakage_adaptive_nb_auc",
+      "confidence": 0.95
+    }
+  },
+  "uncertainties": {
+    "method": "per-distribution comparison of tolerant (0.01) and strict (0.00) floor selection on non-Gaussian distributions with independent validation seeds",
+    "note": "synthetic non-Gaussian benchmark only; minimum-halfwidth correction is heuristic"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/privacy_calibration_strict_selection_pilot.py",
+    "bench/splits/u8_privacy_calibration_strict_selection_threat_model_v14.json",
+    "bench/results/wave5_u8_privacy_calibration_strict_selection_v14.json",
+    "bench/PRIVACY_FRONTIER_PILOT_V14.md"
+  ],
+  "limits": "Development-only U8 strict-selection calibration audit on synthetic non-Gaussian distributions (Student-t df=3/5, Laplace, uniform): compares calibration coverage thresholds target-0.01 vs target for minimum-halfwidth percentile intervals; heuristic correction not a formal coverage guarantee; no real embedding/contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
