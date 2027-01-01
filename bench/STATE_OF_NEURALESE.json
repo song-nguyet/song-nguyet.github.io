@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 46,
+  "big_bet_valid": 47,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
@@ -179,7 +179,7 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 14,
+      "count": 15,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -188,6 +188,7 @@
         "wave5_u8_privacy_calibration_audit_v6.json",
         "wave5_u8_privacy_calibration_nongaussian_v13.json",
         "wave5_u8_privacy_calibration_robustness_v12.json",
+        "wave5_u8_privacy_calibration_strict_selection_v14.json",
         "wave5_u8_privacy_contextual_combined_defense_v10.json",
         "wave5_u8_privacy_contextual_interval_calibration_v11.json",
         "wave5_u8_privacy_contextual_pilot_v4.json",
@@ -746,6 +747,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_calibration_strict_selection_v14.json",
+      "limits": "Development-only U8 strict-selection calibration audit on synthetic non-Gaussian distributions (Student-t df=3/5, Laplace, uniform): compares calibration coverage thresholds target-0.01 vs target for minimum-halfwidth percentile intervals; heuristic correction not a formal coverage guarantee; no real embedding/contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 8,
+      "source_commit": "2a7e939",
+      "split_id": "u8-privacy-calibration-strict-selection-v14",
+      "split_sha256": "962f015251e4919ba8501c4354eaa36a69c2e602f977bf2b06c3b1392c80bbba",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_contextual_combined_defense_v10.json",
       "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text; prespecified raw, linear erasure, cluster, PCA, and combined cluster+PCA defenses; fixed centroid plus four defense-aware attackers; heuristic defenses not differential privacy or formal guarantees; no contextual channel validation, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 9,
@@ -900,5 +914,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 55
+  "total_json_files": 56
 }

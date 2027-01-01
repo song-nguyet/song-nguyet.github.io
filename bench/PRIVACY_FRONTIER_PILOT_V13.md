@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — non-Gaussian calibration robustness v13
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V14.md`](PRIVACY_FRONTIER_PILOT_V14.md) replaces the
+0.01 calibration tolerance with strict ≥0.95 selection: Student-t df=3 floor 0.05→0.08 and
+validation coverage 0.89→0.99; other distributions unchanged.
 **Runner commit:** `295b8c4` (`bench/privacy_calibration_nongaussian_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_calibration_nongaussian_threat_model_v13.json`
 **Threat-model SHA-256:** `98b4233adc1610d147774ba540d149b40e042c48d9fed341da86ec4d7552cf8e`
