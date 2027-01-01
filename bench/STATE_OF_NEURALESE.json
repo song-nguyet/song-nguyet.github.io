@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 50,
+  "big_bet_valid": 51,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
@@ -181,7 +181,7 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 16,
+      "count": 17,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -189,6 +189,7 @@
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_calibration_audit_v6.json",
         "wave5_u8_privacy_calibration_nongaussian_v13.json",
+        "wave5_u8_privacy_calibration_pooled_selection_v16.json",
         "wave5_u8_privacy_calibration_robustness_v12.json",
         "wave5_u8_privacy_calibration_strict_selection_v14.json",
         "wave5_u8_privacy_contextual_combined_defense_v10.json",
@@ -763,6 +764,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_calibration_pooled_selection_v16.json",
+      "limits": "Development-only U8 pooled-selection calibration audit across four synthetic non-Gaussian distributions and the real mean-token-embedding channel: tolerant single-seed, strict single-seed, and pooled two-seed minimum-halfwidth floor rules with separate validation seed; heuristic correction not a formal coverage guarantee; no contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 15,
+      "source_commit": "b44795e",
+      "split_id": "u8-privacy-calibration-pooled-selection-v16",
+      "split_sha256": "0c650b2e3c062991e93d6be191a1bfa565d08f5df5d7e2bd14dd34e4864046a6",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_calibration_robustness_v12.json",
       "limits": "Development-only U8 calibration robustness audit across four synthetic Gaussian distributions (3/5/8 dims, coupling 0.0/0.25): percentile, BCa, smoothed sigma=0.25, and channel-calibrated minimum-halfwidth percentile interval; heuristic correction not a formal coverage guarantee; no real embedding/contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 16,
@@ -956,5 +970,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 59
+  "total_json_files": 60
 }
