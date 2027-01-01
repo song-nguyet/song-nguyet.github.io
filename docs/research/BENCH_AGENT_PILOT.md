@@ -29,6 +29,22 @@ python3 -m unittest bench.test_bench_agent_harness_pilot -v
 python3 bench/big_bets/validate_result.py bench/results/bench_agent_harness_calibration_v1.json
 ```
 
+
+## Rule-text parser baseline (non-model ceiling, 2027-01-01)
+
+`bench/agent_rule_text_baseline.py` solves the four synthetic families by parsing the prompt text
+alone (never reads task spec/oracle metadata) in `text_relay` mode with payload ≤64 bytes.
+Result: **32/32 success, 0 budget failures** (`bench/results/bench_agent_rule_text_baseline_v1.json`,
+deviation `rule_text_parser_baseline_only`). This is not a model or latent-bus result, but it shows
+the current dev prompts are fully explicit/parseable: a deterministic text parser already hits the
+ceiling, so the dev task templates need ambiguity/compression or a harder answer interface before a
+model latent-bus advantage (H1) can be tested. Freeze blockers unchanged.
+
+```bash
+python3 -m unittest bench.test_bench_agent_rule_baseline -v
+python3 bench/big_bets/validate_result.py bench/results/bench_agent_rule_text_baseline_v1.json
+```
+
 ## Reproduce
 
 ```bash
