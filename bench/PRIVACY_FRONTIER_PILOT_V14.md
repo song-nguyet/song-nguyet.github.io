@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — strict calibration selection pilot v14
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V15.md`](PRIVACY_FRONTIER_PILOT_V15.md) applies the same
+strict rule to the real mean-token-embedding channel: tolerant floor 0.015 already validates at
+0.97, strict floor 0.100 gives 0.99 at double width — strict over-corrects when tolerant passes.
 **Runner commit:** `2a7e939` (`bench/privacy_calibration_strict_selection_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_calibration_strict_selection_threat_model_v14.json`
 **Threat-model SHA-256:** `962f015251e4919ba8501c4354eaa36a69c2e602f977bf2b06c3b1392c80bbba`

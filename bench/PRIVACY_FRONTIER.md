@@ -82,8 +82,11 @@ Laplace (0.99), and uniform (1.00) validate above target, but heavy-tailed Stude
 calibration 0.94 validates at only 0.89 (negative transfer; all methods 0.84–0.88). A strict-selection follow-up is documented in
 [`PRIVACY_FRONTIER_PILOT_V14.md`](PRIVACY_FRONTIER_PILOT_V14.md): requiring calibration ≥0.95
 instead of ≥0.94 moves the df=3 floor 0.05→0.08 and validation 0.89→**0.99** (width
-0.148→0.158); other distributions unchanged. A combined
-cluster+PCA defense follow-up is
+0.148→0.158); other distributions unchanged. A strict-selection check on the real embedding
+channel is documented in [`PRIVACY_FRONTIER_PILOT_V15.md`](PRIVACY_FRONTIER_PILOT_V15.md):
+tolerant floor 0.015 already validates at 0.97 (width 0.0575), while strict selects 0.100 and
+raises validation only to 0.99 with width 0.1236 — strict over-corrects when tolerant already
+passes. A combined cluster+PCA defense follow-up is
 documented in [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md): `cluster_8_pca_8`
 gives kNN AUC 0.4914 at utility 0.9519 and `cluster_8_pca_12` gives NB 0.5091 / ridge 0.3998 /
 kNN 0.5175 at utility 0.9630, versus single-stage kNN 0.60–0.68. A contextual-channel
