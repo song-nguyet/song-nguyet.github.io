@@ -17,6 +17,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { color-scheme: dark; background: var(--academy-bg); scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -115,6 +116,12 @@ code { font-family: var(--academy-mono); font-size: 0.92em; }
 .academy-progress__value { font-size: 1.1rem; }
 .academy-progress__meter { display: block; height: 0.55rem; overflow: hidden; border: 1px solid var(--academy-border); border-radius: 999px; background: var(--academy-bg); }
 .academy-progress__meter span { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--academy-cyan), var(--academy-green)); transition: width 260ms ease; }
+.academy-progress-io { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.academy-transfer { display: grid; gap: 0.55rem; padding: 0.8rem; border: 1px solid var(--academy-border); border-radius: 10px; background: #091325; }
+.academy-transfer h2 { margin: 0; font-size: 1.05rem; }
+.academy-transfer__help { margin: 0; color: var(--academy-muted); font-size: 0.88rem; }
+.academy-transfer__status { min-height: 1.4em; margin: 0; color: var(--academy-green); font-size: 0.88rem; }
+.academy-textarea { min-height: 8rem; resize: vertical; font-family: var(--academy-mono); font-size: 0.82rem; }
 
 .academy-layout { display: grid; gap: 1rem; }
 .academy-nav { padding: 1rem; align-self: start; }
@@ -168,6 +175,13 @@ code { font-family: var(--academy-mono); font-size: 0.92em; }
 .academy-card { padding: 0.85rem; border: 1px solid var(--academy-border); border-radius: 10px; background: #0b1730; }
 .academy-card p { margin: 0.35rem 0; }
 .academy-card .academy-limitation { color: var(--academy-muted); }
+.academy-claims-count { color: var(--academy-cyan); font-weight: 700; }
+.claim-card__title { margin: 0 0 0.35rem; font-size: 1.05rem; line-height: 1.3; }
+.claim-card__details { margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--academy-border); }
+.claim-card__details summary { cursor: pointer; color: var(--academy-cyan); font-weight: 700; }
+.claim-card__details p { color: var(--academy-muted); font-size: 0.92rem; }
+.academy-claim-rerun code { color: var(--academy-text); }
+.academy-claim-source { color: var(--academy-muted); font-size: 0.85rem; }
 .academy-status {
   display: inline-flex;
   align-items: center;
@@ -184,6 +198,7 @@ code { font-family: var(--academy-mono); font-size: 0.92em; }
 .academy-status--demo { color: var(--academy-cyan); }
 .academy-status--formal-model { color: var(--academy-violet); }
 .academy-status--open-question { color: var(--academy-amber); }
+.academy-status--conjecture { color: var(--academy-red); }
 
 .academy-check-status { min-height: 1.55em; font-weight: 700; }
 .academy-check-status.is-pass { color: var(--academy-green); }

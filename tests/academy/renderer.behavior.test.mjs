@@ -429,3 +429,49 @@ test('language, all seven lessons, checks, keyboard activation, reload persisten
   assert.equal(lockedAgain[1].getAttribute('aria-disabled'), 'true');
   assert.equal(lockedAgain[4].getAttribute('aria-disabled'), 'true');
 });
+
+test('export/import controls round-trip JSON, reject malformed files, and update language/progress', () => {
+  const storage = makeStorage();
+  const { document, window } = makeDom(academyHtml, storage);
+  const app = createAcademyApp({
+    document,
+    window,
+    platform: { storage, capabilities: { webAssembly: true, webGL: true, webGPU: true, androidBridge: false } },
+  });
+  click(document.getElementById('academy-export'));
+  const panel = document.getElementById('academy-transfer-panel');
+  assert.equal(panel.hidden, false);
+  const exportArea = document.getElementById('academy-transfer-json');
+  const exported = JSON.parse(exportArea.value);
+  assert.equal(exported.format, 'neuralese-academy-progress');
+  assert.equal(exported.version, 1);
+  assert.equal(exported.progress.language, 'vi');
+
+  click(document.getElementById('academy-import'));
+  assert.equal(document.getElementById('academy-import-file-row').hidden, false);
+  assert.equal(document.getElementById('academy-apply-import').hidden, false);
+  const beforeImport = storage.getItem('neuralese.academy.progress.v1');
+  const importArea = document.getElementById('academy-transfer-json');
+  importArea.value = '{';
+  click(document.getElementById('academy-apply-import'));
+  assert.match(document.getElementById('academy-transfer-status').textContent, /JSON/);
+  assert.equal(storage.getItem('neuralese.academy.progress.v1'), beforeImport);
+
+  importArea.value = JSON.stringify({
+    format: 'neuralese-academy-progress',
+    version: 1,
+    progress: {
+      version: 1,
+      language: 'en',
+      lastLesson: 'relay',
+      completedSteps: { vectors: ['vectors-check'], relay: ['relay-check'] },
+    },
+  });
+  click(document.getElementById('academy-apply-import'));
+  assert.equal(panel.hidden, true);
+  assert.equal(document.documentElement.lang, 'en');
+  assert.equal(document.querySelector('#academy-progress').textContent.includes('2 / 7'), true);
+  assert.equal(document.querySelector('[data-lesson-title]').textContent, 'Latent relay');
+  assert.equal(JSON.parse(storage.getItem('neuralese.academy.progress.v1')).completedLessons.includes('relay'), true);
+  assert.equal(app.getState().language, 'en');
+});

@@ -33,7 +33,11 @@ checkpoint is only a local completion summary (no extra exam).
   embedded lab page (`academy/lab.html` → `../index.html`) up front. Afterwards
   `/academy/` opens even for an unopened lesson and the lab loads offline. Local
   progress is stored in `localStorage` under `neuralese.academy.progress.v1`;
-  choose **Reset progress** (Đặt lại tiến độ) to clear it.
+  choose **Reset progress** (Đặt lại tiến độ) to clear it. Choose **Export
+  progress** (Xuất tiến độ) to copy or download a versioned JSON snapshot, and
+  **Import progress** (Nhập tiến độ) to paste or load that JSON on another
+  device without an account. Importing validates the format and replaces local
+  progress only after an explicit **Apply import** action.
 - **Android APK:** Pocket Lab ships the same `academy/` files in its asset
   bundle, so the lessons work offline in the WebView without depending on
   WebGL, WebGPU, WebAssembly, or the optional Android bridge. The bundled
@@ -43,11 +47,14 @@ checkpoint is only a local completion summary (no extra exam).
 Optional deeper tools live under **Explore the lab** (the existing 8-mode
 observatory, WASM audit, split-privacy demo, NTP v0.1–v0.4 inspector, and
 Tuned Lens). The **Advanced appendix** (`appendix.html`) offers a toy layer-position explorer,
-and **Glossary & claims** (`reference.html`) collects bilingual terms and all
-evidence cards with search and status filters. None of these optional pages is
-required for lesson completion. Lesson completion never requires the lab frame
-or graphics APIs; if a capability is missing, readable text fallbacks remain
-available.
+and **Glossary & claims** (`reference.html`) collects bilingual terms plus the
+complete **C01–C56 Claim Explorer** generated from `CLAIMS.md` with search and
+status filters. None of these optional pages is required for lesson completion.
+The Claim Explorer data is the static local module `claims-data.mjs`; after
+editing `CLAIMS.md`, run `node scripts/build_academy_claims.mjs --write` (or
+`--check` in CI) so the offline copy stays in sync. Lesson completion never
+requires the lab frame or graphics APIs; if a capability is missing, readable
+text fallbacks remain available.
 
 ## Evidence labels: demos are not measurements
 
@@ -72,6 +79,6 @@ No Academy card upgrades an internal measurement into independent validation.
 The lesson runtime depends only on browser-standard APIs and the local static
 files in this directory (`app.mjs`, `content.mjs`, `runtime.mjs`,
 `experiments.mjs`, `styles.css`, `index.html`, `lab.html`, `appendix.html`,
-`appendix.mjs`, `reference.html`, `reference.mjs`, `manifest.webmanifest`). The Academy opens
-the existing observatory and NTP inspector through `lab.html` rather than
-duplicating or rewriting them.
+`appendix.mjs`, `reference.html`, `reference.mjs`, `claims-data.mjs`,
+`manifest.webmanifest`). The Academy opens the existing observatory and NTP
+inspector through `lab.html` rather than duplicating or rewriting them.

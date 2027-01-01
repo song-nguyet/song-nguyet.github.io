@@ -15,6 +15,14 @@ const stableIds = [
   'academy-experiment',
   'academy-next',
   'academy-reset',
+  'academy-export',
+  'academy-import',
+  'academy-transfer-panel',
+  'academy-transfer-json',
+  'academy-import-file',
+  'academy-download',
+  'academy-apply-import',
+  'academy-close-transfer',
   'academy-lab-link',
 ];
 
@@ -54,6 +62,10 @@ test('academy shell loads local ES modules and styles with the stable IDs and co
 
   const lab = tags(html, 'a').find(tag => attributes(tag).id === 'academy-lab-link');
   assert.equal(attributes(lab).href, './lab.html');
+  assert.ok(tags(html, 'button').some(tag => attributes(tag).id === 'academy-export'));
+  assert.ok(tags(html, 'button').some(tag => attributes(tag).id === 'academy-import'));
+  assert.match(html, /id=["']academy-transfer-panel["'][^>]*\bhidden\b/);
+  assert.match(html, /id=["']academy-import-file["'][^>]*type=["']file["']/);
   assert.ok(tags(html, 'link').some(tag => attributes(tag).rel === 'stylesheet' && attributes(tag).href === './styles.css'));
   assert.ok(tags(html, 'link').some(tag => attributes(tag).rel === 'manifest' && attributes(tag).href === './manifest.webmanifest'));
 });

@@ -24,6 +24,26 @@ const copy = {
     reset: 'Đặt lại tiến độ',
     resetDone: 'Đã xóa tiến độ trên máy này.',
     resetFailed: 'Không thể xóa toàn bộ tiến độ lưu trên trình duyệt. Đã đặt lại phiên hiện tại; hãy thử lại.',
+    exportProgress: 'Xuất tiến độ',
+    importProgress: 'Nhập tiến độ',
+    transferTitleExport: 'Xuất tiến độ dạng JSON',
+    transferTitleImport: 'Nhập tiến độ từ JSON',
+    transferHelpExport: 'Sao chép JSON bên dưới hoặc tải tệp để chuyển sang máy khác. Tệp chỉ chứa tiến độ học cục bộ.',
+    transferHelpImport: 'Dán JSON đã xuất hoặc chọn tệp .json. Nhập sẽ thay thế tiến độ hiện tại trên máy này.',
+    transferJsonLabel: 'JSON tiến độ',
+    chooseJsonFile: 'Chọn tệp JSON',
+    downloadJson: 'Tải tệp JSON',
+    applyImport: 'Áp dụng nhập',
+    closeTransfer: 'Đóng',
+    exportReady: 'Đã tạo JSON tiến độ. Sao chép nội dung hoặc tải tệp.',
+    importDone: 'Đã nhập tiến độ từ JSON.',
+    importEmpty: 'Hãy dán JSON hoặc chọn tệp trước.',
+    importInvalidJson: 'Không đọc được JSON.',
+    importUnsupportedFormat: 'Tệp này không phải tiến độ Neuralese Academy.',
+    importUnsupportedVersion: 'Phiên bản tiến độ không được hỗ trợ.',
+    importInvalidShape: 'Cấu trúc tiến độ không hợp lệ.',
+    importFileError: 'Không thể đọc tệp đã chọn.',
+    importFileLoaded: 'Đã nạp tệp JSON. Chọn “Áp dụng nhập” để thay thế tiến độ.',
     nav: 'Các bài học Academy',
     lessonMeta: (index, total) => `Bài ${index} / ${total}`,
     concept: 'Khái niệm',
@@ -123,6 +143,26 @@ const copy = {
     reset: 'Reset progress',
     resetDone: 'Progress has been cleared on this device.',
     resetFailed: 'Saved browser progress could not be fully removed. The current session was reset; try again.',
+    exportProgress: 'Export progress',
+    importProgress: 'Import progress',
+    transferTitleExport: 'Export progress as JSON',
+    transferTitleImport: 'Import progress from JSON',
+    transferHelpExport: 'Copy the JSON below or download the file to move it to another device. It contains local learning progress only.',
+    transferHelpImport: 'Paste exported JSON or choose a .json file. Importing replaces the progress currently on this device.',
+    transferJsonLabel: 'Progress JSON',
+    chooseJsonFile: 'Choose JSON file',
+    downloadJson: 'Download JSON file',
+    applyImport: 'Apply import',
+    closeTransfer: 'Close',
+    exportReady: 'Progress JSON generated. Copy the text or download the file.',
+    importDone: 'Progress imported from JSON.',
+    importEmpty: 'Paste JSON or choose a file first.',
+    importInvalidJson: 'Could not read that JSON.',
+    importUnsupportedFormat: 'This is not a Neuralese Academy progress file.',
+    importUnsupportedVersion: 'That progress version is not supported.',
+    importInvalidShape: 'The progress structure is invalid.',
+    importFileError: 'Could not read the selected file.',
+    importFileLoaded: 'JSON file loaded. Choose “Apply import” to replace progress.',
     nav: 'Academy lessons',
     lessonMeta: (index, total) => `Lesson ${index} / ${total}`,
     concept: 'Concept',
@@ -588,6 +628,7 @@ export function createAcademyApp({
     lessonId: null,
     experiment: {},
     notice: '',
+    transferMode: null,
   };
   let suppressedHash = null;
 
@@ -600,6 +641,20 @@ export function createAcademyApp({
     reset: byId('academy-reset'),
     lab: byId('academy-lab-link'),
     next: byId('academy-next'),
+    exportButton: byId('academy-export'),
+    importButton: byId('academy-import'),
+    transferPanel: byId('academy-transfer-panel'),
+    transferTitle: byId('academy-transfer-title'),
+    transferHelp: byId('academy-transfer-help'),
+    transferLabel: byId('academy-transfer-label'),
+    transferJson: byId('academy-transfer-json'),
+    importFileRow: byId('academy-import-file-row'),
+    importFileLabel: byId('academy-import-file-label'),
+    importFile: byId('academy-import-file'),
+    downloadButton: byId('academy-download'),
+    applyImportButton: byId('academy-apply-import'),
+    closeTransferButton: byId('academy-close-transfer'),
+    transferStatus: byId('academy-transfer-status'),
   };
   const selectors = name => elements.content.querySelectorAll(`[data-${name}]`);
   const one = name => selectors(name)[0];
@@ -617,6 +672,140 @@ export function createAcademyApp({
 
   function currentLesson() {
     return lessons.find(lesson => lesson.id === state.lessonId) ?? lessons[0];
+  }
+
+  function importErrorMessage(language, error) {
+    const c = copy[language];
+    const messages = {
+      'invalid-json': c.importInvalidJson,
+      'unsupported-format': c.importUnsupportedFormat,
+      'unsupported-version': c.importUnsupportedVersion,
+      'invalid-shape': c.importInvalidShape,
+    };
+    return messages[error] ?? c.importInvalidShape;
+  }
+
+  function applyTransferCopy() {
+    if (!elements.transferPanel) return;
+    const c = copy[progressStore.load().language];
+    const exportMode = state.transferMode === 'export';
+    if (elements.transferTitle) {
+      elements.transferTitle.textContent = exportMode ? c.transferTitleExport : c.transferTitleImport;
+    }
+    if (elements.transferHelp) {
+      elements.transferHelp.textContent = exportMode ? c.transferHelpExport : c.transferHelpImport;
+    }
+  }
+
+  function openTransfer(mode) {
+    if (!elements.transferPanel) return;
+    state.transferMode = mode;
+    elements.transferPanel.hidden = false;
+    applyTransferCopy();
+    if (elements.transferStatus) elements.transferStatus.textContent = '';
+    if (elements.importFileRow) elements.importFileRow.hidden = mode !== 'import';
+    if (elements.downloadButton) elements.downloadButton.hidden = mode !== 'export';
+    if (elements.applyImportButton) elements.applyImportButton.hidden = mode !== 'import';
+    if (elements.transferJson) {
+      elements.transferJson.readOnly = mode === 'export';
+      if (mode === 'export') {
+        elements.transferJson.value = progressStore.exportData();
+        if (elements.transferStatus) {
+          elements.transferStatus.textContent = copy[progressStore.load().language].exportReady;
+        }
+      } else {
+        elements.transferJson.value = '';
+        elements.transferJson.focus?.();
+      }
+    }
+  }
+
+  function closeTransfer() {
+    state.transferMode = null;
+    if (elements.transferPanel) elements.transferPanel.hidden = true;
+    if (elements.transferJson) elements.transferJson.value = '';
+    if (elements.transferStatus) elements.transferStatus.textContent = '';
+  }
+
+  function goExport() {
+    openTransfer('export');
+  }
+
+  function goImport() {
+    openTransfer('import');
+  }
+
+  function downloadExport() {
+    const json = elements.transferJson?.value || progressStore.exportData();
+    try {
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'neuralese-academy-progress.json';
+      link.rel = 'noopener';
+      document.body.append(link);
+      if (typeof link.click === 'function') link.click();
+      link.remove?.();
+      URL.revokeObjectURL(url);
+    } catch {
+      // The JSON remains visible in the textarea for manual copy even if download is unavailable.
+    }
+    if (elements.transferStatus) {
+      elements.transferStatus.textContent = copy[progressStore.load().language].exportReady;
+    }
+  }
+
+  async function loadImportFile(event) {
+    const file = event.target?.files?.[0];
+    if (!file) return;
+    const language = progressStore.load().language;
+    try {
+      elements.transferJson.value = await file.text();
+      if (elements.transferStatus) elements.transferStatus.textContent = copy[language].importFileLoaded;
+    } catch {
+      if (elements.transferStatus) elements.transferStatus.textContent = copy[language].importFileError;
+    }
+    if (event.target) event.target.value = '';
+  }
+
+  function prepareImportFromJson(raw) {
+    const rawText = String(raw ?? '').trim();
+    const language = progressStore.load().language;
+    if (!rawText) {
+      if (elements.transferStatus) elements.transferStatus.textContent = copy[language].importEmpty;
+      return { ok: false, error: 'empty' };
+    }
+    const result = progressStore.importData(rawText);
+    if (!result.ok) {
+      if (elements.transferStatus) {
+        elements.transferStatus.textContent = importErrorMessage(language, result.error);
+      }
+      return result;
+    }
+    state.experiment = {};
+    const imported = result.progress;
+    const importedCopy = copy[imported.language];
+    const requested = imported.lastLesson
+      ? lessons.find(lesson => lesson.id === imported.lastLesson)
+      : null;
+    const target = requested && !isLessonLocked(progressStore, requested, lessons)
+      ? requested
+      : firstIncompleteLesson(progressStore, lessons);
+    state.lessonId = target.id;
+    state.notice = importedCopy.importDone;
+    state.transferMode = null;
+    if (elements.transferPanel) elements.transferPanel.hidden = true;
+    if (elements.transferStatus) elements.transferStatus.textContent = '';
+    progressStore.setLastLesson(target.id);
+    const targetHash = `#lesson/${target.id}`;
+    renderLesson();
+    renderSummary();
+    if (window.location.hash !== targetHash) {
+      suppressedHash = targetHash;
+      window.location.hash = targetHash;
+    }
+    return { ok: true, progress: progressStore.load() };
   }
 
   function renderChrome() {
@@ -637,6 +826,14 @@ export function createAcademyApp({
       button.textContent = completedLessons.length ? copyForLanguage.startResume : copyForLanguage.start;
     }
     for (const button of document.querySelectorAll('[data-action="reset"]')) button.textContent = copyForLanguage.reset;
+    if (elements.exportButton) elements.exportButton.textContent = copyForLanguage.exportProgress;
+    if (elements.importButton) elements.importButton.textContent = copyForLanguage.importProgress;
+    if (elements.transferLabel) elements.transferLabel.textContent = copyForLanguage.transferJsonLabel;
+    if (elements.importFileLabel) elements.importFileLabel.textContent = copyForLanguage.chooseJsonFile;
+    if (elements.downloadButton) elements.downloadButton.textContent = copyForLanguage.downloadJson;
+    if (elements.applyImportButton) elements.applyImportButton.textContent = copyForLanguage.applyImport;
+    if (elements.closeTransferButton) elements.closeTransferButton.textContent = copyForLanguage.closeTransfer;
+    if (state.transferMode) applyTransferCopy();
 
     const progressLabel = h('span', { className: 'academy-progress__label', text: copyForLanguage.progress });
     const progressValue = h('strong', { className: 'academy-progress__value', text: copyForLanguage.progressValue(completedLessons.length, lessons.length) });
@@ -897,6 +1094,14 @@ export function createAcademyApp({
     if (event.target?.name === 'language') changeLanguage(event.target.value);
   });
   elements.reset.addEventListener('click', goReset);
+  elements.exportButton?.addEventListener('click', goExport);
+  elements.importButton?.addEventListener('click', goImport);
+  elements.downloadButton?.addEventListener('click', downloadExport);
+  elements.applyImportButton?.addEventListener('click', () => {
+    prepareImportFromJson(elements.transferJson?.value);
+  });
+  elements.closeTransferButton?.addEventListener('click', closeTransfer);
+  elements.importFile?.addEventListener('change', loadImportFile);
   for (const button of document.querySelectorAll('[data-action="start"]')) button.addEventListener('click', goStart);
   for (const button of document.querySelectorAll('[data-action="next"]')) button.addEventListener('click', goNext);
   if (elements.lab) {
@@ -926,6 +1131,10 @@ export function createAcademyApp({
     goStart,
     goReset,
     goNext,
+    goExport,
+    goImport,
+    exportProgress: () => progressStore.exportData(),
+    importProgress: raw => prepareImportFromJson(raw),
     getState: () => ({ ...state, language: progressStore.load().language }),
   };
 }

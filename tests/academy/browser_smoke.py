@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import functools
 import http.server
+import json
 import pathlib
 import re
 import threading
@@ -27,6 +28,11 @@ REQUIRED_CACHE_PATHS = {
     "/academy/styles.css",
     "/academy/lab.html",
     "/academy/manifest.webmanifest",
+    "/academy/appendix.html",
+    "/academy/appendix.mjs",
+    "/academy/reference.html",
+    "/academy/reference.mjs",
+    "/academy/claims-data.mjs",
 }
 
 
@@ -220,6 +226,23 @@ def main():
                     "Multiple slots and matched budgets"
                 )
 
+                # Export complete progress as JSON (download + copyable textarea).
+                page.locator("#academy-export").click()
+                expect(page.locator("#academy-transfer-panel")).to_be_visible()
+                exported_json = page.locator("#academy-transfer-json").input_value()
+                exported = json.loads(exported_json)
+                assert exported["format"] == "neuralese-academy-progress", exported
+                assert exported["version"] == 1, exported
+                assert exported["progress"]["language"] == "en", exported
+                assert len(exported["progress"]["completedLessons"]) == 7, exported
+                with page.expect_download() as download_info:
+                    page.locator("#academy-download").click()
+                download = download_info.value
+                assert download.suggested_filename == "neuralese-academy-progress.json", download.suggested_filename
+                assert pathlib.Path(download.path()).read_text(encoding="utf-8") == exported_json
+                page.locator("#academy-close-transfer").click()
+                expect(page.locator("#academy-transfer-panel")).to_be_hidden()
+
                 # Reset clears progress/language and relocks later lessons.
                 page.locator("#academy-reset").click()
                 expect(page.locator("#academy-progress")).to_contain_text("0 / 7")
@@ -237,6 +260,42 @@ def main():
                     "aria-disabled", "true"
                 )
 
+                # Import rejects malformed JSON, then restores exported progress via file picker.
+                before_import = page.evaluate(
+                    "localStorage.getItem('neuralese.academy.progress.v1')"
+                )
+                page.locator("#academy-import").click()
+                expect(page.locator("#academy-transfer-panel")).to_be_visible()
+                expect(page.locator("#academy-import-file-row")).to_be_visible()
+                page.fill("#academy-transfer-json", "{")
+                page.locator("#academy-apply-import").click()
+                expect(page.locator("#academy-transfer-status")).to_contain_text("JSON")
+                assert (
+                    page.evaluate("localStorage.getItem('neuralese.academy.progress.v1')")
+                    == before_import
+                )
+                page.set_input_files(
+                    "#academy-import-file",
+                    files=[{
+                        "name": "progress.json",
+                        "mimeType": "application/json",
+                        "buffer": exported_json.encode("utf-8"),
+                    }],
+                )
+                page.wait_for_function(
+                    "() => document.getElementById('academy-transfer-json').value.includes('neuralese-academy-progress')"
+                )
+                page.locator("#academy-apply-import").click()
+                expect(page.locator("#academy-progress")).to_contain_text("7 / 7 lessons")
+                expect(page.locator("html")).to_have_attribute("lang", "en")
+                expect(page.locator("[data-lesson-title]")).to_have_text(
+                    "Multiple slots and matched budgets"
+                )
+                assert page.evaluate("localStorage.getItem('neuralese.academy.progress.v1')") is not None
+                page.locator("#academy-reset").click()
+                expect(page.locator("#academy-progress")).to_contain_text("0 / 7")
+                expect(page.locator("html")).to_have_attribute("lang", "vi")
+
                 # Optional appendix and reference pages work offline.
                 page.goto(base + "/academy/appendix.html", wait_until="load")
                 expect(page).to_have_title(re.compile(r"Advanced appendix"))
@@ -249,8 +308,28 @@ def main():
                 page.goto(base + "/academy/reference.html", wait_until="load")
                 expect(page).to_have_title(re.compile(r"Thuật ngữ"))
                 page.wait_for_function(
-                    "() => document.querySelectorAll('#reference-claims .academy-card').length > 0"
+                    "() => document.querySelectorAll('#reference-claims .claim-card').length === 56"
                 )
+                expect(page.locator("#claims-count")).to_contain_text("56 / 56")
+                page.fill("#reference-search", "C56")
+                page.wait_for_function(
+                    """() => {
+                      const cards = document.querySelectorAll('#reference-claims .claim-card');
+                      return cards.length > 0 && cards.length < 56 &&
+                        Boolean(document.querySelector('#reference-claims .claim-card[data-claim-id="C56"]'));
+                    }"""
+                )
+                expect(page.locator('#reference-claims .claim-card[data-claim-id="C56"]')).to_have_count(1)
+                page.fill("#reference-search", "")
+                page.select_option("#reference-status", "demo")
+                page.wait_for_function(
+                    "() => document.querySelectorAll('#reference-claims .claim-card').length > 0 && document.querySelectorAll('#reference-claims .claim-card').length < 56"
+                )
+                demo_only = page.evaluate(
+                    "() => [...document.querySelectorAll('#reference-claims .claim-card .academy-status')].every(node => node.textContent.includes('demo'))"
+                )
+                assert demo_only, "status filter must only show demo claims"
+                page.select_option("#reference-status", "")
                 page.fill("#reference-search", "NTP")
                 page.wait_for_function(
                     "() => document.querySelectorAll('#reference-glossary .academy-card').length > 0"

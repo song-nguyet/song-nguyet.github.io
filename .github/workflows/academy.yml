@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "academy/**"
+      - "scripts/build_academy_claims.mjs"
+      - "CLAIMS.md"
       - "tests/academy/**"
       - "sw.js"
       - "manifest.webmanifest"
@@ -15,6 +17,8 @@ on:
   pull_request:
     paths:
       - "academy/**"
+      - "scripts/build_academy_claims.mjs"
+      - "CLAIMS.md"
       - "tests/academy/**"
       - "sw.js"
       - "manifest.webmanifest"
