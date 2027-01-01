@@ -152,6 +152,12 @@ The original report's constant is the **holdout mean**, so it is a descriptive r
 
 The Atlas predictor is worse than both fit-only constants. This check uses the existing report without rerunning inference or changing its metrics. It is exploratory and does not alter the freeze decision.
 
+### 5.5 Post-hoc check: holdout layer-pair sensitivity
+
+Using the same split and fixed fit-median baseline, resample eight holdout layer-pair keys with replacement, keeping all six map observations for each sampled key together. Score both predictors on each shared resample. The point estimate for baseline MAE minus Atlas MAE is **−0.005409 nats**. Across five bootstrap seeds (2,000 resamples each), the outer span of the descriptive 95% percentile intervals is **[−0.009241, −0.001091] nats**. This span summarizes five intervals, not a pooled interval.
+
+Omitting each holdout layer-pair key in turn, without refitting, gives **[−0.006937, −0.004329] nats** across eight deletions (42 rows retained each). No single deletion reverses the result. This diagnostic accounts for maps sharing a layer-pair key, not possible dependence across keys sharing models, layers, or tasks. It is conditional on the observed fit split and two model families; it does not support inference about new families or change the freeze decision.
+
 ## 6. Freeze gate and blockers
 
 <!-- GATE_START -->

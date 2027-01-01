@@ -76,6 +76,21 @@ class TestRelayAtlasPrediction(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "refit"):
             prediction.evaluate_pair_prediction(model, heldout, seeds=(1,))
 
+    def test_bootstrap_resamples_pair_clusters_and_reports_leave_one_out(self):
+        keys = [f"source-{index}->target-{index}|L{index}->L{index + 1}" for index in range(8)]
+        split = prediction.split_model_pairs(keys)
+        observations = _observations(split)
+        train = [row for row in observations if row["split"] == "fit"]
+        heldout = [row for row in observations if row["split"] == "holdout"]
+        report = prediction.evaluate_pair_prediction(
+            prediction.fit_pair_predictor(train), heldout, seeds=(17,)
+        )
+        bootstrap = report["bootstrap_by_seed"][0]
+        self.assertEqual(bootstrap["resampling_unit"], "heldout_pair_key")
+        self.assertEqual(bootstrap["n_clusters"], report["heldout_pair_count"])
+        self.assertEqual(len(report["leave_one_pair_out"]), report["heldout_pair_count"])
+        self.assertIn("mae_improvement_vs_constant", bootstrap)
+
     def test_bootstrap_is_reproducible_and_seed_sensitive(self):
         keys = [f"source-{index}->target-{index}|L{index % 4}->L{index % 6}" for index in range(20)]
         split = prediction.split_model_pairs(keys)

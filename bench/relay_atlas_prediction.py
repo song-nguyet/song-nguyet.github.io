@@ -224,19 +224,47 @@ def evaluate_pair_prediction(
     metrics = core.evaluate_prediction(predicted.tolist(), observed.tolist())
     metrics["constant_baseline_mae"] = float(np.mean(np.abs(observed - baseline)))
     metrics["mae_improvement_vs_constant"] = metrics["constant_baseline_mae"] - metrics["mae"]
+    pair_keys = sorted(heldout_keys)
+    pair_indices = {
+        pair_key: np.asarray([index for index, row in enumerate(rows) if row["pair_key"] == pair_key], dtype=np.int64)
+        for pair_key in pair_keys
+    }
+    if any(indices.size == 0 for indices in pair_indices.values()):
+        raise ValueError("every held-out pair must contain at least one observation")
+    leave_one_out: list[dict[str, Any]] = []
+    for omitted in pair_keys:
+        remaining = [pair_indices[key] for key in pair_keys if key != omitted]
+        if not remaining:
+            continue
+        keep = np.concatenate(remaining)
+        leave_mae = float(np.mean(np.abs(observed[keep] - predicted[keep])))
+        leave_baseline_mae = float(np.mean(np.abs(observed[keep] - baseline)))
+        leave_one_out.append({
+            "omitted_pair_key": omitted,
+            "n": int(keep.size),
+            "mae": leave_mae,
+            "constant_baseline_mae": leave_baseline_mae,
+            "mae_improvement_vs_constant": leave_baseline_mae - leave_mae,
+        })
     bootstrap_by_seed: list[dict[str, Any]] = []
     for seed in seed_values:
         rng = np.random.default_rng(seed)
-        sample_indices = rng.integers(0, len(rows), size=(2000, len(rows)))
-        mae_values = np.empty(sample_indices.shape[0], dtype=np.float64)
-        rho_values = np.empty(sample_indices.shape[0], dtype=np.float64)
-        for index, picks in enumerate(sample_indices):
+        mae_values = np.empty(2000, dtype=np.float64)
+        improvement_values = np.empty(2000, dtype=np.float64)
+        rho_values = np.empty(2000, dtype=np.float64)
+        for index in range(2000):
+            sampled_pairs = rng.choice(pair_keys, size=len(pair_keys), replace=True).tolist()
+            picks = np.concatenate([pair_indices[key] for key in sampled_pairs])
             sample_metrics = core.evaluate_prediction(predicted[picks].tolist(), observed[picks].tolist())
             mae_values[index] = sample_metrics["mae"]
+            sample_baseline_mae = float(np.mean(np.abs(observed[picks] - baseline)))
+            improvement_values[index] = sample_baseline_mae - sample_metrics["mae"]
             rho_values[index] = sample_metrics["spearman_rho"]
         bootstrap_by_seed.append({
             "seed": seed,
-            "n_resamples": int(sample_indices.shape[0]),
+            "resampling_unit": "heldout_pair_key",
+            "n_clusters": len(pair_keys),
+            "n_resamples": 2000,
             "mae": {
                 "mean": float(np.mean(mae_values)),
                 "low": float(np.quantile(mae_values, 0.025)),
@@ -247,12 +275,18 @@ def evaluate_pair_prediction(
                 "low": float(np.quantile(rho_values, 0.025)),
                 "high": float(np.quantile(rho_values, 0.975)),
             },
+            "mae_improvement_vs_constant": {
+                "mean": float(np.mean(improvement_values)),
+                "low": float(np.quantile(improvement_values, 0.025)),
+                "high": float(np.quantile(improvement_values, 0.975)),
+            },
         })
     return {
         "schema": "neuralese.relay-atlas-pair-prediction.v2",
         "metrics": metrics,
         "constant_baseline": {"method": "fit_median", "value": baseline},
         "bootstrap_by_seed": bootstrap_by_seed,
+        "leave_one_pair_out": leave_one_out,
         "train_pair_count": len(train_keys),
         "heldout_pair_count": len(heldout_keys),
         "heldout_pair_keys": sorted(heldout_keys),
