@@ -23,6 +23,7 @@ class TestClaimsStructure(unittest.TestCase):
             cid, body = match.group(1), match.group(2)
             self.assertRegex(body, STATUS_RE, f"{cid}: missing Measured/Demo/Formal model label")
             self.assertIn("**Evidence.**", body, f"{cid}: missing Evidence line")
+            self.assertIn("**Not measured / limits.**", body, f"{cid}: missing limits line")
             evidence = body.split("**Evidence.**", 1)[1].strip()
             self.assertTrue(evidence, f"{cid}: empty Evidence line")
 
