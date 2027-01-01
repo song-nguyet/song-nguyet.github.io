@@ -60,6 +60,12 @@ class TestStatusConsistency(unittest.TestCase):
         self.assertIn(f"C16–C{max_claim}", status)
         self.assertIn(f"C01–C{max_claim}", _read(README_PATH))
 
+    def test_measured_scope_docs_mention_latest_claim(self) -> None:
+        claims = _read(CLAIMS_PATH)
+        max_claim = max(_claim_ids(claims))
+        for name in ("MEASURED.md", "MEASURED.vi.md"):
+            self.assertIn(f"C16–C{max_claim}", _read(REPO_ROOT / name), name)
+
     def test_pre_registered_claims_are_not_mislabeled_as_results(self) -> None:
         status = _read(STATUS_PATH)
         claims = _read(CLAIMS_PATH)
