@@ -34,10 +34,10 @@ This writes a self-contained archive with the main `.tex` at the root and figure
 
 ## Pre-upload checks
 
-- [ ] Run `python3 paper/check_bundle.py --root .` — must PASS.
-- [ ] Run `python3 bench/test_status_consistency.py -v` — must PASS.
-- [ ] Run the **Flagship Empirical Paper & Bench v2 Schema Check** workflow on the target commit; confirm the PDF and `.tar.gz` artifact are green.
-- [ ] Download the workflow artifact `Flagship_Empirical_arXiv_v1.tar.gz` and inspect that it contains `flagship_empirical_v1.tex` at root plus `assets/*.png` with all 38 referenced figures.
+- [x] Run `python3 paper/check_bundle.py --root .` — PASS.
+- [x] Run `python3 bench/test_status_consistency.py -v` — PASS.
+- [x] Run the **Flagship Empirical Paper & Bench v2 Schema Check** workflow on the target commit; confirmed green (run `53097104141`).
+- [x] Download the workflow artifact `Flagship_Empirical_arXiv_v1.tar.gz` and inspect contents (`flagship_empirical_v1.tex` + 38 `assets/*.png`, 39 entries).
 - [ ] Spot-check that the abstract still states **0 external reproductions** and that no development-only pilot is described as confirmatory.
 - [ ] Confirm author metadata and license on the arXiv submission form.
 - [ ] Upload and record the resulting arXiv ID in `README.md`, `STATUS.md`, and the external-reproduction/roadmap notes.
