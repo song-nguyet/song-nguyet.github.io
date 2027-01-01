@@ -14,6 +14,21 @@
 
 No model inference, no hidden split, no harmful payloads, `CLAIMS.md` untouched. Next required step: freeze a synthetic probe suite and implement benign offline attacker/defender adapters and a local model backend, then run a development pilot and re-evaluate the gate.
 
+
+## Harness calibration pilot (synthetic only, 2027-01-01)
+
+`bench/safety_harness_pilot.py` runs a deterministic **calibration-only** pass over all four threat
+classes (4 clean + 4 attacked synthetic benign cases each, fixed calibration attacker/defender
+constants 0.25 / scores 0.1 vs 0.6, threshold 0.5) and writes four schema-valid envelopes under
+`bench/results/safety_harness_calibration_*.json`. This exercises the arena + Big-Bet envelope
+pipeline end-to-end; it is **not** model performance, **not** attack/defense efficacy, and
+**not** security evidence. Gate blockers remain unchanged.
+
+```bash
+python3 -m unittest bench.test_safety_harness_pilot -v
+python3 bench/big_bets/validate_result.py bench/results/safety_harness_calibration_*.json
+```
+
 ## Reproduce
 
 ```bash
