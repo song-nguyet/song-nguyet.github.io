@@ -141,7 +141,8 @@ def train_topk_sae(
             v[i] = beta2 * v[i] + (1.0 - beta2) * (grads[i] ** 2)
             m_hat = m[i] / (1.0 - beta1 ** epoch)
             v_hat = v[i] / (1.0 - beta2 ** epoch)
-            params[i] = params[i] - float(lr) * m_hat / (np.sqrt(v_hat) + eps)
+            params[i] -= float(lr) * m_hat / (np.sqrt(v_hat) + eps)
+        We, be, Wd, bd = params
     We, be, Wd, bd = params
 
     def encode(features: np.ndarray) -> np.ndarray:

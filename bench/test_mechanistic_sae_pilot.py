@@ -43,6 +43,17 @@ class FakePatchingBackend:
 
 
 class TestMechanisticSaePilot(unittest.TestCase):
+    def test_sae_training_decreases_loss(self):
+        rng = np.random.default_rng(0)
+        x = rng.normal(size=(12, 8)).astype(np.float32)
+        sae = msp.train_topk_sae(
+            x, dict_size=16, top_k=3, epochs=40, lr=0.01, seed=0
+        )
+        self.assertLess(
+            sae["reconstruction_mse_final"],
+            sae["reconstruction_mse_initial"] * 0.8,
+        )
+
     def test_run_pilot_small_envelope(self):
         artifacts = [
             "bench/mechanistic_sae_pilot.py",
