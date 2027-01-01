@@ -69,3 +69,25 @@ python3 -m unittest bench.test_agent_harness -v
 
 The current tests use a scripted test-only backend to preserve oracle sanity and envelope schema;
 they do not claim any empirical agent performance.
+
+## Harder development split v2 (2027-01-01)
+
+`bench/agent_harness_v2.py` adds compositional task templates on the same four family names:
+indirect alias/revision resolution for `shared_memory_retrieval`, capability/revocation rules for
+`tool_role_handoff`, action-name dependency resolution for `plan_repair`, and timezone-aware
+timestamps with superseded reports for `conflicting_reconciliation`. The checked-in
+`bench/agent_dev_split_v2.json` has seed `20270101`, 8 items/family = 32 items, status
+`development_only_not_frozen`, canonical SHA-256
+`5cddf8cbc5d2d1e44c21fb2928dfc4fe76f5d09d55551069122f74ae03c5f7a5`. The v1 split and all v1 reports
+remain unchanged.
+
+The v1 surface rule-text parser run on v2 scores **0/32** (`text_relay`,
+`bench/results/bench_agent_rule_text_baseline_v2.json`, deviation
+`rule_text_parser_baseline_v1_on_v2`): below ceiling and non-model evidence only. This is
+development-only, with no model or confirmatory claim; freeze blockers remain unchanged.
+
+```bash
+python3 -m bench.agent_harness_v2 --emit-dev-split bench/agent_dev_split_v2.json --seed 20270101 --items-per-family 8
+python3 -m unittest bench.test_agent_harness_v2 bench.test_bench_agent_rule_baseline_v2 -v
+python3 bench/big_bets/validate_result.py bench/results/bench_agent_rule_text_baseline_v2.json
+```
