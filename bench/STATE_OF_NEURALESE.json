@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 62,
+  "big_bet_valid": 63,
   "by_study": {
     "DRAFT-ALIEN-TELEPATHY": {
       "all_development_only": true,
@@ -19,7 +19,7 @@
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 4,
+      "count": 5,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -27,7 +27,8 @@
         "bench_agent_harness_calibration_v1.json",
         "bench_agent_model_text_baseline_v1.json",
         "bench_agent_rule_text_baseline_v1.json",
-        "bench_agent_rule_text_baseline_v2.json"
+        "bench_agent_rule_text_baseline_v2.json",
+        "bench_agent_transport_contract_v1.json"
       ],
       "statuses": [
         "pilot"
@@ -332,7 +333,7 @@
       "file": "alien_telepathy_synthetic_pilot_v1.json",
       "limits": "Synthetic first-contact latent-mapping prototype only: no real models, no real species, no shared tokenizer, no protocol standard, no security/privacy claim, and no confirmatory claim. Passive Gaussian OT mapping is unidentifiable under isotropic covariance by design; the synthetic beacon handshake assumes both species observe 16 paired beacon patterns, which is an active protocol assumption, not passive zero-shot telepathy.",
       "row_count": 10,
-      "source_commit": "7c217e4ae39dfd8b5a462b8a693693f47609e2f3",
+      "source_commit": "f2ea2b69afc6aaa663cb1ceefde9118204cb162f",
       "split_id": "alien-telepathy-synthetic-v1",
       "split_sha256": "0aca09a1f88014219af5ed3a30ba93e15243b581d5072f3976a40725ff9ddafa",
       "status": "pilot",
@@ -387,6 +388,19 @@
       "source_commit": "285bf57089301bfe410dd595b1066070d438d736",
       "split_id": "bench-agent-dev-v2-seed20270101",
       "split_sha256": "5cddf8cbc5d2d1e44c21fb2928dfc4fe76f5d09d55551069122f74ae03c5f7a5",
+      "status": "pilot",
+      "study_id": "DRAFT-BENCH-AGENT"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "bench_agent_transport_contract_v1.json",
+      "limits": "Development-only synthetic transport scaffold: not a model run, not a protocol measurement, not a latent-bus result, no real splice, no hidden split, and no confirmatory claim.",
+      "row_count": 8,
+      "source_commit": "591ad0c959da404f5b8b0943aed136066e30fe67",
+      "split_id": "bench-agent-synthetic-fragment-sum-v1",
+      "split_sha256": "f991a8a1f6ffa182190e97bfdd3c636bd96a9993e9d2e55168502cf475908b3a",
       "status": "pilot",
       "study_id": "DRAFT-BENCH-AGENT"
     },
@@ -1146,5 +1160,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 71
+  "total_json_files": 72
 }
