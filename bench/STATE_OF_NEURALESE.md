@@ -15,7 +15,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 | File | Study | Status | Evidence | Dev-only | Confirmatory | Rows | Source commit |
 | :--- | :--- | :--- | :--- | :---: | :---: | ---: | :--- |
-| `alien_telepathy_synthetic_pilot_v1.json` | `DRAFT-ALIEN-TELEPATHY` | pilot | internal_self_reported | true | false | 10 | `5a5adfcd851890f73d3649f2b5e913e9c22edc88` |
+| `alien_telepathy_synthetic_pilot_v1.json` | `DRAFT-ALIEN-TELEPATHY` | pilot | internal_self_reported | true | false | 10 | `7c217e4ae39dfd8b5a462b8a693693f47609e2f3` |
 | `bench_agent_harness_calibration_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 20 | `b3e1d30c5f7f42bcac1ef7381624c059776153fc` |
 | `bench_agent_model_text_baseline_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 8 | `3c41cbc2d9469db4309173a2455d481864f999b3` |
 | `bench_agent_rule_text_baseline_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 4 | `057d9ccb7bcc6fc094145150e027369d089e80fe` |
