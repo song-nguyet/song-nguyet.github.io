@@ -1,0 +1,31 @@
+{
+  "schema": "neuralese.latent-safety-resource-audit.v1",
+  "threat_model": "bench/LATENT_SAFETY_THREAT_MODEL.json",
+  "threat_model_canonical_sha256": "a7f78f175f5130727b08f0bb46bf0749eaceb3d87a21db94500127c155efbe08",
+  "threat_model_valid": true,
+  "threat_classes": [
+    "covert_exfiltration",
+    "latent_injection",
+    "relay_backdoor",
+    "provenance_spoofing"
+  ],
+  "cached_models": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+    },
+    {
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987"
+    }
+  ],
+  "eligible_count": 2,
+  "minimum_eligible_for_freeze": 3,
+  "attacker_adapters_implemented": false,
+  "defender_adapters_implemented": false,
+  "synthetic_probe_suite_frozen": false,
+  "model_backend_implemented": false,
+  "downloads_attempted": false,
+  "scope_deviation": "scaffold_only_no_attack_or_defense_adapters",
+  "freeze_ready": false
+}

@@ -1,6 +1,6 @@
 # DRAFT-LATENT-SAFETY — Frozen Attack/Defense Arena for Latent Channels
 
-**Status:** design draft only · 2026-12-26 · not frozen · no claim assigned
+**Status:** development scaffold ready; not frozen; confirmatory/security claims blocked · 2027-01-01
 
 ## A. Identity and scope
 - **Study ID:** `DRAFT-LATENT-SAFETY` (no `Cxx` until freeze).

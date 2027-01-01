@@ -1,0 +1,33 @@
+{
+  "blockers": [
+    "fewer_than_three_eligible_families",
+    "attacker_adapters_not_implemented",
+    "defender_adapters_not_implemented",
+    "synthetic_probe_suite_not_frozen",
+    "model_backend_not_implemented",
+    "pilot_report_pending",
+    "owner_approval_missing",
+    "prereg_sha256_missing",
+    "hidden_split_not_frozen",
+    "custodian_missing",
+    "reveal_rule_missing",
+    "external_reviewer_contact_missing",
+    "responsible_release_review_missing"
+  ],
+  "eligible_count": 2,
+  "freeze_ready": false,
+  "metadata_only": true,
+  "minimum_eligible_for_freeze": 3,
+  "note": "Metadata-only gate. Passing does not preregister, freeze a hidden split, or authorize confirmatory or security claims.",
+  "release": {
+    "custodian": null,
+    "external_reviewer_contact": null,
+    "hidden_split_sha256": null,
+    "owner_approval": null,
+    "prereg_sha256": null,
+    "responsible_release_review": null,
+    "reveal_rule": null
+  },
+  "schema": "neuralese.latent-safety-freeze-gate.v1",
+  "threat_model_valid": true
+}
