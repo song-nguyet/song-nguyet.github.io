@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Synthetic tests for DRAFT-ALIEN-TELEPATHY first-contact mapping prototype."""
+from __future__ import annotations
+
+import json
+import math
+import tempfile
+import unittest
+from pathlib import Path
+
+from bench import alien_telepathy_prototype as at
+from bench.big_bets import validate_result
+
+
+class TestAlienTelepathyPrototype(unittest.TestCase):
+    def test_synthetic_species_data_is_deterministic_and_unpaired(self):
+        d1 = at._species(7, "anisotropic")
+        d2 = at._species(7, "anisotropic")
+        for key in d1:
+            self.assertTrue((d1[key] == d2[key]).all(), key)
+        self.assertEqual(d1["source_fit"].shape, (at.N_FIT, at.DIM))
+        self.assertEqual(d1["target_eval"].shape, (at.N_EVAL, at.DIM))
+        # source and target fit draws are independently generated (unpaired)
+        self.assertFalse((d1["source_fit"] == d1["target_fit"]).all())
+        di = at._species(7, "isotropic")
+        self.assertFalse((di["source_fit"] == d1["source_fit"]).all())
+
+    def test_pilot_report_valid_and_finite(self):
+        r = at.run_pilot(source_commit="abcdef1", seeds=(20261230, 20261231))
+        self.assertEqual(validate_result.validate_result(r), [])
+        self.assertEqual(r["study_id"], "DRAFT-ALIEN-TELEPATHY")
+        self.assertEqual(r["status"], "pilot")
+        self.assertEqual(r["evidence_class"], "internal_self_reported")
+        self.assertIs(r["development_only"], True)
+        self.assertIs(r["confirmatory_claim"], False)
+        self.assertEqual(r["metrics"]["row_count"], 4)
+        for row in r["metrics"]["rows"]:
+            for key in ("gaussian_ot", "identity_control", "random_orthogonal_control"):
+                self.assertTrue(math.isfinite(row[key]["cosine_centered"]))
+                self.assertTrue(math.isfinite(row[key]["r2_centered"]))
+            self.assertEqual(row["label"], "development_exploratory")
+        self.assertIn("synthetic_label_free_prototype_only", r["deviations"])
+        self.assertIn("no real models", r["limits"])
+
+    def test_gate_is_blocked_and_metadata_only(self):
+        r = at.run_pilot(source_commit="abcdef1", seeds=(20261230,))
+        gate = at.build_gate(report=r)
+        self.assertFalse(gate["freeze_ready"])
+        self.assertIn("synthetic_prototype_only", gate["blockers"])
+        self.assertIn("no_real_model_pair", gate["blockers"])
+        self.assertIn("owner_approval_missing", gate["blockers"])
+        self.assertTrue(gate["metadata_only"])
+
+    def test_cli_writes_report_and_gate(self):
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "report.json"
+            gate = Path(td) / "gate.json"
+            self.assertEqual(at.main(["--source-commit", "abcdef1", "--out", str(out), "--gate-out", str(gate)]), 0)
+            self.assertEqual(validate_result.validate_result(json.loads(out.read_text())), [])
+            self.assertFalse(json.loads(gate.read_text())["freeze_ready"])
+
+
+if __name__ == "__main__":
+    unittest.main()
