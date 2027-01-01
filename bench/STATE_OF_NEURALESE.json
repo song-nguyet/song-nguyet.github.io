@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 53,
+  "big_bet_valid": 54,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
@@ -161,7 +161,7 @@
     "U7-MECHANISTIC-PROBE": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 8,
+      "count": 9,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -173,6 +173,7 @@
         "wave5_u7_mechanistic_patching_pilot_v1.json",
         "wave5_u7_mechanistic_patching_pilot_v2.json",
         "wave5_u7_mechanistic_probe_pilot_v1.json",
+        "wave5_u7_mechanistic_pythia70m_patching_pilot_v8.json",
         "wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json"
       ],
       "statuses": [
@@ -727,6 +728,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u7_mechanistic_pythia70m_patching_pilot_v8.json",
+      "limits": "Development-only U7 third-family boundary-patching feasibility pilot on Pythia-70M (GPT-NeoX 6 layers, 512-D, 8 heads): 16 train / 12 held-out country-capital facts, variable 12-15 token prompts, last-token boundary patching at boundaries 1..6, train-fit centroid probe direction vs random-direction/full/no-patch controls plus logit-lens baseline; single seed, no confidence interval, no SAE baseline, no head/MLP/neuron localization, no mechanistic/circuit claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 24,
+      "source_commit": "663ee0d",
+      "split_id": "u7-pythia70m-boundary-patching-v8",
+      "split_sha256": "fbe6c841349e2dd970be5a7e91887e370fb2a0528649cf20cfaf52292e4c9a8b",
+      "status": "pilot",
+      "study_id": "U7-MECHANISTIC-PROBE"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json",
       "limits": "Development-only U7 third-family readout feasibility pilot on Pythia-70M (GPT-NeoX 6 layers, 512-D): direct final-token logit margin on 16 train / 12 held-out country-capital facts, variable prompt token lengths; no boundary patching, no centroid probe, no SAE baseline, no mechanistic/circuit claim, no confidence interval, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
       "row_count": null,
@@ -998,5 +1012,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 62
+  "total_json_files": 63
 }
