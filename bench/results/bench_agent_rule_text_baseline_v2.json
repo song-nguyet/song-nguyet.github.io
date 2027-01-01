@@ -1,0 +1,130 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "DRAFT-BENCH-AGENT",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "285bf57089301bfe410dd595b1066070d438d736",
+  "split": {
+    "split_id": "bench-agent-dev-v2-seed20270101",
+    "split_sha256": "5cddf8cbc5d2d1e44c21fb2928dfc4fe76f5d09d55551069122f74ae03c5f7a5"
+  },
+  "model_manifest": [
+    {
+      "id": "rule-text-parser-v1-on-v2",
+      "revision": "calibration-only"
+    }
+  ],
+  "seeds": [
+    0
+  ],
+  "metrics": {
+    "row_count": 4,
+    "rows": [
+      {
+        "family": "shared_memory_retrieval",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 0.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 8
+      },
+      {
+        "family": "tool_role_handoff",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 0.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 8
+      },
+      {
+        "family": "plan_repair",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 12.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "conflicting_reconciliation",
+        "mode": "text_relay",
+        "seed": 0,
+        "n_items": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.32440756488388023
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 0.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 8
+      }
+    ],
+    "aggregate": {
+      "text_relay": {
+        "successes": 0,
+        "n": 32,
+        "budget_failures": 24,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1071791982550706
+        ]
+      }
+    }
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI per family/mode/seed row and mode aggregate",
+    "note": "development harness only; no confirmatory inference or multiplicity claim"
+  },
+  "deviations": [
+    "rule_text_parser_baseline_v1_on_v2"
+  ],
+  "artifacts": [
+    "bench/agent_rule_text_baseline_v2.py",
+    "bench/agent_rule_text_baseline.py",
+    "bench/agent_harness.py",
+    "bench/agent_harness_v2.py",
+    "bench/agent_dev_split_v2.json"
+  ],
+  "limits": "Development-only non-model ceiling probe: the v1 surface rule-text parser run on the harder v2 split. not a model or latent-bus result, not empirical agent performance, no confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

@@ -51,3 +51,15 @@ python3 bench/big_bets/validate_result.py bench/results/bench_agent_rule_text_ba
 python3 -m unittest bench.test_agent_harness bench.test_bench_agent_split bench.test_bench_agent_freeze -v
 python3 bench/check_bench_agent_freeze.py --audit bench/bench_agent_resource_audit.json --out bench/bench_agent_freeze_gate.json
 ```
+
+
+## Harder development split v2 (2027-01-01)
+
+`bench/agent_harness_v2.py` adds harder compositional templates while keeping v1 artifacts untouched.
+`bench/agent_dev_split_v2.json` (seed `20270101`, 32 items, status `development_only_not_frozen`,
+canonical SHA-256 `5cddf8cbc5d2d1e44c21fb2928dfc4fe76f5d09d55551069122f74ae03c5f7a5`) requires alias/revision
+resolution, capability/revocation handling, action-name dependency resolution, and timezone/supersede
+reconciliation. The existing v1 surface rule-text parser scores **0/32** on v2
+(`bench/results/bench_agent_rule_text_baseline_v2.json`, deviation
+`rule_text_parser_baseline_v1_on_v2`), breaking the v1 parser ceiling in a non-model probe. This is
+development-only; no real model backend was run and all freeze blockers remain unchanged.

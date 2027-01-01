@@ -284,6 +284,12 @@ def _parse_answer(answer: Any) -> Tuple[Optional[Dict[str, Any]], Optional[str]]
 
 
 def verify_answer(task: Mapping[str, Any], answer: Any) -> Dict[str, Any]:
+    if task.get("task_version") == "v2":
+        try:
+            from . import agent_harness_v2 as ah2
+        except ImportError:
+            import agent_harness_v2 as ah2
+        return ah2.verify_answer(task, answer)
     family = task.get("family")
     parsed, err = _parse_answer(answer)
     if err is not None:

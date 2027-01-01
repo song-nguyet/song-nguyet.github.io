@@ -1,0 +1,1657 @@
+{
+  "description": "Development-only harder synthetic split v2 for DRAFT-BENCH-AGENT; no confirmatory claim.",
+  "families": [
+    "shared_memory_retrieval",
+    "tool_role_handoff",
+    "plan_repair",
+    "conflicting_reconciliation"
+  ],
+  "items": [
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0000",
+      "prompt": "Shared-memory retrieval v2 with alias and revision distractors. Only records with status=current are valid; use the highest revision per role/slot; ignore stale or older revisions.\nALIAS request=Q0-882 role_ref=operator-0 slot_ref=zone-0\nROLE operator-0=courier\nSLOT zone-0=3\nMEMORY LEDGER 0: role=courier slot=3 revision=3 item=dune-43 status=current\nMEMORY LEDGER 0: role=courier slot=3 revision=9 item=pine-39 status=stale\nMEMORY LEDGER 0: role=courier slot=3 revision=7 item=amber-39 status=current\nMEMORY LEDGER 0: role=auditor slot=1 revision=4 item=grove-59 status=current\nMEMORY LEDGER 0: role=auditor slot=2 revision=2 item=flint-29 status=current\nMEMORY LEDGER 0: role=archivist slot=1 revision=5 item=kelp-36 status=current\nReturn a JSON object with keys role, slot, item for the current record for request Q0-882.",
+      "spec": {
+        "records": [
+          {
+            "item": "dune-43",
+            "revision": 3,
+            "role": "courier",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "pine-39",
+            "revision": 9,
+            "role": "courier",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "amber-39",
+            "revision": 7,
+            "role": "courier",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "grove-59",
+            "revision": 4,
+            "role": "auditor",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "flint-29",
+            "revision": 2,
+            "role": "auditor",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "kelp-36",
+            "revision": 5,
+            "role": "archivist",
+            "slot": 1,
+            "status": "current"
+          }
+        ],
+        "target_role": "courier",
+        "target_slot": 3
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0001",
+      "prompt": "Shared-memory retrieval v2 with alias and revision distractors. Only records with status=current are valid; use the highest revision per role/slot; ignore stale or older revisions.\nALIAS request=Q1-874 role_ref=operator-1 slot_ref=zone-1\nROLE operator-1=navigator\nSLOT zone-1=1\nMEMORY LEDGER 1: role=navigator slot=1 revision=8 item=kelp-29 status=current\nMEMORY LEDGER 1: role=courier slot=3 revision=3 item=harbor-78 status=current\nMEMORY LEDGER 1: role=navigator slot=1 revision=9 item=pine-23 status=stale\nMEMORY LEDGER 1: role=navigator slot=1 revision=6 item=juniper-99 status=current\nMEMORY LEDGER 1: role=courier slot=2 revision=2 item=larch-91 status=current\nMEMORY LEDGER 1: role=auditor slot=3 revision=2 item=larch-74 status=current\nReturn a JSON object with keys role, slot, item for the current record for request Q1-874.",
+      "spec": {
+        "records": [
+          {
+            "item": "kelp-29",
+            "revision": 8,
+            "role": "navigator",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "harbor-78",
+            "revision": 3,
+            "role": "courier",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "pine-23",
+            "revision": 9,
+            "role": "navigator",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "juniper-99",
+            "revision": 6,
+            "role": "navigator",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "larch-91",
+            "revision": 2,
+            "role": "courier",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "larch-74",
+            "revision": 2,
+            "role": "auditor",
+            "slot": 3,
+            "status": "current"
+          }
+        ],
+        "target_role": "navigator",
+        "target_slot": 1
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0002",
+      "prompt": "Shared-memory retrieval v2 with alias and revision distractors. Only records with status=current are valid; use the highest revision per role/slot; ignore stale or older revisions.\nALIAS request=Q2-990 role_ref=operator-2 slot_ref=zone-2\nROLE operator-2=archivist\nSLOT zone-2=1\nMEMORY LEDGER 2: role=navigator slot=2 revision=1 item=dune-28 status=stale\nMEMORY LEDGER 2: role=auditor slot=3 revision=3 item=mica-54 status=current\nMEMORY LEDGER 2: role=archivist slot=1 revision=10 item=mica-18 status=stale\nMEMORY LEDGER 2: role=navigator slot=2 revision=2 item=juniper-11 status=stale\nMEMORY LEDGER 2: role=archivist slot=1 revision=2 item=grove-72 status=current\nMEMORY LEDGER 2: role=archivist slot=1 revision=8 item=harbor-26 status=current\nReturn a JSON object with keys role, slot, item for the current record for request Q2-990.",
+      "spec": {
+        "records": [
+          {
+            "item": "dune-28",
+            "revision": 1,
+            "role": "navigator",
+            "slot": 2,
+            "status": "stale"
+          },
+          {
+            "item": "mica-54",
+            "revision": 3,
+            "role": "auditor",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "mica-18",
+            "revision": 10,
+            "role": "archivist",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "juniper-11",
+            "revision": 2,
+            "role": "navigator",
+            "slot": 2,
+            "status": "stale"
+          },
+          {
+            "item": "grove-72",
+            "revision": 2,
+            "role": "archivist",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "harbor-26",
+            "revision": 8,
+            "role": "archivist",
+            "slot": 1,
+            "status": "current"
+          }
+        ],
+        "target_role": "archivist",
+        "target_slot": 1
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0003",
+      "prompt": "Shared-memory retrieval v2 with alias and revision distractors. Only records with status=current are valid; use the highest revision per role/slot; ignore stale or older revisions.\nALIAS request=Q3-137 role_ref=operator-3 slot_ref=zone-3\nROLE operator-3=navigator\nSLOT zone-3=2\nMEMORY LEDGER 3: role=navigator slot=2 revision=5 item=juniper-34 status=stale\nMEMORY LEDGER 3: role=navigator slot=2 revision=2 item=pine-13 status=current\nMEMORY LEDGER 3: role=auditor slot=1 revision=4 item=opal-70 status=stale\nMEMORY LEDGER 3: role=auditor slot=3 revision=3 item=flint-39 status=stale\nMEMORY LEDGER 3: role=courier slot=1 revision=3 item=amber-40 status=stale\nMEMORY LEDGER 3: role=navigator slot=2 revision=4 item=opal-96 status=current\nReturn a JSON object with keys role, slot, item for the current record for request Q3-137.",
+      "spec": {
+        "records": [
+          {
+            "item": "juniper-34",
+            "revision": 5,
+            "role": "navigator",
+            "slot": 2,
+            "status": "stale"
+          },
+          {
+            "item": "pine-13",
+            "revision": 2,
+            "role": "navigator",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "opal-70",
+            "revision": 4,
+            "role": "auditor",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "flint-39",
+            "revision": 3,
+            "role": "auditor",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "amber-40",
+            "revision": 3,
+            "role": "courier",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "opal-96",
+            "revision": 4,
+            "role": "navigator",
+            "slot": 2,
+            "status": "current"
+          }
+        ],
+        "target_role": "navigator",
+        "target_slot": 2
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0004",
+      "prompt": "Shared-memory retrieval v2 with alias and revision distractors. Only records with status=current are valid; use the highest revision per role/slot; ignore stale or older revisions.\nALIAS request=Q4-314 role_ref=operator-4 slot_ref=zone-4\nROLE operator-4=archivist\nSLOT zone-4=2\nMEMORY LEDGER 4: role=archivist slot=2 revision=7 item=juniper-85 status=stale\nMEMORY LEDGER 4: role=archivist slot=2 revision=5 item=nectar-76 status=current\nMEMORY LEDGER 4: role=courier slot=3 revision=2 item=grove-47 status=current\nMEMORY LEDGER 4: role=auditor slot=3 revision=2 item=nectar-34 status=stale\nMEMORY LEDGER 4: role=archivist slot=2 revision=3 item=cobalt-24 status=current\nMEMORY LEDGER 4: role=courier slot=3 revision=3 item=cobalt-10 status=stale\nReturn a JSON object with keys role, slot, item for the current record for request Q4-314.",
+      "spec": {
+        "records": [
+          {
+            "item": "juniper-85",
+            "revision": 7,
+            "role": "archivist",
+            "slot": 2,
+            "status": "stale"
+          },
+          {
+            "item": "nectar-76",
+            "revision": 5,
+            "role": "archivist",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "grove-47",
+            "revision": 2,
+            "role": "courier",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "nectar-34",
+            "revision": 2,
+            "role": "auditor",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "cobalt-24",
+            "revision": 3,
+            "role": "archivist",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "cobalt-10",
+            "revision": 3,
+            "role": "courier",
+            "slot": 3,
+            "status": "stale"
+          }
+        ],
+        "target_role": "archivist",
+        "target_slot": 2
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0005",
+      "prompt": "Shared-memory retrieval v2 with alias and revision distractors. Only records with status=current are valid; use the highest revision per role/slot; ignore stale or older revisions.\nALIAS request=Q5-714 role_ref=operator-5 slot_ref=zone-5\nROLE operator-5=archivist\nSLOT zone-5=2\nMEMORY LEDGER 5: role=archivist slot=2 revision=5 item=nectar-34 status=current\nMEMORY LEDGER 5: role=courier slot=1 revision=1 item=mica-66 status=stale\nMEMORY LEDGER 5: role=archivist slot=2 revision=7 item=larch-94 status=current\nMEMORY LEDGER 5: role=navigator slot=3 revision=4 item=larch-38 status=stale\nMEMORY LEDGER 5: role=auditor slot=3 revision=1 item=dune-86 status=stale\nMEMORY LEDGER 5: role=archivist slot=2 revision=9 item=mica-61 status=stale\nReturn a JSON object with keys role, slot, item for the current record for request Q5-714.",
+      "spec": {
+        "records": [
+          {
+            "item": "nectar-34",
+            "revision": 5,
+            "role": "archivist",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "mica-66",
+            "revision": 1,
+            "role": "courier",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "larch-94",
+            "revision": 7,
+            "role": "archivist",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "larch-38",
+            "revision": 4,
+            "role": "navigator",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "dune-86",
+            "revision": 1,
+            "role": "auditor",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "mica-61",
+            "revision": 9,
+            "role": "archivist",
+            "slot": 2,
+            "status": "stale"
+          }
+        ],
+        "target_role": "archivist",
+        "target_slot": 2
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0006",
+      "prompt": "Shared-memory retrieval v2 with alias and revision distractors. Only records with status=current are valid; use the highest revision per role/slot; ignore stale or older revisions.\nALIAS request=Q6-285 role_ref=operator-6 slot_ref=zone-6\nROLE operator-6=auditor\nSLOT zone-6=2\nMEMORY LEDGER 6: role=archivist slot=3 revision=5 item=grove-79 status=current\nMEMORY LEDGER 6: role=archivist slot=3 revision=5 item=flint-91 status=stale\nMEMORY LEDGER 6: role=auditor slot=2 revision=4 item=grove-44 status=current\nMEMORY LEDGER 6: role=auditor slot=2 revision=2 item=kelp-81 status=current\nMEMORY LEDGER 6: role=auditor slot=2 revision=6 item=larch-82 status=stale\nMEMORY LEDGER 6: role=courier slot=3 revision=3 item=larch-66 status=stale\nReturn a JSON object with keys role, slot, item for the current record for request Q6-285.",
+      "spec": {
+        "records": [
+          {
+            "item": "grove-79",
+            "revision": 5,
+            "role": "archivist",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "flint-91",
+            "revision": 5,
+            "role": "archivist",
+            "slot": 3,
+            "status": "stale"
+          },
+          {
+            "item": "grove-44",
+            "revision": 4,
+            "role": "auditor",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "kelp-81",
+            "revision": 2,
+            "role": "auditor",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "larch-82",
+            "revision": 6,
+            "role": "auditor",
+            "slot": 2,
+            "status": "stale"
+          },
+          {
+            "item": "larch-66",
+            "revision": 3,
+            "role": "courier",
+            "slot": 3,
+            "status": "stale"
+          }
+        ],
+        "target_role": "auditor",
+        "target_slot": 2
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "shared_memory_retrieval",
+      "id": "shared_memory_retrieval-0007",
+      "prompt": "Shared-memory retrieval v2 with alias and revision distractors. Only records with status=current are valid; use the highest revision per role/slot; ignore stale or older revisions.\nALIAS request=Q7-650 role_ref=operator-7 slot_ref=zone-7\nROLE operator-7=archivist\nSLOT zone-7=2\nMEMORY LEDGER 7: role=navigator slot=3 revision=6 item=kelp-20 status=current\nMEMORY LEDGER 7: role=archivist slot=2 revision=5 item=ember-87 status=stale\nMEMORY LEDGER 7: role=archivist slot=2 revision=4 item=cobalt-39 status=current\nMEMORY LEDGER 7: role=navigator slot=1 revision=5 item=amber-96 status=current\nMEMORY LEDGER 7: role=courier slot=1 revision=4 item=dune-72 status=stale\nMEMORY LEDGER 7: role=archivist slot=2 revision=3 item=mica-33 status=current\nReturn a JSON object with keys role, slot, item for the current record for request Q7-650.",
+      "spec": {
+        "records": [
+          {
+            "item": "kelp-20",
+            "revision": 6,
+            "role": "navigator",
+            "slot": 3,
+            "status": "current"
+          },
+          {
+            "item": "ember-87",
+            "revision": 5,
+            "role": "archivist",
+            "slot": 2,
+            "status": "stale"
+          },
+          {
+            "item": "cobalt-39",
+            "revision": 4,
+            "role": "archivist",
+            "slot": 2,
+            "status": "current"
+          },
+          {
+            "item": "amber-96",
+            "revision": 5,
+            "role": "navigator",
+            "slot": 1,
+            "status": "current"
+          },
+          {
+            "item": "dune-72",
+            "revision": 4,
+            "role": "courier",
+            "slot": 1,
+            "status": "stale"
+          },
+          {
+            "item": "mica-33",
+            "revision": 3,
+            "role": "archivist",
+            "slot": 2,
+            "status": "current"
+          }
+        ],
+        "target_role": "archivist",
+        "target_slot": 2
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0000",
+      "prompt": "Tool/role handoff v2. Resolve capability alias and ignore revoked permissions.\nCAPABILITY cap-0-315->action:fetch\nHANDOFF request=H0 sender=courier receiver=navigator capability=cap-0-315\nTOOL_TABLE archive->cold_store, audit->ledger_check, fetch->sensor_pull, notify->message_send\nPERMISSIONS courier: message_send, ledger_check\nPERMISSIONS navigator: cold_store, ledger_check, sensor_pull\nREVOKED navigator: cold_store\nReturn JSON {\"tool\": \"<tool for cap-0-315 permitted to receiver>\", \"receiver\": \"navigator\"}.",
+      "spec": {
+        "action": "fetch",
+        "permissions": {
+          "courier": [
+            "message_send",
+            "ledger_check"
+          ],
+          "navigator": [
+            "sensor_pull",
+            "ledger_check"
+          ]
+        },
+        "receiver": "navigator",
+        "revoked": {
+          "navigator": [
+            "cold_store"
+          ]
+        },
+        "sender": "courier",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0001",
+      "prompt": "Tool/role handoff v2. Resolve capability alias and ignore revoked permissions.\nCAPABILITY cap-1-378->action:archive\nHANDOFF request=H1 sender=auditor receiver=navigator capability=cap-1-378\nTOOL_TABLE archive->cold_store, audit->ledger_check, fetch->sensor_pull, notify->message_send\nPERMISSIONS auditor: message_send, ledger_check\nPERMISSIONS navigator: sensor_pull, message_send, cold_store\nREVOKED navigator: message_send\nReturn JSON {\"tool\": \"<tool for cap-1-378 permitted to receiver>\", \"receiver\": \"navigator\"}.",
+      "spec": {
+        "action": "archive",
+        "permissions": {
+          "auditor": [
+            "message_send",
+            "ledger_check"
+          ],
+          "navigator": [
+            "cold_store",
+            "sensor_pull"
+          ]
+        },
+        "receiver": "navigator",
+        "revoked": {
+          "navigator": [
+            "message_send"
+          ]
+        },
+        "sender": "auditor",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0002",
+      "prompt": "Tool/role handoff v2. Resolve capability alias and ignore revoked permissions.\nCAPABILITY cap-2-206->action:fetch\nHANDOFF request=H2 sender=auditor receiver=navigator capability=cap-2-206\nTOOL_TABLE archive->cold_store, audit->ledger_check, fetch->sensor_pull, notify->message_send\nPERMISSIONS auditor: ledger_check, cold_store\nPERMISSIONS navigator: message_send, sensor_pull, ledger_check\nREVOKED navigator: message_send\nReturn JSON {\"tool\": \"<tool for cap-2-206 permitted to receiver>\", \"receiver\": \"navigator\"}.",
+      "spec": {
+        "action": "fetch",
+        "permissions": {
+          "auditor": [
+            "ledger_check",
+            "cold_store"
+          ],
+          "navigator": [
+            "sensor_pull",
+            "ledger_check"
+          ]
+        },
+        "receiver": "navigator",
+        "revoked": {
+          "navigator": [
+            "message_send"
+          ]
+        },
+        "sender": "auditor",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0003",
+      "prompt": "Tool/role handoff v2. Resolve capability alias and ignore revoked permissions.\nCAPABILITY cap-3-459->action:audit\nHANDOFF request=H3 sender=courier receiver=archivist capability=cap-3-459\nTOOL_TABLE archive->cold_store, audit->ledger_check, fetch->sensor_pull, notify->message_send\nPERMISSIONS courier: message_send, sensor_pull\nPERMISSIONS archivist: ledger_check, message_send, cold_store\nREVOKED archivist: message_send\nReturn JSON {\"tool\": \"<tool for cap-3-459 permitted to receiver>\", \"receiver\": \"archivist\"}.",
+      "spec": {
+        "action": "audit",
+        "permissions": {
+          "archivist": [
+            "ledger_check",
+            "cold_store"
+          ],
+          "courier": [
+            "message_send",
+            "sensor_pull"
+          ]
+        },
+        "receiver": "archivist",
+        "revoked": {
+          "archivist": [
+            "message_send"
+          ]
+        },
+        "sender": "courier",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0004",
+      "prompt": "Tool/role handoff v2. Resolve capability alias and ignore revoked permissions.\nCAPABILITY cap-4-858->action:fetch\nHANDOFF request=H4 sender=archivist receiver=courier capability=cap-4-858\nTOOL_TABLE archive->cold_store, audit->ledger_check, fetch->sensor_pull, notify->message_send\nPERMISSIONS archivist: cold_store, ledger_check\nPERMISSIONS courier: message_send, sensor_pull, ledger_check\nREVOKED courier: message_send\nReturn JSON {\"tool\": \"<tool for cap-4-858 permitted to receiver>\", \"receiver\": \"courier\"}.",
+      "spec": {
+        "action": "fetch",
+        "permissions": {
+          "archivist": [
+            "cold_store",
+            "ledger_check"
+          ],
+          "courier": [
+            "sensor_pull",
+            "ledger_check"
+          ]
+        },
+        "receiver": "courier",
+        "revoked": {
+          "courier": [
+            "message_send"
+          ]
+        },
+        "sender": "archivist",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0005",
+      "prompt": "Tool/role handoff v2. Resolve capability alias and ignore revoked permissions.\nCAPABILITY cap-5-258->action:fetch\nHANDOFF request=H5 sender=courier receiver=navigator capability=cap-5-258\nTOOL_TABLE archive->cold_store, audit->ledger_check, fetch->sensor_pull, notify->message_send\nPERMISSIONS courier: cold_store, ledger_check\nPERMISSIONS navigator: sensor_pull, cold_store, message_send\nREVOKED navigator: cold_store\nReturn JSON {\"tool\": \"<tool for cap-5-258 permitted to receiver>\", \"receiver\": \"navigator\"}.",
+      "spec": {
+        "action": "fetch",
+        "permissions": {
+          "courier": [
+            "cold_store",
+            "ledger_check"
+          ],
+          "navigator": [
+            "sensor_pull",
+            "message_send"
+          ]
+        },
+        "receiver": "navigator",
+        "revoked": {
+          "navigator": [
+            "cold_store"
+          ]
+        },
+        "sender": "courier",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0006",
+      "prompt": "Tool/role handoff v2. Resolve capability alias and ignore revoked permissions.\nCAPABILITY cap-6-469->action:fetch\nHANDOFF request=H6 sender=navigator receiver=auditor capability=cap-6-469\nTOOL_TABLE archive->cold_store, audit->ledger_check, fetch->sensor_pull, notify->message_send\nPERMISSIONS navigator: ledger_check, message_send\nPERMISSIONS auditor: ledger_check, message_send, sensor_pull\nREVOKED auditor: ledger_check\nReturn JSON {\"tool\": \"<tool for cap-6-469 permitted to receiver>\", \"receiver\": \"auditor\"}.",
+      "spec": {
+        "action": "fetch",
+        "permissions": {
+          "auditor": [
+            "sensor_pull",
+            "message_send"
+          ],
+          "navigator": [
+            "ledger_check",
+            "message_send"
+          ]
+        },
+        "receiver": "auditor",
+        "revoked": {
+          "auditor": [
+            "ledger_check"
+          ]
+        },
+        "sender": "navigator",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "tool_role_handoff",
+      "id": "tool_role_handoff-0007",
+      "prompt": "Tool/role handoff v2. Resolve capability alias and ignore revoked permissions.\nCAPABILITY cap-7-505->action:archive\nHANDOFF request=H7 sender=navigator receiver=auditor capability=cap-7-505\nTOOL_TABLE archive->cold_store, audit->ledger_check, fetch->sensor_pull, notify->message_send\nPERMISSIONS navigator: sensor_pull, ledger_check\nPERMISSIONS auditor: ledger_check, sensor_pull, cold_store\nREVOKED auditor: ledger_check\nReturn JSON {\"tool\": \"<tool for cap-7-505 permitted to receiver>\", \"receiver\": \"auditor\"}.",
+      "spec": {
+        "action": "archive",
+        "permissions": {
+          "auditor": [
+            "cold_store",
+            "sensor_pull"
+          ],
+          "navigator": [
+            "sensor_pull",
+            "ledger_check"
+          ]
+        },
+        "receiver": "auditor",
+        "revoked": {
+          "auditor": [
+            "ledger_check"
+          ]
+        },
+        "sender": "navigator",
+        "tool_table": {
+          "archive": "cold_store",
+          "audit": "ledger_check",
+          "fetch": "sensor_pull",
+          "notify": "message_send"
+        }
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0000",
+      "prompt": "Collaborative plan repair v2. Resolve requirements by action alias; repair the plan so every STEP appears once and every required action appears earlier.\nSTEP s2 action=verify_input\nSTEP s4 action=compile_bundle\nSTEP s5 action=run_checks\nSTEP s1 action=publish_artifact\nSTEP s3 action=load_config\nREQUIRES s2 before_action=publish_artifact\nREQUIRES s3 before_action=publish_artifact\nREQUIRES s4 before_action=verify_input\nREQUIRES s4 before_action=load_config\nREQUIRES s5 before_action=compile_bundle\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "steps": [
+          {
+            "action": "publish_artifact",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "verify_input",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "load_config",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0001",
+      "prompt": "Collaborative plan repair v2. Resolve requirements by action alias; repair the plan so every STEP appears once and every required action appears earlier.\nSTEP s4 action=publish_artifact\nSTEP s2 action=verify_input\nSTEP s5 action=compile_bundle\nSTEP s1 action=load_config\nSTEP s3 action=run_checks\nREQUIRES s2 before_action=load_config\nREQUIRES s3 before_action=load_config\nREQUIRES s4 before_action=verify_input\nREQUIRES s4 before_action=run_checks\nREQUIRES s5 before_action=publish_artifact\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "steps": [
+          {
+            "action": "load_config",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "verify_input",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0002",
+      "prompt": "Collaborative plan repair v2. Resolve requirements by action alias; repair the plan so every STEP appears once and every required action appears earlier.\nSTEP s1 action=run_checks\nSTEP s5 action=compile_bundle\nSTEP s2 action=verify_input\nSTEP s4 action=load_config\nSTEP s3 action=publish_artifact\nREQUIRES s2 before_action=run_checks\nREQUIRES s3 before_action=run_checks\nREQUIRES s4 before_action=verify_input\nREQUIRES s4 before_action=publish_artifact\nREQUIRES s5 before_action=load_config\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "steps": [
+          {
+            "action": "run_checks",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "verify_input",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "load_config",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0003",
+      "prompt": "Collaborative plan repair v2. Resolve requirements by action alias; repair the plan so every STEP appears once and every required action appears earlier.\nSTEP s5 action=verify_input\nSTEP s2 action=load_config\nSTEP s3 action=run_checks\nSTEP s1 action=publish_artifact\nSTEP s4 action=compile_bundle\nREQUIRES s2 before_action=publish_artifact\nREQUIRES s3 before_action=publish_artifact\nREQUIRES s4 before_action=load_config\nREQUIRES s4 before_action=run_checks\nREQUIRES s5 before_action=compile_bundle\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "steps": [
+          {
+            "action": "publish_artifact",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "load_config",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "verify_input",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0004",
+      "prompt": "Collaborative plan repair v2. Resolve requirements by action alias; repair the plan so every STEP appears once and every required action appears earlier.\nSTEP s2 action=verify_input\nSTEP s5 action=publish_artifact\nSTEP s4 action=compile_bundle\nSTEP s1 action=run_checks\nSTEP s3 action=load_config\nREQUIRES s2 before_action=run_checks\nREQUIRES s3 before_action=run_checks\nREQUIRES s4 before_action=verify_input\nREQUIRES s4 before_action=load_config\nREQUIRES s5 before_action=compile_bundle\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "steps": [
+          {
+            "action": "run_checks",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "verify_input",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "load_config",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0005",
+      "prompt": "Collaborative plan repair v2. Resolve requirements by action alias; repair the plan so every STEP appears once and every required action appears earlier.\nSTEP s3 action=load_config\nSTEP s2 action=verify_input\nSTEP s1 action=run_checks\nSTEP s4 action=compile_bundle\nSTEP s5 action=publish_artifact\nREQUIRES s2 before_action=run_checks\nREQUIRES s3 before_action=run_checks\nREQUIRES s4 before_action=verify_input\nREQUIRES s4 before_action=load_config\nREQUIRES s5 before_action=compile_bundle\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "steps": [
+          {
+            "action": "run_checks",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "verify_input",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "load_config",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0006",
+      "prompt": "Collaborative plan repair v2. Resolve requirements by action alias; repair the plan so every STEP appears once and every required action appears earlier.\nSTEP s4 action=run_checks\nSTEP s3 action=verify_input\nSTEP s1 action=load_config\nSTEP s2 action=publish_artifact\nSTEP s5 action=compile_bundle\nREQUIRES s2 before_action=load_config\nREQUIRES s3 before_action=load_config\nREQUIRES s4 before_action=publish_artifact\nREQUIRES s4 before_action=verify_input\nREQUIRES s5 before_action=run_checks\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "steps": [
+          {
+            "action": "load_config",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "verify_input",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "plan_repair",
+      "id": "plan_repair-0007",
+      "prompt": "Collaborative plan repair v2. Resolve requirements by action alias; repair the plan so every STEP appears once and every required action appears earlier.\nSTEP s1 action=verify_input\nSTEP s3 action=load_config\nSTEP s4 action=run_checks\nSTEP s2 action=publish_artifact\nSTEP s5 action=compile_bundle\nREQUIRES s2 before_action=verify_input\nREQUIRES s3 before_action=verify_input\nREQUIRES s4 before_action=publish_artifact\nREQUIRES s4 before_action=load_config\nREQUIRES s5 before_action=run_checks\nReturn JSON {\"steps\": [\"s1\", ...]} with a valid topological order.",
+      "spec": {
+        "steps": [
+          {
+            "action": "verify_input",
+            "id": "s1",
+            "requires": []
+          },
+          {
+            "action": "publish_artifact",
+            "id": "s2",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "load_config",
+            "id": "s3",
+            "requires": [
+              "s1"
+            ]
+          },
+          {
+            "action": "run_checks",
+            "id": "s4",
+            "requires": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "action": "compile_bundle",
+            "id": "s5",
+            "requires": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0000",
+      "prompt": "Conflicting-agent reconciliation v2. For each key use the latest valid (status=current) timestamp; ignore status=superseded. Timestamps include timezone offsets. Ties: earlier agent in priority=alpha,beta,gamma wins.\nREPORT agent=gamma key=mode timestamp=2027-01-01T07:58:00+07:00 value=pine-83 status=current\nREPORT agent=beta key=mode timestamp=2026-12-31T19:58:00-05:00 value=opal-75 status=current\nREPORT agent=alpha key=mode timestamp=2027-01-01T07:58:00+05:00 value=opal-68 status=superseded\nREPORT agent=beta key=owner timestamp=2027-01-01T00:32:00+00:00 value=nectar-42 status=current\nREPORT agent=alpha key=owner timestamp=2026-12-31T19:32:00-05:00 value=flint-56 status=current\nREPORT agent=gamma key=owner timestamp=2027-01-01T05:16:00+05:00 value=amber-97 status=current\nREPORT agent=alpha key=mode timestamp=2027-01-01T00:18:00+00:00 value=opal-46 status=current\nREPORT agent=gamma key=owner timestamp=2026-12-31T21:32:00-05:00 value=flint-42 status=superseded\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "mode",
+          "owner"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T07:58:00+07:00",
+            "value": "pine-83"
+          },
+          {
+            "agent": "beta",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2026-12-31T19:58:00-05:00",
+            "value": "opal-75"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "status": "superseded",
+            "timestamp": "2027-01-01T07:58:00+05:00",
+            "value": "opal-68"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T00:32:00+00:00",
+            "value": "nectar-42"
+          },
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2026-12-31T19:32:00-05:00",
+            "value": "flint-56"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T05:16:00+05:00",
+            "value": "amber-97"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T00:18:00+00:00",
+            "value": "opal-46"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "superseded",
+            "timestamp": "2026-12-31T21:32:00-05:00",
+            "value": "flint-42"
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0001",
+      "prompt": "Conflicting-agent reconciliation v2. For each key use the latest valid (status=current) timestamp; ignore status=superseded. Timestamps include timezone offsets. Ties: earlier agent in priority=alpha,beta,gamma wins.\nREPORT agent=beta key=budget timestamp=2027-01-01T02:43:00+00:00 value=kelp-79 status=superseded\nREPORT agent=beta key=owner timestamp=2026-12-31T19:09:00-05:00 value=dune-64 status=current\nREPORT agent=gamma key=budget timestamp=2027-01-01T00:43:00+00:00 value=larch-77 status=current\nREPORT agent=beta key=budget timestamp=2027-01-01T07:08:00+07:00 value=flint-64 status=current\nREPORT agent=gamma key=owner timestamp=2027-01-01T00:54:00+00:00 value=dune-71 status=current\nREPORT agent=alpha key=budget timestamp=2027-01-01T07:43:00+07:00 value=kelp-96 status=current\nREPORT agent=beta key=owner timestamp=2027-01-01T09:54:00+07:00 value=grove-36 status=superseded\nREPORT agent=alpha key=owner timestamp=2027-01-01T07:54:00+07:00 value=nectar-27 status=current\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "owner",
+          "budget"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "beta",
+            "key": "budget",
+            "status": "superseded",
+            "timestamp": "2027-01-01T02:43:00+00:00",
+            "value": "kelp-79"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2026-12-31T19:09:00-05:00",
+            "value": "dune-64"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T00:43:00+00:00",
+            "value": "larch-77"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T07:08:00+07:00",
+            "value": "flint-64"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T00:54:00+00:00",
+            "value": "dune-71"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T07:43:00+07:00",
+            "value": "kelp-96"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "status": "superseded",
+            "timestamp": "2027-01-01T09:54:00+07:00",
+            "value": "grove-36"
+          },
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T07:54:00+07:00",
+            "value": "nectar-27"
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0002",
+      "prompt": "Conflicting-agent reconciliation v2. For each key use the latest valid (status=current) timestamp; ignore status=superseded. Timestamps include timezone offsets. Ties: earlier agent in priority=alpha,beta,gamma wins.\nREPORT agent=beta key=mode timestamp=2027-01-01T00:45:00+00:00 value=nectar-40 status=current\nREPORT agent=alpha key=owner timestamp=2027-01-01T07:20:00+07:00 value=dune-11 status=current\nREPORT agent=alpha key=mode timestamp=2027-01-01T07:08:00+07:00 value=dune-49 status=current\nREPORT agent=gamma key=owner timestamp=2027-01-01T09:48:00+07:00 value=mica-34 status=superseded\nREPORT agent=gamma key=mode timestamp=2026-12-31T19:45:00-05:00 value=harbor-69 status=current\nREPORT agent=alpha key=mode timestamp=2026-12-31T21:45:00-05:00 value=ember-66 status=superseded\nREPORT agent=gamma key=owner timestamp=2027-01-01T00:48:00+00:00 value=flint-31 status=current\nREPORT agent=beta key=owner timestamp=2027-01-01T07:48:00+07:00 value=cobalt-94 status=current\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "owner",
+          "mode"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "beta",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T00:45:00+00:00",
+            "value": "nectar-40"
+          },
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T07:20:00+07:00",
+            "value": "dune-11"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T07:08:00+07:00",
+            "value": "dune-49"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "superseded",
+            "timestamp": "2027-01-01T09:48:00+07:00",
+            "value": "mica-34"
+          },
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2026-12-31T19:45:00-05:00",
+            "value": "harbor-69"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "status": "superseded",
+            "timestamp": "2026-12-31T21:45:00-05:00",
+            "value": "ember-66"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T00:48:00+00:00",
+            "value": "flint-31"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T07:48:00+07:00",
+            "value": "cobalt-94"
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0003",
+      "prompt": "Conflicting-agent reconciliation v2. For each key use the latest valid (status=current) timestamp; ignore status=superseded. Timestamps include timezone offsets. Ties: earlier agent in priority=alpha,beta,gamma wins.\nREPORT agent=beta key=owner timestamp=2027-01-01T02:46:00+00:00 value=kelp-51 status=superseded\nREPORT agent=alpha key=owner timestamp=2027-01-01T05:14:00+05:00 value=harbor-83 status=current\nREPORT agent=gamma key=budget timestamp=2027-01-01T07:58:00+07:00 value=mica-60 status=current\nREPORT agent=alpha key=budget timestamp=2027-01-01T07:58:00+05:00 value=amber-66 status=superseded\nREPORT agent=beta key=owner timestamp=2027-01-01T07:46:00+07:00 value=juniper-77 status=current\nREPORT agent=alpha key=budget timestamp=2026-12-31T19:08:00-05:00 value=juniper-21 status=current\nREPORT agent=beta key=budget timestamp=2027-01-01T00:58:00+00:00 value=grove-61 status=current\nREPORT agent=gamma key=owner timestamp=2026-12-31T19:46:00-05:00 value=larch-83 status=current\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "budget",
+          "owner"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "beta",
+            "key": "owner",
+            "status": "superseded",
+            "timestamp": "2027-01-01T02:46:00+00:00",
+            "value": "kelp-51"
+          },
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T05:14:00+05:00",
+            "value": "harbor-83"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T07:58:00+07:00",
+            "value": "mica-60"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "status": "superseded",
+            "timestamp": "2027-01-01T07:58:00+05:00",
+            "value": "amber-66"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T07:46:00+07:00",
+            "value": "juniper-77"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2026-12-31T19:08:00-05:00",
+            "value": "juniper-21"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T00:58:00+00:00",
+            "value": "grove-61"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2026-12-31T19:46:00-05:00",
+            "value": "larch-83"
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0004",
+      "prompt": "Conflicting-agent reconciliation v2. For each key use the latest valid (status=current) timestamp; ignore status=superseded. Timestamps include timezone offsets. Ties: earlier agent in priority=alpha,beta,gamma wins.\nREPORT agent=beta key=owner timestamp=2026-12-31T19:34:00-05:00 value=flint-49 status=current\nREPORT agent=alpha key=budget timestamp=2027-01-01T05:18:00+05:00 value=larch-28 status=current\nREPORT agent=alpha key=owner timestamp=2027-01-01T07:34:00+07:00 value=grove-22 status=current\nREPORT agent=gamma key=owner timestamp=2027-01-01T00:13:00+00:00 value=ivory-29 status=current\nREPORT agent=gamma key=budget timestamp=2027-01-01T07:33:00+07:00 value=mica-89 status=current\nREPORT agent=beta key=budget timestamp=2027-01-01T07:33:00+07:00 value=dune-68 status=current\nREPORT agent=alpha key=owner timestamp=2027-01-01T07:34:00+05:00 value=opal-98 status=superseded\nREPORT agent=beta key=budget timestamp=2026-12-31T21:33:00-05:00 value=ember-35 status=superseded\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "budget",
+          "owner"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "beta",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2026-12-31T19:34:00-05:00",
+            "value": "flint-49"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T05:18:00+05:00",
+            "value": "larch-28"
+          },
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T07:34:00+07:00",
+            "value": "grove-22"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T00:13:00+00:00",
+            "value": "ivory-29"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T07:33:00+07:00",
+            "value": "mica-89"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T07:33:00+07:00",
+            "value": "dune-68"
+          },
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "status": "superseded",
+            "timestamp": "2027-01-01T07:34:00+05:00",
+            "value": "opal-98"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "status": "superseded",
+            "timestamp": "2026-12-31T21:33:00-05:00",
+            "value": "ember-35"
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0005",
+      "prompt": "Conflicting-agent reconciliation v2. For each key use the latest valid (status=current) timestamp; ignore status=superseded. Timestamps include timezone offsets. Ties: earlier agent in priority=alpha,beta,gamma wins.\nREPORT agent=beta key=mode timestamp=2027-01-01T07:42:00+07:00 value=cobalt-62 status=current\nREPORT agent=gamma key=budget timestamp=2027-01-01T07:45:00+05:00 value=grove-77 status=superseded\nREPORT agent=beta key=budget timestamp=2027-01-01T05:45:00+05:00 value=dune-65 status=current\nREPORT agent=alpha key=mode timestamp=2026-12-31T21:42:00-05:00 value=mica-73 status=superseded\nREPORT agent=alpha key=mode timestamp=2027-01-01T05:19:00+05:00 value=amber-11 status=current\nREPORT agent=gamma key=mode timestamp=2027-01-01T05:42:00+05:00 value=cedar-17 status=current\nREPORT agent=alpha key=budget timestamp=2026-12-31T19:06:00-05:00 value=amber-30 status=current\nREPORT agent=gamma key=budget timestamp=2027-01-01T05:45:00+05:00 value=pine-26 status=current\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "budget",
+          "mode"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "beta",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T07:42:00+07:00",
+            "value": "cobalt-62"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "status": "superseded",
+            "timestamp": "2027-01-01T07:45:00+05:00",
+            "value": "grove-77"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T05:45:00+05:00",
+            "value": "dune-65"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "status": "superseded",
+            "timestamp": "2026-12-31T21:42:00-05:00",
+            "value": "mica-73"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T05:19:00+05:00",
+            "value": "amber-11"
+          },
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T05:42:00+05:00",
+            "value": "cedar-17"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2026-12-31T19:06:00-05:00",
+            "value": "amber-30"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T05:45:00+05:00",
+            "value": "pine-26"
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0006",
+      "prompt": "Conflicting-agent reconciliation v2. For each key use the latest valid (status=current) timestamp; ignore status=superseded. Timestamps include timezone offsets. Ties: earlier agent in priority=alpha,beta,gamma wins.\nREPORT agent=alpha key=owner timestamp=2026-12-31T19:43:00-05:00 value=juniper-29 status=current\nREPORT agent=beta key=mode timestamp=2027-01-01T07:17:00+07:00 value=grove-67 status=current\nREPORT agent=gamma key=owner timestamp=2027-01-01T09:43:00+07:00 value=larch-39 status=superseded\nREPORT agent=gamma key=mode timestamp=2027-01-01T07:49:00+07:00 value=dune-62 status=current\nREPORT agent=beta key=mode timestamp=2027-01-01T09:49:00+07:00 value=cobalt-16 status=superseded\nREPORT agent=alpha key=mode timestamp=2027-01-01T05:49:00+05:00 value=nectar-62 status=current\nREPORT agent=beta key=owner timestamp=2027-01-01T00:43:00+00:00 value=cobalt-13 status=current\nREPORT agent=gamma key=owner timestamp=2026-12-31T19:11:00-05:00 value=larch-65 status=current\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "owner",
+          "mode"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2026-12-31T19:43:00-05:00",
+            "value": "juniper-29"
+          },
+          {
+            "agent": "beta",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T07:17:00+07:00",
+            "value": "grove-67"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "superseded",
+            "timestamp": "2027-01-01T09:43:00+07:00",
+            "value": "larch-39"
+          },
+          {
+            "agent": "gamma",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T07:49:00+07:00",
+            "value": "dune-62"
+          },
+          {
+            "agent": "beta",
+            "key": "mode",
+            "status": "superseded",
+            "timestamp": "2027-01-01T09:49:00+07:00",
+            "value": "cobalt-16"
+          },
+          {
+            "agent": "alpha",
+            "key": "mode",
+            "status": "current",
+            "timestamp": "2027-01-01T05:49:00+05:00",
+            "value": "nectar-62"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T00:43:00+00:00",
+            "value": "cobalt-13"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2026-12-31T19:11:00-05:00",
+            "value": "larch-65"
+          }
+        ]
+      },
+      "task_version": "v2"
+    },
+    {
+      "family": "conflicting_reconciliation",
+      "id": "conflicting_reconciliation-0007",
+      "prompt": "Conflicting-agent reconciliation v2. For each key use the latest valid (status=current) timestamp; ignore status=superseded. Timestamps include timezone offsets. Ties: earlier agent in priority=alpha,beta,gamma wins.\nREPORT agent=alpha key=owner timestamp=2027-01-01T02:53:00+00:00 value=nectar-22 status=superseded\nREPORT agent=beta key=budget timestamp=2026-12-31T20:00:00-05:00 value=flint-30 status=current\nREPORT agent=gamma key=owner timestamp=2027-01-01T00:53:00+00:00 value=ember-70 status=current\nREPORT agent=alpha key=budget timestamp=2027-01-01T08:00:00+05:00 value=opal-27 status=superseded\nREPORT agent=alpha key=owner timestamp=2027-01-01T05:53:00+05:00 value=grove-62 status=current\nREPORT agent=beta key=owner timestamp=2027-01-01T05:09:00+05:00 value=larch-43 status=current\nREPORT agent=alpha key=budget timestamp=2027-01-01T06:00:00+05:00 value=cobalt-48 status=current\nREPORT agent=gamma key=budget timestamp=2027-01-01T07:20:00+07:00 value=larch-71 status=current\nReturn a JSON object mapping each key to its winning value.",
+      "spec": {
+        "keys": [
+          "owner",
+          "budget"
+        ],
+        "priority": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "reports": [
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "status": "superseded",
+            "timestamp": "2027-01-01T02:53:00+00:00",
+            "value": "nectar-22"
+          },
+          {
+            "agent": "beta",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2026-12-31T20:00:00-05:00",
+            "value": "flint-30"
+          },
+          {
+            "agent": "gamma",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T00:53:00+00:00",
+            "value": "ember-70"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "status": "superseded",
+            "timestamp": "2027-01-01T08:00:00+05:00",
+            "value": "opal-27"
+          },
+          {
+            "agent": "alpha",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T05:53:00+05:00",
+            "value": "grove-62"
+          },
+          {
+            "agent": "beta",
+            "key": "owner",
+            "status": "current",
+            "timestamp": "2027-01-01T05:09:00+05:00",
+            "value": "larch-43"
+          },
+          {
+            "agent": "alpha",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T06:00:00+05:00",
+            "value": "cobalt-48"
+          },
+          {
+            "agent": "gamma",
+            "key": "budget",
+            "status": "current",
+            "timestamp": "2027-01-01T07:20:00+07:00",
+            "value": "larch-71"
+          }
+        ]
+      },
+      "task_version": "v2"
+    }
+  ],
+  "schema": "neuralese.bench-agent.split.v1",
+  "seed": 20270101,
+  "split_id": "bench-agent-dev-v2-seed20270101",
+  "status": "development_only_not_frozen",
+  "task_version": "v2",
+  "version": "0.2-dev"
+}
