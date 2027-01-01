@@ -10,7 +10,7 @@ Use this checklist to execute the 2027 roadmap without widening scope. If more t
 - [x] Publish a single status page: [STATUS.md](../STATUS.md).
 - [x] Add `bench/test_status_consistency.py` and run it in the Evidence Integrity Gate workflow.
 - [x] Record project work items in project #3 (`#51`–`#55`; `#55` closed).
-- [x] Add comprehensive audit runner `bench/full_audit.py` and run it (11/11 checks passed).
+- [x] Add comprehensive audit runner `bench/full_audit.py` and run it (12/12 checks passed).
 - [x] Schedule automatic comprehensive audit every 24 hours via `.github/workflows/full-audit.yml`.
 - [ ] Keep `STATUS.md` updated whenever a claim, pilot, or pre-registration changes state.
 - [ ] Run the internal audit before every release or evidence-changing push:
@@ -66,6 +66,7 @@ python3 bench/test_status_consistency.py -v
 - [ ] Prepare the `neuralese-sdk` package/wheel (name `neuralese-sdk`; do not collide with unrelated PyPI `neuralese`).
 - [ ] Test `pip install neuralese-sdk` in a clean virtual environment and document the quickstart.
 - [ ] Assemble the flagship empirical paper / arXiv bundle using only claims already in `CLAIMS.md`.
+- [x] Add automated arXiv bundle consistency check (`paper/check_bundle.py`: figures, tar assets, claim range).
 - [ ] Check every headline number has a ledger row, seed, artifact/hash, and limitation.
 - [ ] Complete the arXiv #1 submission checklist.
 
