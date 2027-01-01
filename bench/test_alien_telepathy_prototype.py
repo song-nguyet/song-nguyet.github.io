@@ -74,6 +74,17 @@ class TestAlienTelepathyPrototype(unittest.TestCase):
             self.assertEqual(row["label"], "development_exploratory")
             self.assertTrue(math.isfinite(row["spectral_third_moment"]["cosine_centered"]))
 
+
+    def test_spectral_sample_noise_sweep(self):
+        sw1 = at.run_spectral_sweep(seeds=(20261230,))
+        sw2 = at.run_spectral_sweep(seeds=(20261230,))
+        self.assertEqual(sw1, sw2)
+        self.assertEqual(len(sw1["rows"]), len(at.SPECTRAL_SIZES) * len(at.SPECTRAL_NOISE))
+        self.assertGreater(sw1["summary"]["n=128|noise=0.0"]["mean_cosine"], 0.5)
+        for row in sw1["rows"]:
+            self.assertTrue(math.isfinite(row["cosine_centered"]))
+            self.assertTrue(math.isfinite(row["r2_centered"]))
+
     def test_gate_is_blocked_and_metadata_only(self):
         r = at.run_pilot(source_commit="abcdef1", seeds=(20261230,))
         gate = at.build_gate(report=r)
