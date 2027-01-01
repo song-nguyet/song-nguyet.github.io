@@ -64,6 +64,9 @@ def build_report(
         payload_budget_bytes=64,
         receiver_calls=1,
     )
+    transport_errors = getattr(backend, "transport_errors", None)
+    if transport_errors:
+        raise RuntimeError(f"model transport failed during pilot: {transport_errors[0]}")
     report["deviations"] = list(DEVIATIONS)
     report["limits"] = (
         "Development-only Qwen2.5-0.5B GGUF Q4_K_M text_relay/no_sender baseline on the harder "

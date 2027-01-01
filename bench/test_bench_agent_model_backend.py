@@ -19,11 +19,16 @@ from bench.big_bets import validate_result
 class _StubHandler(BaseHTTPRequestHandler):
     requests = []
     contents = []
+    fail_posts = False
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", "0"))
         payload = json.loads(self.rfile.read(length).decode("utf-8"))
         type(self).requests.append((self.path, payload))
+        if type(self).fail_posts:
+            self.send_response(500)
+            self.end_headers()
+            return
         content = type(self).contents.pop(0) if type(self).contents else '{"ok": true}'
         body = json.dumps({"choices": [{"message": {"content": content}}]}).encode("utf-8")
         self.send_response(200)
@@ -40,6 +45,7 @@ class _StubServer:
     def __enter__(self):
         _StubHandler.requests = []
         _StubHandler.contents = []
+        _StubHandler.fail_posts = False
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), _StubHandler)
         self.port = self.server.server_address[1]
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -133,6 +139,18 @@ class TestModelBackend(unittest.TestCase):
         fake_proc.wait.assert_called_once()
 
 
+    def test_server_process_cleans_up_on_keyboard_interrupt(self):
+        fake_proc = mock.Mock()
+        fake_proc.poll.return_value = None
+        with mock.patch.object(mb.subprocess, "Popen", return_value=fake_proc):
+            with mock.patch.object(mb.LlamaServerProcess, "_wait_for_health", side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    with mb.LlamaServerProcess("model.gguf", 18096, ctx=2048, threads=2):
+                        pass
+        fake_proc.terminate.assert_called_once()
+        fake_proc.wait.assert_called_once()
+
+
 class _ReportBackend:
     def solve(self, prompt, *, mode, budget, seed):
         return {
@@ -168,6 +186,34 @@ class TestModelPilotReport(unittest.TestCase):
         self.assertEqual(pilot.DEFAULT_MODEL_MANIFEST["id"], "Qwen/Qwen2.5-0.5B")
         self.assertEqual(pilot.DEFAULT_MODEL_MANIFEST["runtime"], "llama-server")
         self.assertEqual(pilot.DEFAULT_MODEL_MANIFEST["quantization"], "Q4_K_M")
+
+
+    def test_cli_transport_failure_exits_nonzero_without_artifact(self):
+        import tempfile
+        class FakeServer:
+            def __init__(self, *args, **kwargs):
+                self.base_url = f"http://127.0.0.1:{stub_port}"
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return None
+        with _StubServer() as stub:
+            _StubHandler.fail_posts = True
+            globals()["stub_port"] = stub.port
+            with tempfile.TemporaryDirectory() as td:
+                model = Path(td) / "model.gguf"
+                model.write_bytes(b"stub")
+                out = Path(td) / "out.json"
+                with mock.patch.object(pilot.mb, "LlamaServerProcess", FakeServer):
+                    rc = pilot.main([
+                        "--source-commit", "abcdef1",
+                        "--model", str(model),
+                        "--out", str(out),
+                        "--split", str(pilot.SPLIT),
+                    ])
+                self.assertEqual(rc, 1)
+                self.assertFalse(out.exists())
+        globals().pop("stub_port", None)
 
 
 if __name__ == "__main__":

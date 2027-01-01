@@ -62,6 +62,8 @@ class LlamaChatClient:
                 payload = json.load(response)
             return str(payload["choices"][0]["message"]["content"]).strip()
         except (urllib.error.HTTPError, urllib.error.URLError, KeyError, IndexError, ValueError) as exc:
+            if isinstance(exc, urllib.error.HTTPError):
+                exc.close()
             raise RuntimeError(f"llama-server request failed on {self.base_url}: {exc}") from exc
 
 
@@ -125,7 +127,7 @@ class LlamaServerProcess:
         try:
             self._proc = subprocess.Popen(cmd, stdout=stdout, stderr=subprocess.STDOUT)
             self._wait_for_health()
-        except Exception:
+        except BaseException:
             self.__exit__(None, None, None)
             raise
         return self
@@ -160,6 +162,7 @@ class ModelBackend:
         self.client = client
         self.model_manifest = dict(model_manifest)
         self.max_tokens = int(max_tokens)
+        self.transport_errors: list[str] = []
 
     def solve(
         self,
@@ -171,7 +174,14 @@ class ModelBackend:
     ) -> Dict[str, Any]:
         if mode not in self.SUPPORTED_MODES:
             raise ValueError(f"unsupported model backend mode {mode!r}; supported: {self.SUPPORTED_MODES}")
-        raw = self.client.complete(prompt, max_tokens=self.max_tokens)
+        if self.transport_errors:
+            raise RuntimeError(self.transport_errors[0])
+        try:
+            raw = self.client.complete(prompt, max_tokens=self.max_tokens)
+        except Exception as exc:
+            message = f"{type(exc).__name__}: {exc}"
+            self.transport_errors.append(message)
+            raise RuntimeError(message) from exc
         answer = _extract_json_or_raw(raw)
         receiver_calls = min(1, int(budget.get("receiver_calls", 0)))
         if mode == "text_relay":
