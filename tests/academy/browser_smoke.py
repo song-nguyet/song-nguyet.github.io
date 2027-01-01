@@ -28,6 +28,8 @@ REQUIRED_CACHE_PATHS = {
     "/academy/styles.css",
     "/academy/lab.html",
     "/academy/manifest.webmanifest",
+    "/academy/icon-192.png",
+    "/academy/icon-512.png",
     "/academy/appendix.html",
     "/academy/appendix.mjs",
     "/academy/reference.html",
@@ -113,6 +115,14 @@ def main():
                 assert manifest["name"] == "Neuralese Academy", manifest
                 assert manifest["start_url"] == "./", manifest
                 assert manifest["scope"] == "./", manifest
+                for size in ("192x192", "512x512"):
+                    assert any(
+                        icon.get("sizes") == size and icon.get("type") == "image/png"
+                        for icon in manifest["icons"]
+                    ), manifest["icons"]
+                assert any(
+                    "maskable" in icon.get("purpose", "") for icon in manifest["icons"]
+                ), manifest["icons"]
                 page.evaluate("async () => { await navigator.serviceWorker.ready; }")
                 page.wait_for_function(
                     "() => navigator.serviceWorker.controller !== null"

@@ -30,7 +30,8 @@ checkpoint is only a local completion summary (no extra exam).
   disables decorative animation.
 - **PWA / offline setup:** the first successful online visit installs the
   service worker, which caches every lesson, module, stylesheet, and the
-  embedded lab page (`academy/lab.html` → `../index.html`) up front. Afterwards
+  embedded lab page (`academy/lab.html` → `../index.html`) up front, plus
+  192px/512px PNG install icons declared in the manifest. Afterwards
   `/academy/` opens even for an unopened lesson and the lab loads offline. Local
   progress is stored in `localStorage` under `neuralese.academy.progress.v1`;
   choose **Reset progress** (Đặt lại tiến độ) to clear it. Choose **Export
