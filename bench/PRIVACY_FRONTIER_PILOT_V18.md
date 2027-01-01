@@ -1,6 +1,10 @@
 # U8 Privacy–Utility–Detectability — multi-validation-seed pooled selection v18
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V19.md`](PRIVACY_FRONTIER_PILOT_V19.md) pools six
+calibration seeds across four fresh validation seeds: df5 (5-D) floor 0.03→0.05 gives validation
+0.9275→0.985 (4/4), embedding stays floor 0.015 (mean 0.955, 3/4, width 0.0596), other channels
+≥4/4 met.
 **Runner commit:** `62afeea` (`bench/privacy_calibration_multi_validation_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_calibration_multi_validation_threat_model_v18.json`
 **Threat-model SHA-256:** `4c68bf98d0ec0987d6e9e014e25de17874dea30a41758b19106eff95b7cd0fb5`
