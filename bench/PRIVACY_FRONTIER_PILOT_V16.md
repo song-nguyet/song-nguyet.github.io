@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — pooled two-seed calibration selection v16
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V17.md`](PRIVACY_FRONTIER_PILOT_V17.md) extends pooled
+selection to Student-t df 3–6 and contextual boundary-6: df3 val 0.89→0.99, contextual floor
+0.005 / val 1.000, but df5 (5-D) still validates at 0.91 despite pooled calibration 0.965.
 **Runner commit:** `b44795e` (`bench/privacy_calibration_pooled_selection_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_calibration_pooled_selection_threat_model_v16.json`
 **Threat-model SHA-256:** `0c650b2e3c062991e93d6be191a1bfa565d08f5df5d7e2bd14dd34e4864046a6`

@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 51,
+  "big_bet_valid": 52,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
@@ -181,7 +181,7 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 17,
+      "count": 18,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -189,6 +189,7 @@
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_calibration_audit_v6.json",
         "wave5_u8_privacy_calibration_nongaussian_v13.json",
+        "wave5_u8_privacy_calibration_pooled_regime_v17.json",
         "wave5_u8_privacy_calibration_pooled_selection_v16.json",
         "wave5_u8_privacy_calibration_robustness_v12.json",
         "wave5_u8_privacy_calibration_strict_selection_v14.json",
@@ -764,6 +765,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_calibration_pooled_regime_v17.json",
+      "limits": "Development-only U8 pooled-selection calibration audit across four Student-t tail-severity synthetic channels (df 3-6, 5-D, coupling 0.25) and the real SmolLM2-135M boundary-6 contextual hidden-state channel: tolerant single-seed, strict single-seed, and pooled two-seed minimum-halfwidth floor rules with a separate validation seed; contextual protocol is v11's 400/40/50/30; heuristic correction not a formal coverage guarantee; no mean-token channel in this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 15,
+      "source_commit": "6aea520",
+      "split_id": "u8-privacy-calibration-pooled-regime-v17",
+      "split_sha256": "a277e459d86e1f989feb4a2c81770d80d8007827ed118fa21f90996f963bc632",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_calibration_pooled_selection_v16.json",
       "limits": "Development-only U8 pooled-selection calibration audit across four synthetic non-Gaussian distributions and the real mean-token-embedding channel: tolerant single-seed, strict single-seed, and pooled two-seed minimum-halfwidth floor rules with separate validation seed; heuristic correction not a formal coverage guarantee; no contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 15,
@@ -970,5 +984,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 60
+  "total_json_files": 61
 }

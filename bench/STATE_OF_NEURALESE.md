@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 60
-- Valid big-bet envelopes: 51
+- JSON files scanned: 61
+- Valid big-bet envelopes: 52
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -51,6 +51,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u8_privacy_adaptive_sweep_v2.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 6 | `b8bc165` |
 | `wave5_u8_privacy_calibration_audit_v6.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 3 | `23fa0de` |
 | `wave5_u8_privacy_calibration_nongaussian_v13.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 16 | `295b8c4` |
+| `wave5_u8_privacy_calibration_pooled_regime_v17.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 15 | `6aea520` |
 | `wave5_u8_privacy_calibration_pooled_selection_v16.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 15 | `b44795e` |
 | `wave5_u8_privacy_calibration_robustness_v12.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 16 | `5aa31d0` |
 | `wave5_u8_privacy_calibration_strict_selection_v14.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 8 | `2a7e939` |

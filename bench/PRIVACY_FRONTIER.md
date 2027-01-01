@@ -89,7 +89,12 @@ raises validation only to 0.99 with width 0.1236 — strict over-corrects when t
 passes. A pooled two-seed selection follow-up is documented in
 [`PRIVACY_FRONTIER_PILOT_V16.md`](PRIVACY_FRONTIER_PILOT_V16.md): pooling two calibration seeds
 selects floor 0.08 for Student-t df3 (validation 0.99) and floor 0.015 for mean embeddings
-(validation 0.97, width 0.0575), avoiding both single-seed failure modes. A combined cluster+PCA
+(validation 0.97, width 0.0575), avoiding both single-seed failure modes. A tail/contextual
+regime follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V17.md`](PRIVACY_FRONTIER_PILOT_V17.md): on Student-t df 3–6 and the
+contextual boundary-6 channel, pooled selection again fixes df3 (val 0.89→0.99) and leaves
+contextual at floor 0.005 / val 1.000, but df5 (5-D, coupling 0.25) still validates at 0.91
+even with pooled calibration 0.965 — pooling is not a guarantee. A combined cluster+PCA
 defense follow-up is
 documented in [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md): `cluster_8_pca_8`
 gives kNN AUC 0.4914 at utility 0.9519 and `cluster_8_pca_12` gives NB 0.5091 / ridge 0.3998 /
