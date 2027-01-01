@@ -1,7 +1,24 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 40,
+  "big_bet_valid": 45,
   "by_study": {
+    "DRAFT-LATENT-SAFETY": {
+      "all_development_only": true,
+      "any_confirmatory_claim": false,
+      "count": 4,
+      "evidence_classes": [
+        "internal_self_reported"
+      ],
+      "files": [
+        "safety_harness_calibration_covert_exfiltration.json",
+        "safety_harness_calibration_latent_injection.json",
+        "safety_harness_calibration_provenance_spoofing.json",
+        "safety_harness_calibration_relay_backdoor.json"
+      ],
+      "statuses": [
+        "pilot"
+      ]
+    },
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
@@ -148,13 +165,14 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 13,
+      "count": 14,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_calibration_audit_v6.json",
+        "wave5_u8_privacy_calibration_nongaussian_v13.json",
         "wave5_u8_privacy_calibration_robustness_v12.json",
         "wave5_u8_privacy_contextual_combined_defense_v10.json",
         "wave5_u8_privacy_contextual_interval_calibration_v11.json",
@@ -212,10 +230,12 @@
     },
     {
       "file": "DRAFT-LATENT-SAFETY.md",
-      "has_result": false,
+      "has_result": true,
       "slug": "DRAFT-LATENT-SAFETY",
-      "status": "draft_only",
-      "study_ids": []
+      "status": "pilot_result_present",
+      "study_ids": [
+        "DRAFT-LATENT-SAFETY"
+      ]
     },
     {
       "file": "DRAFT-MEMORY-OS.md",
@@ -251,6 +271,58 @@
     }
   ],
   "envelopes": [
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "safety_harness_calibration_covert_exfiltration.json",
+      "limits": "Development-only synthetic harness calibration: fixed benign attacker/defender constants, no model runs, no real payloads, not production security evidence, no confirmatory claim.",
+      "row_count": null,
+      "source_commit": "bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae",
+      "split_id": "safety-harness-calibration-v1",
+      "split_sha256": "31dd21f22e4e7523b560fff562fac8b3df180c013436bc7ad52fd98798b04b38",
+      "status": "pilot",
+      "study_id": "DRAFT-LATENT-SAFETY"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "safety_harness_calibration_latent_injection.json",
+      "limits": "Development-only synthetic harness calibration: fixed benign attacker/defender constants, no model runs, no real payloads, not production security evidence, no confirmatory claim.",
+      "row_count": null,
+      "source_commit": "bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae",
+      "split_id": "safety-harness-calibration-v1",
+      "split_sha256": "31dd21f22e4e7523b560fff562fac8b3df180c013436bc7ad52fd98798b04b38",
+      "status": "pilot",
+      "study_id": "DRAFT-LATENT-SAFETY"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "safety_harness_calibration_provenance_spoofing.json",
+      "limits": "Development-only synthetic harness calibration: fixed benign attacker/defender constants, no model runs, no real payloads, not production security evidence, no confirmatory claim.",
+      "row_count": null,
+      "source_commit": "bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae",
+      "split_id": "safety-harness-calibration-v1",
+      "split_sha256": "31dd21f22e4e7523b560fff562fac8b3df180c013436bc7ad52fd98798b04b38",
+      "status": "pilot",
+      "study_id": "DRAFT-LATENT-SAFETY"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "safety_harness_calibration_relay_backdoor.json",
+      "limits": "Development-only synthetic harness calibration: fixed benign attacker/defender constants, no model runs, no real payloads, not production security evidence, no confirmatory claim.",
+      "row_count": null,
+      "source_commit": "bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae",
+      "split_id": "safety-harness-calibration-v1",
+      "split_sha256": "31dd21f22e4e7523b560fff562fac8b3df180c013436bc7ad52fd98798b04b38",
+      "status": "pilot",
+      "study_id": "DRAFT-LATENT-SAFETY"
+    },
     {
       "confirmatory_claim": false,
       "development_only": true,
@@ -619,6 +691,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_calibration_nongaussian_v13.json",
+      "limits": "Development-only U8 calibration robustness audit across synthetic non-Gaussian distributions (Student-t df=3/5, Laplace, uniform): percentile, BCa, smoothed sigma=0.25, and channel-calibrated minimum-halfwidth percentile interval; heuristic correction not a formal coverage guarantee; no real embedding/contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 16,
+      "source_commit": "295b8c4",
+      "split_id": "u8-privacy-calibration-nongaussian-v13",
+      "split_sha256": "98b4233adc1610d147774ba540d149b40e042c48d9fed341da86ec4d7552cf8e",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_calibration_robustness_v12.json",
       "limits": "Development-only U8 calibration robustness audit across four synthetic Gaussian distributions (3/5/8 dims, coupling 0.0/0.25): percentile, BCa, smoothed sigma=0.25, and channel-calibrated minimum-halfwidth percentile interval; heuristic correction not a formal coverage guarantee; no real embedding/contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 16,
@@ -786,5 +871,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 49
+  "total_json_files": 54
 }

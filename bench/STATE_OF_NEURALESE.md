@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 49
-- Valid big-bet envelopes: 40
+- JSON files scanned: 54
+- Valid big-bet envelopes: 45
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -15,6 +15,10 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 | File | Study | Status | Evidence | Dev-only | Confirmatory | Rows | Source commit |
 | :--- | :--- | :--- | :--- | :---: | :---: | ---: | :--- |
+| `safety_harness_calibration_covert_exfiltration.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
+| `safety_harness_calibration_latent_injection.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
+| `safety_harness_calibration_provenance_spoofing.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
+| `safety_harness_calibration_relay_backdoor.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
 | `memory_os_cpu_pilot_v1.json` | `DRAFT-MEMORY-OS` | pilot | internal_self_reported | true | false | 29 | `eff1073` |
 | `memory_os_cpu_pilot_v2.json` | `DRAFT-MEMORY-OS` | pilot | internal_self_reported | true | false | 29 | `82d3456` |
 | `relay_atlas_dev_pilot_neutral_v1.json` | `DRAFT-RELAY-ATLAS` | pilot | internal_self_reported | true | false | 216 | `4a22287` |
@@ -43,6 +47,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u7_mechanistic_probe_pilot_v1.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 4 | `f016863` |
 | `wave5_u8_privacy_adaptive_sweep_v2.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 6 | `b8bc165` |
 | `wave5_u8_privacy_calibration_audit_v6.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 3 | `23fa0de` |
+| `wave5_u8_privacy_calibration_nongaussian_v13.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 16 | `295b8c4` |
 | `wave5_u8_privacy_calibration_robustness_v12.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 16 | `5aa31d0` |
 | `wave5_u8_privacy_contextual_combined_defense_v10.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 9 | `64dda11` |
 | `wave5_u8_privacy_contextual_interval_calibration_v11.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 4 | `49e74dd` |
@@ -67,7 +72,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `DRAFT-BENCH-AGENT` | `DRAFT-BENCH-AGENT.md` | draft_only |
 | `DRAFT-CROSS-MODAL` | `DRAFT-CROSS-MODAL.md` | draft_only |
 | `DRAFT-INFO-THEORY` | `DRAFT-INFO-THEORY.md` | draft_only |
-| `DRAFT-LATENT-SAFETY` | `DRAFT-LATENT-SAFETY.md` | draft_only |
+| `DRAFT-LATENT-SAFETY` | `DRAFT-LATENT-SAFETY.md` | pilot_result_present |
 | `DRAFT-MEMORY-OS` | `DRAFT-MEMORY-OS.md` | pilot_result_present |
 | `DRAFT-NTP-INTEROP` | `DRAFT-NTP-INTEROP.md` | draft_only |
 | `DRAFT-RELAY-ATLAS` | `DRAFT-RELAY-ATLAS.md` | pilot_result_present |
