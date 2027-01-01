@@ -18,6 +18,11 @@
   orthogonal Procrustes recovers the mapping on held-out pairs perfectly: mean centered cosine
   **1.000000**, mean R² **1.000000** in both regimes. This is an active protocol (shared beacon
   round) — **not** passive zero-shot telepathy; no claim beyond the synthetic prototype.
+
+- **Beacon robustness sweep** (`DIM=6`, anisotropic regime, mean centered cosine over 5 seeds):
+  size 0 → 0.000; size 2 → ~0.45–0.49; size 4 → ~0.46–0.80; size 8 → **1.000 / 0.9999 / 0.9978**
+  (noise 0 / 0.05 / 0.2); size 16 → **1.000 / 0.9999 / 0.9982**; size 32 → **1.000 / 1.000 / 0.9993**.
+  Eight paired beacons suffice for exact recovery at DIM=6; noise 0.2 still >0.99. Synthetic only.
 - No telepathy/universal-translation/security claim.
 
 ## Reproduce
