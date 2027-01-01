@@ -446,6 +446,17 @@ test('export/import controls round-trip JSON, reject malformed files, and update
   assert.equal(exported.format, 'neuralese-academy-progress');
   assert.equal(exported.version, 1);
   assert.equal(exported.progress.language, 'vi');
+  let savedAndroid = null;
+  window.AndroidPocketBridge = {
+    saveProgressJson(filename, content) {
+      savedAndroid = { filename, content };
+      return JSON.stringify({ ok: true, location: `Download/NeuraleseAcademy/${filename}` });
+    },
+  };
+  click(document.getElementById('academy-download'));
+  assert.equal(savedAndroid.filename, 'neuralese-academy-progress.json');
+  assert.deepEqual(JSON.parse(savedAndroid.content), exported);
+  assert.match(document.getElementById('academy-transfer-status').textContent, /Download\/NeuraleseAcademy/);
 
   click(document.getElementById('academy-import'));
   assert.equal(document.getElementById('academy-import-file-row').hidden, false);
