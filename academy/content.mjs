@@ -214,6 +214,88 @@ export const LESSON_MANIFEST = [
         },
       },
     ], 'evidence', 'matches'),
+  lesson('depth',
+    { vi: 'Độ sâu và vị trí tầng', en: 'Depth and layer position' },
+    { vi: 'Vì sao cùng một cầu nối có thể hiệu quả ở tầng giữa nhưng khác đi gần cuối mô hình?', en: 'Why can the same bridge work at a middle layer but behave differently near the end?' },
+    {
+      concept: {
+        vi: 'Vị trí tầng thay đổi lượng tính toán còn lại sau khi trạng thái được đưa vào mô hình nhận. Cùng một mô hình có thể phản ứng khác nhau khi cầu nối đặt ở tầng giữa hay tầng gần cuối.',
+        en: 'Layer position changes how much computation remains after the state is injected into the receiver. The same model can respond differently when a bridge is placed at a middle layer or near the end.',
+      },
+      experiment: {
+        vi: 'Di chuyển tầng nhận trên mô hình mẫu 30 tầng, quan sát số tầng còn lại và thử ít nhất một tầng sớm cùng một tầng muộn để so sánh.',
+        en: 'Move the receiver layer across a toy 30-layer model, observe the remaining layers, and try at least one early and one late layer to compare.',
+      },
+      evidence: {
+        vi: 'Các nghiên cứu C39, C45 và C46 xem vị trí tầng là một biến thí nghiệm độc lập; kết quả thay đổi theo cặp mô hình và họ bố cục tác vụ.',
+        en: 'Studies C39, C45, and C46 treat layer position as an independent experimental variable; results change with the model pair and task family.',
+      },
+      check: {
+        vi: 'Thử ít nhất một tầng sớm (≤ 10) và một tầng muộn (≥ 22), rồi so sánh số tầng còn lại.',
+        en: 'Try at least one early layer (≤ 10) and one late layer (≥ 22), then compare the remaining layer count.',
+      },
+    },
+    [
+      {
+        status: 'measured (internal)',
+        sourceUrl: `${hub}CLAIMS.md`,
+        sourceRef: 'C39/C45/C46 · layer-position studies',
+        limitation: {
+          vi: 'Các phép đo của nhóm dự án trên những cặp mô hình và bộ tác vụ đã chọn; không tạo thành quy luật chung cho mọi mô hình và chưa được tái lập độc lập.',
+          en: 'Author-run measurements on selected model pairs and task sets; they do not establish a universal layer law and have not been independently reproduced.',
+        },
+      },
+      {
+        status: 'demo',
+        sourceUrl: `${hub}docs/superpowers/specs/2026-12-28-neuralese-academy-design.md`,
+        sourceRef: 'Academy toy · depth explorer',
+        limitation: {
+          vi: 'Mô hình 30 tầng và cửa sổ tín hiệu chỉ là công thức mẫu, không dùng trọng số mô hình thật và không phải phép đo thực nghiệm.',
+          en: 'The 30-layer model and signal window are toy formulas, not a measurement with real model weights.',
+        },
+      },
+    ], 'depth'),
+  lesson('multislot',
+    { vi: 'Đa khe và ngân sách khớp', en: 'Multiple slots and matched budgets' },
+    { vi: 'Bốn khe riêng có tốt hơn bốn bản sao của một khe khi cùng ngân sách?', en: 'Do four distinct slots beat four copies of one slot at the same budget?' },
+    {
+      concept: {
+        vi: 'Nhiều khe hơn không tự động mang lại lợi ích. Thí nghiệm công bằng phải so sánh cùng số byte và cùng chi phí: bốn khe khác nhau so với bốn bản sao của một khe.',
+        en: 'More slots do not automatically help. A fair experiment matches payload bytes and receiver compute: four distinct slots versus four copies of one slot.',
+      },
+      experiment: {
+        vi: 'Chuyển giữa hai chế độ cùng ngân sách và xem số giá trị khác nhau. Quan sát cả hai chế độ để hoàn thành kiểm tra.',
+        en: 'Switch between two equal-budget modes and inspect the number of distinct values. View both modes to complete the check.',
+      },
+      evidence: {
+        vi: 'Các thí nghiệm C48, C53 và C54 cho thấy lợi ích của đa khe phụ thuộc vào ngân sách khớp và bố cục tác vụ; một số kết quả là null hoặc chỉ đạt một phần.',
+        en: 'Experiments C48, C53, and C54 show multi-slot effects depend on matched budgets and task design; some outcomes are null or only partial.',
+      },
+      check: {
+        vi: 'Xem cả chế độ bốn khe khác nhau và bốn bản sao K=1 để so sánh.',
+        en: 'View both the four-distinct-slot mode and the repeated-K1 mode for comparison.',
+      },
+    },
+    [
+      {
+        status: 'measured (internal)',
+        sourceUrl: `${hub}CLAIMS.md`,
+        sourceRef: 'C48/C53/C54 · matched-budget multi-slot studies',
+        limitation: {
+          vi: 'Đây là các thí nghiệm của nhóm dự án trên bộ tác vụ và ngân sách đã chọn, gồm cả kết quả null hoặc một phần; không kết luận đa khe luôn thắng và chưa được tái lập độc lập.',
+          en: 'These author-run studies use selected task sets and budgets, including null or partial outcomes; they do not show that multi-slot always wins and have not been independently reproduced.',
+        },
+      },
+      {
+        status: 'demo',
+        sourceUrl: `${hub}docs/superpowers/specs/2026-12-28-neuralese-academy-design.md`,
+        sourceRef: 'Academy toy · matched-budget slot explorer',
+        limitation: {
+          vi: 'Minh họa không dùng trọng số mô hình và không kết luận phương án nào luôn tốt hơn; hãy đọc thẻ bằng chứng C48/C53/C54.',
+          en: 'The illustration uses no model weights and does not claim either option always wins; read the C48/C53/C54 evidence cards.',
+        },
+      },
+    ], 'multislot'),
 ];
 
 function nonEmptyText(value) {

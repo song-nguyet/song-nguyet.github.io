@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#08101f" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Neuralese Academy — Bilingual glossary and evidence claim explorer." />
+<title>Glossary &amp; claims · Neuralese Academy</title>
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="../icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-academy-reference>
+<div class="academy-shell">
+  <header class="academy-header">
+    <div class="academy-brand">
+      <p class="academy-eyebrow">Neuralese Academy · Reference</p>
+      <h1 id="reference-title">Thuật ngữ &amp; Bằng chứng</h1>
+      <p class="academy-lede" id="reference-lede">Tra nhanh các thuật ngữ Neuralese và duyệt các thẻ bằng chứng của bảy bài học, luôn kèm trạng thái, nguồn và giới hạn.</p>
+      <div class="academy-start-row">
+        <a class="academy-button academy-button--primary" href="./" id="reference-back">← Về Academy</a>
+        <a class="academy-button academy-button--ghost" href="./appendix.html" id="reference-appendix">Phụ lục nâng cao</a>
+        <a class="academy-button academy-button--ghost" href="./lab.html" id="reference-lab">Phòng thí nghiệm</a>
+      </div>
+    </div>
+    <div class="academy-controls">
+      <fieldset class="academy-language" id="reference-language">
+        <legend>Language / Ngôn ngữ</legend>
+        <label class="academy-language-option"><input type="radio" name="reference-language" value="vi" checked /><span>Tiếng Việt</span></label>
+        <label class="academy-language-option"><input type="radio" name="reference-language" value="en" /><span>English</span></label>
+      </fieldset>
+      <div class="academy-field">
+        <label for="reference-search" id="reference-search-label">Tìm kiếm</label>
+        <input id="reference-search" class="academy-input" type="search" autocomplete="off" />
+      </div>
+      <div class="academy-field">
+        <label for="reference-status" id="reference-status-label">Trạng thái bằng chứng</label>
+        <select id="reference-status" class="academy-select"><option value="">Tất cả</option></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="academy-main">
+    <section class="academy-panel" aria-labelledby="glossary-heading">
+      <h2 id="glossary-heading">Thuật ngữ</h2>
+      <div id="reference-glossary" class="academy-evidence-cards"></div>
+    </section>
+    <section class="academy-panel" aria-labelledby="claims-heading">
+      <h2 id="claims-heading">Thẻ bằng chứng</h2>
+      <p id="claims-note">Các thẻ dưới đây được trích từ bảy bài Academy; nhãn trạng thái luôn đi cùng nguồn và giới hạn.</p>
+      <div id="reference-claims" class="academy-evidence-cards"></div>
+    </section>
+  </main>
+
+  <footer class="academy-footer"><p><a href="./">Academy</a> · <a href="./appendix.html">Advanced appendix</a></p></footer>
+</div>
+<script type="module" src="./reference.mjs"></script>
+</body>
+</html>

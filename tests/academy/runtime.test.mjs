@@ -80,7 +80,7 @@ test('load filters unknown IDs and non-check steps from previous payloads', () =
   });
 });
 
-test('path completion requires all five lessons’ checks', () => {
+test('path completion requires all seven lessons’ checks', () => {
   const storage = localStorage();
   const progress = createProgressStore(storage);
   for (const lesson of LESSON_MANIFEST) {
