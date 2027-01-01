@@ -24,7 +24,8 @@ test('academy README, hub links, workflow, and measured links document the learn
   }
   assert.match(readme, /reset progress/i, 'academy/README.md must explain reset progress');
   assert.match(readme, /offline setup|first (?:successful )?online/i, 'academy/README.md must explain offline setup');
-  assert.match(readme, /five lessons|5 lessons|lesson 1|Lesson 01/i, 'academy/README.md must document the five lessons');
+  assert.match(readme, /seven lessons|7 lessons|lesson 1|Lesson 01/i, 'academy/README.md must document the seven lessons');
+  assert.match(readme, /appendix|reference|glossary/i, 'academy/README.md must document the appendix and reference');
 
   assert.match(hubReadme, /\]\((?:\.\/)?academy\//, 'hub README must link to /academy/');
   for (const [label, url] of [['MEASURED.md', measuredUrl], ['MEASURED.vi.md', measuredViUrl]]) {
@@ -62,7 +63,7 @@ async function assertLocalTarget(file, value) {
 }
 
 test('all local links in Academy pages, Academy README, and hub docs resolve to files', async () => {
-  const htmlFiles = ['academy/index.html', 'academy/lab.html'];
+  const htmlFiles = ['academy/index.html', 'academy/lab.html', 'academy/appendix.html', 'academy/reference.html'];
   for (const file of htmlFiles) {
     const html = await readFile(new URL(file, root), 'utf8');
     for (const match of html.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) {

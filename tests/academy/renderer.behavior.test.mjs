@@ -279,12 +279,12 @@ test('the static shell serves and mounts through the renderer without a browser-
   }
 });
 
-test('language, all five lessons, checks, keyboard activation, reload persistence, and reset work through the renderer', () => {
+test('language, all seven lessons, checks, keyboard activation, reload persistence, and reset work through the renderer', () => {
   const storage = makeStorage();
   let { document, window } = makeDom(academyHtml, storage);
   const app = createAcademyApp({ document, window, platform: { storage, capabilities: { webAssembly: true, webGL: true, webGPU: true, androidBridge: false } } });
   assert.equal(document.documentElement.lang, 'vi');
-  assert.equal(document.querySelector('#academy-progress').textContent.includes('/ 5'), true);
+  assert.equal(document.querySelector('#academy-progress').textContent.includes('/ 7'), true);
 
   const english = document.querySelector('input[name="language"][value="en"]');
   assert.ok(english, 'expected English language input');
@@ -353,6 +353,24 @@ test('language, all five lessons, checks, keyboard activation, reload persistenc
   assert.equal(JSON.parse(storage.getItem('neuralese.academy.progress.v1')).completedLessons.includes('evidence'), true);
   assert.equal(app.getState().language, 'en');
 
+  click(next);
+  assert.equal(window.location.hash, '#lesson/depth');
+  const depthFirst = document.getElementById('depth-target');
+  change(depthFirst, '8');
+  const depthSecond = document.getElementById('depth-target');
+  change(depthSecond, '24');
+  assert.equal(JSON.parse(storage.getItem('neuralese.academy.progress.v1')).completedLessons.includes('depth'), true);
+  click(next);
+  assert.equal(window.location.hash, '#lesson/multislot');
+  for (const mode of ['k4', 'repeat']) {
+    const radio = document.querySelector(`input[name="multislot-mode"][value="${mode}"]`);
+    radio.checked = true;
+    radio.dispatchEvent({ type: 'change', target: radio, currentTarget: radio });
+  }
+  assert.equal(JSON.parse(storage.getItem('neuralese.academy.progress.v1')).completedLessons.includes('multislot'), true);
+  assert.equal(document.querySelector('#academy-progress').textContent.includes('7 / 7'), true);
+  assert.equal(document.querySelector('.academy-summary-panel').textContent.includes('All seven lessons and seven checks are complete.'), true);
+
   click(document.getElementById('academy-reset'));
   assert.equal(storage.getItem('neuralese.academy.progress.v1'), null);
   assert.equal(document.documentElement.lang, 'vi');
@@ -363,6 +381,7 @@ test('language, all five lessons, checks, keyboard activation, reload persistenc
   assert.equal(resetNav[1].getAttribute('aria-disabled'), 'true');
   assert.equal(resetNav[4].getAttribute('aria-disabled'), 'true');
   assert.equal(resetNav[4].classList.contains('is-locked'), true);
+  assert.equal(resetNav[6].getAttribute('aria-disabled'), 'true');
   assert.match(resetNav[4].textContent, /🔒/);
   // Direct deep link to a locked lesson falls back instead of rendering locked content.
   window.location.hash = '#lesson/evidence';

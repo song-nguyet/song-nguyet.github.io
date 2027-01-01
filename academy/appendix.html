@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#08101f" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Neuralese Academy — Advanced appendix: explore layer position and remaining computation in a toy 30-layer model." />
+<title>Advanced appendix · Neuralese Academy</title>
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="../icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-academy-appendix>
+<div class="academy-shell">
+  <header class="academy-header">
+    <div class="academy-brand">
+      <p class="academy-eyebrow">Neuralese Academy · Appendix</p>
+      <h1 id="appendix-title">Phụ lục nâng cao: vị trí tầng</h1>
+      <p class="academy-lede" id="appendix-lede">Khám phá cách vị trí tầng nhận thay đổi số tầng còn lại trong một mô hình mẫu 30 tầng. Đây là công cụ khám phá, không phải phép đo mô hình thật.</p>
+      <div class="academy-start-row">
+        <a class="academy-button academy-button--primary" href="./" id="appendix-back">← Về Academy</a>
+        <a class="academy-button academy-button--ghost" href="./reference.html" id="appendix-reference">Thuật ngữ &amp; Bằng chứng</a>
+        <a class="academy-button academy-button--ghost" href="./lab.html" id="appendix-lab">Phòng thí nghiệm</a>
+      </div>
+    </div>
+    <div class="academy-controls">
+      <fieldset class="academy-language" id="appendix-language">
+        <legend>Language / Ngôn ngữ</legend>
+        <label class="academy-language-option"><input type="radio" name="appendix-language" value="vi" checked /><span>Tiếng Việt</span></label>
+        <label class="academy-language-option"><input type="radio" name="appendix-language" value="en" /><span>English</span></label>
+      </fieldset>
+    </div>
+  </header>
+
+  <main class="academy-main">
+    <section class="academy-panel" aria-labelledby="appendix-explorer-title">
+      <h2 id="appendix-explorer-title">Bảng tầng mẫu</h2>
+      <div class="academy-field">
+        <label for="appendix-target" id="appendix-target-label">Tầng nhận (0–29)</label>
+        <select id="appendix-target" class="academy-select"></select>
+      </div>
+      <div class="academy-field">
+        <label for="appendix-sender" id="appendix-sender-label">Tầng gửi (0–29)</label>
+        <select id="appendix-sender" class="academy-select"></select>
+      </div>
+      <div class="academy-result" aria-live="polite">
+        <dl>
+          <dt id="appendix-remaining-label">Số tầng còn lại sau tầng nhận</dt><dd id="appendix-remaining">—</dd>
+          <dt id="appendix-window-label">Cửa sổ tín hiệu mẫu</dt><dd id="appendix-window">—</dd>
+          <dt id="appendix-distance-label">Khoảng cách tầng gửi–nhận</dt><dd id="appendix-distance">—</dd>
+        </dl>
+        <p id="appendix-scope">Mô hình 30 tầng chỉ là đồ họa; cửa sổ tín hiệu là công thức mẫu, không phải phép đo với trọng số mô hình thật. Xem thẻ bằng chứng C39/C45/C46 trong Academy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="academy-footer">
+    <p><a href="./" id="appendix-back-footer">Academy</a> · <a href="./reference.html">Glossary &amp; claims</a></p>
+  </footer>
+</div>
+<script type="module" src="./appendix.mjs"></script>
+</body>
+</html>
