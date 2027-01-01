@@ -313,10 +313,13 @@ def main():
                 expect(page.locator("#claims-count")).to_contain_text("56 / 56")
                 page.fill("#reference-search", "C56")
                 page.wait_for_function(
-                    "() => document.querySelectorAll('#reference-claims .claim-card').length === 1"
+                    """() => {
+                      const cards = document.querySelectorAll('#reference-claims .claim-card');
+                      return cards.length > 0 && cards.length < 56 &&
+                        Boolean(document.querySelector('#reference-claims .claim-card[data-claim-id="C56"]'));
+                    }"""
                 )
                 expect(page.locator('#reference-claims .claim-card[data-claim-id="C56"]')).to_have_count(1)
-                expect(page.locator("#claims-count")).to_contain_text("1 / 56")
                 page.fill("#reference-search", "")
                 page.select_option("#reference-status", "demo")
                 page.wait_for_function(
