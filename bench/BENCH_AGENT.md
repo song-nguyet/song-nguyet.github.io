@@ -91,3 +91,25 @@ python3 -m bench.agent_harness_v2 --emit-dev-split bench/agent_dev_split_v2.json
 python3 -m unittest bench.test_agent_harness_v2 bench.test_bench_agent_rule_baseline_v2 -v
 python3 bench/big_bets/validate_result.py bench/results/bench_agent_rule_text_baseline_v2.json
 ```
+
+## First real-model baseline: Qwen2.5-0.5B GGUF on v2 (2027-01-01)
+
+`bench/bench_agent_model_backend.py` implements a loopback `llama-server` chat backend supporting
+only `text_relay` and `no_sender` (no latent-bus or oracle modes). `bench/bench_agent_model_pilot.py`
+ran the cached `Qwen/Qwen2.5-0.5B` Instruct Q4_K_M GGUF (file
+`qwen2.5-0.5b-instruct-q4_k_m.gguf`, runtime `llama-server`, greedy, seed `0`, max_tokens 160) on
+`bench/agent_dev_split_v2.json` and wrote
+`bench/results/bench_agent_model_text_baseline_v1.json`.
+
+Measured aggregates (n=32 each): `text_relay` **7/32** (success 0.21875, 1 budget failure),
+`no_sender` **7/32** (success 0.21875, 0 budget failures); all 7 successes are in `plan_repair`
+(7/8), while `shared_memory_retrieval`, `tool_role_handoff`, and `conflicting_reconciliation`
+are 0/8 in both modes. Deviations:
+`quantized_gguf_qwen25_05b_text_relay_no_sender_only`, `single_family_cached_gguf_model`. This is
+development-only, not latent-bus or SmolLM2 evidence, not a hidden split, and no confirmatory
+claim; the resource audit/freeze gate were not changed and remain blocked.
+
+```bash
+python3 -m unittest bench.test_bench_agent_model_backend -v
+python3 bench/big_bets/validate_result.py bench/results/bench_agent_model_text_baseline_v1.json
+```
