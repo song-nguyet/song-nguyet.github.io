@@ -71,6 +71,7 @@ python3 bench/test_status_consistency.py -v
 - [ ] Publish to PyPI via owner trusted publisher and test `pip install neuralese-sdk==4.2.0` from PyPI.
 - [ ] Assemble the flagship empirical paper / arXiv bundle using only claims already in `CLAIMS.md`.
 - [x] Add automated arXiv bundle consistency check (`paper/check_bundle.py`: figures, tar assets, claim range).
+- [x] Prepare arXiv metadata and pre-upload checklist in `paper/ARXIV_SUBMISSION.md`.
 - [ ] Check every headline number has a ledger row, seed, artifact/hash, and limitation.
 - [ ] Complete the arXiv #1 submission checklist.
 
