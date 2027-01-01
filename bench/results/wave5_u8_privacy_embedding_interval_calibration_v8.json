@@ -1,0 +1,175 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U8-PRIVACY-FRONTIER",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "527663d",
+  "split": {
+    "split_id": "u8-privacy-embedding-interval-calibration-v8",
+    "split_sha256": "d06258bb90aa189cf49acd0a3ed1280aec002a503b9e5aad189b77b0bac362f1",
+    "threat_model_path": "bench/splits/u8_privacy_embedding_interval_calibration_threat_model_v8.json"
+  },
+  "model_manifest": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "runtime": "pure-numpy-bf16-embedding-rows",
+      "note": "real mean-pooled token embeddings for U8 v8 channel calibration"
+    }
+  ],
+  "seeds": [
+    20270101,
+    20270102
+  ],
+  "metrics": {
+    "row_count": 4,
+    "rows": [
+      {
+        "method": "percentile",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.71,
+        "calibration_mean_width": 0.058712777777777767,
+        "validation_coverage": 0.71,
+        "validation_mean_width": 0.05266111111111109,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "method": "bca",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.64,
+        "calibration_mean_width": 0.06767606724849626,
+        "validation_coverage": 0.65,
+        "validation_mean_width": 0.06258814763431712,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "method": "smoothed_percentile",
+        "sigma": 0.25,
+        "floor": null,
+        "calibration_coverage": 0.72,
+        "calibration_mean_width": 0.07574444444444443,
+        "validation_coverage": 0.78,
+        "validation_mean_width": 0.07064166666666666,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "method": "min_halfwidth_percentile",
+        "sigma": null,
+        "floor": 0.015,
+        "calibration_coverage": 0.94,
+        "calibration_mean_width": 0.06399138888888888,
+        "validation_coverage": 0.97,
+        "validation_mean_width": 0.057461388888888874,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      }
+    ],
+    "reference_auc": 0.989984,
+    "selected_floor": 0.015,
+    "selection_met_target": true,
+    "floor_search": [
+      {
+        "floor": 0.005,
+        "calibration_coverage": 0.8,
+        "calibration_mean_width": 0.062201111111111096
+      },
+      {
+        "floor": 0.01,
+        "calibration_coverage": 0.84,
+        "calibration_mean_width": 0.06287083333333332
+      },
+      {
+        "floor": 0.015,
+        "calibration_coverage": 0.94,
+        "calibration_mean_width": 0.06399138888888888
+      },
+      {
+        "floor": 0.02,
+        "calibration_coverage": 0.94,
+        "calibration_mean_width": 0.06539916666666663
+      },
+      {
+        "floor": 0.03,
+        "calibration_coverage": 0.94,
+        "calibration_mean_width": 0.06955277777777777
+      },
+      {
+        "floor": 0.05,
+        "calibration_coverage": 0.94,
+        "calibration_mean_width": 0.08159194444444445
+      },
+      {
+        "floor": 0.08,
+        "calibration_coverage": 0.94,
+        "calibration_mean_width": 0.10738638888888884
+      },
+      {
+        "floor": 0.1,
+        "calibration_coverage": 0.98,
+        "calibration_mean_width": 0.12772805555555553
+      },
+      {
+        "floor": 0.15,
+        "calibration_coverage": 1.0,
+        "calibration_mean_width": 0.17809999999999995
+      }
+    ],
+    "target_coverage": 0.95,
+    "tolerance": 0.01,
+    "sigma": 0.25,
+    "calibration": {
+      "replicates": 100,
+      "n_train": 120,
+      "n_test": 60,
+      "bootstrap_resamples": 100,
+      "reference_rows": 2000,
+      "seed": 20270101
+    },
+    "validation": {
+      "replicates": 100,
+      "n_train": 120,
+      "n_test": 60,
+      "bootstrap_resamples": 100,
+      "reference_rows": 2000,
+      "seed": 20270102
+    },
+    "embedding_channel": {
+      "model_id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "method": "mean-pooled token embeddings from BF16 safetensors embedding table, L2-normalized",
+      "hidden_size": 576
+    },
+    "harness": {
+      "interval_methods": [
+        "percentile",
+        "bca",
+        "smoothed_percentile",
+        "min_halfwidth_percentile"
+      ],
+      "selection_rule": "smallest floor in floor_grid whose calibration coverage is >= target_coverage - tolerance",
+      "smoothed_bootstrap": "bootstrap resample with independent Gaussian score jitter of scale sigma * std(scores) before AUC computation",
+      "min_halfwidth_definition": "percentile bootstrap interval expanded to symmetric minimum half-width floor around the point AUC estimate, clipped to [0, 1]",
+      "metric": "leakage_adaptive_nb_auc on raw real-embedding channel",
+      "confidence": 0.95
+    }
+  },
+  "uncertainties": {
+    "method": "channel-specific calibration on real embedding replicate seed and independent validation replicate seed against a large-sample reference AUC",
+    "note": "minimum-halfwidth expansion is a heuristic correction; validation is on the synthetic templated real-embedding channel only"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/privacy_embedding_interval_calibration_pilot.py",
+    "bench/splits/u8_privacy_embedding_interval_calibration_threat_model_v8.json",
+    "bench/results/wave5_u8_privacy_embedding_interval_calibration_v8.json",
+    "bench/PRIVACY_FRONTIER_PILOT_V8.md"
+  ],
+  "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text; percentile, BCa, sigma=0.25 smoothed bootstrap, and channel-calibrated minimum-halfwidth percentile interval; independent calibration/validation seeds and large-sample reference AUC; heuristic correction not a formal coverage guarantee; no contextual-channel validation, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — real-embedding calibration + defense sweep v7
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V8.md`](PRIVACY_FRONTIER_PILOT_V8.md) calibrates a
+channel-specific minimum half-width floor on real embedding replicates: floor 0.015 reaches
+validation coverage 0.97 (width 0.0575) vs percentile 0.71 / BCa 0.65 / smoothed σ=0.25 0.78.
 **Runner commit:** `879aeb5` (`bench/privacy_embedding_calibration_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_embedding_calibration_threat_model_v7.json`
 **Threat-model SHA-256:** `4ffc89d2b6ff63c81d13e628996c8d52cad359065acebb44b9d6abfb1b27c446`

@@ -64,4 +64,9 @@ embedding/contextual channels. A real-embedding follow-up is documented in
 embeddings, `pca_16_truncate` keeps utility 1.0 with kNN 0.5995 while `cluster_8_scrub` lowers
 NB 0.4402 at utility 0.9667; transferred sigma=0.25 smoothed bootstrap improves real-channel
 interval coverage only to 0.800 (percentile 0.740, BCa 0.660) vs target 0.95 — calibration does
-not transfer. Still development-only with no privacy/security proof.
+not transfer. A channel-specific interval-calibration follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V8.md`](PRIVACY_FRONTIER_PILOT_V8.md): calibrating a minimum half-width
+floor on real-channel calibration replicates selects floor 0.015 (calibration coverage 0.94) and
+reaches independent validation coverage 0.97 (width 0.0575) vs percentile 0.71 (0.0527), BCa 0.65
+(0.0626), and smoothed σ=0.25 0.78 (0.0706). Still heuristic/synthetic-template only, not a
+formal guarantee, and still development-only with no privacy/security proof.
