@@ -1,0 +1,42 @@
+{
+  "schema": "neuralese.u8-calibration-threat-model.v6",
+  "split_id": "u8-privacy-calibration-v6",
+  "created": "2026-12-31",
+  "status": "development_frozen_threat_model",
+  "development_only": true,
+  "confirmatory_claim": false,
+  "benchmark": {
+    "name": "v2 synthetic 5-D Gaussian attribute-inference generator",
+    "description": "same pap._make_data generator as U8 v2/v3 coverage checks (utility_signal, private_signal, shared_utility, noise_a, noise_b; label coupling 0.25)"
+  },
+  "calibration": {
+    "replicates": 200,
+    "n_train": 120,
+    "n_test": 60,
+    "bootstrap_resamples": 100,
+    "reference_rows": 2000,
+    "seed": 20261230
+  },
+  "validation": {
+    "replicates": 200,
+    "n_train": 120,
+    "n_test": 60,
+    "bootstrap_resamples": 100,
+    "reference_rows": 2000,
+    "seed": 20261231
+  },
+  "interval_methods": ["percentile", "bca", "smoothed_percentile"],
+  "sigma_grid": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5],
+  "target_coverage": 0.95,
+  "selection_rule": "smallest sigma in sigma_grid whose calibration smoothed-percentile coverage is >= target_coverage",
+  "smoothed_bootstrap": {
+    "definition": "standardized bootstrap resample with independent Gaussian score jitter of scale sigma * std(scores) added to resampled positive and negative scores before AUC computation",
+    "purpose": "boundary-aware smoothing when observed AUC=1 makes ordinary bootstrap intervals degenerate at 1"
+  },
+  "metric": "leakage_adaptive_nb_auc",
+  "limits": [
+    "synthetic Gaussian calibration benchmark only, not the contextual/embedding channels",
+    "smoothed bootstrap is a heuristic interval method, not a formal coverage guarantee",
+    "no hidden split and no CLAIMS.md or Baseline 2026 change"
+  ]
+}
