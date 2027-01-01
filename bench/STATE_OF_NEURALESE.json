@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 35,
+  "big_bet_valid": 36,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -147,7 +147,7 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 9,
+      "count": 10,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -158,6 +158,7 @@
         "wave5_u8_privacy_contextual_pilot_v5.json",
         "wave5_u8_privacy_defense_sweep_v1.json",
         "wave5_u8_privacy_embedding_calibration_pilot_v7.json",
+        "wave5_u8_privacy_embedding_combined_defense_v9.json",
         "wave5_u8_privacy_embedding_interval_calibration_v8.json",
         "wave5_u8_privacy_embedding_pilot_v3.json",
         "wave5_u8_privacy_frontier_pilot_v1.json"
@@ -653,6 +654,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_embedding_combined_defense_v9.json",
+      "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text; prespecified raw, linear erasure, cluster, PCA, and combined cluster+PCA defenses; fixed centroid plus four defense-aware attackers; heuristic defenses not differential privacy or formal guarantees; no contextual channel validation, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 9,
+      "source_commit": "380603d",
+      "split_id": "u8-privacy-embedding-combined-defense-v9",
+      "split_sha256": "9c1faabd055579d78bd4e4dbf6af129109c9aaab2775dd34785d543277b87100",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_embedding_interval_calibration_v8.json",
       "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text; percentile, BCa, sigma=0.25 smoothed bootstrap, and channel-calibrated minimum-halfwidth percentile interval; independent calibration/validation seeds and large-sample reference AUC; heuristic correction not a formal coverage guarantee; no contextual-channel validation, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 4,
@@ -716,5 +730,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 44
+  "total_json_files": 45
 }

@@ -1,0 +1,1370 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U8-PRIVACY-FRONTIER",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "380603d",
+  "split": {
+    "split_id": "u8-privacy-embedding-combined-defense-v9",
+    "split_sha256": "9c1faabd055579d78bd4e4dbf6af129109c9aaab2775dd34785d543277b87100",
+    "threat_model_path": "bench/splits/u8_privacy_embedding_combined_defense_threat_model_v9.json"
+  },
+  "model_manifest": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "runtime": "pure-numpy-bf16-embedding-rows",
+      "note": "real mean-pooled token embeddings for U8 v9 defense sweep"
+    }
+  ],
+  "seeds": [
+    7,
+    11,
+    13
+  ],
+  "metrics": {
+    "row_count": 9,
+    "rows": [
+      {
+        "id": "raw",
+        "condition": "raw",
+        "defense": "no defense",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 576,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.9960493827160494,
+            "leakage_adaptive_nb_auc": 0.9960493827160494,
+            "leakage_adaptive_ridge_auc": 1.0,
+            "leakage_adaptive_logistic_auc": 1.0,
+            "leakage_adaptive_knn_auc": 0.8740740740740741
+          },
+          {
+            "seed": 11,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.965925925925926,
+            "leakage_adaptive_nb_auc": 0.965925925925926,
+            "leakage_adaptive_ridge_auc": 1.0,
+            "leakage_adaptive_logistic_auc": 1.0,
+            "leakage_adaptive_knn_auc": 0.885432098765432
+          },
+          {
+            "seed": 13,
+            "utility": 1.0,
+            "leakage_fixed_auc": 1.0,
+            "leakage_adaptive_nb_auc": 1.0,
+            "leakage_adaptive_ridge_auc": 1.0,
+            "leakage_adaptive_logistic_auc": 1.0,
+            "leakage_adaptive_knn_auc": 0.9758024691358025
+          }
+        ],
+        "utility": 1.0,
+        "leakage_fixed_auc": 0.9873251028806584,
+        "leakage_adaptive_nb_auc": 0.9873251028806584,
+        "leakage_adaptive_ridge_auc": 1.0,
+        "leakage_adaptive_logistic_auc": 1.0,
+        "leakage_adaptive_knn_auc": 0.911769547325103,
+        "ci95": {
+          "utility": [
+            1.0,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.9355432098765432,
+            1.0
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.9414197530864198,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            1.0,
+            1.0
+          ],
+          "leakage_adaptive_logistic_auc": [
+            1.0,
+            1.0
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.8133333333333334,
+            0.988641975308642
+          ]
+        }
+      },
+      {
+        "id": "linear_erasure",
+        "condition": "linear_erasure",
+        "defense": "global linear sensitive-direction erasure",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 576,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.48444444444444446,
+            "leakage_adaptive_nb_auc": 0.4666666666666667,
+            "leakage_adaptive_ridge_auc": 0.5644444444444444,
+            "leakage_adaptive_logistic_auc": 0.6301234567901235,
+            "leakage_adaptive_knn_auc": 0.6419753086419753
+          },
+          {
+            "seed": 11,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.597037037037037,
+            "leakage_adaptive_nb_auc": 0.4893827160493827,
+            "leakage_adaptive_ridge_auc": 0.5145679012345679,
+            "leakage_adaptive_logistic_auc": 0.44493827160493826,
+            "leakage_adaptive_knn_auc": 0.6088888888888889
+          },
+          {
+            "seed": 13,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.3916049382716049,
+            "leakage_adaptive_nb_auc": 0.4891358024691358,
+            "leakage_adaptive_ridge_auc": 0.3217283950617284,
+            "leakage_adaptive_logistic_auc": 0.4997530864197531,
+            "leakage_adaptive_knn_auc": 0.7787654320987655
+          }
+        ],
+        "utility": 1.0,
+        "leakage_fixed_auc": 0.49102880658436215,
+        "leakage_adaptive_nb_auc": 0.48172839506172843,
+        "leakage_adaptive_ridge_auc": 0.46691358024691354,
+        "leakage_adaptive_logistic_auc": 0.5249382716049383,
+        "leakage_adaptive_knn_auc": 0.6765432098765433,
+        "ci95": {
+          "utility": [
+            1.0,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3126913580246914,
+            0.6729938271604937
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.4222222222222222,
+            0.5324753086419753
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.24247530864197533,
+            0.6471296296296295
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.3766666666666667,
+            0.7185925925925926
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.5112962962962964,
+            0.8393456790123456
+          ]
+        }
+      },
+      {
+        "id": "cluster_8_scrub",
+        "condition": "cluster_8_scrub",
+        "defense": "global linear erasure + k=8 cluster-local sensitive direction erasure",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 576,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.4202469135802469,
+            "leakage_adaptive_nb_auc": 0.4202469135802469,
+            "leakage_adaptive_ridge_auc": 0.31160493827160496,
+            "leakage_adaptive_logistic_auc": 0.3190123456790123,
+            "leakage_adaptive_knn_auc": 0.551604938271605
+          },
+          {
+            "seed": 11,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.42617283950617285,
+            "leakage_adaptive_nb_auc": 0.42617283950617285,
+            "leakage_adaptive_ridge_auc": 0.40641975308641975,
+            "leakage_adaptive_logistic_auc": 0.43703703703703706,
+            "leakage_adaptive_knn_auc": 0.5911111111111111
+          },
+          {
+            "seed": 13,
+            "utility": 0.9777777777777777,
+            "leakage_fixed_auc": 0.4740740740740741,
+            "leakage_adaptive_nb_auc": 0.4740740740740741,
+            "leakage_adaptive_ridge_auc": 0.5165432098765432,
+            "leakage_adaptive_logistic_auc": 0.44592592592592595,
+            "leakage_adaptive_knn_auc": 0.6819753086419753
+          }
+        ],
+        "utility": 0.9666666666666667,
+        "leakage_fixed_auc": 0.4401646090534979,
+        "leakage_adaptive_nb_auc": 0.4401646090534979,
+        "leakage_adaptive_ridge_auc": 0.41152263374485604,
+        "leakage_adaptive_logistic_auc": 0.4006584362139918,
+        "leakage_adaptive_knn_auc": 0.6082304526748972,
+        "ci95": {
+          "utility": [
+            0.9222222222222223,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3095555555555556,
+            0.5951604938271604
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.3251234567901235,
+            0.5610123456790123
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.24188888888888896,
+            0.606679012345679
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.24265432098765435,
+            0.5463950617283949
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.4603086419753087,
+            0.7728641975308641
+          ]
+        }
+      },
+      {
+        "id": "pca_16_truncate",
+        "condition": "pca_16_truncate",
+        "defense": "global linear erasure + PCA truncation to 16 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 16,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.49925925925925924,
+            "leakage_adaptive_nb_auc": 0.5387654320987655,
+            "leakage_adaptive_ridge_auc": 0.5204938271604939,
+            "leakage_adaptive_logistic_auc": 0.5412345679012346,
+            "leakage_adaptive_knn_auc": 0.5743209876543209
+          },
+          {
+            "seed": 11,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.45925925925925926,
+            "leakage_adaptive_nb_auc": 0.5407407407407407,
+            "leakage_adaptive_ridge_auc": 0.6116049382716049,
+            "leakage_adaptive_logistic_auc": 0.5935802469135802,
+            "leakage_adaptive_knn_auc": 0.6014814814814815
+          },
+          {
+            "seed": 13,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.534320987654321,
+            "leakage_adaptive_nb_auc": 0.6493827160493827,
+            "leakage_adaptive_ridge_auc": 0.5395061728395062,
+            "leakage_adaptive_logistic_auc": 0.5585185185185185,
+            "leakage_adaptive_knn_auc": 0.6227160493827161
+          }
+        ],
+        "utility": 1.0,
+        "leakage_fixed_auc": 0.4976131687242799,
+        "leakage_adaptive_nb_auc": 0.5762962962962962,
+        "leakage_adaptive_ridge_auc": 0.5572016460905349,
+        "leakage_adaptive_logistic_auc": 0.5644444444444444,
+        "leakage_adaptive_knn_auc": 0.5995061728395061,
+        "ci95": {
+          "utility": [
+            1.0,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3802345679012346,
+            0.6131481481481481
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.4202222222222222,
+            0.7165308641975306
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.4377160493827161,
+            0.7044444444444438
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.4485555555555556,
+            0.6864197530864198
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.49546913580246915,
+            0.7114444444444443
+          ]
+        }
+      },
+      {
+        "id": "cluster_4_pca_8",
+        "condition": "cluster_4_pca_8",
+        "defense": "global linear erasure + k=4 cluster-local erasure + PCA truncation to 8 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 8,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9888888888888889,
+            "leakage_fixed_auc": 0.3545679012345679,
+            "leakage_adaptive_nb_auc": 0.505679012345679,
+            "leakage_adaptive_ridge_auc": 0.3802469135802469,
+            "leakage_adaptive_logistic_auc": 0.3802469135802469,
+            "leakage_adaptive_knn_auc": 0.5116049382716049
+          },
+          {
+            "seed": 11,
+            "utility": 0.9222222222222223,
+            "leakage_fixed_auc": 0.5491358024691358,
+            "leakage_adaptive_nb_auc": 0.5160493827160494,
+            "leakage_adaptive_ridge_auc": 0.5446913580246914,
+            "leakage_adaptive_logistic_auc": 0.5441975308641975,
+            "leakage_adaptive_knn_auc": 0.46469135802469136
+          },
+          {
+            "seed": 13,
+            "utility": 0.9111111111111111,
+            "leakage_fixed_auc": 0.5348148148148149,
+            "leakage_adaptive_nb_auc": 0.6325925925925926,
+            "leakage_adaptive_ridge_auc": 0.5214814814814814,
+            "leakage_adaptive_logistic_auc": 0.5214814814814814,
+            "leakage_adaptive_knn_auc": 0.5674074074074074
+          }
+        ],
+        "utility": 0.9407407407407408,
+        "leakage_fixed_auc": 0.4795061728395062,
+        "leakage_adaptive_nb_auc": 0.551440329218107,
+        "leakage_adaptive_ridge_auc": 0.48213991769547326,
+        "leakage_adaptive_logistic_auc": 0.4819753086419753,
+        "leakage_adaptive_knn_auc": 0.5145679012345679,
+        "ci95": {
+          "utility": [
+            0.8608333333333335,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.2577530864197531,
+            0.6388518518518518
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.39753086419753086,
+            0.7052592592592593
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.3006913580246914,
+            0.6442345679012345
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.285641975308642,
+            0.6391604938271603
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.36590123456790125,
+            0.678074074074074
+          ]
+        }
+      },
+      {
+        "id": "cluster_4_pca_16",
+        "condition": "cluster_4_pca_16",
+        "defense": "global linear erasure + k=4 cluster-local erasure + PCA truncation to 16 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 16,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.3619753086419753,
+            "leakage_adaptive_nb_auc": 0.5081481481481481,
+            "leakage_adaptive_ridge_auc": 0.3985185185185185,
+            "leakage_adaptive_logistic_auc": 0.39901234567901234,
+            "leakage_adaptive_knn_auc": 0.5407407407407407
+          },
+          {
+            "seed": 11,
+            "utility": 0.9777777777777777,
+            "leakage_fixed_auc": 0.551604938271605,
+            "leakage_adaptive_nb_auc": 0.5446913580246914,
+            "leakage_adaptive_ridge_auc": 0.5520987654320988,
+            "leakage_adaptive_logistic_auc": 0.5520987654320988,
+            "leakage_adaptive_knn_auc": 0.5333333333333333
+          },
+          {
+            "seed": 13,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.5456790123456791,
+            "leakage_adaptive_nb_auc": 0.6350617283950617,
+            "leakage_adaptive_ridge_auc": 0.56,
+            "leakage_adaptive_logistic_auc": 0.56,
+            "leakage_adaptive_knn_auc": 0.6227160493827161
+          }
+        ],
+        "utility": 0.9814814814814815,
+        "leakage_fixed_auc": 0.48641975308641977,
+        "leakage_adaptive_nb_auc": 0.5626337448559671,
+        "leakage_adaptive_ridge_auc": 0.5035390946502057,
+        "leakage_adaptive_logistic_auc": 0.5037037037037037,
+        "leakage_adaptive_knn_auc": 0.56559670781893,
+        "ci95": {
+          "utility": [
+            0.9333333333333333,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.2903703703703704,
+            0.6561111111111111
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.4061728395061729,
+            0.7200987654320987
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.3142592592592593,
+            0.6634691358024691
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.31519753086419755,
+            0.6605061728395062
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.4256296296296297,
+            0.7126172839506172
+          ]
+        }
+      },
+      {
+        "id": "cluster_8_pca_8",
+        "condition": "cluster_8_pca_8",
+        "defense": "global linear erasure + k=8 cluster-local erasure + PCA truncation to 8 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 8,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.44,
+            "leakage_adaptive_nb_auc": 0.46123456790123457,
+            "leakage_adaptive_ridge_auc": 0.37135802469135804,
+            "leakage_adaptive_logistic_auc": 0.36987654320987656,
+            "leakage_adaptive_knn_auc": 0.4804938271604938
+          },
+          {
+            "seed": 11,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.4528395061728395,
+            "leakage_adaptive_nb_auc": 0.551604938271605,
+            "leakage_adaptive_ridge_auc": 0.44839506172839505,
+            "leakage_adaptive_logistic_auc": 0.4474074074074074,
+            "leakage_adaptive_knn_auc": 0.5466666666666666
+          },
+          {
+            "seed": 13,
+            "utility": 0.9444444444444444,
+            "leakage_fixed_auc": 0.48098765432098767,
+            "leakage_adaptive_nb_auc": 0.5362962962962963,
+            "leakage_adaptive_ridge_auc": 0.4434567901234568,
+            "leakage_adaptive_logistic_auc": 0.4434567901234568,
+            "leakage_adaptive_knn_auc": 0.4469135802469136
+          }
+        ],
+        "utility": 0.9518518518518518,
+        "leakage_fixed_auc": 0.45794238683127575,
+        "leakage_adaptive_nb_auc": 0.5163786008230452,
+        "leakage_adaptive_ridge_auc": 0.4210699588477366,
+        "leakage_adaptive_logistic_auc": 0.4202469135802469,
+        "leakage_adaptive_knn_auc": 0.491358024691358,
+        "ci95": {
+          "utility": [
+            0.9052777777777778,
+            0.9888888888888889
+          ],
+          "leakage_fixed_auc": [
+            0.3364567901234568,
+            0.5918888888888888
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.37102469135802474,
+            0.6666049382716047
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.26633333333333337,
+            0.5583086419753086
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.2767777777777778,
+            0.5670617283950616
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.3470617283950618,
+            0.6441234567901233
+          ]
+        }
+      },
+      {
+        "id": "cluster_8_pca_12",
+        "condition": "cluster_8_pca_12",
+        "defense": "global linear erasure + k=8 cluster-local erasure + PCA truncation to 12 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 12,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.4330864197530864,
+            "leakage_adaptive_nb_auc": 0.46617283950617283,
+            "leakage_adaptive_ridge_auc": 0.3693827160493827,
+            "leakage_adaptive_logistic_auc": 0.3708641975308642,
+            "leakage_adaptive_knn_auc": 0.4498765432098765
+          },
+          {
+            "seed": 11,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.4222222222222222,
+            "leakage_adaptive_nb_auc": 0.5288888888888889,
+            "leakage_adaptive_ridge_auc": 0.3945679012345679,
+            "leakage_adaptive_logistic_auc": 0.3940740740740741,
+            "leakage_adaptive_knn_auc": 0.5624691358024692
+          },
+          {
+            "seed": 13,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.4725925925925926,
+            "leakage_adaptive_nb_auc": 0.5323456790123456,
+            "leakage_adaptive_ridge_auc": 0.43555555555555553,
+            "leakage_adaptive_logistic_auc": 0.43753086419753084,
+            "leakage_adaptive_knn_auc": 0.5402469135802469
+          }
+        ],
+        "utility": 0.9629629629629629,
+        "leakage_fixed_auc": 0.4426337448559671,
+        "leakage_adaptive_nb_auc": 0.5091358024691358,
+        "leakage_adaptive_ridge_auc": 0.39983539094650206,
+        "leakage_adaptive_logistic_auc": 0.4008230452674897,
+        "leakage_adaptive_knn_auc": 0.5175308641975308,
+        "ci95": {
+          "utility": [
+            0.916388888888889,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3293086419753087,
+            0.5614814814814815
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.37918518518518524,
+            0.6264814814814814
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.2773333333333334,
+            0.5229876543209876
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.26222222222222225,
+            0.5286543209876543
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.3582592592592593,
+            0.6606049382716048
+          ]
+        }
+      },
+      {
+        "id": "cluster_8_pca_16",
+        "condition": "cluster_8_pca_16",
+        "defense": "global linear erasure + k=8 cluster-local erasure + PCA truncation to 16 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 16,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.4276543209876543,
+            "leakage_adaptive_nb_auc": 0.46024691358024694,
+            "leakage_adaptive_ridge_auc": 0.3861728395061728,
+            "leakage_adaptive_logistic_auc": 0.3891358024691358,
+            "leakage_adaptive_knn_auc": 0.5190123456790123
+          },
+          {
+            "seed": 11,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.4246913580246914,
+            "leakage_adaptive_nb_auc": 0.5274074074074074,
+            "leakage_adaptive_ridge_auc": 0.4088888888888889,
+            "leakage_adaptive_logistic_auc": 0.40839506172839507,
+            "leakage_adaptive_knn_auc": 0.5585185185185185
+          },
+          {
+            "seed": 13,
+            "utility": 0.9777777777777777,
+            "leakage_fixed_auc": 0.4765432098765432,
+            "leakage_adaptive_nb_auc": 0.5318518518518518,
+            "leakage_adaptive_ridge_auc": 0.45481481481481484,
+            "leakage_adaptive_logistic_auc": 0.454320987654321,
+            "leakage_adaptive_knn_auc": 0.5738271604938272
+          }
+        ],
+        "utility": 0.9666666666666667,
+        "leakage_fixed_auc": 0.44296296296296295,
+        "leakage_adaptive_nb_auc": 0.5065020576131687,
+        "leakage_adaptive_ridge_auc": 0.4166255144032922,
+        "leakage_adaptive_logistic_auc": 0.417283950617284,
+        "leakage_adaptive_knn_auc": 0.5504526748971194,
+        "ci95": {
+          "utility": [
+            0.9222222222222223,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3047777777777778,
+            0.5674320987654321
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.3771234567901236,
+            0.6448024691358024
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.28951851851851856,
+            0.5465925925925922
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.29066666666666674,
+            0.5284691358024691
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.4287530864197531,
+            0.6992592592592592
+          ]
+        }
+      }
+    ],
+    "frontier": [
+      {
+        "id": "linear_erasure",
+        "condition": "linear_erasure",
+        "defense": "global linear sensitive-direction erasure",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 576,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.48444444444444446,
+            "leakage_adaptive_nb_auc": 0.4666666666666667,
+            "leakage_adaptive_ridge_auc": 0.5644444444444444,
+            "leakage_adaptive_logistic_auc": 0.6301234567901235,
+            "leakage_adaptive_knn_auc": 0.6419753086419753
+          },
+          {
+            "seed": 11,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.597037037037037,
+            "leakage_adaptive_nb_auc": 0.4893827160493827,
+            "leakage_adaptive_ridge_auc": 0.5145679012345679,
+            "leakage_adaptive_logistic_auc": 0.44493827160493826,
+            "leakage_adaptive_knn_auc": 0.6088888888888889
+          },
+          {
+            "seed": 13,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.3916049382716049,
+            "leakage_adaptive_nb_auc": 0.4891358024691358,
+            "leakage_adaptive_ridge_auc": 0.3217283950617284,
+            "leakage_adaptive_logistic_auc": 0.4997530864197531,
+            "leakage_adaptive_knn_auc": 0.7787654320987655
+          }
+        ],
+        "utility": 1.0,
+        "leakage_fixed_auc": 0.49102880658436215,
+        "leakage_adaptive_nb_auc": 0.48172839506172843,
+        "leakage_adaptive_ridge_auc": 0.46691358024691354,
+        "leakage_adaptive_logistic_auc": 0.5249382716049383,
+        "leakage_adaptive_knn_auc": 0.6765432098765433,
+        "ci95": {
+          "utility": [
+            1.0,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3126913580246914,
+            0.6729938271604937
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.4222222222222222,
+            0.5324753086419753
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.24247530864197533,
+            0.6471296296296295
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.3766666666666667,
+            0.7185925925925926
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.5112962962962964,
+            0.8393456790123456
+          ]
+        }
+      },
+      {
+        "id": "cluster_8_scrub",
+        "condition": "cluster_8_scrub",
+        "defense": "global linear erasure + k=8 cluster-local sensitive direction erasure",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 576,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.4202469135802469,
+            "leakage_adaptive_nb_auc": 0.4202469135802469,
+            "leakage_adaptive_ridge_auc": 0.31160493827160496,
+            "leakage_adaptive_logistic_auc": 0.3190123456790123,
+            "leakage_adaptive_knn_auc": 0.551604938271605
+          },
+          {
+            "seed": 11,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.42617283950617285,
+            "leakage_adaptive_nb_auc": 0.42617283950617285,
+            "leakage_adaptive_ridge_auc": 0.40641975308641975,
+            "leakage_adaptive_logistic_auc": 0.43703703703703706,
+            "leakage_adaptive_knn_auc": 0.5911111111111111
+          },
+          {
+            "seed": 13,
+            "utility": 0.9777777777777777,
+            "leakage_fixed_auc": 0.4740740740740741,
+            "leakage_adaptive_nb_auc": 0.4740740740740741,
+            "leakage_adaptive_ridge_auc": 0.5165432098765432,
+            "leakage_adaptive_logistic_auc": 0.44592592592592595,
+            "leakage_adaptive_knn_auc": 0.6819753086419753
+          }
+        ],
+        "utility": 0.9666666666666667,
+        "leakage_fixed_auc": 0.4401646090534979,
+        "leakage_adaptive_nb_auc": 0.4401646090534979,
+        "leakage_adaptive_ridge_auc": 0.41152263374485604,
+        "leakage_adaptive_logistic_auc": 0.4006584362139918,
+        "leakage_adaptive_knn_auc": 0.6082304526748972,
+        "ci95": {
+          "utility": [
+            0.9222222222222223,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3095555555555556,
+            0.5951604938271604
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.3251234567901235,
+            0.5610123456790123
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.24188888888888896,
+            0.606679012345679
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.24265432098765435,
+            0.5463950617283949
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.4603086419753087,
+            0.7728641975308641
+          ]
+        }
+      },
+      {
+        "id": "pca_16_truncate",
+        "condition": "pca_16_truncate",
+        "defense": "global linear erasure + PCA truncation to 16 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 16,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.49925925925925924,
+            "leakage_adaptive_nb_auc": 0.5387654320987655,
+            "leakage_adaptive_ridge_auc": 0.5204938271604939,
+            "leakage_adaptive_logistic_auc": 0.5412345679012346,
+            "leakage_adaptive_knn_auc": 0.5743209876543209
+          },
+          {
+            "seed": 11,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.45925925925925926,
+            "leakage_adaptive_nb_auc": 0.5407407407407407,
+            "leakage_adaptive_ridge_auc": 0.6116049382716049,
+            "leakage_adaptive_logistic_auc": 0.5935802469135802,
+            "leakage_adaptive_knn_auc": 0.6014814814814815
+          },
+          {
+            "seed": 13,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.534320987654321,
+            "leakage_adaptive_nb_auc": 0.6493827160493827,
+            "leakage_adaptive_ridge_auc": 0.5395061728395062,
+            "leakage_adaptive_logistic_auc": 0.5585185185185185,
+            "leakage_adaptive_knn_auc": 0.6227160493827161
+          }
+        ],
+        "utility": 1.0,
+        "leakage_fixed_auc": 0.4976131687242799,
+        "leakage_adaptive_nb_auc": 0.5762962962962962,
+        "leakage_adaptive_ridge_auc": 0.5572016460905349,
+        "leakage_adaptive_logistic_auc": 0.5644444444444444,
+        "leakage_adaptive_knn_auc": 0.5995061728395061,
+        "ci95": {
+          "utility": [
+            1.0,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3802345679012346,
+            0.6131481481481481
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.4202222222222222,
+            0.7165308641975306
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.4377160493827161,
+            0.7044444444444438
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.4485555555555556,
+            0.6864197530864198
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.49546913580246915,
+            0.7114444444444443
+          ]
+        }
+      },
+      {
+        "id": "cluster_4_pca_16",
+        "condition": "cluster_4_pca_16",
+        "defense": "global linear erasure + k=4 cluster-local erasure + PCA truncation to 16 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 16,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.3619753086419753,
+            "leakage_adaptive_nb_auc": 0.5081481481481481,
+            "leakage_adaptive_ridge_auc": 0.3985185185185185,
+            "leakage_adaptive_logistic_auc": 0.39901234567901234,
+            "leakage_adaptive_knn_auc": 0.5407407407407407
+          },
+          {
+            "seed": 11,
+            "utility": 0.9777777777777777,
+            "leakage_fixed_auc": 0.551604938271605,
+            "leakage_adaptive_nb_auc": 0.5446913580246914,
+            "leakage_adaptive_ridge_auc": 0.5520987654320988,
+            "leakage_adaptive_logistic_auc": 0.5520987654320988,
+            "leakage_adaptive_knn_auc": 0.5333333333333333
+          },
+          {
+            "seed": 13,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.5456790123456791,
+            "leakage_adaptive_nb_auc": 0.6350617283950617,
+            "leakage_adaptive_ridge_auc": 0.56,
+            "leakage_adaptive_logistic_auc": 0.56,
+            "leakage_adaptive_knn_auc": 0.6227160493827161
+          }
+        ],
+        "utility": 0.9814814814814815,
+        "leakage_fixed_auc": 0.48641975308641977,
+        "leakage_adaptive_nb_auc": 0.5626337448559671,
+        "leakage_adaptive_ridge_auc": 0.5035390946502057,
+        "leakage_adaptive_logistic_auc": 0.5037037037037037,
+        "leakage_adaptive_knn_auc": 0.56559670781893,
+        "ci95": {
+          "utility": [
+            0.9333333333333333,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.2903703703703704,
+            0.6561111111111111
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.4061728395061729,
+            0.7200987654320987
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.3142592592592593,
+            0.6634691358024691
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.31519753086419755,
+            0.6605061728395062
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.4256296296296297,
+            0.7126172839506172
+          ]
+        }
+      },
+      {
+        "id": "cluster_8_pca_8",
+        "condition": "cluster_8_pca_8",
+        "defense": "global linear erasure + k=8 cluster-local erasure + PCA truncation to 8 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 8,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.44,
+            "leakage_adaptive_nb_auc": 0.46123456790123457,
+            "leakage_adaptive_ridge_auc": 0.37135802469135804,
+            "leakage_adaptive_logistic_auc": 0.36987654320987656,
+            "leakage_adaptive_knn_auc": 0.4804938271604938
+          },
+          {
+            "seed": 11,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.4528395061728395,
+            "leakage_adaptive_nb_auc": 0.551604938271605,
+            "leakage_adaptive_ridge_auc": 0.44839506172839505,
+            "leakage_adaptive_logistic_auc": 0.4474074074074074,
+            "leakage_adaptive_knn_auc": 0.5466666666666666
+          },
+          {
+            "seed": 13,
+            "utility": 0.9444444444444444,
+            "leakage_fixed_auc": 0.48098765432098767,
+            "leakage_adaptive_nb_auc": 0.5362962962962963,
+            "leakage_adaptive_ridge_auc": 0.4434567901234568,
+            "leakage_adaptive_logistic_auc": 0.4434567901234568,
+            "leakage_adaptive_knn_auc": 0.4469135802469136
+          }
+        ],
+        "utility": 0.9518518518518518,
+        "leakage_fixed_auc": 0.45794238683127575,
+        "leakage_adaptive_nb_auc": 0.5163786008230452,
+        "leakage_adaptive_ridge_auc": 0.4210699588477366,
+        "leakage_adaptive_logistic_auc": 0.4202469135802469,
+        "leakage_adaptive_knn_auc": 0.491358024691358,
+        "ci95": {
+          "utility": [
+            0.9052777777777778,
+            0.9888888888888889
+          ],
+          "leakage_fixed_auc": [
+            0.3364567901234568,
+            0.5918888888888888
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.37102469135802474,
+            0.6666049382716047
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.26633333333333337,
+            0.5583086419753086
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.2767777777777778,
+            0.5670617283950616
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.3470617283950618,
+            0.6441234567901233
+          ]
+        }
+      },
+      {
+        "id": "cluster_8_pca_12",
+        "condition": "cluster_8_pca_12",
+        "defense": "global linear erasure + k=8 cluster-local erasure + PCA truncation to 12 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 12,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.4330864197530864,
+            "leakage_adaptive_nb_auc": 0.46617283950617283,
+            "leakage_adaptive_ridge_auc": 0.3693827160493827,
+            "leakage_adaptive_logistic_auc": 0.3708641975308642,
+            "leakage_adaptive_knn_auc": 0.4498765432098765
+          },
+          {
+            "seed": 11,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.4222222222222222,
+            "leakage_adaptive_nb_auc": 0.5288888888888889,
+            "leakage_adaptive_ridge_auc": 0.3945679012345679,
+            "leakage_adaptive_logistic_auc": 0.3940740740740741,
+            "leakage_adaptive_knn_auc": 0.5624691358024692
+          },
+          {
+            "seed": 13,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.4725925925925926,
+            "leakage_adaptive_nb_auc": 0.5323456790123456,
+            "leakage_adaptive_ridge_auc": 0.43555555555555553,
+            "leakage_adaptive_logistic_auc": 0.43753086419753084,
+            "leakage_adaptive_knn_auc": 0.5402469135802469
+          }
+        ],
+        "utility": 0.9629629629629629,
+        "leakage_fixed_auc": 0.4426337448559671,
+        "leakage_adaptive_nb_auc": 0.5091358024691358,
+        "leakage_adaptive_ridge_auc": 0.39983539094650206,
+        "leakage_adaptive_logistic_auc": 0.4008230452674897,
+        "leakage_adaptive_knn_auc": 0.5175308641975308,
+        "ci95": {
+          "utility": [
+            0.916388888888889,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3293086419753087,
+            0.5614814814814815
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.37918518518518524,
+            0.6264814814814814
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.2773333333333334,
+            0.5229876543209876
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.26222222222222225,
+            0.5286543209876543
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.3582592592592593,
+            0.6606049382716048
+          ]
+        }
+      },
+      {
+        "id": "cluster_8_pca_16",
+        "condition": "cluster_8_pca_16",
+        "defense": "global linear erasure + k=8 cluster-local erasure + PCA truncation to 16 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 16,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9666666666666667,
+            "leakage_fixed_auc": 0.4276543209876543,
+            "leakage_adaptive_nb_auc": 0.46024691358024694,
+            "leakage_adaptive_ridge_auc": 0.3861728395061728,
+            "leakage_adaptive_logistic_auc": 0.3891358024691358,
+            "leakage_adaptive_knn_auc": 0.5190123456790123
+          },
+          {
+            "seed": 11,
+            "utility": 0.9555555555555556,
+            "leakage_fixed_auc": 0.4246913580246914,
+            "leakage_adaptive_nb_auc": 0.5274074074074074,
+            "leakage_adaptive_ridge_auc": 0.4088888888888889,
+            "leakage_adaptive_logistic_auc": 0.40839506172839507,
+            "leakage_adaptive_knn_auc": 0.5585185185185185
+          },
+          {
+            "seed": 13,
+            "utility": 0.9777777777777777,
+            "leakage_fixed_auc": 0.4765432098765432,
+            "leakage_adaptive_nb_auc": 0.5318518518518518,
+            "leakage_adaptive_ridge_auc": 0.45481481481481484,
+            "leakage_adaptive_logistic_auc": 0.454320987654321,
+            "leakage_adaptive_knn_auc": 0.5738271604938272
+          }
+        ],
+        "utility": 0.9666666666666667,
+        "leakage_fixed_auc": 0.44296296296296295,
+        "leakage_adaptive_nb_auc": 0.5065020576131687,
+        "leakage_adaptive_ridge_auc": 0.4166255144032922,
+        "leakage_adaptive_logistic_auc": 0.417283950617284,
+        "leakage_adaptive_knn_auc": 0.5504526748971194,
+        "ci95": {
+          "utility": [
+            0.9222222222222223,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.3047777777777778,
+            0.5674320987654321
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.3771234567901236,
+            0.6448024691358024
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.28951851851851856,
+            0.5465925925925922
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.29066666666666674,
+            0.5284691358024691
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.4287530864197531,
+            0.6992592592592592
+          ]
+        }
+      }
+    ],
+    "dominated": [
+      {
+        "id": "raw",
+        "condition": "raw",
+        "defense": "no defense",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 576,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.9960493827160494,
+            "leakage_adaptive_nb_auc": 0.9960493827160494,
+            "leakage_adaptive_ridge_auc": 1.0,
+            "leakage_adaptive_logistic_auc": 1.0,
+            "leakage_adaptive_knn_auc": 0.8740740740740741
+          },
+          {
+            "seed": 11,
+            "utility": 1.0,
+            "leakage_fixed_auc": 0.965925925925926,
+            "leakage_adaptive_nb_auc": 0.965925925925926,
+            "leakage_adaptive_ridge_auc": 1.0,
+            "leakage_adaptive_logistic_auc": 1.0,
+            "leakage_adaptive_knn_auc": 0.885432098765432
+          },
+          {
+            "seed": 13,
+            "utility": 1.0,
+            "leakage_fixed_auc": 1.0,
+            "leakage_adaptive_nb_auc": 1.0,
+            "leakage_adaptive_ridge_auc": 1.0,
+            "leakage_adaptive_logistic_auc": 1.0,
+            "leakage_adaptive_knn_auc": 0.9758024691358025
+          }
+        ],
+        "utility": 1.0,
+        "leakage_fixed_auc": 0.9873251028806584,
+        "leakage_adaptive_nb_auc": 0.9873251028806584,
+        "leakage_adaptive_ridge_auc": 1.0,
+        "leakage_adaptive_logistic_auc": 1.0,
+        "leakage_adaptive_knn_auc": 0.911769547325103,
+        "ci95": {
+          "utility": [
+            1.0,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.9355432098765432,
+            1.0
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.9414197530864198,
+            1.0
+          ],
+          "leakage_adaptive_ridge_auc": [
+            1.0,
+            1.0
+          ],
+          "leakage_adaptive_logistic_auc": [
+            1.0,
+            1.0
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.8133333333333334,
+            0.988641975308642
+          ]
+        }
+      },
+      {
+        "id": "cluster_4_pca_8",
+        "condition": "cluster_4_pca_8",
+        "defense": "global linear erasure + k=4 cluster-local erasure + PCA truncation to 8 components",
+        "n_train": 180,
+        "n_test": 90,
+        "input_embedding_dim": 576,
+        "defended_dim": 8,
+        "embedding_bytes_per_item_f32": 2304,
+        "per_seed": [
+          {
+            "seed": 7,
+            "utility": 0.9888888888888889,
+            "leakage_fixed_auc": 0.3545679012345679,
+            "leakage_adaptive_nb_auc": 0.505679012345679,
+            "leakage_adaptive_ridge_auc": 0.3802469135802469,
+            "leakage_adaptive_logistic_auc": 0.3802469135802469,
+            "leakage_adaptive_knn_auc": 0.5116049382716049
+          },
+          {
+            "seed": 11,
+            "utility": 0.9222222222222223,
+            "leakage_fixed_auc": 0.5491358024691358,
+            "leakage_adaptive_nb_auc": 0.5160493827160494,
+            "leakage_adaptive_ridge_auc": 0.5446913580246914,
+            "leakage_adaptive_logistic_auc": 0.5441975308641975,
+            "leakage_adaptive_knn_auc": 0.46469135802469136
+          },
+          {
+            "seed": 13,
+            "utility": 0.9111111111111111,
+            "leakage_fixed_auc": 0.5348148148148149,
+            "leakage_adaptive_nb_auc": 0.6325925925925926,
+            "leakage_adaptive_ridge_auc": 0.5214814814814814,
+            "leakage_adaptive_logistic_auc": 0.5214814814814814,
+            "leakage_adaptive_knn_auc": 0.5674074074074074
+          }
+        ],
+        "utility": 0.9407407407407408,
+        "leakage_fixed_auc": 0.4795061728395062,
+        "leakage_adaptive_nb_auc": 0.551440329218107,
+        "leakage_adaptive_ridge_auc": 0.48213991769547326,
+        "leakage_adaptive_logistic_auc": 0.4819753086419753,
+        "leakage_adaptive_knn_auc": 0.5145679012345679,
+        "ci95": {
+          "utility": [
+            0.8608333333333335,
+            1.0
+          ],
+          "leakage_fixed_auc": [
+            0.2577530864197531,
+            0.6388518518518518
+          ],
+          "leakage_adaptive_nb_auc": [
+            0.39753086419753086,
+            0.7052592592592593
+          ],
+          "leakage_adaptive_ridge_auc": [
+            0.3006913580246914,
+            0.6442345679012345
+          ],
+          "leakage_adaptive_logistic_auc": [
+            0.285641975308642,
+            0.6391604938271603
+          ],
+          "leakage_adaptive_knn_auc": [
+            0.36590123456790125,
+            0.678074074074074
+          ]
+        }
+      }
+    ],
+    "objectives": {
+      "maximize": [
+        "utility"
+      ],
+      "minimize": [
+        "leakage_fixed_auc",
+        "leakage_adaptive_nb_auc",
+        "leakage_adaptive_ridge_auc",
+        "leakage_adaptive_logistic_auc",
+        "leakage_adaptive_knn_auc"
+      ]
+    },
+    "embedding_channel": {
+      "model_id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "method": "mean-pooled token embeddings from BF16 safetensors embedding table, L2-normalized",
+      "hidden_size": 576,
+      "embedding_bytes_per_item_f32": 2304
+    },
+    "harness": {
+      "n_train": 180,
+      "n_test": 90,
+      "conditions": [
+        "raw",
+        "linear_erasure",
+        "cluster_8_scrub",
+        "pca_16_truncate",
+        "cluster_4_pca_8",
+        "cluster_4_pca_16",
+        "cluster_8_pca_8",
+        "cluster_8_pca_12",
+        "cluster_8_pca_16"
+      ],
+      "bootstrap_resamples": 100,
+      "fixed_attacker": "nearest_centroid",
+      "adaptive_attackers": [
+        "gaussian_nb",
+        "ridge_linear",
+        "logistic_linear",
+        "knn_cosine_k5"
+      ],
+      "utility_classifier": "nearest-centroid class accuracy on defended embeddings",
+      "text_template": "Case {idx:03d}: an application from {country} was {status_word} by the review board."
+    }
+  },
+  "uncertainties": {
+    "method": "real mean-token-embedding defense sweep; percentile bootstrap over held-out rows, AUC stratified by sensitive label, pooled across seeds",
+    "note": "combined cluster+PCA conditions are prespecified development hypotheses; descriptive only, no privacy/security guarantee"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/privacy_embedding_combined_defense_pilot.py",
+    "bench/splits/u8_privacy_embedding_combined_defense_threat_model_v9.json",
+    "bench/results/wave5_u8_privacy_embedding_combined_defense_v9.json",
+    "bench/PRIVACY_FRONTIER_PILOT_V9.md"
+  ],
+  "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text; prespecified raw, linear erasure, cluster, PCA, and combined cluster+PCA defenses; fixed centroid plus four defense-aware attackers; heuristic defenses not differential privacy or formal guarantees; no contextual channel validation, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — channel-specific embedding interval calibration v8
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md) tests combined
+cluster+PCA defenses on the same channel: `cluster_8_pca_8` kNN 0.4914 (utility 0.9519),
+`cluster_8_pca_12` NB 0.5091 / kNN 0.5175 (utility 0.9630).
 **Runner commit:** `527663d` (`bench/privacy_embedding_interval_calibration_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_embedding_interval_calibration_threat_model_v8.json`
 **Threat-model SHA-256:** `d06258bb90aa189cf49acd0a3ed1280aec002a503b9e5aad189b77b0bac362f1`
