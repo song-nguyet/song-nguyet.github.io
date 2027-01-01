@@ -1,0 +1,516 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U8-PRIVACY-FRONTIER",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "5aa31d0",
+  "split": {
+    "split_id": "u8-privacy-calibration-robustness-v12",
+    "split_sha256": "a310a7950fc261ef54a46d5f90e4df5b420af8f2782565b55510e2765b62b2f5",
+    "threat_model_path": "bench/splits/u8_privacy_calibration_robustness_threat_model_v12.json"
+  },
+  "model_manifest": [
+    {
+      "id": "synthetic-gaussian-calibration",
+      "revision": "v12-dev",
+      "note": "synthetic Gaussian calibration robustness benchmark; no neural model"
+    }
+  ],
+  "seeds": [
+    20270101,
+    20270102
+  ],
+  "metrics": {
+    "row_count": 16,
+    "rows": [
+      {
+        "distribution": "gaussian_d5_c025",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "method": "percentile",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.83,
+        "calibration_mean_width": 0.034420237341061734,
+        "validation_coverage": 0.81,
+        "validation_mean_width": 0.03048304256350265,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "distribution": "gaussian_d5_c025",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "method": "bca",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.83,
+        "calibration_mean_width": 0.0426710369837945,
+        "validation_coverage": 0.88,
+        "validation_mean_width": 0.03939589924596981,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "distribution": "gaussian_d5_c025",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "method": "smoothed_percentile",
+        "sigma": 0.25,
+        "floor": null,
+        "calibration_coverage": 0.97,
+        "calibration_mean_width": 0.05139501306805998,
+        "validation_coverage": 0.97,
+        "validation_mean_width": 0.04743992036788013,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "gaussian_d5_c025",
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "method": "min_halfwidth_percentile",
+        "sigma": null,
+        "floor": 0.015,
+        "calibration_coverage": 1.0,
+        "calibration_mean_width": 0.03774900924476539,
+        "validation_coverage": 1.0,
+        "validation_mean_width": 0.0336322624653318,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "gaussian_d5_c000",
+        "feature_dim": 5,
+        "coupling": 0.0,
+        "method": "percentile",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.9,
+        "calibration_mean_width": 0.034760489987536114,
+        "validation_coverage": 0.81,
+        "validation_mean_width": 0.033706412534235446,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "distribution": "gaussian_d5_c000",
+        "feature_dim": 5,
+        "coupling": 0.0,
+        "method": "bca",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.88,
+        "calibration_mean_width": 0.045144123681792256,
+        "validation_coverage": 0.82,
+        "validation_mean_width": 0.04207823955415969,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "distribution": "gaussian_d5_c000",
+        "feature_dim": 5,
+        "coupling": 0.0,
+        "method": "smoothed_percentile",
+        "sigma": 0.25,
+        "floor": null,
+        "calibration_coverage": 0.97,
+        "calibration_mean_width": 0.051250879642958685,
+        "validation_coverage": 0.97,
+        "validation_mean_width": 0.05124807262202605,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "gaussian_d5_c000",
+        "feature_dim": 5,
+        "coupling": 0.0,
+        "method": "min_halfwidth_percentile",
+        "sigma": null,
+        "floor": 0.015,
+        "calibration_coverage": 1.0,
+        "calibration_mean_width": 0.03746419381538808,
+        "validation_coverage": 1.0,
+        "validation_mean_width": 0.03707168909281098,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "gaussian_d8_c025",
+        "feature_dim": 8,
+        "coupling": 0.25,
+        "method": "percentile",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.86,
+        "calibration_mean_width": 0.036913077000477225,
+        "validation_coverage": 0.85,
+        "validation_mean_width": 0.037826303613134084,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "distribution": "gaussian_d8_c025",
+        "feature_dim": 8,
+        "coupling": 0.25,
+        "method": "bca",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.84,
+        "calibration_mean_width": 0.04642043367558972,
+        "validation_coverage": 0.87,
+        "validation_mean_width": 0.04713650689522329,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "distribution": "gaussian_d8_c025",
+        "feature_dim": 8,
+        "coupling": 0.25,
+        "method": "smoothed_percentile",
+        "sigma": 0.25,
+        "floor": null,
+        "calibration_coverage": 0.95,
+        "calibration_mean_width": 0.05348120241040662,
+        "validation_coverage": 0.96,
+        "validation_mean_width": 0.0536544709325288,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "gaussian_d8_c025",
+        "feature_dim": 8,
+        "coupling": 0.25,
+        "method": "min_halfwidth_percentile",
+        "sigma": null,
+        "floor": 0.015,
+        "calibration_coverage": 0.99,
+        "calibration_mean_width": 0.039683451079873915,
+        "validation_coverage": 1.0,
+        "validation_mean_width": 0.040572429595752524,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "gaussian_d3_c025",
+        "feature_dim": 3,
+        "coupling": 0.25,
+        "method": "percentile",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.81,
+        "calibration_mean_width": 0.03432607641942368,
+        "validation_coverage": 0.83,
+        "validation_mean_width": 0.03605576597604846,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "distribution": "gaussian_d3_c025",
+        "feature_dim": 3,
+        "coupling": 0.25,
+        "method": "bca",
+        "sigma": null,
+        "floor": null,
+        "calibration_coverage": 0.88,
+        "calibration_mean_width": 0.043181691746986335,
+        "validation_coverage": 0.9,
+        "validation_mean_width": 0.044697324280021336,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "distribution": "gaussian_d3_c025",
+        "feature_dim": 3,
+        "coupling": 0.25,
+        "method": "smoothed_percentile",
+        "sigma": 0.25,
+        "floor": null,
+        "calibration_coverage": 0.96,
+        "calibration_mean_width": 0.050371811870727125,
+        "validation_coverage": 0.97,
+        "validation_mean_width": 0.05311366473086445,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      },
+      {
+        "distribution": "gaussian_d3_c025",
+        "feature_dim": 3,
+        "coupling": 0.25,
+        "method": "min_halfwidth_percentile",
+        "sigma": null,
+        "floor": 0.015,
+        "calibration_coverage": 1.0,
+        "calibration_mean_width": 0.0372240403748166,
+        "validation_coverage": 0.99,
+        "validation_mean_width": 0.03855918667834998,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      }
+    ],
+    "distributions": {
+      "gaussian_d5_c025": {
+        "feature_dim": 5,
+        "coupling": 0.25,
+        "reference_auc": 0.9888936001696061,
+        "selected_floor": 0.015,
+        "selection_met_target": true,
+        "floor_search": [
+          {
+            "floor": 0.005,
+            "calibration_coverage": 0.83,
+            "calibration_mean_width": 0.03569904671706279
+          },
+          {
+            "floor": 0.01,
+            "calibration_coverage": 0.9,
+            "calibration_mean_width": 0.03650172507867564
+          },
+          {
+            "floor": 0.015,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.03774900924476539
+          },
+          {
+            "floor": 0.02,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.03965813117032244
+          },
+          {
+            "floor": 0.03,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.04571988406061829
+          },
+          {
+            "floor": 0.05,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.06314914732661689
+          },
+          {
+            "floor": 0.08,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.0928982035075917
+          },
+          {
+            "floor": 0.1,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.1128982035075917
+          },
+          {
+            "floor": 0.15,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.1628982035075917
+          }
+        ]
+      },
+      "gaussian_d5_c000": {
+        "feature_dim": 5,
+        "coupling": 0.0,
+        "reference_auc": 0.9898608377734044,
+        "selected_floor": 0.015,
+        "selection_met_target": true,
+        "floor_search": [
+          {
+            "floor": 0.005,
+            "calibration_coverage": 0.9,
+            "calibration_mean_width": 0.0356411222001195
+          },
+          {
+            "floor": 0.01,
+            "calibration_coverage": 0.93,
+            "calibration_mean_width": 0.03618150019031854
+          },
+          {
+            "floor": 0.015,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.03746419381538808
+          },
+          {
+            "floor": 0.02,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.03939180625904566
+          },
+          {
+            "floor": 0.03,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.04543224429845961
+          },
+          {
+            "floor": 0.05,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.06302286627483143
+          },
+          {
+            "floor": 0.08,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.09244252210156695
+          },
+          {
+            "floor": 0.1,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.11243909353013841
+          },
+          {
+            "floor": 0.15,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.16243909353013844
+          }
+        ]
+      },
+      "gaussian_d8_c025": {
+        "feature_dim": 8,
+        "coupling": 0.25,
+        "reference_auc": 0.9895626242544732,
+        "selected_floor": 0.015,
+        "selection_met_target": true,
+        "floor_search": [
+          {
+            "floor": 0.005,
+            "calibration_coverage": 0.86,
+            "calibration_mean_width": 0.03794452321995663
+          },
+          {
+            "floor": 0.01,
+            "calibration_coverage": 0.91,
+            "calibration_mean_width": 0.03856197149203864
+          },
+          {
+            "floor": 0.015,
+            "calibration_coverage": 0.99,
+            "calibration_mean_width": 0.039683451079873915
+          },
+          {
+            "floor": 0.02,
+            "calibration_coverage": 0.99,
+            "calibration_mean_width": 0.0415154605751364
+          },
+          {
+            "floor": 0.03,
+            "calibration_coverage": 0.99,
+            "calibration_mean_width": 0.04745639194845543
+          },
+          {
+            "floor": 0.05,
+            "calibration_coverage": 0.99,
+            "calibration_mean_width": 0.06417571680836191
+          },
+          {
+            "floor": 0.08,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.09389645806562617
+          },
+          {
+            "floor": 0.1,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.11389645806562623
+          },
+          {
+            "floor": 0.15,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.16389645806562625
+          }
+        ]
+      },
+      "gaussian_d3_c025": {
+        "feature_dim": 3,
+        "coupling": 0.25,
+        "reference_auc": 0.9868515266549596,
+        "selected_floor": 0.015,
+        "selection_met_target": true,
+        "floor_search": [
+          {
+            "floor": 0.005,
+            "calibration_coverage": 0.81,
+            "calibration_mean_width": 0.03515895990681999
+          },
+          {
+            "floor": 0.01,
+            "calibration_coverage": 0.83,
+            "calibration_mean_width": 0.035864104957011596
+          },
+          {
+            "floor": 0.015,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.0372240403748166
+          },
+          {
+            "floor": 0.02,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.03933992142973835
+          },
+          {
+            "floor": 0.03,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.04560135513966234
+          },
+          {
+            "floor": 0.05,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.06264928924928176
+          },
+          {
+            "floor": 0.08,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.09227331419943458
+          },
+          {
+            "floor": 0.1,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.1122733141994346
+          },
+          {
+            "floor": 0.15,
+            "calibration_coverage": 1.0,
+            "calibration_mean_width": 0.16227331419943464
+          }
+        ]
+      }
+    },
+    "target_coverage": 0.95,
+    "tolerance": 0.01,
+    "sigma": 0.25,
+    "calibration": {
+      "replicates": 100,
+      "n_train": 120,
+      "n_test": 60,
+      "bootstrap_resamples": 100,
+      "reference_rows": 2000,
+      "seed": 20270101
+    },
+    "validation": {
+      "replicates": 100,
+      "n_train": 120,
+      "n_test": 60,
+      "bootstrap_resamples": 100,
+      "reference_rows": 2000,
+      "seed": 20270102
+    },
+    "harness": {
+      "interval_methods": [
+        "percentile",
+        "bca",
+        "smoothed_percentile",
+        "min_halfwidth_percentile"
+      ],
+      "selection_rule": "smallest floor in floor_grid whose calibration coverage is >= target_coverage - tolerance",
+      "smoothed_bootstrap": "bootstrap resample with independent Gaussian score jitter of scale sigma * std(scores) before AUC computation",
+      "min_halfwidth_definition": "percentile bootstrap interval expanded to symmetric minimum half-width floor around the point AUC estimate, clipped to [0, 1]",
+      "metric": "leakage_adaptive_nb_auc",
+      "confidence": 0.95
+    }
+  },
+  "uncertainties": {
+    "method": "per-distribution channel-specific floor calibration on seed 20270101 and validation on seed 20270102 against large-sample reference NB AUCs",
+    "note": "synthetic Gaussian benchmark only; minimum-halfwidth correction is heuristic"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/privacy_calibration_robustness_pilot.py",
+    "bench/splits/u8_privacy_calibration_robustness_threat_model_v12.json",
+    "bench/results/wave5_u8_privacy_calibration_robustness_v12.json",
+    "bench/PRIVACY_FRONTIER_PILOT_V12.md"
+  ],
+  "limits": "Development-only U8 calibration robustness audit across four synthetic Gaussian distributions (3/5/8 dims, coupling 0.0/0.25): percentile, BCa, smoothed sigma=0.25, and channel-calibrated minimum-halfwidth percentile interval; heuristic correction not a formal coverage guarantee; no real embedding/contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

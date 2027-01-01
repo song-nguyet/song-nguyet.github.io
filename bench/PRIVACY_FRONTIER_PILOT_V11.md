@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — contextual boundary-6 interval calibration v11
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V12.md`](PRIVACY_FRONTIER_PILOT_V12.md) checks
+distribution robustness across 3/5/8-D Gaussians and coupling 0.0/0.25: floor 0.015 selected in
+all four, validation coverage 0.99–1.00.
 **Runner commit:** `49e74dd` (`bench/privacy_embedding_interval_calibration_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_contextual_interval_calibration_threat_model_v11.json`
 **Threat-model SHA-256:** `3662de1a58a1d09b3a7d4f4ad873d288f7ea40c47dc651d48c23548de4d35711`
