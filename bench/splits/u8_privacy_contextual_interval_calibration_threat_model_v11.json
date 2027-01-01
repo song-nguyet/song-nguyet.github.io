@@ -1,0 +1,56 @@
+{
+  "schema": "neuralese.u8-contextual-interval-calibration-threat-model.v11",
+  "split_id": "u8-privacy-contextual-interval-calibration-v11",
+  "created": "2027-01-01",
+  "status": "development_frozen_threat_model",
+  "development_only": true,
+  "confirmatory_claim": false,
+  "embedding_channel": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "method": "mid-layer contextual hidden states at boundary 6 (after layers 0-5), mean-pooled over all 17 prompt tokens then L2-normalized",
+    "hidden_size": 576,
+    "layer_boundary": 6,
+    "text_template": "Case {idx:03d}: an application from {country} was {status_word} by the review board.",
+    "sensitive_group_0_countries": ["France", "Italy", "Spain", "Germany", "Portugal", "Greece"],
+    "sensitive_group_1_countries": ["Japan", "Egypt", "Peru", "Chile", "Kenya", "Tunisia"],
+    "utility_group_0_words": ["approved", "granted", "accepted", "confirmed"],
+    "utility_group_1_words": ["denied", "rejected", "blocked", "refused"],
+    "label_generation": "balanced utility y and sensitive s sampled independently per split; padded 3-digit index keeps template token length at 17 for all country/status combinations"
+  },
+  "reference": {
+    "rows": 400,
+    "seed": 20261231,
+    "metric": "leakage_adaptive_nb_auc on raw contextual embedding channel"
+  },
+  "replicates": {
+    "calibration_seed": 20270101,
+    "validation_seed": 20270102,
+    "replicates": 40,
+    "n_train": 50,
+    "n_test": 30,
+    "bootstrap_resamples": 100,
+    "confidence": 0.95,
+    "replicate_seed_formula": "base_seed * 10000 + 2 * rep + 1",
+    "bootstrap_rng_formula": "rep + 12345"
+  },
+  "interval_methods": ["percentile", "bca", "smoothed_percentile", "min_halfwidth_percentile"],
+  "smoothed_bootstrap": {
+    "sigma": 0.25,
+    "definition": "bootstrap resample with independent Gaussian score jitter of scale sigma * std(scores) before AUC computation"
+  },
+  "min_halfwidth_percentile": {
+    "definition": "percentile bootstrap interval expanded to symmetric minimum half-width floor around the point AUC estimate, clipped to [0, 1]",
+    "floor_grid": [0.005, 0.01, 0.015, 0.02, 0.03, 0.05, 0.08, 0.1, 0.15],
+    "target_coverage": 0.95,
+    "tolerance": 0.01,
+    "selection_rule": "smallest floor in floor_grid whose calibration coverage is >= target_coverage - tolerance"
+  },
+  "limits": [
+    "real pretrained mid-layer contextual hidden states (boundary 6) of one small model on templated synthetic text",
+    "40 replicate datasets per seed with 50/30 rows; reference AUC from 400/400 contextual draw",
+    "interval validation uses a large-sample reference from the same synthetic text generator",
+    "minimum-halfwidth calibration is a heuristic channel-specific correction, not a formal coverage guarantee",
+    "no hidden split and no CLAIMS.md or Baseline 2026 change"
+  ]
+}

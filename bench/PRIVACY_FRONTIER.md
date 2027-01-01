@@ -68,7 +68,11 @@ not transfer. A channel-specific interval-calibration follow-up is documented in
 [`PRIVACY_FRONTIER_PILOT_V8.md`](PRIVACY_FRONTIER_PILOT_V8.md): calibrating a minimum half-width
 floor on real-channel calibration replicates selects floor 0.015 (calibration coverage 0.94) and
 reaches independent validation coverage 0.97 (width 0.0575) vs percentile 0.71 (0.0527), BCa 0.65
-(0.0626), and smoothed σ=0.25 0.78 (0.0706). A combined cluster+PCA defense follow-up is
+(0.0626), and smoothed σ=0.25 0.78 (0.0706). A contextual-channel interval-calibration follow-up
+is documented in [`PRIVACY_FRONTIER_PILOT_V11.md`](PRIVACY_FRONTIER_PILOT_V11.md): on boundary-6
+contextual hidden states (reference AUC 0.99845), floor 0.005 reaches validation coverage 1.000
+at width 0.0641 vs percentile 0.550, BCa 0.450, smoothed σ=0.25 0.825 (over-covers; 40
+replicates, n_test=30). A combined cluster+PCA defense follow-up is
 documented in [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md): `cluster_8_pca_8`
 gives kNN AUC 0.4914 at utility 0.9519 and `cluster_8_pca_12` gives NB 0.5091 / ridge 0.3998 /
 kNN 0.5175 at utility 0.9630, versus single-stage kNN 0.60–0.68. A contextual-channel

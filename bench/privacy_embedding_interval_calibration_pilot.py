@@ -49,6 +49,11 @@ THREAT_MODEL_PATH = (
     / "splits"
     / "u8_privacy_embedding_interval_calibration_threat_model_v8.json"
 )
+THREAT_MODEL_V11_PATH = (
+    BENCH_DIR
+    / "splits"
+    / "u8_privacy_contextual_interval_calibration_threat_model_v11.json"
+)
 METHODS: Tuple[str, ...] = (
     "percentile",
     "bca",
@@ -77,13 +82,79 @@ def load_threat_model(path: Path | str | None = None) -> Dict[str, Any]:
     if not tm_path.is_file():
         raise FileNotFoundError(f"Missing frozen threat model: {tm_path}")
     model = json.loads(tm_path.read_text(encoding="utf-8"))
-    if not isinstance(model, dict) or model.get("split_id") != SPLIT_ID:
+    if not isinstance(model, dict) or not isinstance(model.get("split_id"), str) or not re.fullmatch(
+        r"u8-privacy-(?:embedding|contextual)-interval-calibration-v\d+",
+        model["split_id"],
+    ):
         raise ValueError("frozen interval calibration threat model wrong split_id")
     return model
 
 
 def threat_model_sha256(path: Path | str | None = None) -> str:
     return pf.canonical_json_sha256(load_threat_model(path))
+
+
+class SmolBoundaryHiddenEmbedder:
+    """Early-stop SmolLM2 contextual hidden states at a chosen boundary, mean-pooled."""
+
+    def __init__(
+        self,
+        model_dir: Path | str | None = None,
+        *,
+        boundary: int = 6,
+    ) -> None:
+        try:
+            from .mechanistic_patching_pilot_v2 import (
+                SmolPatchingBackend,
+                _smol_layer_forward_batch,
+            )
+        except ImportError:  # executed as a script
+            from mechanistic_patching_pilot_v2 import (  # type: ignore
+                SmolPatchingBackend,
+                _smol_layer_forward_batch,
+            )
+        self.backend = SmolPatchingBackend(model_dir=model_dir)
+        self.hidden_size = int(self.backend.hidden_size)
+        self.boundary = int(boundary)
+        if self.boundary < 1 or self.boundary > int(self.backend.num_layers):
+            raise ValueError("boundary must be in [1, num_layers]")
+        self._forward = _smol_layer_forward_batch
+
+    def encode_texts(self, texts: Sequence[str]) -> np.ndarray:
+        text_list = list(texts)
+        if not text_list:
+            return np.zeros((0, self.hidden_size), dtype=np.float32)
+        if any(not isinstance(t, str) or not t for t in text_list):
+            raise ValueError("texts must be non-empty strings")
+        sequences = [list(self.backend.encode(t)) for t in text_list]
+        if any(not seq for seq in sequences):
+            raise ValueError("text tokenized to zero tokens")
+        groups: Dict[int, List[int]] = {}
+        for i, seq in enumerate(sequences):
+            groups.setdefault(len(seq), []).append(i)
+        out = np.zeros((len(text_list), self.hidden_size), dtype=np.float32)
+        for _, indices in groups.items():
+            group_seqs = [sequences[i] for i in indices]
+            h = self.backend._embed_sequences(group_seqs)
+            for layer_idx in range(self.boundary):
+                h = self._forward(
+                    h,
+                    self.backend._layers[layer_idx],
+                    self.backend._cos,
+                    self.backend._sin,
+                    self.backend.num_heads,
+                    self.backend.num_kv_heads,
+                    self.backend.head_dim,
+                    self.backend.eps,
+                )
+            mean = h.mean(axis=1).astype(np.float64)
+            norms = np.linalg.norm(mean, axis=1, keepdims=True)
+            if np.any(norms <= 1e-12) or not np.all(np.isfinite(norms)):
+                raise ValueError("zero/non-finite contextual embedding")
+            normalized = (mean / norms).astype(np.float32)
+            for pos, original_idx in enumerate(indices):
+                out[original_idx] = normalized[pos]
+        return out
 
 
 def expand_interval(
@@ -341,8 +412,8 @@ def run_pilot(
             {
                 "id": frozen["embedding_channel"]["model_id"],
                 "revision": frozen["embedding_channel"]["revision"],
-                "runtime": "pure-numpy-bf16-embedding-rows",
-                "note": "real mean-pooled token embeddings for U8 v8 channel calibration",
+                "runtime": "pure-numpy-fp32-batched",
+                "note": frozen["embedding_channel"]["method"],
             }
         ]
     else:
@@ -499,7 +570,7 @@ def run_pilot(
         "evidence_class": "internal_self_reported",
         "source_commit": source_commit,
         "split": {
-            "split_id": SPLIT_ID,
+            "split_id": frozen["split_id"],
             "split_sha256": pf.canonical_json_sha256(frozen),
             "threat_model_path": tm_rel,
         },
@@ -535,6 +606,7 @@ def run_pilot(
                 "model_id": frozen["embedding_channel"]["model_id"],
                 "revision": frozen["embedding_channel"]["revision"],
                 "method": frozen["embedding_channel"]["method"],
+                "layer_boundary": frozen["embedding_channel"].get("layer_boundary"),
                 "hidden_size": int(getattr(embedder, "hidden_size", 0) or 0),
             },
             "harness": {
@@ -583,17 +655,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--out-result", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--threat-model", type=Path, default=None)
+    parser.add_argument("--channel", choices=("token", "contextual"), default="token")
     parser.add_argument("--doc", default="bench/PRIVACY_FRONTIER_PILOT_V8.md")
     args = parser.parse_args(argv)
     tm_path = args.threat_model if args.threat_model is not None else THREAT_MODEL_PATH
+    frozen = load_threat_model(tm_path)
     try:
         tm_rel = Path(tm_path).resolve().relative_to(
             BENCH_DIR.parent.resolve()
         ).as_posix()
     except ValueError:
         tm_rel = str(tm_path)
+    embedder = None
+    if args.channel == "contextual":
+        boundary = int(frozen["embedding_channel"].get("layer_boundary", 6))
+        embedder = SmolBoundaryHiddenEmbedder(boundary=boundary)
     report = run_pilot(
         source_commit=args.source_commit,
+        embedder=embedder,
         threat_model_path=tm_path,
         artifacts=[
             "bench/privacy_embedding_interval_calibration_pilot.py",

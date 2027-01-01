@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 38,
+  "big_bet_valid": 39,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -148,7 +148,7 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 11,
+      "count": 12,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -156,6 +156,7 @@
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_calibration_audit_v6.json",
         "wave5_u8_privacy_contextual_combined_defense_v10.json",
+        "wave5_u8_privacy_contextual_interval_calibration_v11.json",
         "wave5_u8_privacy_contextual_pilot_v4.json",
         "wave5_u8_privacy_contextual_pilot_v5.json",
         "wave5_u8_privacy_defense_sweep_v1.json",
@@ -630,6 +631,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_contextual_interval_calibration_v11.json",
+      "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text; percentile, BCa, sigma=0.25 smoothed bootstrap, and channel-calibrated minimum-halfwidth percentile interval; independent calibration/validation seeds and large-sample reference AUC; heuristic correction not a formal coverage guarantee; no contextual-channel validation, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 4,
+      "source_commit": "49e74dd",
+      "split_id": "u8-privacy-contextual-interval-calibration-v11",
+      "split_sha256": "3662de1a58a1d09b3a7d4f4ad873d288f7ea40c47dc651d48c23548de4d35711",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_contextual_pilot_v4.json",
       "limits": "Development-only U8 pilot: real pretrained contextual hidden states (final layer mean-pooled) of one small model on templated synthetic text; raw, linear erasure, cluster-8 scrub, and PCA-16 truncation defenses; fixed centroid plus four defense-aware attackers; percentile and BCa bootstrap intervals; synthetic coverage check; no differential privacy, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 4,
@@ -758,5 +772,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 47
+  "total_json_files": 48
 }
