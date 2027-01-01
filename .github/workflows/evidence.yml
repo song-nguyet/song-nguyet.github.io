@@ -87,7 +87,7 @@ jobs:
         run: python3 -m unittest bench.test_translator_maps bench.test_translator_dev_data bench.test_translator_measure bench.test_run_translator_pilot bench.test_translator_freeze -v
 
       - name: Run Bench-Agent harness tests
-        run: python3 -m unittest bench.test_agent_harness bench.test_bench_agent_split bench.test_bench_agent_freeze -v
+        run: python3 -m unittest bench.test_agent_harness bench.test_bench_agent_split bench.test_bench_agent_freeze bench.test_bench_agent_harness_pilot -v
 
       - name: Run Latent-Safety scaffold tests
         run: python3 -m unittest bench.test_safety_arena bench.test_safety_freeze bench.test_safety_harness_pilot -v
