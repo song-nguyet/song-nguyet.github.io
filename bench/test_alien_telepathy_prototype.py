@@ -63,6 +63,17 @@ class TestAlienTelepathyPrototype(unittest.TestCase):
             self.assertTrue(math.isfinite(row["cosine_centered"]))
             self.assertTrue(math.isfinite(row["r2_centered"]))
 
+
+    def test_spectral_third_moment_passive_method(self):
+        sp1 = at.run_spectral_passive(seeds=(20261230, 20261231))
+        sp2 = at.run_spectral_passive(seeds=(20261230, 20261231))
+        self.assertEqual(sp1, sp2)
+        self.assertGreater(sp1["summary"]["mean_cosine"], 0.5)
+        self.assertGreater(sp1["summary"]["mean_r2"], 0.0)
+        for row in sp1["rows"]:
+            self.assertEqual(row["label"], "development_exploratory")
+            self.assertTrue(math.isfinite(row["spectral_third_moment"]["cosine_centered"]))
+
     def test_gate_is_blocked_and_metadata_only(self):
         r = at.run_pilot(source_commit="abcdef1", seeds=(20261230,))
         gate = at.build_gate(report=r)
