@@ -125,11 +125,6 @@
       "path": "bench/splits/relay_neutral_align_v1.json",
       "sha256": "c7bd94a969342fa4115eeb80f1981d7162fcb51ddf77e78e636b89cf2bbc6391",
       "size": 108820
-    },
-    {
-      "path": "bench/splits/SHA256SUMS",
-      "sha256": "1b8e9ca186088d11691ea7984779e0251ad1e7085b782d2fd5a6a0b08d4908fc",
-      "size": 991
     }
   ],
   "splits": {
