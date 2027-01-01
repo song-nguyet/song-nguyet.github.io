@@ -83,7 +83,7 @@ class TestLatentEconomyTextBaselinePilot(unittest.TestCase):
         self.assertEqual(
             metrics["readout"]["option_token_ids"], {"A": 10, "B": 11}
         )
-        self.assertEqual(metrics["split"]["test_seed"], 20261231)
+        self.assertEqual(metrics["split"]["split_seed"], 20261231)
         self.assertEqual(report["artifacts"], artifacts)
 
     def test_validation_errors(self):
