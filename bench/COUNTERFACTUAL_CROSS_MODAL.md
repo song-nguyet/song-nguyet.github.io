@@ -22,7 +22,7 @@ and ffmpeg libx264 MP4 encode/decode of synthetic 4×4–6×6 grid frames/clips 
 patch-token reconstruction is 1.0 in all rows, and no pretrained vision/video encoder weights
 were found in the scoped cache scan. A pretrained vision-encoder follow-up is documented in
 [`COUNTERFACTUAL_CROSS_MODAL_PILOT_V3.md`](COUNTERFACTUAL_CROSS_MODAL_PILOT_V3.md): pinned tiny
-ViT `WinKawaks/vit-tiny-patch16-224` pure-NumPy forward runs at median 168.6 ms/frame; a linear
+ViT `WinKawaks/vit-tiny-patch16-224` pure-NumPy forward runs at median 199.0 ms/frame; a linear
 probe recovers 4×4 cell tokens at 0.303–0.355 (chance 0.20; PCA-16 fp16 32 B best 0.3547, exact
 grid 0.00) vs deterministic 6 B patch tokens exact 1.0 and PNG 218.6 B. Still synthetic, with no
 planner or multimodal claim and `jepa_track_separate = true`.

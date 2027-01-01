@@ -1,9 +1,9 @@
 # U6 Counterfactual Cross-Modal — pretrained ViT-Tiny grid-encoder feasibility v3
 
 **Status:** development-only pilot · 2027-01-01
-**Runner commit:** `f36a7a8` (`bench/vit_tiny_grid_encoder_pilot.py`)
+**Runner commit:** `8256b75` (`bench/vit_tiny_grid_encoder_pilot.py`)
 **Result artifact:** `bench/results/wave5_u6_vit_tiny_grid_encoder_v3.json`
-**Result SHA-256:** `c0f3056ed7434aa997f5439f6a9a435eeb475dfb62791a03c975641727d81561`
+**Result SHA-256:** `29819a5dde5a161eedf92d3995ecbf8d3682383142a3fb9a5cb1fe6e71ab13fc`
 **Split hash:** `24c1525383d0f7d1a3fc1828255885c96ea0e37e3cf6404ffca9149b70d0da49`
 
 Follow-up to [`COUNTERFACTUAL_CROSS_MODAL_PILOT_V2.md`](COUNTERFACTUAL_CROSS_MODAL_PILOT_V2.md):
@@ -36,8 +36,8 @@ run, no hidden split, no confirmatory claim.
 | `vit_pca16_fp16` | 16 | 32 | 5,440 | **0.3547 (227/640)** | 0.00 (0/40) |
 | `vit_pca8_fp16` | 8 | 16 | 2,880 | 0.3078 (197/640) | 0.00 (0/40) |
 
-- **Latency:** pure-NumPy ViT-Tiny forward median **168.6 ms/frame**, mean 161.8 ms, p95
-  **197.6 ms** over 160 frames (matches earlier one-frame probe ~0.2 s on this device).
+- **Latency:** pure-NumPy ViT-Tiny forward median **199.0 ms/frame**, mean 190.7 ms, p95
+  **218.8 ms** over 160 frames (matches earlier one-frame probe ~0.2 s on this device).
 - **Budgets:** PNG still mean 218.6 B (201–229 B) vs ViT payload 16–768 B; deterministic
   patch-token baseline is 6 B with exact reconstruction 1.0 (a palette decoder, not a learned
   semantic encoder); ViT is far slower than PNG/patch-token CPU baselines.
@@ -45,7 +45,7 @@ run, no hidden split, no confirmatory claim.
 ## Findings
 
 - **Pretrained vision encoder is now runnable on-device in pure NumPy:** checkpoint downloads
-  and SHA-256-verifies; the ViT-Tiny forward runs in ~0.17 s/frame (median) with finite 192-D
+  and SHA-256-verifies; the ViT-Tiny forward runs in ~0.20 s/frame (median) with finite 192-D
   CLS embeddings; no PyTorch parity check was available locally.
 - **Weak but above-chance linear cell recovery:** 4×4 cell-token accuracy is 0.303–0.355 vs
   chance 0.20 across budgets; PCA-16 fp16 (32 B) is the best condition (0.3547), slightly

@@ -3,7 +3,7 @@
 **Status:** development-only pilot · 2026-12-30
 **Follow-up:** [`COUNTERFACTUAL_CROSS_MODAL_PILOT_V3.md`](COUNTERFACTUAL_CROSS_MODAL_PILOT_V3.md)
 downloads and runs pinned ViT-Tiny (`WinKawaks/vit-tiny-patch16-224`) in pure NumPy: median
-168.6 ms/frame, 192-D CLS embedding, linear-probe cell accuracy 0.355 (PCA-16 fp16 32 B) vs
+199.0 ms/frame, 192-D CLS embedding, linear-probe cell accuracy 0.355 (PCA-16 fp16 32 B) vs
 chance 0.20, exact grid 0.00; deterministic patch tokens 6 B exact 1.0.
 **Runner commit:** `0a548ae` (`bench/cpu_vision_video_audit.py`)
 **Result artifact:** `bench/results/wave5_u6_cpu_vision_video_audit_v2.json`
