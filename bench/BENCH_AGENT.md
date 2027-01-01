@@ -113,3 +113,25 @@ claim; the resource audit/freeze gate were not changed and remain blocked.
 python3 -m unittest bench.test_bench_agent_model_backend -v
 python3 bench/big_bets/validate_result.py bench/results/bench_agent_model_text_baseline_v1.json
 ```
+
+## Latent transport contract scaffold (2027-01-01)
+
+`bench/agent_transport.py` defines the frozen slot wire contract: `latent_k1` = 1 slot,
+`latent_bus_k3` = 3 slots, each slot 4 float32 values = 16 bytes (K=1 = 16 B, K=3 = 48 B,
+both within the 64 B latent budget). It provides deterministic sender fragment slots,
+`repeated_k1`, `random_slots`, `slot_shuffle`, `no_sender` accounting, and canonical slot
+digests. Sender input is fragment text/index/id/seed only; receiver input is query + slot
+bytes only.
+
+`bench/agent_transport_pilot.py` runs a deterministic synthetic fragment-sum pilot
+(`bench-agent-synthetic-fragment-sum-v1`, 6 items) and writes
+`bench/results/bench_agent_transport_contract_v1.json`: synthetic exact K=3 and synthetic
+text baseline 6/6, lossy mean receiver 0/6, K=1 0/6, repeated-K1 0/6, random slots 0/6,
+slot-shuffle 6/6, no-sender 0/6. This is **synthetic transport only**: not a model run,
+not a C15 splice, not a protocol measurement, no hidden split, and no confirmatory claim.
+Freeze blockers/resource audit and historical splits/reports are unchanged.
+
+```bash
+python3 -m unittest bench.test_agent_transport -v
+python3 bench/big_bets/validate_result.py bench/results/bench_agent_transport_contract_v1.json
+```
