@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 32,
+  "big_bet_valid": 33,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -147,12 +147,13 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 6,
+      "count": 7,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u8_privacy_adaptive_sweep_v2.json",
+        "wave5_u8_privacy_calibration_audit_v6.json",
         "wave5_u8_privacy_contextual_pilot_v4.json",
         "wave5_u8_privacy_contextual_pilot_v5.json",
         "wave5_u8_privacy_defense_sweep_v1.json",
@@ -585,6 +586,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_calibration_audit_v6.json",
+      "limits": "Development-only U8 interval-calibration audit on the synthetic 5-D Gaussian attribute-inference benchmark: percentile, BCa, and sigma-calibrated smoothed bootstrap with independent calibration/validation replicate seeds; heuristic smoothing not a formal coverage guarantee; no real embedding/contextual channel validation, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 3,
+      "source_commit": "23fa0de",
+      "split_id": "u8-privacy-calibration-v6",
+      "split_sha256": "6b28d431cbd1942f38098656a9e651f35836d6e6b86eeaee3115b0f7ba0f3745",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_contextual_pilot_v4.json",
       "limits": "Development-only U8 pilot: real pretrained contextual hidden states (final layer mean-pooled) of one small model on templated synthetic text; raw, linear erasure, cluster-8 scrub, and PCA-16 truncation defenses; fixed centroid plus four defense-aware attackers; percentile and BCa bootstrap intervals; synthetic coverage check; no differential privacy, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 4,
@@ -674,5 +688,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 41
+  "total_json_files": 42
 }
