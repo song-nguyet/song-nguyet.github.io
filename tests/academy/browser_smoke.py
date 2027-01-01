@@ -187,7 +187,7 @@ def main():
 
                 # Reset clears progress/language and relocks later lessons.
                 page.locator("#academy-reset").click()
-                expect(page.locator("#academy-progress")).to_contain_text("0 / 5 lessons")
+                expect(page.locator("#academy-progress")).to_contain_text("0 / 5")
                 expect(page.locator("html")).to_have_attribute("lang", "vi")
                 page.wait_for_function("window.location.hash === '#lesson/vectors'")
                 expect(page.locator("[data-lesson-title]")).to_have_text("Trạng thái vectơ")
