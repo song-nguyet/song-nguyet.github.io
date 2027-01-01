@@ -52,6 +52,8 @@ Total size: **44-byte header + 16-byte payload + 16-byte `HMAC-SHA-256-128` tag 
 
 ## 4. Test vector (`seq_nonce = 1`)
 
+The deterministic SSPJ/MERA payload and phase/norm quantization used by this vector are specified in [`docs/research/NTP_MERA_PHASE_SPEC.md`](docs/research/NTP_MERA_PHASE_SPEC.md).
+
 - **Input thought:** `thought[i] = cos(0.23 * i)` for `i = 0..63`
 - **Key (`kid = 1`, 32 bytes ASCII):** `Neuralese-NTPv0.2-RefKey-202612!`
 - **Basis descriptor:** `neuralese-mera16x-givens0.42-haar4-sspj32-v1` → `basis_id = 0x46275b69c8950cb6`
