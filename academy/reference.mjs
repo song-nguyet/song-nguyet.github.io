@@ -1,4 +1,4 @@
-import { EVIDENCE_STATUSES, LESSON_MANIFEST } from './content.mjs';
+import { CLAIMS_DATA } from './claims-data.mjs';
 
 export const GLOSSARY = Object.freeze([
   {
@@ -91,22 +91,32 @@ export const GLOSSARY = Object.freeze([
   },
 ]);
 
+export const CLAIMS = CLAIMS_DATA.claims;
+
 const copy = {
   vi: {
     title: 'Thuật ngữ & Bằng chứng',
-    lede: 'Tra nhanh các thuật ngữ Neuralese và duyệt các thẻ bằng chứng của bảy bài học, luôn kèm trạng thái, nguồn và giới hạn.',
+    lede: 'Tra thuật ngữ Neuralese và duyệt toàn bộ bằng chứng C01–C56 từ CLAIMS.md, luôn kèm trạng thái, kết quả chính, giới hạn và nguồn.',
     back: '← Về Academy',
     appendix: 'Phụ lục nâng cao',
     lab: 'Phòng thí nghiệm',
     searchLabel: 'Tìm kiếm',
-    searchPlaceholder: 'Tìm thuật ngữ hoặc bằng chứng…',
+    searchPlaceholder: 'Tìm mã Cxx, tuyên bố, kết quả hoặc giới hạn…',
     statusLabel: 'Trạng thái bằng chứng',
     allStatuses: 'Tất cả',
     glossary: 'Thuật ngữ',
-    claims: 'Thẻ bằng chứng',
-    claimsNote: 'Các thẻ dưới đây được trích từ bảy bài Academy; nhãn trạng thái luôn đi cùng nguồn và giới hạn.',
+    claims: 'Danh mục bằng chứng đầy đủ',
+    claimsNote: (data) => `Nạp từ CLAIMS.md (ledger ${data.ledgerVersion}, cập nhật ${data.ledgerUpdated}). Văn bản bằng chứng giữ nguyên tiếng Anh từ sổ gốc; trạng thái luôn đi cùng nguồn và giới hạn.`,
+    claimsCount: (shown, total) => `Hiển thị ${shown} / ${total} bằng chứng`,
+    claimLabel: 'Tuyên bố',
+    headlineLabel: 'Kết quả chính',
+    rerunLabel: 'Chạy lại',
+    limitsLabel: 'Chưa đo / giới hạn',
+    detailLabel: 'Chi tiết',
+    evidenceLabel: 'Bằng chứng và mã nguồn',
+    openLedger: 'Mở CLAIMS.md',
     noGlossary: 'Không có thuật ngữ phù hợp.',
-    noClaims: 'Không có thẻ bằng chứng phù hợp.',
+    noClaims: 'Không có bằng chứng phù hợp.',
     source: 'Nguồn',
     limitation: 'Giới hạn',
     fromLesson: 'Từ bài',
@@ -114,19 +124,27 @@ const copy = {
   },
   en: {
     title: 'Glossary & claims',
-    lede: 'Look up Neuralese terms and browse the evidence cards from all seven lessons, always with status, source, and limitation.',
+    lede: 'Look up Neuralese terms and browse the complete C01–C56 evidence ledger from CLAIMS.md, always with status, headline result, limitation, and source.',
     back: '← Back to Academy',
     appendix: 'Advanced appendix',
     lab: 'Explore the lab',
     searchLabel: 'Search',
-    searchPlaceholder: 'Search terms or evidence…',
+    searchPlaceholder: 'Search Cxx, claim, result, or limitation…',
     statusLabel: 'Evidence status',
     allStatuses: 'All',
     glossary: 'Glossary',
-    claims: 'Evidence cards',
-    claimsNote: 'These cards come from the seven Academy lessons; each status label travels with its source and limitation.',
+    claims: 'Complete evidence ledger',
+    claimsNote: (data) => `Loaded from CLAIMS.md (ledger ${data.ledgerVersion}, updated ${data.ledgerUpdated}). Claim text stays verbatim in English from the source ledger; status always travels with source and limitation.`,
+    claimsCount: (shown, total) => `Showing ${shown} / ${total} claims`,
+    claimLabel: 'Claim',
+    headlineLabel: 'Headline result',
+    rerunLabel: 'Rerun',
+    limitsLabel: 'Not measured / limits',
+    detailLabel: 'Details',
+    evidenceLabel: 'Evidence and source',
+    openLedger: 'Open CLAIMS.md',
     noGlossary: 'No matching glossary terms.',
-    noClaims: 'No matching evidence cards.',
+    noClaims: 'No matching evidence claims.',
     source: 'Source',
     limitation: 'Limitation',
     fromLesson: 'From lesson',
@@ -139,6 +157,7 @@ const statusIcons = {
   demo: '◇',
   'formal model': '∑',
   'open question': '?',
+  conjecture: '◌',
 };
 
 function slug(value) {
@@ -162,12 +181,8 @@ function node(tag, className, text) {
   return element;
 }
 
-function allClaims() {
-  return LESSON_MANIFEST.flatMap(lesson => lesson.evidence.map(item => ({
-    lessonId: lesson.id,
-    lessonTitle: lesson.title[language],
-    ...item,
-  })));
+function statuses() {
+  return [...new Set([...(CLAIMS_DATA.statuses ?? []), ...CLAIMS.map(item => item.status)])];
 }
 
 function matchesSearch(...values) {
@@ -184,6 +199,12 @@ function badge(status) {
   return span;
 }
 
+function appendParagraphs(container, value) {
+  for (const part of String(value).split(/\n\s*\n/).map(item => item.trim()).filter(Boolean)) {
+    container.append(node('p', '', part));
+  }
+}
+
 function render() {
   const text = copy[language];
   document.documentElement.lang = language;
@@ -198,12 +219,12 @@ function render() {
   document.getElementById('reference-status-label').textContent = text.statusLabel;
   document.getElementById('glossary-heading').textContent = text.glossary;
   document.getElementById('claims-heading').textContent = text.claims;
-  document.getElementById('claims-note').textContent = text.claimsNote;
+  document.getElementById('claims-note').textContent = text.claimsNote(CLAIMS_DATA);
   for (const input of document.querySelectorAll('input[name="reference-language"]')) input.checked = input.value === language;
   const statusSelect = document.getElementById('reference-status');
   const statusOptions = [node('option', '', text.allStatuses)];
   statusOptions[0].value = '';
-  for (const status of EVIDENCE_STATUSES) {
+  for (const status of statuses()) {
     const option = node('option', '', status);
     option.value = status;
     statusOptions.push(option);
@@ -221,25 +242,43 @@ function render() {
     return card;
   }) : [node('p', '', text.noGlossary)]));
 
-  const claims = allClaims().filter(item => (
+  const claims = CLAIMS.filter(item => (
     (!statusFilter || item.status === statusFilter) &&
-    matchesSearch(item.status, item.sourceRef, item.limitation.vi, item.limitation.en, item.lessonTitle)
+    matchesSearch(
+      item.id, item.title, item.claim, item.headline, item.status, item.rerun,
+      item.detail, item.limits, item.evidence,
+    )
   ));
+  const count = document.getElementById('claims-count');
+  if (count) count.textContent = text.claimsCount(claims.length, CLAIMS.length);
   const claimsContainer = document.getElementById('reference-claims');
   claimsContainer.replaceChildren(...(claims.length ? claims.map(item => {
-    const card = node('article', 'academy-card');
-    const source = node('a', '', item.sourceRef);
-    source.href = item.sourceUrl;
-    source.target = '_blank';
-    source.rel = 'noopener noreferrer';
-    const sourceLine = node('p');
-    sourceLine.append(node('strong', '', `${text.source}: `), source);
+    const card = node('article', 'academy-card claim-card');
+    card.dataset.claimId = item.id;
     card.append(
+      node('h3', 'claim-card__title', `${item.id} · ${item.title}`),
       badge(item.status),
-      node('p', '', `${text.fromLesson}: ${item.lessonTitle}`),
-      sourceLine,
-      node('p', 'academy-limitation', `${text.limitation}: ${item.limitation[language]}`),
+      node('p', '', `${text.claimLabel}: ${item.claim}`),
+      node('p', '', `${text.headlineLabel}: ${item.headline}`),
     );
+    if (item.rerun) {
+      const rerun = node('p', 'academy-claim-rerun');
+      rerun.append(node('strong', '', `${text.rerunLabel}: `), node('code', '', item.rerun));
+      card.append(rerun);
+    }
+    if (item.limits) {
+      card.append(node('p', 'academy-limitation', `${text.limitsLabel}: ${item.limits}`));
+    }
+    const details = node('details', 'claim-card__details');
+    details.append(node('summary', '', text.detailLabel));
+    if (item.detail) appendParagraphs(details, item.detail);
+    if (item.evidence) appendParagraphs(details, `${text.evidenceLabel}: ${item.evidence}`);
+    card.append(details);
+    const ledger = node('a', '', text.openLedger);
+    ledger.href = item.sourceUrl;
+    ledger.target = '_blank';
+    ledger.rel = 'noopener noreferrer';
+    card.append(node('p', 'academy-claim-source', text.source), ledger);
     return card;
   }) : [node('p', '', text.noClaims)]));
 }

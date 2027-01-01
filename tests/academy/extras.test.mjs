@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { CLAIMS_DATA } from '../../academy/claims-data.mjs';
 import { GLOSSARY } from '../../academy/reference.mjs';
+import { parseClaimsLedger, renderClaimsModule } from '../../scripts/build_academy_claims.mjs';
 
 test('reference glossary has unique bilingual terms and definitions', () => {
   assert.ok(GLOSSARY.length >= 10);
@@ -13,6 +15,33 @@ test('reference glossary has unique bilingual terms and definitions', () => {
       assert.ok(entry.definition[language].trim(), `${entry.id}: missing ${language} definition`);
     }
   }
+});
+
+test('claim explorer dataset covers every CLAIMS.md row and stays in sync with the ledger', async () => {
+  const markdown = await readFile(new URL('../../CLAIMS.md', import.meta.url), 'utf8');
+  const parsed = parseClaimsLedger(markdown);
+  assert.ok(parsed.claims.length >= 56, `expected at least 56 claims, got ${parsed.claims.length}`);
+  assert.equal(parsed.claims[0].id, 'C01');
+  assert.equal(parsed.claims.at(-1).id, `C${String(parsed.claims.length).padStart(2, '0')}`);
+  assert.deepEqual(CLAIMS_DATA.claims, parsed.claims);
+  assert.equal(renderClaimsModule(parsed), await readFile(new URL('../../academy/claims-data.mjs', import.meta.url), 'utf8'));
+  assert.equal(new Set(parsed.claims.map(claim => claim.id)).size, parsed.claims.length);
+  for (const claim of parsed.claims) {
+    assert.match(claim.id, /^C\d+$/);
+    assert.ok(claim.title.trim());
+    assert.ok(claim.claim.trim());
+    assert.ok(claim.headline.trim());
+    assert.ok(parsed.statuses.includes(claim.status));
+    assert.ok(claim.detail.trim(), `${claim.id}: missing detail`);
+    assert.match(claim.sourceUrl, /^https:\/\/github\.com\/song-nguyet\/song-nguyet\.github\.io\/blob\/main\/CLAIMS\.md#/);
+    assert.doesNotMatch(claim.title + claim.detail + claim.headline, /`|\*\*|\]\(/);
+  }
+  assert.ok(parsed.claims.some(claim => claim.status === 'measured (internal)'));
+  assert.ok(parsed.claims.some(claim => claim.status === 'demo'));
+  assert.ok(parsed.claims.some(claim => claim.status === 'formal model'));
+  assert.ok(parsed.claims.some(claim => claim.limits.length > 0));
+  assert.equal(CLAIMS_DATA.ledgerVersion, parsed.ledgerVersion);
+  assert.equal(CLAIMS_DATA.ledgerUpdated, parsed.ledgerUpdated);
 });
 
 test('appendix and reference pages load local modules, manifest, and bilingual controls', async () => {
@@ -37,4 +66,6 @@ test('appendix and reference pages load local modules, manifest, and bilingual c
   assert.match(reference, /id="reference-claims"/);
   assert.match(reference, /id="reference-search"/);
   assert.match(reference, /id="reference-status"/);
+  assert.match(reference, /id="claims-count"/);
+  assert.match(reference, /C01–C56|CLAIMS\.md/);
 });

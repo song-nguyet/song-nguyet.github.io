@@ -46,9 +46,31 @@
         <strong class="academy-progress__value" data-progress-text>0 / 7 lessons</strong>
         <span class="academy-progress__meter"><span data-progress-bar></span></span>
       </div>
+      <div class="academy-progress-io">
+        <button class="academy-button academy-button--quiet" id="academy-export" type="button" data-action="export">Xuất tiến độ</button>
+        <button class="academy-button academy-button--quiet" id="academy-import" type="button" data-action="import">Nhập tiến độ</button>
+      </div>
       <form data-academy-form>
         <button class="academy-button academy-button--quiet" id="academy-reset" type="button" data-action="reset">Đặt lại tiến độ</button>
       </form>
+      <section class="academy-transfer" id="academy-transfer-panel" aria-labelledby="academy-transfer-title" hidden>
+        <h2 id="academy-transfer-title">Xuất tiến độ dạng JSON</h2>
+        <p class="academy-transfer__help" id="academy-transfer-help"></p>
+        <div class="academy-field">
+          <label for="academy-transfer-json" id="academy-transfer-label">JSON tiến độ</label>
+          <textarea id="academy-transfer-json" class="academy-input academy-textarea" rows="6" spellcheck="false"></textarea>
+        </div>
+        <div class="academy-field" id="academy-import-file-row" hidden>
+          <label for="academy-import-file" id="academy-import-file-label">Chọn tệp JSON</label>
+          <input id="academy-import-file" class="academy-input" type="file" accept="application/json,.json" />
+        </div>
+        <div class="academy-actions">
+          <button class="academy-button academy-button--primary" id="academy-download" type="button">Tải tệp JSON</button>
+          <button class="academy-button academy-button--primary" id="academy-apply-import" type="button" hidden>Áp dụng nhập</button>
+          <button class="academy-button academy-button--quiet" id="academy-close-transfer" type="button">Đóng</button>
+        </div>
+        <p class="academy-transfer__status" id="academy-transfer-status" role="status" aria-live="polite"></p>
+      </section>
     </div>
   </header>
 

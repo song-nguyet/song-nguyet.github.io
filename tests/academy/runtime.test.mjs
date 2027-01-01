@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LESSON_MANIFEST } from '../../academy/content.mjs';
-import { ACADEMY_PROGRESS_KEY, createPlatformAdapter, createProgressStore } from '../../academy/runtime.mjs';
+import {
+  ACADEMY_PROGRESS_EXPORT_FORMAT,
+  ACADEMY_PROGRESS_EXPORT_VERSION,
+  ACADEMY_PROGRESS_KEY,
+  createPlatformAdapter,
+  createProgressStore,
+  exportProgressJson,
+  parseProgressImport,
+} from '../../academy/runtime.mjs';
 
 const defaults = { version: 1, language: 'vi', lastLesson: null, completedSteps: {}, completedLessons: [] };
 
@@ -203,4 +211,79 @@ test('the adapter reports missing graphics and tolerates blocked default storage
 test('Android mode detects an optional native bridge', context => {
   setGlobal(context, 'window', { AndroidPocketBridge: {} });
   assert.equal(createPlatformAdapter({ platform: 'android', storage: null }).capabilities.androidBridge, true);
+});
+
+test('export JSON carries an explicit format/version and only normalized progress fields', () => {
+  const exported = JSON.parse(exportProgressJson({
+    ...defaults,
+    language: 'en',
+    lastLesson: 'wire',
+    completedSteps: {
+      vectors: ['vectors-check', 'vectors-check', 'vectors-concept', 'unknown'],
+      unknown: ['check'],
+    },
+    extra: 'ignored',
+  }));
+  assert.equal(ACADEMY_PROGRESS_EXPORT_FORMAT, 'neuralese-academy-progress');
+  assert.equal(ACADEMY_PROGRESS_EXPORT_VERSION, 1);
+  assert.equal(exported.format, ACADEMY_PROGRESS_EXPORT_FORMAT);
+  assert.equal(exported.version, ACADEMY_PROGRESS_EXPORT_VERSION);
+  assert.deepEqual(exported.progress, {
+    ...defaults,
+    language: 'en',
+    lastLesson: 'wire',
+    completedSteps: { vectors: ['vectors-check'] },
+    completedLessons: ['vectors'],
+  });
+});
+
+test('import JSON round-trips and filters unknown checks while preserving valid state', () => {
+  const storage = localStorage();
+  const source = createProgressStore(storage);
+  source.setLanguage('en');
+  source.setLastLesson('wire');
+  source.markStep('vectors', 'vectors-check');
+  source.markStep('relay', 'relay-check');
+  const exported = source.exportData();
+
+  const targetStorage = localStorage();
+  const target = createProgressStore(targetStorage);
+  target.markStep('vectors', 'vectors-check');
+  const result = target.importData(exported);
+  assert.equal(result.ok, true);
+  assert.deepEqual(target.load(), {
+    ...defaults,
+    language: 'en',
+    lastLesson: 'wire',
+    completedSteps: { vectors: ['vectors-check'], relay: ['relay-check'] },
+    completedLessons: ['vectors', 'relay'],
+  });
+  assert.deepEqual(createProgressStore(targetStorage).load(), target.load());
+});
+
+test('import JSON rejects malformed, wrong-format, wrong-version, and invalid-shape payloads without overwriting', () => {
+  const storage = localStorage();
+  const progress = createProgressStore(storage);
+  progress.markStep('vectors', 'vectors-check');
+  for (const [raw, error] of [
+    ['{', 'invalid-json'],
+    ['null', 'invalid-shape'],
+    [JSON.stringify({ format: 'something-else', version: 1, progress: defaults }), 'unsupported-format'],
+    [JSON.stringify({ format: ACADEMY_PROGRESS_EXPORT_FORMAT, version: 99, progress: defaults }), 'unsupported-version'],
+    [JSON.stringify({ format: ACADEMY_PROGRESS_EXPORT_FORMAT, version: 1, progress: { ...defaults, version: 99 } }), 'unsupported-version'],
+    [JSON.stringify({ format: ACADEMY_PROGRESS_EXPORT_FORMAT, version: 1, progress: { ...defaults, completedSteps: [] } }), 'invalid-shape'],
+    [JSON.stringify({ format: ACADEMY_PROGRESS_EXPORT_FORMAT, version: 1, progress: { ...defaults, completedSteps: { vectors: 'vectors-check' } } }), 'invalid-shape'],
+    [JSON.stringify({ format: ACADEMY_PROGRESS_EXPORT_FORMAT, version: 1, progress: { ...defaults, completedSteps: { vectors: [42] } } }), 'invalid-shape'],
+    [JSON.stringify({ format: ACADEMY_PROGRESS_EXPORT_FORMAT, version: 1, progress: { ...defaults, language: 3 } }), 'invalid-shape'],
+  ]) {
+    const result = parseProgressImport(raw);
+    assert.equal(result.ok, false, raw);
+    assert.equal(result.error, error, raw);
+    assert.equal(progress.importData(raw).ok, false);
+  }
+  assert.deepEqual(progress.load(), {
+    ...defaults,
+    completedSteps: { vectors: ['vectors-check'] },
+    completedLessons: ['vectors'],
+  });
 });

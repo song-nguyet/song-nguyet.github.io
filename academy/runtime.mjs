@@ -2,6 +2,8 @@ import { LESSON_MANIFEST } from './content.mjs';
 
 const PROGRESS_VERSION = 1;
 export const ACADEMY_PROGRESS_KEY = 'neuralese.academy.progress.v1';
+export const ACADEMY_PROGRESS_EXPORT_FORMAT = 'neuralese-academy-progress';
+export const ACADEMY_PROGRESS_EXPORT_VERSION = 1;
 
 const knownChecks = new Map(LESSON_MANIFEST.map(({ id, steps }) => [
   id,
@@ -12,21 +14,17 @@ function isLanguage(language) {
   return language === 'vi' || language === 'en';
 }
 
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
 function completedLessonIds(completedSteps) {
   return LESSON_MANIFEST.filter(({ id, completion }) => (
     completion.stepIds.every(stepId => completedSteps[id]?.includes(stepId))
   )).map(({ id }) => id);
 }
 
-function parseProgress(raw) {
-  let saved;
-  try {
-    saved = JSON.parse(raw);
-  } catch {
-    saved = null;
-  }
-  if (saved?.version !== PROGRESS_VERSION) saved = null;
-
+function normalizeProgress(saved) {
   const completedSteps = {};
   for (const [id, validChecks] of knownChecks) {
     const storedSteps = saved?.completedSteps?.[id];
@@ -43,6 +41,68 @@ function parseProgress(raw) {
     completedSteps,
     completedLessons: completedLessonIds(completedSteps),
   };
+}
+
+function parseProgress(raw) {
+  let saved;
+  try {
+    saved = JSON.parse(raw);
+  } catch {
+    saved = null;
+  }
+  if (saved?.version !== PROGRESS_VERSION) saved = null;
+  return normalizeProgress(saved);
+}
+
+export function exportProgressJson(progress) {
+  const normalized = normalizeProgress(progress);
+  return JSON.stringify({
+    format: ACADEMY_PROGRESS_EXPORT_FORMAT,
+    version: ACADEMY_PROGRESS_EXPORT_VERSION,
+    progress: normalized,
+  }, null, 2);
+}
+
+// Strict validator for user-supplied JSON. Unknown lessons/check IDs are
+// ignored, but malformed structure is rejected instead of silently clearing
+// existing local progress.
+export function parseProgressImport(raw) {
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { ok: false, error: 'invalid-json' };
+  }
+  if (!isPlainObject(parsed)) return { ok: false, error: 'invalid-shape' };
+  if (parsed.format !== ACADEMY_PROGRESS_EXPORT_FORMAT) {
+    return { ok: false, error: 'unsupported-format' };
+  }
+  if (parsed.version !== ACADEMY_PROGRESS_EXPORT_VERSION) {
+    return { ok: false, error: 'unsupported-version' };
+  }
+  const saved = parsed.progress;
+  if (!isPlainObject(saved)) return { ok: false, error: 'invalid-shape' };
+  if (saved.version !== PROGRESS_VERSION) {
+    return {
+      ok: false,
+      error: typeof saved.version === 'number' ? 'unsupported-version' : 'invalid-shape',
+    };
+  }
+  if (saved.language !== undefined && typeof saved.language !== 'string') {
+    return { ok: false, error: 'invalid-shape' };
+  }
+  if (saved.lastLesson !== undefined && saved.lastLesson !== null && typeof saved.lastLesson !== 'string') {
+    return { ok: false, error: 'invalid-shape' };
+  }
+  if (saved.completedSteps !== undefined) {
+    if (!isPlainObject(saved.completedSteps)) return { ok: false, error: 'invalid-shape' };
+    for (const steps of Object.values(saved.completedSteps)) {
+      if (!Array.isArray(steps) || steps.some(stepId => typeof stepId !== 'string')) {
+        return { ok: false, error: 'invalid-shape' };
+      }
+    }
+  }
+  return { ok: true, progress: normalizeProgress(saved) };
 }
 
 export function createProgressStore(storage) {
@@ -96,6 +156,15 @@ export function createProgressStore(storage) {
     },
     isPathComplete() {
       return load().completedLessons.length === LESSON_MANIFEST.length;
+    },
+    exportData() {
+      return exportProgressJson(load());
+    },
+    importData(raw) {
+      const result = parseProgressImport(raw);
+      if (!result.ok) return result;
+      save(result.progress);
+      return { ok: true, progress: load() };
     },
     // False means persisted progress may still exist and removal can be retried.
     reset() {

@@ -22,6 +22,7 @@ const requiredAcademyAssets = [
   './academy/appendix.mjs',
   './academy/reference.html',
   './academy/reference.mjs',
+  './academy/claims-data.mjs',
 ];
 
 async function readServiceWorker() {
