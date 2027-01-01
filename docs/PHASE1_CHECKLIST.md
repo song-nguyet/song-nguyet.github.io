@@ -1,6 +1,6 @@
 # Phase 1 Checklist — From Freeze to Checkable
 
-**Snapshot:** 2026-12-30 · **Tracking project:** [Neuralese Hub — Verification & Roadmap #3](https://github.com/users/song-nguyet/projects/3) · **Current status:** [STATUS.md](../STATUS.md)
+**Snapshot:** 2027-01-01 · **Tracking project:** [Neuralese Hub — Verification & Roadmap #3](https://github.com/users/song-nguyet/projects/3) · **Current status:** [STATUS.md](../STATUS.md)
 
 Use this checklist to execute the 2027 roadmap without widening scope. If more than half of the Phase 1 exit criteria are missed at the end of the phase, shrink to the single most important item: external reproducibility.
 
@@ -39,25 +39,25 @@ python3 bench/test_status_consistency.py -v
 
 ## 2. NeuraleseBench v2 — issue [#52](https://github.com/song-nguyet/song-nguyet.github.io/issues/52)
 
-- [ ] Freeze the JSON result schema and task-card format before new tuning.
-- [ ] Require model, revision, seeds, compute, environment, limitations, and self-reported flag in every result.
-- [ ] Add the first three baselines: raw transfer, linear Procrustes, and text chain-of-thought relay.
-- [ ] Define the model matrix target: ≥8 open models across ≥4 families.
-- [ ] Require multi-seed results with 95% confidence intervals and pre-registered held-out splits.
-- [ ] Publish fidelity at matched compute, firewall retention, bandwidth, and covert survival separately; keep composite score secondary.
+- [x] Freeze the JSON result schema and task-card format before new tuning (`bench/result.schema.json`, T01–T06 cards).
+- [x] Require model, revision, seeds, compute, environment, limitations, and self-reported flag in every result (schema + task-card docs; remain strict on PR review).
+- [x] Add the first three baselines: raw transfer, linear Procrustes, and text chain-of-thought relay (`bench/baselines.md` + B0 diagnostic).
+- [x] Define the model matrix target: ≥8 open models across ≥4 families (`bench/README.md`, T06 matrix).
+- [x] Require multi-seed results with 95% confidence intervals and pre-registered held-out splits.
+- [x] Publish fidelity at matched compute, firewall retention, bandwidth, and covert survival separately; keep composite score secondary.
 - [ ] Accept and label at least 1 external leaderboard submission.
 
 **Done when:** Bench v2 is live with ≥8 models, ≥5 baselines, and ≥1 external submission.
 
 ## 3. NTP v0.1 RFC — issue [#53](https://github.com/song-nguyet/song-nguyet.github.io/issues/53)
 
-- [ ] Turn the frame drafts into a versioned NTP v0.1 RFC-style specification:
+- [x] Turn the frame drafts into a versioned NTP v0.1 RFC-style specification (`NTP.md`: layout, flags, witness, verification order, security caveats, open issues).
   - version, model id + revision, dtype/shape, basis hash, nonce, auth tag, TTL, capability flags;
   - security considerations and failure cases.
-- [ ] Publish test vectors.
-- [ ] Write a conformance-suite plan for two implementations (Rust + Python).
-- [ ] Open a public comment/challenge thread.
-- [ ] Record supporting results in `CLAIMS.md` rather than only in README prose.
+- [x] Publish test vectors (`NTP.md` §8 + `bench/ntp_conformance_vectors.json`).
+- [x] Write a conformance-suite plan for two implementations (Rust + Python; `bench/test_ntp_conformance.py`, `NTP.md` §10).
+- [x] Open a public comment/challenge thread ([Issue #1](https://github.com/song-nguyet/song-nguyet.github.io/issues/1)).
+- [x] Record supporting results in `CLAIMS.md` rather than only in README prose (C22).
 
 **Done when:** NTP v0.1 RFC + test vectors + conformance suite are public and linked from the hub.
 
@@ -68,7 +68,7 @@ python3 bench/test_status_consistency.py -v
 - [x] Verify local wheel build from SDK `main` still imports NTP v0.5 / interop / translator helpers.
 - [x] Migrate deprecated setuptools license metadata in `neuralese-sdk` (`3bfdd6d`).
 - [x] Bump SDK package/Cargo version to `4.3.0` for post-v4.2.0 features (`a8b428a`).
-- [ ] Publish to PyPI via owner trusted publisher and test `pip install neuralese-sdk==4.2.0` from PyPI.
+- [ ] Publish to PyPI via owner trusted publisher and test `pip install neuralese-sdk==4.3.0` from PyPI.
 - [ ] Assemble the flagship empirical paper / arXiv bundle using only claims already in `CLAIMS.md`.
 - [x] Add automated arXiv bundle consistency check (`paper/check_bundle.py`: figures, tar assets, claim range).
 - [x] Prepare arXiv metadata and pre-upload checklist in `paper/ARXIV_SUBMISSION.md`.
