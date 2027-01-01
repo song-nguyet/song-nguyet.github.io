@@ -83,6 +83,14 @@ def build_report(
     return report
 
 
+def model_manifest_for(model_path: Path) -> dict:
+    manifest = dict(DEFAULT_MODEL_MANIFEST)
+    resolved = Path(model_path).expanduser().resolve()
+    manifest["file"] = resolved.name
+    manifest["path"] = str(resolved)
+    return manifest
+
+
 def _free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.bind(("127.0.0.1", 0))
@@ -104,8 +112,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"model file not found: {args.model}", file=sys.stderr)
         return 2
     port = args.port if args.port > 0 else _free_port()
-    manifest = dict(DEFAULT_MODEL_MANIFEST)
-    manifest["file"] = args.model.name
+    manifest = model_manifest_for(args.model)
     try:
         with mb.LlamaServerProcess(args.model, port, ctx=args.ctx, threads=args.threads) as server:
             client = mb.LlamaChatClient(server.base_url, model=args.model.name)

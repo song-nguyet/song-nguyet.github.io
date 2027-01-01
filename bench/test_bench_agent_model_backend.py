@@ -158,6 +158,11 @@ class TestModelPilotReport(unittest.TestCase):
         self.assertTrue(report["development_only"])
         self.assertFalse(report["confirmatory_claim"])
 
+    def test_model_manifest_records_resolved_path(self):
+        manifest = pilot.model_manifest_for(Path("bench/agent_dev_split_v2.json"))
+        self.assertEqual(manifest["file"], "agent_dev_split_v2.json")
+        self.assertEqual(manifest["path"], str(Path("bench/agent_dev_split_v2.json").resolve()))
+
     def test_default_model_manifest_and_path_are_explicit(self):
         self.assertEqual(pilot.DEFAULT_MODEL_PATH, Path.home() / "models" / "qwen2.5-0.5b-instruct-q4_k_m.gguf")
         self.assertEqual(pilot.DEFAULT_MODEL_MANIFEST["id"], "Qwen/Qwen2.5-0.5B")
