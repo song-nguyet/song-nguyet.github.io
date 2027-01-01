@@ -18,10 +18,13 @@ def _fixture(root: Path) -> None:
     (root / "paper" / "fig.png").write_bytes(b"png")
     (root / "assets").mkdir()
     (root / "assets" / "fig.png").write_bytes(b"png")
-    (root / "paper" / "flagship_empirical_v1.tex").write_text(
-        "\\includegraphics{../assets/fig.png}\nC01--C53\n", encoding="utf-8"
-    )
     (root / "paper" / "abstract.txt").write_text("C01-C53\n", encoding="utf-8")
+    (root / "paper" / "flagship_empirical_v1.tex").write_text(
+        "Preprint Draft v3.8\n\\includegraphics{../assets/fig.png}\nC01--C53\n", encoding="utf-8"
+    )
+    (root / "paper" / "ARXIV_SUBMISSION.md").write_text(
+        "Preprint draft v3.8; 1 figures\n", encoding="utf-8"
+    )
     (root / "paper" / "build_arxiv_bundle.py").write_text("# builder\n", encoding="utf-8")
     (root / ".github" / "workflows" / "paper.yml").write_text(
         "python3 paper/build_arxiv_bundle.py --out Flagship_Empirical_arXiv_v1.tar.gz\n", encoding="utf-8"
@@ -69,6 +72,17 @@ class TestPaperBundle(unittest.TestCase):
             )
             errors = cb.check_bundle(root)
             self.assertTrue(any("C99" in e for e in errors))
+
+    def test_arxiv_metadata_drift_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _fixture(root)
+            (root / "paper" / "ARXIV_SUBMISSION.md").write_text(
+                "Preprint draft v3.7; 2 figures\n", encoding="utf-8"
+            )
+            errors = cb.check_bundle(root)
+            self.assertTrue(any("draft version" in e for e in errors))
+            self.assertTrue(any("figure count" in e for e in errors))
 
     def test_builder_is_byte_deterministic(self) -> None:
         with tempfile.TemporaryDirectory() as td:

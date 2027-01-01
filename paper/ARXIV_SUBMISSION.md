@@ -46,5 +46,5 @@ This writes a self-contained archive with the main `.tex` at the root and figure
 
 - Main TeX: `paper/flagship_empirical_v1.tex`
 - Abstract: `paper/abstract.txt`
-- Figures: 38 PNG assets under `assets/` referenced by `\includegraphics` and included in the workflow tar command.
+- Figures: 38 PNG assets under `assets/` referenced by `\includegraphics`; `paper/build_arxiv_bundle.py` copies them into the archive root `assets/`.
 - Build workflow: `.github/workflows/paper.yml` (tectonic PDF compile + upload artifact)

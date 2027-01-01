@@ -19,10 +19,14 @@ TEX_REL = Path("paper/flagship_empirical_v1.tex")
 WORKFLOW_REL = Path(".github/workflows/paper.yml")
 ABSTRACT_REL = Path("paper/abstract.txt")
 CLAIMS_REL = Path("CLAIMS.md")
+METADATA_REL = Path("paper/ARXIV_SUBMISSION.md")
 INCLUDE_RE = re.compile(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}")
 CLAIM_HEADING_RE = re.compile(r"^## C(\d+)\b", re.MULTILINE)
 TEX_RANGE_RE = re.compile(r"C01--C(\d+)")
 ABSTRACT_RANGE_RE = re.compile(r"C01-C(\d+)")
+TEX_VERSION_RE = re.compile(r"Preprint Draft v([0-9.]+)")
+META_VERSION_RE = re.compile(r"Preprint draft v([0-9.]+)")
+META_FIGURES_RE = re.compile(r"(\d+) figures")
 
 
 def check_bundle(root: Path) -> list[str]:
@@ -31,7 +35,8 @@ def check_bundle(root: Path) -> list[str]:
     workflow_path = root / WORKFLOW_REL
     abstract_path = root / ABSTRACT_REL
     claims_path = root / CLAIMS_REL
-    for path in (tex_path, workflow_path, abstract_path, claims_path):
+    metadata_path = root / METADATA_REL
+    for path in (tex_path, workflow_path, abstract_path, claims_path, metadata_path):
         if not path.is_file():
             errors.append(f"missing required file: {path.relative_to(root).as_posix()}")
     if errors:
@@ -41,6 +46,7 @@ def check_bundle(root: Path) -> list[str]:
     workflow = workflow_path.read_text(encoding="utf-8")
     abstract = abstract_path.read_text(encoding="utf-8")
     claims = claims_path.read_text(encoding="utf-8")
+    metadata = metadata_path.read_text(encoding="utf-8")
 
     figures = sorted(set(INCLUDE_RE.findall(tex)))
     if not figures:
@@ -69,6 +75,18 @@ def check_bundle(root: Path) -> list[str]:
     unknown = sorted(cited - claim_ids)
     if unknown:
         errors.append("paper cites claims missing from CLAIMS.md: " + ", ".join(f"C{n:02d}" for n in unknown))
+
+    version_match = TEX_VERSION_RE.search(tex)
+    meta_version = META_VERSION_RE.search(metadata)
+    if version_match and meta_version and version_match.group(1) != meta_version.group(1):
+        errors.append(
+            f"ARXIV_SUBMISSION.md draft version v{meta_version.group(1)} != tex v{version_match.group(1)}"
+        )
+    meta_figures = META_FIGURES_RE.search(metadata)
+    if meta_figures and int(meta_figures.group(1)) != len(figures):
+        errors.append(
+            f"ARXIV_SUBMISSION.md figure count {meta_figures.group(1)} != tex {len(figures)}"
+        )
     return errors
 
 
