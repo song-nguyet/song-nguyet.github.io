@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 47,
+  "big_bet_valid": 48,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
@@ -179,7 +179,7 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 15,
+      "count": 16,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -198,6 +198,7 @@
         "wave5_u8_privacy_embedding_combined_defense_v9.json",
         "wave5_u8_privacy_embedding_interval_calibration_v8.json",
         "wave5_u8_privacy_embedding_pilot_v3.json",
+        "wave5_u8_privacy_embedding_strict_selection_v15.json",
         "wave5_u8_privacy_frontier_pilot_v1.json"
       ],
       "statuses": [
@@ -877,6 +878,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_embedding_strict_selection_v15.json",
+      "limits": "Development-only U8 strict-selection audit on real pretrained mean token embeddings (templated synthetic text): compares calibration thresholds target-0.01 vs target for minimum-halfwidth percentile intervals; heuristic correction not a formal coverage guarantee; no contextual hidden-state or other distribution validation at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 2,
+      "source_commit": "cb62702",
+      "split_id": "u8-privacy-embedding-strict-selection-v15",
+      "split_sha256": "09fdcf37918071658649b0b51f6dd9b662ebfbdff972c0a0a10edf653d3877bd",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_frontier_pilot_v1.json",
       "limits": "Development-only privacy/utility/detectability frontier scaffold: synthetic scores and thresholds; no production-security, cryptographic, or privacy proof; no hidden split; no confirmatory claim. Utility, leakage and detectability are reported separately.",
       "row_count": 3,
@@ -914,5 +928,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 56
+  "total_json_files": 57
 }

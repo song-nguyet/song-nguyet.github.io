@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 56
-- Valid big-bet envelopes: 47
+- JSON files scanned: 57
+- Valid big-bet envelopes: 48
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -60,6 +60,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u8_privacy_embedding_combined_defense_v9.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 9 | `380603d` |
 | `wave5_u8_privacy_embedding_interval_calibration_v8.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 4 | `527663d` |
 | `wave5_u8_privacy_embedding_pilot_v3.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 5 | `1d7df22` |
+| `wave5_u8_privacy_embedding_strict_selection_v15.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 2 | `cb62702` |
 | `wave5_u8_privacy_frontier_pilot_v1.json` | `U8-PRIVACY-FRONTIER` | pilot | internal_self_reported | true | false | 3 | `f016863` |
 | `wave5_u9_latent_distillation_pilot_v1.json` | `U9-LATENT-DISTILLATION` | pilot | internal_self_reported | true | false | 12 | `f016863` |
 
