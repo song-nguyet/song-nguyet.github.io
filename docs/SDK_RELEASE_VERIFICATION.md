@@ -37,6 +37,15 @@ python3 -m venv "$tmp/venv"
 
 Observed: `4.2.0`.
 
+## Local build from `neuralese-sdk` main (post-v4.2.0 checkout)
+
+**Checked:** 2027-01-01. Building a wheel from the local sibling `main` checkout succeeded and the wheel installs in a clean venv; `neuralese_sdk`, `neuralese_sdk.ntp05`, `neuralese_sdk.ntp_interop`, and `neuralese_sdk.translator` all import.
+
+Two release-hygiene issues were observed before the next release:
+
+- `main` contains substantial post-`v4.2.0` changes (including NTP v0.5, interop/translator helpers) while `pyproject.toml` and `__version__` still say `4.2.0`; bump the version before building the next publish artifact.
+- setuptools emits deprecation warnings for the TOML-table `project.license`, `tool.setuptools.license-files`, and the MIT classifier; migrate to the SPDX license form before the upstream 2027-02-18 deadline.
+
 ## Remaining work before issue #54 closes
 
 - [ ] Owner creates the PyPI pending trusted publisher for `neuralese-sdk` and runs the SDK `publish_pypi.yml` workflow at ref `v4.2.0`.
