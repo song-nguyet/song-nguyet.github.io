@@ -54,6 +54,9 @@ DEVIATIONS = [
 ]
 SMOL_MODEL_ID = "HuggingFaceTB/SmolLM2-135M"
 SMOL_REVISION = "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+QWEN_MODEL_ID = "Qwen/Qwen2.5-0.5B"
+QWEN_REVISION = "060db6499f32faf8b98477b0a26969ef7d8b9987"
+QWEN_DEVIATION = "one_cached_sender_model_qwen25_05b"
 DEFAULT_OUT = BENCH_DIR / "results" / "bench_agent_slot_encoder_pilot_v1.json"
 _FRAGMENT_RE = re.compile(r"fragment (\d+) contributes value=(\d+)")
 
@@ -110,6 +113,67 @@ class SmolHiddenEmbedder:
 
     def encode_texts(self, texts: Sequence[str]) -> np.ndarray:
         return self._impl.encode_texts(list(texts))
+
+
+class QwenHiddenEmbedder:
+    """Lazy cached Qwen2.5-0.5B final-layer mean-pooled fragment hidden-state embedder."""
+
+    hidden_size = 896
+    model_id = QWEN_MODEL_ID
+    revision = QWEN_REVISION
+    runtime = "pure-numpy-bf16-streaming-contextual-hidden-states"
+
+    def __init__(self, backend: Any = None, model_dir: Optional[Path | str] = None) -> None:
+        if backend is None:
+            try:
+                from .mechanistic_patching_pilot import QwenPatchingBackend
+            except ImportError:
+                from mechanistic_patching_pilot import QwenPatchingBackend
+            backend = QwenPatchingBackend(model_dir=model_dir)
+        self._backend = backend
+        self.hidden_size = int(backend.hidden_size)
+
+    def encode_texts(self, texts: Sequence[str]) -> np.ndarray:
+        text_list = [str(text) for text in texts]
+        if not text_list:
+            return np.zeros((0, self.hidden_size), dtype=np.float64)
+        token_lists = [list(self._backend.encode(text)) for text in text_list]
+        if any(not seq for seq in token_lists):
+            raise ValueError("Qwen tokenizer returned an empty token sequence")
+        rows: List[Optional[np.ndarray]] = [None] * len(token_lists)
+        groups: Dict[int, List[Tuple[int, List[int]]]] = {}
+        for idx, seq in enumerate(token_lists):
+            groups.setdefault(len(seq), []).append((idx, seq))
+        layer = int(self._backend.num_layers)
+        for length, items in sorted(groups.items()):
+            sequences = [seq for _, seq in items]
+            states = self._backend.capture_states(sequences, [layer])
+            if layer not in states:
+                raise ValueError(f"Qwen backend did not capture final layer {layer}")
+            arr = np.asarray(states[layer], dtype=np.float64)
+            if (
+                arr.ndim != 3
+                or arr.shape[0] != len(sequences)
+                or arr.shape[1] != length
+                or arr.shape[2] != self.hidden_size
+            ):
+                raise ValueError("Qwen hidden states have unexpected shape")
+            pooled = arr.mean(axis=1)
+            if not np.all(np.isfinite(pooled)):
+                raise ValueError("Qwen hidden states contain non-finite values")
+            for (idx, _seq), row in zip(items, pooled):
+                rows[idx] = row
+        return np.asarray(rows, dtype=np.float64)
+
+
+def deviations_for_embedder(embedder: Any) -> List[str]:
+    deviations = list(DEVIATIONS)
+    if "qwen" in str(getattr(embedder, "model_id", "")).lower():
+        deviations = [
+            QWEN_DEVIATION if item == "one_cached_sender_model_smollm2" else item
+            for item in deviations
+        ]
+    return deviations
 
 
 def _extract_feature_map(
@@ -451,7 +515,7 @@ def run_pilot(
             "method": "Wilson 95% CI on held-out exact accuracy per mode; MAE and Pearson correlation for regression diagnostics",
             "note": "single small training seed(s) on a synthetic fragment-sum contract; no confirmatory inference",
         },
-        "deviations": list(DEVIATIONS),
+        "deviations": deviations_for_embedder(embedder),
         "artifacts": list(artifacts) if artifacts is not None else [
             "bench/agent_slot_encoder_pilot.py",
             "bench/agent_transport.py",
@@ -478,6 +542,7 @@ def build_report(*, source_commit: str, **kwargs: Any) -> Dict[str, Any]:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--sender-model", choices=("smol", "qwen"), default="smol")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS)
     parser.add_argument("--train-items", type=int, default=TRAIN_ITEMS)
@@ -485,8 +550,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--seeds", default="7")
     args = parser.parse_args(argv)
     seeds = tuple(int(part) for part in args.seeds.split(",") if part.strip())
+    embedder = QwenHiddenEmbedder() if args.sender_model == "qwen" else None
     report = run_pilot(
         source_commit=args.source_commit,
+        embedder=embedder,
         epochs=args.epochs,
         train_items=args.train_items,
         test_items=args.test_items,
