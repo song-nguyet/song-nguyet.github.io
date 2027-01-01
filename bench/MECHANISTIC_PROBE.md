@@ -48,4 +48,7 @@ documented in [`MECHANISTIC_PROBE_PILOT_V9.md`](MECHANISTIC_PROBE_PILOT_V9.md): 
 localizes the effect. An overcomplete 2× SAE follow-up is documented in
 [`MECHANISTIC_PROBE_PILOT_V10.md`](MECHANISTIC_PROBE_PILOT_V10.md): dict 1792/top-k 16 (MSE
 305.42→0.0203) gives best feature Δ +0.0107 (2.2% gap), 8/16 positive — still no single
-localizing feature. All remain development-only with no mechanistic claim.
+localizing feature. A layer-23 SAE baseline is documented in
+[`MECHANISTIC_PROBE_PILOT_V11.md`](MECHANISTIC_PROBE_PILOT_V11.md): dict 896/top-k 16 (MSE
+6.72→0.119) gives best feature Δ +0.0139 (2.9% gap) vs full +0.5036 / probe +0.4130 — still no
+single-feature localization. All remain development-only with no mechanistic claim.
