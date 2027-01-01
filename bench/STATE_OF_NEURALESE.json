@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 56,
+  "big_bet_valid": 57,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
@@ -113,7 +113,7 @@
     "U4-LATENT-ECONOMY": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 4,
+      "count": 5,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -121,6 +121,7 @@
         "wave5_u4_latent_economy_pilot_v1.json",
         "wave5_u4_latent_economy_qwen_pilot_v3.json",
         "wave5_u4_latent_economy_small_model_pilot_v2.json",
+        "wave5_u4_latent_economy_trained_bus_v5.json",
         "wave5_u4_latent_economy_yesno_pilot_v4.json"
       ],
       "statuses": [
@@ -554,6 +555,19 @@
       "source_commit": "c58c365",
       "split_id": "latent-economy-dev-v1-seed20261229",
       "split_sha256": "6757957c0bc846e4e9131ab0fd2a31b81c5173e23503fd05c011ffd145698210",
+      "status": "pilot",
+      "study_id": "U4-LATENT-ECONOMY"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "wave5_u4_latent_economy_trained_bus_v5.json",
+      "limits": "Development-only U4 trained/cost-matched latent-bus feasibility pilot: frozen SmolLM2-135M contextual hidden states of sender fragments, per-family trained linear encoder to 4 x float16 (8 bytes/sender) latent messages, per-family tanh MLP receiver, 60 train / 20 held-out items per family, single seed [7]; latent payload cost-matched to the U4 scaffold budget (8 bytes/sender) and below measured text-fragment bytes, but no LLM text-receiver run, no hidden split, no multi-agent synergy claim, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 12,
+      "source_commit": "a653867",
+      "split_id": "u4-latent-economy-trained-bus-v5",
+      "split_sha256": "75ceac554da3e10d0d438ef8fc2b853616f48557577bcc4d5bcc9eeb1b1e8afa",
       "status": "pilot",
       "study_id": "U4-LATENT-ECONOMY"
     },
@@ -1040,5 +1054,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 65
+  "total_json_files": 66
 }

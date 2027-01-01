@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 65
-- Valid big-bet envelopes: 56
+- JSON files scanned: 66
+- Valid big-bet envelopes: 57
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -35,6 +35,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u4_latent_economy_pilot_v1.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 18 | `f016863` |
 | `wave5_u4_latent_economy_qwen_pilot_v3.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 5 | `a87f462` |
 | `wave5_u4_latent_economy_small_model_pilot_v2.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 5 | `c58c365` |
+| `wave5_u4_latent_economy_trained_bus_v5.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 12 | `a653867` |
 | `wave5_u4_latent_economy_yesno_pilot_v4.json` | `U4-LATENT-ECONOMY` | pilot | internal_self_reported | true | false | 4 | `cedc715` |
 | `wave5_u5_lifelong_adversarial_pilot_v2.json` | `U5-LIFELONG-MEMORY` | pilot | internal_self_reported | true | false | 23 | `0fcc188` |
 | `wave5_u5_lifelong_cpu_pilot_v1.json` | `U5-LIFELONG-MEMORY` | pilot | internal_self_reported | true | false | 20 | `1b8bf6b` |

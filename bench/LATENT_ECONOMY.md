@@ -48,5 +48,11 @@ in every mode on the same 12 tasks, with a strong A-option bias on text modes an
 mean-hidden proxy costing 8,362.7 bytes/item. An A-bias-controlled yes/no candidate-scoring
 follow-up is documented in [`LATENT_ECONOMY_PILOT_V4.md`](LATENT_ECONOMY_PILOT_V4.md): on
 SmolLM2-135M, 2-call candidate scoring gives 0.5000–0.5833 accuracy with tiny content preference
-(+0.023…+0.068) and negative yes/no margins — still chance, no solving. No synergy claim; still
-development-only.
+(+0.023…+0.068) and negative yes/no margins — still chance, no solving. A trained/cost-matched
+latent-bus follow-up is documented in
+[`LATENT_ECONOMY_PILOT_V5.md`](LATENT_ECONOMY_PILOT_V5.md): frozen SmolLM2 contextual sender
+features → per-family linear encoder to 4×float16 (8 bytes/sender) → tanh MLP receiver trained on
+60 items/family (test 20/family, separate seed): held-out mean family exact accuracy 0.533 vs
+0.217/0.267/0.167 single/no-sender; role 1.00, set 0.60, sum corr 0.979 / MAE 4.83 (exact 0.00);
+latent 18.67 bytes/item vs 44.85 bytes sender-fragment text, cost_matched=true; no LLM text
+receiver run. No synergy claim; still development-only.
