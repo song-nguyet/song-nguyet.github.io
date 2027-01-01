@@ -3,7 +3,7 @@
   "study_id": "DRAFT-BENCH-AGENT",
   "status": "pilot",
   "evidence_class": "internal_self_reported",
-  "source_commit": "ac34290c4f46a0435a5100d98831a2159ac44cac",
+  "source_commit": "3c41cbc2d9469db4309173a2455d481864f999b3",
   "split": {
     "split_id": "bench-agent-dev-v2-seed20270101",
     "split_sha256": "5cddf8cbc5d2d1e44c21fb2928dfc4fe76f5d09d55551069122f74ae03c5f7a5"
