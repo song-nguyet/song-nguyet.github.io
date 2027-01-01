@@ -35,5 +35,15 @@
   "dev_split_sha256": "69e3b831744f451d09a5c1d16f9ac98db48c4ac4c58a83a42ee5ee7cd1b49f46",
   "downloads_attempted": false,
   "scope_deviation": "two_family_no_model_backend",
-  "freeze_ready": false
+  "freeze_ready": false,
+  "model_backend_probe": {
+    "backend": "cached Qwen/Qwen2.5-0.5B greedy via qwen25_streaming.extract_qwen25_hidden_and_greedy",
+    "prompt_tokens": 182,
+    "greedy_steps": 4,
+    "elapsed_seconds": 49.56,
+    "decoded_prefix": "The role is the",
+    "extrapolation": "~12 s/step on author CPU => full 32-item x 5-mode pilot infeasible without batched/faster decoding or smaller backend scope",
+    "model_backend_implemented": false
+  },
+  "note": "Local cached-model generation for Bench-Agent was timed (4 tokens = 49.6s on one prompt) and is not run as a pilot; backend remains unimplemented and freeze gate stays blocked."
 }
