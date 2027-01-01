@@ -73,3 +73,15 @@ reconciliation. The existing v1 surface rule-text parser scores **0/32** on v2
 (`bench/results/bench_agent_rule_text_baseline_v2.json`, deviation
 `rule_text_parser_baseline_v1_on_v2`), breaking the v1 parser ceiling in a non-model probe. This is
 development-only; no real model backend was run and all freeze blockers remain unchanged.
+
+
+## First real-model baseline: Qwen2.5-0.5B GGUF on v2 (2027-01-01)
+
+A loopback `llama-server` backend (`bench/bench_agent_model_backend.py`) and pilot CLI
+(`bench/bench_agent_model_pilot.py`) ran cached Qwen2.5-0.5B Instruct Q4_K_M GGUF greedily on the
+v2 split in `text_relay` and `no_sender` only (seed `0`, max_tokens 160). Result envelope:
+`bench/results/bench_agent_model_text_baseline_v1.json` — `text_relay` **7/32** (1 budget failure),
+`no_sender` **7/32**; all successes are `plan_repair` 7/8, other three families 0/8.
+Deviations `quantized_gguf_qwen25_05b_text_relay_no_sender_only` and
+`single_family_cached_gguf_model`; no latent-bus/SmolLM2 result, no hidden split, no confirmatory
+claim, and resource audit/freeze blockers remain unchanged.
