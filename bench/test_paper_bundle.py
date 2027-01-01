@@ -25,7 +25,7 @@ def _fixture(root: Path) -> None:
     (root / ".github" / "workflows" / "paper.yml").write_text(
         "python3 paper/build_arxiv_bundle.py --out Flagship_Empirical_arXiv_v1.tar.gz\n", encoding="utf-8"
     )
-    (root / "CLAIMS.md").write_text("## C53 — test\n", encoding="utf-8")
+    (root / "CLAIMS.md").write_text("## C01 — test\n\n## C53 — test\n", encoding="utf-8")
 
 
 class TestPaperBundle(unittest.TestCase):
@@ -54,10 +54,20 @@ class TestPaperBundle(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             _fixture(root)
-            (root / "CLAIMS.md").write_text("## C54 — newer\n", encoding="utf-8")
+            (root / "CLAIMS.md").write_text("## C01 — test\n\n## C54 — newer\n", encoding="utf-8")
             errors = cb.check_bundle(root)
             self.assertTrue(any("C01--C54" in e for e in errors))
             self.assertTrue(any("C01-C54" in e for e in errors))
+
+    def test_cited_claim_missing_from_ledger_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _fixture(root)
+            (root / "paper" / "flagship_empirical_v1.tex").write_text(
+                "\\includegraphics{../assets/fig.png}\nC01--C53 C99\n", encoding="utf-8"
+            )
+            errors = cb.check_bundle(root)
+            self.assertTrue(any("C99" in e for e in errors))
 
     def test_builder_rewrites_paths_and_embeds_assets_at_root(self) -> None:
         with tempfile.TemporaryDirectory() as td:

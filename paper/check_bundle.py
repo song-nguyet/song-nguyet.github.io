@@ -5,7 +5,8 @@ Checks:
   1. Every \\includegraphics path in the flagship .tex exists.
   2. The arXiv builder script exists and the paper workflow uses it to create
      the upload tar from the figures referenced by the .tex.
-  3. The .tex / abstract.txt claim range matches the highest Cxx in CLAIMS.md.
+  3. The .tex / abstract.txt claim range matches the highest Cxx in CLAIMS.md,
+     and every Cxx identifier cited in either file exists in CLAIMS.md.
 """
 from __future__ import annotations
 
@@ -64,6 +65,10 @@ def check_bundle(root: Path) -> list[str]:
         errors.append(f"flagship tex claim range does not mention C01--C{max_claim}")
     if f"C01-C{max_claim}" not in abstract:
         errors.append(f"paper/abstract.txt claim range does not mention C01-C{max_claim}")
+    cited = {int(n) for n in re.findall(r"\bC(\d{2})\b", tex + "\n" + abstract)}
+    unknown = sorted(cited - claim_ids)
+    if unknown:
+        errors.append("paper cites claims missing from CLAIMS.md: " + ", ".join(f"C{n:02d}" for n in unknown))
     return errors
 
 
