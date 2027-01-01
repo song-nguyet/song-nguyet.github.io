@@ -35,5 +35,9 @@ that cancel under whole-MLP patching (−0.0081); no group accounts for the laye
 top-16 individual-neuron follow-up is documented in
 [`MECHANISTIC_PROBE_PILOT_V6.md`](MECHANISTIC_PROBE_PILOT_V6.md): neuron 2617 reaches Δ +0.0399
 (11/12 positive) while 15/16 candidates have |Δ| ≤ 0.013 and the largest-|train-score| candidate
-is −0.0515; no individual neuron explains the layer-level effect. All remain development-only
-with no SAE baseline or mechanistic claim.
+is −0.0515; no individual neuron explains the layer-level effect. A third-family
+clean/corrupt readout check on Pythia-70M is documented in
+[`MECHANISTIC_PROBE_PILOT_V7.md`](MECHANISTIC_PROBE_PILOT_V7.md): weak positive gaps on train
+(+0.0514, 12/16) and held-out (+0.0195, 7/12), no patching/SAE run — a weak positive readout
+direction, not a robust second patching-positive family. All remain development-only with no
+SAE baseline or mechanistic claim.

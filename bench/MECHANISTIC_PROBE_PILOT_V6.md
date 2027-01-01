@@ -1,6 +1,9 @@
 # U7 Mechanistic Probe v6 — layer-18 top-16 individual MLP neuron scan
 
 **Status:** development-only pilot · 2026-12-30
+**Follow-up:** [`MECHANISTIC_PROBE_PILOT_V7.md`](MECHANISTIC_PROBE_PILOT_V7.md) checks a third
+architecture family (Pythia-70M) at readout only: weak positive clean−corrupt gap (+0.0514
+train 12/16; +0.0195 held-out 7/12), no patching/SAE.
 **Runner commit:** `1b73230` (`bench/mechanistic_component_pilot_v4.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_component_layer18_individual_neurons_pilot_v6.json`
 **Result SHA-256:** `8969981de6f1d7ca39cc69757009220e91e9053638961d2da5f15e06203320f5`

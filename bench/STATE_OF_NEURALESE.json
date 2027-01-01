@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 49,
+  "big_bet_valid": 50,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
@@ -160,7 +160,7 @@
     "U7-MECHANISTIC-PROBE": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 7,
+      "count": 8,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -171,7 +171,8 @@
         "wave5_u7_mechanistic_component_pilot_v3.json",
         "wave5_u7_mechanistic_patching_pilot_v1.json",
         "wave5_u7_mechanistic_patching_pilot_v2.json",
-        "wave5_u7_mechanistic_probe_pilot_v1.json"
+        "wave5_u7_mechanistic_probe_pilot_v1.json",
+        "wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json"
       ],
       "statuses": [
         "pilot"
@@ -710,6 +711,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json",
+      "limits": "Development-only U7 third-family readout feasibility pilot on Pythia-70M (GPT-NeoX 6 layers, 512-D): direct final-token logit margin on 16 train / 12 held-out country-capital facts, variable prompt token lengths; no boundary patching, no centroid probe, no SAE baseline, no mechanistic/circuit claim, no confidence interval, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": null,
+      "source_commit": "de8710c",
+      "split_id": "u7-pythia70m-readout-feasibility-v7",
+      "split_sha256": "91be606b8af29fb9e9b9dfd4352bc6cd123e605b00ae8cbc08cc0255ccb00e03",
+      "status": "pilot",
+      "study_id": "U7-MECHANISTIC-PROBE"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_adaptive_sweep_v2.json",
       "limits": "Development-only synthetic adaptive-attacker sweep on a frozen hand-built 5-D feature channel: finite attacker family (nearest centroid, diagonal Gaussian NB, ridge linear), synthetic detector, descriptive bootstrap intervals, no real latent model/channel, no arbitrary-adversary or production privacy/security proof, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
       "row_count": 6,
@@ -942,5 +956,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 58
+  "total_json_files": 59
 }
