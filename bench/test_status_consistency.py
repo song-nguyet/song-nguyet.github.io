@@ -60,6 +60,22 @@ class TestStatusConsistency(unittest.TestCase):
         self.assertIn(f"C16–C{max_claim}", status)
         self.assertIn(f"C01–C{max_claim}", _read(README_PATH))
 
+    def test_key_docs_cite_existing_claims_only(self) -> None:
+        claim_ids = _claim_ids(_read(CLAIMS_PATH))
+        for name in (
+            "README.md",
+            "STATUS.md",
+            "MEASURED.md",
+            "MEASURED.vi.md",
+            "ROADMAP.md",
+            "REPRO.md",
+            "CONTRIBUTING.md",
+            "bench/README.md",
+        ):
+            cited = {int(n) for n in re.findall(r"\bC(\d{2})\b", _read(REPO_ROOT / name))}
+            missing = sorted(cited - claim_ids)
+            self.assertEqual(missing, [], f"{name}: unknown claim IDs {missing}")
+
     def test_measured_scope_docs_mention_latest_claim(self) -> None:
         claims = _read(CLAIMS_PATH)
         max_claim = max(_claim_ids(claims))

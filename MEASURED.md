@@ -31,7 +31,7 @@ Four headline results rerun from one command on a CPU. They are real measurement
 | **C10** | Sheaf 3-LLM cycle holonomy | Normalized holonomy **0.8924**; cut → **64** global sections, frustration 0 | `measured (internal)` | manual |
 | **C11** | AXIOM-SHARK proofs, RMT, crosscoder | **5/5** theorems in its own kernel; RMT z **320.875 → 1.244**; **100%** covert suppression | `formal model` | manual |
 | **C12** | Neuralese SDK 10-layer audit | All 10 layers certified in **3.5 ms**; MCP / HTTP / NTP-2 self-tests pass | `measured (internal)` | manual |
-| **C13** | Pocket Lab v4.0.2 APK | Signed Android demo (+ offline `NTP` v0.1–v0.4 inspector; declares `INTERNET` for local probes only; uninstall-first upgrade; earlier `v4.0.0` device-run) | `demo` | manual |
+| **C13** | Pocket Lab v4.0.4 APK | Signed Android demo (+ offline `NTP` v0.1–v0.4 inspector + Neuralese Academy; declares `INTERNET` for local probes only; persistent keystore from v4.0.3; legacy v4.0.2 uninstall-first; earlier `v4.0.0` device-run; v4.0.4 archive-inspected only) | `demo` | manual |
 | **C14** | Hub site, film, PDFs | Communication artifacts | `demo` | n/a |
 | **C15** | 13-repo cognitive bus (K=3) | **31.25%** Top-1 / **68.75%** Top-5 on 16 unseen tasks; direct-slot erasure probe **100% → 0%** orig (**81.25% → 0%** in 2026-12-24 author reruns), **68.75%** Top-1 retained; not general privacy evidence | `measured (internal)` | manual |
 
