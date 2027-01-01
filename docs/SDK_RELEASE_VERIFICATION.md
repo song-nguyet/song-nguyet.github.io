@@ -46,6 +46,24 @@ Two release-hygiene issues were observed before the next release:
 - ~~`main` version still `4.2.0` despite post-tag features~~ — **fixed** in `neuralese-sdk` commit `a8b428a`: package/Cargo version bumped to `4.3.0`; wheel built and clean-installed as `4.3.0`, Cargo workspace check passed.
 - ~~setuptools deprecation warnings for license metadata~~ — **fixed** in `neuralese-sdk` commit `3bfdd6d` (SPDX `license = "MIT"` + `project.license-files = ["LICENSE"]`, deprecated classifier removed); wheel rebuilt with zero warnings and clean-installed successfully.
 
+## PyPI publish attempt (2027-01-01)
+
+The `publish_pypi.yml` workflow was dispatched on `neuralese-sdk` `main` after the `4.3.0` bump. The build and `twine check` steps passed, but the trusted-publishing exchange failed with:
+
+```text
+invalid-publisher: valid token, but no corresponding publisher (Publisher with matching claims was not found)
+```
+
+Observed claims: repository `song-nguyet/neuralese-sdk`, owner `song-nguyet`, workflow `publish_pypi.yml`, environment `pypi`. The owner still needs to add the PyPI pending publisher (PyPI account → Publishing → Add a new pending publisher):
+
+- **PyPI project name:** `neuralese-sdk`
+- **Owner:** `song-nguyet`
+- **Repository:** `neuralese-sdk`
+- **Workflow name:** `publish_pypi.yml`
+- **Environment:** `pypi`
+
+After saving it, re-run the workflow on the intended release ref and verify `https://pypi.org/pypi/neuralese-sdk/json`.
+
 ## Remaining work before issue #54 closes
 
 - [ ] Owner creates the PyPI pending trusted publisher for `neuralese-sdk` and runs the SDK `publish_pypi.yml` workflow at ref `v4.2.0`.
