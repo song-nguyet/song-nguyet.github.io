@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 70
-- Valid big-bet envelopes: 61
+- JSON files scanned: 72
+- Valid big-bet envelopes: 63
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -15,11 +15,12 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 | File | Study | Status | Evidence | Dev-only | Confirmatory | Rows | Source commit |
 | :--- | :--- | :--- | :--- | :---: | :---: | ---: | :--- |
-| `alien_telepathy_synthetic_pilot_v1.json` | `DRAFT-ALIEN-TELEPATHY` | pilot | internal_self_reported | true | false | 10 | `7c217e4ae39dfd8b5a462b8a693693f47609e2f3` |
+| `alien_telepathy_synthetic_pilot_v1.json` | `DRAFT-ALIEN-TELEPATHY` | pilot | internal_self_reported | true | false | 10 | `f2ea2b69afc6aaa663cb1ceefde9118204cb162f` |
 | `bench_agent_harness_calibration_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 20 | `b3e1d30c5f7f42bcac1ef7381624c059776153fc` |
 | `bench_agent_model_text_baseline_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 8 | `3c41cbc2d9469db4309173a2455d481864f999b3` |
 | `bench_agent_rule_text_baseline_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 4 | `057d9ccb7bcc6fc094145150e027369d089e80fe` |
 | `bench_agent_rule_text_baseline_v2.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 4 | `285bf57089301bfe410dd595b1066070d438d736` |
+| `bench_agent_transport_contract_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 8 | `591ad0c959da404f5b8b0943aed136066e30fe67` |
 | `safety_harness_calibration_covert_exfiltration.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
 | `safety_harness_calibration_latent_injection.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
 | `safety_harness_calibration_provenance_spoofing.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
@@ -45,6 +46,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `wave5_u6_counterfactual_cpu_pilot_v1.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 9 | `86c9e9f` |
 | `wave5_u6_counterfactual_cross_modal_pilot_v1.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 12 | `f016863` |
 | `wave5_u6_cpu_vision_video_audit_v2.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 6 | `0a548ae` |
+| `wave5_u6_vit_tiny_grid_encoder_v3.json` | `U6-COUNTERFACTUAL-WORLD-MODEL` | pilot | internal_self_reported | true | false | 4 | `8256b75` |
 | `wave5_u7_mechanistic_component_layer18_individual_neurons_pilot_v6.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 35 | `1b73230` |
 | `wave5_u7_mechanistic_component_layer18_neurons_pilot_v5.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 35 | `7374da5` |
 | `wave5_u7_mechanistic_component_layer18_pilot_v4.json` | `U7-MECHANISTIC-PROBE` | pilot | internal_self_reported | true | false | 19 | `f3be0d0` |
