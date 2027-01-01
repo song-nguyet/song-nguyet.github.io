@@ -2,10 +2,12 @@
 """Tests for paper/check_bundle.py."""
 from __future__ import annotations
 
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
 
+from paper import build_arxiv_bundle as bab
 from paper import check_bundle as cb
 
 
@@ -19,8 +21,9 @@ def _fixture(root: Path) -> None:
         "\\includegraphics{../assets/fig.png}\nC01--C53\n", encoding="utf-8"
     )
     (root / "paper" / "abstract.txt").write_text("C01-C53\n", encoding="utf-8")
+    (root / "paper" / "build_arxiv_bundle.py").write_text("# builder\n", encoding="utf-8")
     (root / ".github" / "workflows" / "paper.yml").write_text(
-        "tar -czf out.tar.gz -C paper tex ../assets/fig.png\n", encoding="utf-8"
+        "python3 paper/build_arxiv_bundle.py --out Flagship_Empirical_arXiv_v1.tar.gz\n", encoding="utf-8"
     )
     (root / "CLAIMS.md").write_text("## C53 — test\n", encoding="utf-8")
 
@@ -42,10 +45,10 @@ class TestPaperBundle(unittest.TestCase):
             root = Path(td)
             _fixture(root)
             (root / ".github" / "workflows" / "paper.yml").write_text(
-                "no assets here\n", encoding="utf-8"
+                "no builder here\n", encoding="utf-8"
             )
             errors = cb.check_bundle(root)
-            self.assertTrue(any("not included in arXiv tar" in e for e in errors))
+            self.assertTrue(any("does not invoke" in e for e in errors))
 
     def test_claim_range_mismatch_fails(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -55,6 +58,23 @@ class TestPaperBundle(unittest.TestCase):
             errors = cb.check_bundle(root)
             self.assertTrue(any("C01--C54" in e for e in errors))
             self.assertTrue(any("C01-C54" in e for e in errors))
+
+    def test_builder_rewrites_paths_and_embeds_assets_at_root(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _fixture(root)
+            out = root / "bundle.tar.gz"
+            assets = bab.build_bundle(root, out)
+            self.assertEqual(assets, ["fig.png"])
+            with tarfile.open(out, "r:gz") as tf:
+                names = sorted(tf.getnames())
+                self.assertEqual(
+                    names,
+                    ["assets/fig.png", "flagship_empirical_v1.tex"],
+                )
+                tex = tf.extractfile("flagship_empirical_v1.tex").read().decode("utf-8")
+                self.assertIn("\\includegraphics{assets/fig.png}", tex)
+                self.assertNotIn("../assets", tex)
 
 
 if __name__ == "__main__":

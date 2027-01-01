@@ -3,8 +3,8 @@
 
 Checks:
   1. Every \\includegraphics path in the flagship .tex exists.
-  2. Every figure used by the .tex is listed in the upload tar command in
-     .github/workflows/paper.yml, and every listed asset exists.
+  2. The arXiv builder script exists and the paper workflow uses it to create
+     the upload tar from the figures referenced by the .tex.
   3. The .tex / abstract.txt claim range matches the highest Cxx in CLAIMS.md.
 """
 from __future__ import annotations
@@ -44,21 +44,16 @@ def check_bundle(root: Path) -> list[str]:
     figures = sorted(set(INCLUDE_RE.findall(tex)))
     if not figures:
         errors.append("no \\includegraphics figures found in flagship tex")
-    figure_names: set[str] = set()
     for raw in figures:
         fig_path = (tex_path.parent / raw).resolve()
-        figure_names.add(fig_path.name)
         if not fig_path.is_file():
             errors.append(f"missing figure referenced by tex: {raw}")
 
-    listed_assets = sorted(set(re.findall(r"\.\./assets/[^\s]+", workflow)))
-    listed_names = {Path(item).name for item in listed_assets}
-    for name in sorted(figure_names - listed_names):
-        errors.append(f"figure not included in arXiv tar command: {name}")
-    for item in listed_assets:
-        asset_path = (tex_path.parent / item).resolve()
-        if not asset_path.is_file():
-            errors.append(f"arXiv tar lists missing asset: {item}")
+    builder = root / "paper" / "build_arxiv_bundle.py"
+    if not builder.is_file():
+        errors.append("missing paper/build_arxiv_bundle.py")
+    if "paper/build_arxiv_bundle.py" not in workflow or "Flagship_Empirical_arXiv_v1.tar.gz" not in workflow:
+        errors.append("paper workflow does not invoke paper/build_arxiv_bundle.py")
 
     claim_ids = {int(n) for n in CLAIM_HEADING_RE.findall(claims)}
     if not claim_ids:
