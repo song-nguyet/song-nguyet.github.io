@@ -1,0 +1,252 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "DRAFT-ALIEN-TELEPATHY",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "5a5adfcd851890f73d3649f2b5e913e9c22edc88",
+  "split": {
+    "split_id": "alien-telepathy-synthetic-v1",
+    "split_sha256": "34b004ab02fb79b46dcd31b69fc554d38bfbb248eebc467de0837ba9222d90dd"
+  },
+  "model_manifest": [
+    {
+      "id": "synthetic-species-latents",
+      "revision": "synthetic-only"
+    }
+  ],
+  "seeds": [
+    20261230,
+    20261231,
+    20260101,
+    20260102,
+    20260103
+  ],
+  "metrics": {
+    "row_count": 10,
+    "rows": [
+      {
+        "regime": "anisotropic",
+        "seed": 20261230,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": 0.174778,
+          "r2_centered": -0.5581
+        },
+        "identity_control": {
+          "cosine_centered": 0.150228,
+          "r2_centered": -0.665886
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": 0.050245,
+          "r2_centered": -0.97873
+        }
+      },
+      {
+        "regime": "anisotropic",
+        "seed": 20261231,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": 0.178155,
+          "r2_centered": -0.758375
+        },
+        "identity_control": {
+          "cosine_centered": 0.202755,
+          "r2_centered": -0.677581
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": 0.033799,
+          "r2_centered": -1.136817
+        }
+      },
+      {
+        "regime": "anisotropic",
+        "seed": 20260101,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": 0.169964,
+          "r2_centered": -0.759903
+        },
+        "identity_control": {
+          "cosine_centered": 0.104348,
+          "r2_centered": -0.745658
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": -0.206,
+          "r2_centered": -1.287528
+        }
+      },
+      {
+        "regime": "anisotropic",
+        "seed": 20260102,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": 0.390837,
+          "r2_centered": -0.166493
+        },
+        "identity_control": {
+          "cosine_centered": 0.328058,
+          "r2_centered": -0.266762
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": 0.093616,
+          "r2_centered": -0.971674
+        }
+      },
+      {
+        "regime": "anisotropic",
+        "seed": 20260103,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": -0.030907,
+          "r2_centered": -0.912996
+        },
+        "identity_control": {
+          "cosine_centered": -0.097441,
+          "r2_centered": -1.065249
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": 0.100979,
+          "r2_centered": -0.762479
+        }
+      },
+      {
+        "regime": "isotropic",
+        "seed": 20261230,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": 0.106966,
+          "r2_centered": -0.872699
+        },
+        "identity_control": {
+          "cosine_centered": 0.113868,
+          "r2_centered": -0.783487
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": 0.161484,
+          "r2_centered": -0.683798
+        }
+      },
+      {
+        "regime": "isotropic",
+        "seed": 20261231,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": 0.145731,
+          "r2_centered": -0.848961
+        },
+        "identity_control": {
+          "cosine_centered": 0.156945,
+          "r2_centered": -0.729203
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": 0.132682,
+          "r2_centered": -0.735435
+        }
+      },
+      {
+        "regime": "isotropic",
+        "seed": 20260101,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": 0.124096,
+          "r2_centered": -1.026834
+        },
+        "identity_control": {
+          "cosine_centered": 0.124187,
+          "r2_centered": -0.809096
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": -0.272078,
+          "r2_centered": -1.509309
+        }
+      },
+      {
+        "regime": "isotropic",
+        "seed": 20260102,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": 0.205184,
+          "r2_centered": -0.749013
+        },
+        "identity_control": {
+          "cosine_centered": 0.202532,
+          "r2_centered": -0.619261
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": 0.148723,
+          "r2_centered": -0.705129
+        }
+      },
+      {
+        "regime": "isotropic",
+        "seed": 20260103,
+        "label": "development_exploratory",
+        "n_fit_unpaired_per_species": 128,
+        "n_eval_paired": 64,
+        "gaussian_ot": {
+          "cosine_centered": -0.163652,
+          "r2_centered": -1.401546
+        },
+        "identity_control": {
+          "cosine_centered": -0.207307,
+          "r2_centered": -1.423896
+        },
+        "random_orthogonal_control": {
+          "cosine_centered": 0.190418,
+          "r2_centered": -0.60733
+        }
+      }
+    ],
+    "summary": {
+      "anisotropic": {
+        "mean_cosine": 0.176565,
+        "mean_r2": -0.631173,
+        "mean_identity_cosine": 0.13759,
+        "mean_random_cosine": 0.014528
+      },
+      "isotropic": {
+        "mean_cosine": 0.083665,
+        "mean_r2": -0.979811,
+        "mean_identity_cosine": 0.078045,
+        "mean_random_cosine": 0.072246
+      }
+    },
+    "hypothesis_target": {
+      "anisotropic_expected_identifiable": false,
+      "isotropic_expected_unidentifiable": true
+    }
+  },
+  "uncertainties": {
+    "note": "synthetic prototype only; descriptive seed spread, no confirmatory inference"
+  },
+  "deviations": [
+    "synthetic_label_free_prototype_only",
+    "no_real_model_latents",
+    "no_shared_tokenizer_assumption_tested"
+  ],
+  "artifacts": [
+    "bench/alien_telepathy_prototype.py",
+    "bench/transport_maps.py"
+  ],
+  "limits": "Synthetic first-contact latent-mapping prototype only: no real models, no real species, no shared tokenizer, no protocol standard, no security/privacy claim, and no confirmatory claim. Gaussian OT mapping is unidentifiable under isotropic covariance by design.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
