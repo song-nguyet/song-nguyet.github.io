@@ -481,6 +481,7 @@ export function createAcademyApp({
     experiment: {},
     notice: '',
   };
+  let suppressedHash = null;
 
   const byId = id => document.getElementById(id);
   const elements = {
@@ -699,9 +700,10 @@ export function createAcademyApp({
     renderLesson();
     renderSummary();
     if (needsHash) {
-      // Render before hashchange; the following hashchange persists only the default lesson.
+      // Browser hashchange is asynchronous; ignore the event caused by this
+      // reset so it does not persist the default lesson over cleared storage.
+      suppressedHash = targetHash;
       window.location.hash = targetHash;
-      if (removed) progressStore.reset();
     }
   }
 
@@ -733,6 +735,11 @@ export function createAcademyApp({
   }
 
   function handleHashChange() {
+    if (suppressedHash !== null) {
+      const matches = window.location.hash === suppressedHash;
+      suppressedHash = null;
+      if (matches) return;
+    }
     const requested = lessonFromHash(window.location.hash, lessons);
     if (requested && isLessonLocked(progressStore, requested, lessons)) {
       const lockedNotice = copy[progressStore.load().language].lessonLocked;
