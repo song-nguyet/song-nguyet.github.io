@@ -30,8 +30,8 @@ python3 bench/test_status_consistency.py -v
 - [x] List the headline claims and the exact one-command rerun path for each (see `REPRO.md`).
 - [x] Add a report-draft helper: `python3 repro/external_report.py .repro/repro_report.json --out repro_draft.md`.
 - [x] Update the reproduction-report issue template through C54–C56.
-- [ ] Verify the rerun path from a fresh clone / clean CPU environment, not only the author checkout.
-- [ ] Publish a clear independent-rerun challenge and link the reproduction-report template.
+- [x] Verify the rerun path from a fresh clone / clean CPU environment: GitHub Actions `Repro` workflow passed on `ubuntu-latest` (latest green run on `eb90b1e`, 2027-01-01; `make repro` C01–C04).
+- [x] Publish a clear independent-rerun challenge and link the reproduction-report template (Issue #2 + `repro/external_report.py` helper).
 - [ ] Recruit at least 3 independent reruns; record both passes and failures in the `CLAIMS.md` external ledger.
 - [ ] Mark the first verified external reproduction in `STATUS.md` and remove the zero claim honestly.
 
