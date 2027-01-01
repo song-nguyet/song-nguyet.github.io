@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 36,
+  "big_bet_valid": 37,
   "by_study": {
     "DRAFT-MEMORY-OS": {
       "all_development_only": true,
@@ -147,13 +147,14 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 10,
+      "count": 11,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_calibration_audit_v6.json",
+        "wave5_u8_privacy_contextual_combined_defense_v10.json",
         "wave5_u8_privacy_contextual_pilot_v4.json",
         "wave5_u8_privacy_contextual_pilot_v5.json",
         "wave5_u8_privacy_defense_sweep_v1.json",
@@ -602,6 +603,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_contextual_combined_defense_v10.json",
+      "limits": "Development-only U8 pilot: real pretrained mean-pooled SmolLM2 token embeddings on templated synthetic text; prespecified raw, linear erasure, cluster, PCA, and combined cluster+PCA defenses; fixed centroid plus four defense-aware attackers; heuristic defenses not differential privacy or formal guarantees; no contextual channel validation, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 9,
+      "source_commit": "64dda11",
+      "split_id": "u8-privacy-contextual-combined-defense-v10",
+      "split_sha256": "350e43262f9e48e7ecced380c11b965baa62edcf8a2c08271b789dbde95c7aa2",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_contextual_pilot_v4.json",
       "limits": "Development-only U8 pilot: real pretrained contextual hidden states (final layer mean-pooled) of one small model on templated synthetic text; raw, linear erasure, cluster-8 scrub, and PCA-16 truncation defenses; fixed centroid plus four defense-aware attackers; percentile and BCa bootstrap intervals; synthetic coverage check; no differential privacy, privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 4,
@@ -730,5 +744,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 45
+  "total_json_files": 46
 }

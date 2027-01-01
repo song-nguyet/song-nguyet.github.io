@@ -46,6 +46,11 @@ THREAT_MODEL_PATH = (
     / "splits"
     / "u8_privacy_embedding_combined_defense_threat_model_v9.json"
 )
+THREAT_MODEL_V10_PATH = (
+    BENCH_DIR
+    / "splits"
+    / "u8_privacy_contextual_combined_defense_threat_model_v10.json"
+)
 CONDITIONS: Tuple[str, ...] = (
     "raw",
     "linear_erasure",
@@ -77,7 +82,10 @@ def load_threat_model(path: Path | str | None = None) -> Dict[str, Any]:
     if not tm_path.is_file():
         raise FileNotFoundError(f"Missing frozen threat model: {tm_path}")
     model = json.loads(tm_path.read_text(encoding="utf-8"))
-    if not isinstance(model, dict) or model.get("split_id") != SPLIT_ID:
+    if not isinstance(model, dict) or not isinstance(model.get("split_id"), str) or not re.fullmatch(
+        r"u8-privacy-(?:embedding|contextual)-combined-defense-v\d+",
+        model["split_id"],
+    ):
         raise ValueError("frozen combined-defense threat model wrong split_id")
     return model
 
@@ -406,7 +414,7 @@ def run_pilot(
         "evidence_class": "internal_self_reported",
         "source_commit": source_commit,
         "split": {
-            "split_id": SPLIT_ID,
+            "split_id": frozen["split_id"],
             "split_sha256": pf.canonical_json_sha256(frozen),
             "threat_model_path": tm_rel,
         },
@@ -478,6 +486,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--out-result", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--threat-model", type=Path, default=None)
+    parser.add_argument("--channel", choices=("token", "contextual"), default="token")
     parser.add_argument("--doc", default="bench/PRIVACY_FRONTIER_PILOT_V9.md")
     args = parser.parse_args(argv)
     tm_path = args.threat_model if args.threat_model is not None else THREAT_MODEL_PATH
@@ -487,8 +496,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         ).as_posix()
     except ValueError:
         tm_rel = str(tm_path)
+    embedder = None
+    if args.channel == "contextual":
+        try:
+            from .privacy_contextual_pilot import SmolContextualHiddenEmbedder
+        except ImportError:  # executed as a script
+            from privacy_contextual_pilot import SmolContextualHiddenEmbedder  # type: ignore
+        embedder = SmolContextualHiddenEmbedder()
     report = run_pilot(
         source_commit=args.source_commit,
+        embedder=embedder,
         threat_model_path=tm_path,
         artifacts=[
             "bench/privacy_embedding_combined_defense_pilot.py",

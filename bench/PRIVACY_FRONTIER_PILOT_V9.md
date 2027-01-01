@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — combined cluster+PCA defense pilot v9
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V10.md`](PRIVACY_FRONTIER_PILOT_V10.md) validates the
+same sweep on contextual hidden states: `cluster_8_pca_8` kNN 0.5259 at utility 0.8111,
+`cluster_8_scrub` NB 0.3607/kNN 0.5978 at utility 0.8389.
 **Runner commit:** `380603d` (`bench/privacy_embedding_combined_defense_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_embedding_combined_defense_threat_model_v9.json`
 **Threat-model SHA-256:** `9c1faabd055579d78bd4e4dbf6af129109c9aaab2775dd34785d543277b87100`
