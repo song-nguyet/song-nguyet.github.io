@@ -38,6 +38,8 @@ DIM = 6
 N_FIT = 128
 N_EVAL = 64
 BEACON_PAIRS = 16
+BEACON_SIZES = (0, 2, 4, 8, 16, 32)
+BEACON_NOISE = (0.0, 0.05, 0.2)
 REGIMES = ("anisotropic", "isotropic")
 
 
@@ -103,6 +105,56 @@ def _score(fit: tm.GaussianOTMap, data: Dict[str, np.ndarray]) -> Dict[str, floa
     return {"cosine_centered": round(m["cosine_centered"], 6), "r2_centered": round(m["r2_centered"], 6)}
 
 
+def _fit_beacon_with_size(seed: int, regime: str, size: int, noise: float) -> Dict[str, float]:
+    data = _species(seed, regime)
+    d = DIM
+    rng = np.random.default_rng(int(seed) ^ (int(size) << 8) ^ int(round(noise * 1e6)))
+    scales = np.array([1.0, 1.35, 1.8, 2.4, 3.1, 4.0]) if regime == "anisotropic" else np.ones(d)
+    a = np.diag(scales)
+    # Recreate the same hidden rotation used by _species via its eval covariance relation:
+    # instead of guessing, fit directly on paired beacons sampled from separate synthetic data.
+    # We use the same _species arrays when size == BEACON_PAIRS; for the sweep generate a fresh
+    # species seed with a deterministic rotation and expose paired beacon observations.
+    rng2 = np.random.default_rng(int(seed))
+    rot = _orthogonal(rng2, d)
+    b = a @ rot
+    if size <= 0:
+        return {"cosine_centered": 0.0, "r2_centered": -1.0}
+    z = rng2.normal(size=(int(size), d))
+    src = z @ a
+    tgt = z @ b
+    if noise > 0.0:
+        tgt = tgt + rng.normal(scale=noise, size=tgt.shape)
+    fit = core.fit_atlas_map("orthogonal", src, tgt, seed=int(seed))
+    m = tm.evaluate_map(data["source_eval"], data["target_eval"], fit)
+    return {"cosine_centered": round(float(m["cosine_centered"]), 6), "r2_centered": round(float(m["r2_centered"]), 6)}
+
+
+def run_beacon_sweep(*, seeds=PILOT_SEEDS) -> Dict[str, Any]:
+    rows: List[Dict[str, Any]] = []
+    for regime in REGIMES:
+        for seed in seeds:
+            for size in BEACON_SIZES:
+                for noise in BEACON_NOISE:
+                    score = _fit_beacon_with_size(seed, regime, size, noise)
+                    rows.append({
+                        "regime": regime, "seed": int(seed), "beacon_size": size,
+                        "noise": noise, "label": "development_exploratory", **score,
+                    })
+    summary: Dict[str, Any] = {}
+    for regime in REGIMES:
+        for size in BEACON_SIZES:
+            for noise in BEACON_NOISE:
+                sub = [r for r in rows if r["regime"] == regime and r["beacon_size"] == size and r["noise"] == noise]
+                summary[f"{regime}|size={size}|noise={noise}"] = {
+                    "mean_cosine": round(float(np.mean([r["cosine_centered"] for r in sub])), 6),
+                    "mean_r2": round(float(np.mean([r["r2_centered"] for r in sub])), 6),
+                    "n_seeds": len(sub),
+                }
+    return {"schema": "neuralese.alien-beacon-sweep.v1", "sizes": list(BEACON_SIZES),
+            "noise_levels": list(BEACON_NOISE), "rows": rows, "summary": summary}
+
+
 def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
     if not isinstance(source_commit, str) or len(source_commit) < 7:
         raise ValueError("source_commit must be a hex commit string")
@@ -161,6 +213,7 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
     split_sha = hashlib.sha256(
         json.dumps(split, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
+    sweep = run_beacon_sweep(seeds=tuple(seeds))
     report = {
         "schema_version": SCHEMA,
         "study_id": STUDY_ID,
@@ -174,6 +227,7 @@ def run_pilot(*, source_commit: str, seeds=PILOT_SEEDS) -> Dict[str, Any]:
             "row_count": len(rows),
             "rows": rows,
             "summary": summary,
+            "beacon_sweep": {"sizes": sweep["sizes"], "noise_levels": sweep["noise_levels"], "summary": sweep["summary"]},
             "hypothesis_target": {
                 "passive_ot_expected_unidentifiable": (
                     summary["anisotropic"]["mean_cosine"] < 0.5

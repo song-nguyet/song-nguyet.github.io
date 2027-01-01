@@ -3,7 +3,7 @@
   "study_id": "DRAFT-ALIEN-TELEPATHY",
   "status": "pilot",
   "evidence_class": "internal_self_reported",
-  "source_commit": "7c217e4ae39dfd8b5a462b8a693693f47609e2f3",
+  "source_commit": "f2ea2b69afc6aaa663cb1ceefde9118204cb162f",
   "split": {
     "split_id": "alien-telepathy-synthetic-v1",
     "split_sha256": "0aca09a1f88014219af5ed3a30ba93e15243b581d5072f3976a40725ff9ddafa"
@@ -281,6 +281,203 @@
         "mean_random_cosine": 0.072246,
         "mean_beacon_cosine": 1.0,
         "mean_beacon_r2": 1.0
+      }
+    },
+    "beacon_sweep": {
+      "sizes": [
+        0,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "noise_levels": [
+        0.0,
+        0.05,
+        0.2
+      ],
+      "summary": {
+        "anisotropic|size=0|noise=0.0": {
+          "mean_cosine": 0.0,
+          "mean_r2": -1.0,
+          "n_seeds": 5
+        },
+        "anisotropic|size=0|noise=0.05": {
+          "mean_cosine": 0.0,
+          "mean_r2": -1.0,
+          "n_seeds": 5
+        },
+        "anisotropic|size=0|noise=0.2": {
+          "mean_cosine": 0.0,
+          "mean_r2": -1.0,
+          "n_seeds": 5
+        },
+        "anisotropic|size=2|noise=0.0": {
+          "mean_cosine": 0.279037,
+          "mean_r2": -0.419768,
+          "n_seeds": 5
+        },
+        "anisotropic|size=2|noise=0.05": {
+          "mean_cosine": 0.361633,
+          "mean_r2": -0.256619,
+          "n_seeds": 5
+        },
+        "anisotropic|size=2|noise=0.2": {
+          "mean_cosine": 0.209394,
+          "mean_r2": -0.570805,
+          "n_seeds": 5
+        },
+        "anisotropic|size=4|noise=0.0": {
+          "mean_cosine": 0.657349,
+          "mean_r2": 0.348431,
+          "n_seeds": 5
+        },
+        "anisotropic|size=4|noise=0.05": {
+          "mean_cosine": 0.525027,
+          "mean_r2": 0.138968,
+          "n_seeds": 5
+        },
+        "anisotropic|size=4|noise=0.2": {
+          "mean_cosine": 0.507752,
+          "mean_r2": 0.071979,
+          "n_seeds": 5
+        },
+        "anisotropic|size=8|noise=0.0": {
+          "mean_cosine": 1.0,
+          "mean_r2": 1.0,
+          "n_seeds": 5
+        },
+        "anisotropic|size=8|noise=0.05": {
+          "mean_cosine": 0.999833,
+          "mean_r2": 0.999699,
+          "n_seeds": 5
+        },
+        "anisotropic|size=8|noise=0.2": {
+          "mean_cosine": 0.996643,
+          "mean_r2": 0.993905,
+          "n_seeds": 5
+        },
+        "anisotropic|size=16|noise=0.0": {
+          "mean_cosine": 1.0,
+          "mean_r2": 1.0,
+          "n_seeds": 5
+        },
+        "anisotropic|size=16|noise=0.05": {
+          "mean_cosine": 0.999925,
+          "mean_r2": 0.999865,
+          "n_seeds": 5
+        },
+        "anisotropic|size=16|noise=0.2": {
+          "mean_cosine": 0.998809,
+          "mean_r2": 0.997774,
+          "n_seeds": 5
+        },
+        "anisotropic|size=32|noise=0.0": {
+          "mean_cosine": 1.0,
+          "mean_r2": 1.0,
+          "n_seeds": 5
+        },
+        "anisotropic|size=32|noise=0.05": {
+          "mean_cosine": 0.999972,
+          "mean_r2": 0.999951,
+          "n_seeds": 5
+        },
+        "anisotropic|size=32|noise=0.2": {
+          "mean_cosine": 0.999545,
+          "mean_r2": 0.999233,
+          "n_seeds": 5
+        },
+        "isotropic|size=0|noise=0.0": {
+          "mean_cosine": 0.0,
+          "mean_r2": -1.0,
+          "n_seeds": 5
+        },
+        "isotropic|size=0|noise=0.05": {
+          "mean_cosine": 0.0,
+          "mean_r2": -1.0,
+          "n_seeds": 5
+        },
+        "isotropic|size=0|noise=0.2": {
+          "mean_cosine": 0.0,
+          "mean_r2": -1.0,
+          "n_seeds": 5
+        },
+        "isotropic|size=2|noise=0.0": {
+          "mean_cosine": 0.110699,
+          "mean_r2": -0.780925,
+          "n_seeds": 5
+        },
+        "isotropic|size=2|noise=0.05": {
+          "mean_cosine": 0.04584,
+          "mean_r2": -0.914175,
+          "n_seeds": 5
+        },
+        "isotropic|size=2|noise=0.2": {
+          "mean_cosine": 0.286096,
+          "mean_r2": -0.439061,
+          "n_seeds": 5
+        },
+        "isotropic|size=4|noise=0.0": {
+          "mean_cosine": 0.47123,
+          "mean_r2": -0.060498,
+          "n_seeds": 5
+        },
+        "isotropic|size=4|noise=0.05": {
+          "mean_cosine": 0.406613,
+          "mean_r2": -0.214993,
+          "n_seeds": 5
+        },
+        "isotropic|size=4|noise=0.2": {
+          "mean_cosine": 0.421861,
+          "mean_r2": -0.248307,
+          "n_seeds": 5
+        },
+        "isotropic|size=8|noise=0.0": {
+          "mean_cosine": 1.0,
+          "mean_r2": 1.0,
+          "n_seeds": 5
+        },
+        "isotropic|size=8|noise=0.05": {
+          "mean_cosine": 0.999181,
+          "mean_r2": 0.998351,
+          "n_seeds": 5
+        },
+        "isotropic|size=8|noise=0.2": {
+          "mean_cosine": 0.978398,
+          "mean_r2": 0.954294,
+          "n_seeds": 5
+        },
+        "isotropic|size=16|noise=0.0": {
+          "mean_cosine": 1.0,
+          "mean_r2": 1.0,
+          "n_seeds": 5
+        },
+        "isotropic|size=16|noise=0.05": {
+          "mean_cosine": 0.999583,
+          "mean_r2": 0.999163,
+          "n_seeds": 5
+        },
+        "isotropic|size=16|noise=0.2": {
+          "mean_cosine": 0.993573,
+          "mean_r2": 0.986538,
+          "n_seeds": 5
+        },
+        "isotropic|size=32|noise=0.0": {
+          "mean_cosine": 1.0,
+          "mean_r2": 1.0,
+          "n_seeds": 5
+        },
+        "isotropic|size=32|noise=0.05": {
+          "mean_cosine": 0.99984,
+          "mean_r2": 0.999688,
+          "n_seeds": 5
+        },
+        "isotropic|size=32|noise=0.2": {
+          "mean_cosine": 0.997477,
+          "mean_r2": 0.994686,
+          "n_seeds": 5
+        }
       }
     },
     "hypothesis_target": {

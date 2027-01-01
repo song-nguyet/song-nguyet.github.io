@@ -49,6 +49,20 @@ class TestAlienTelepathyPrototype(unittest.TestCase):
         self.assertTrue(r["metrics"]["hypothesis_target"]["passive_ot_expected_unidentifiable"])
         self.assertTrue(r["metrics"]["hypothesis_target"]["beacon_handshake_expected_identifiable"])
 
+
+    def test_beacon_sweep_is_deterministic_and_noise_robust(self):
+        s1 = at.run_beacon_sweep(seeds=(20261230,))
+        s2 = at.run_beacon_sweep(seeds=(20261230,))
+        self.assertEqual(s1, s2)
+        self.assertEqual(len(s1["rows"]), 2 * len(at.BEACON_SIZES) * len(at.BEACON_NOISE))
+        key = "anisotropic|size=8|noise=0.2"
+        self.assertIn(key, s1["summary"])
+        self.assertGreater(s1["summary"][key]["mean_cosine"], 0.99)
+        self.assertEqual(s1["summary"]["anisotropic|size=0|noise=0.0"]["mean_cosine"], 0.0)
+        for row in s1["rows"]:
+            self.assertTrue(math.isfinite(row["cosine_centered"]))
+            self.assertTrue(math.isfinite(row["r2_centered"]))
+
     def test_gate_is_blocked_and_metadata_only(self):
         r = at.run_pilot(source_commit="abcdef1", seeds=(20261230,))
         gate = at.build_gate(report=r)
