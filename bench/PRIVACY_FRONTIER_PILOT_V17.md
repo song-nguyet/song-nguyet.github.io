@@ -1,6 +1,9 @@
 # U8 Privacy–Utility–Detectability — pooled two-seed selection on tail/contextual regimes v17
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`PRIVACY_FRONTIER_PILOT_V18.md`](PRIVACY_FRONTIER_PILOT_V18.md) evaluates selected
+floors on four validation seeds: df3 tolerant mean 0.910 (systematic), df5 (5-D) 0.9275
+(systematic, 1/4 seeds met), df5 (8-D) pooled 0.9925, embedding pooled mean 0.965 (3/4).
 **Runner commit:** `6aea520` (`bench/privacy_calibration_pooled_regime_pilot.py`)
 **Frozen threat model:** `bench/splits/u8_privacy_calibration_pooled_regime_threat_model_v17.json`
 **Threat-model SHA-256:** `a277e459d86e1f989feb4a2c81770d80d8007827ed118fa21f90996f963bc632`

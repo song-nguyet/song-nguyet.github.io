@@ -94,7 +94,12 @@ regime follow-up is documented in
 [`PRIVACY_FRONTIER_PILOT_V17.md`](PRIVACY_FRONTIER_PILOT_V17.md): on Student-t df 3–6 and the
 contextual boundary-6 channel, pooled selection again fixes df3 (val 0.89→0.99) and leaves
 contextual at floor 0.005 / val 1.000, but df5 (5-D, coupling 0.25) still validates at 0.91
-even with pooled calibration 0.965 — pooling is not a guarantee. A combined cluster+PCA
+even with pooled calibration 0.965 — pooling is not a guarantee. A multi-validation-seed
+follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V18.md`](PRIVACY_FRONTIER_PILOT_V18.md): across four validation seeds,
+tolerant df3 confirms systematic under-coverage (mean 0.910, 0/4 seeds met), df5 (5-D)
+confirms 0.9275 (1/4), pooled fixes df3 (0.9875) and df5 (8-D) (0.9925), and embedding pooled
+keeps floor 0.015 / width 0.0567 / mean 0.965 (3/4). A combined cluster+PCA
 defense follow-up is
 documented in [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md): `cluster_8_pca_8`
 gives kNN AUC 0.4914 at utility 0.9519 and `cluster_8_pca_12` gives NB 0.5091 / ridge 0.3998 /
