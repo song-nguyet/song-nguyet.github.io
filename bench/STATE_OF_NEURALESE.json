@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 64,
+  "big_bet_valid": 65,
   "by_study": {
     "DRAFT-ALIEN-TELEPATHY": {
       "all_development_only": true,
@@ -180,7 +180,7 @@
     "U7-MECHANISTIC-PROBE": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 11,
+      "count": 12,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -195,7 +195,8 @@
         "wave5_u7_mechanistic_pythia70m_patching_pilot_v8.json",
         "wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json",
         "wave5_u7_mechanistic_sae_qwen_l18_overcomplete_v10.json",
-        "wave5_u7_mechanistic_sae_qwen_l18_v9.json"
+        "wave5_u7_mechanistic_sae_qwen_l18_v9.json",
+        "wave5_u7_mechanistic_sae_qwen_l23_v11.json"
       ],
       "statuses": [
         "pilot"
@@ -890,6 +891,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u7_mechanistic_sae_qwen_l23_v11.json",
+      "limits": "Development-only U7 SAE-baseline pilot on Qwen2.5-0.5B layer 18: 16 train / 12 held-out country-capital facts, 12-token prompts, top-k SAE trained on 32 last-token residuals, top-16 selected features patched individually at the corrupt last-token residual; single seed, no confidence interval, no feature interpretation, no multi-layer/SAE sweep, no mechanistic/circuit claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 20,
+      "source_commit": "2333f59",
+      "split_id": "u7-mechanistic-sae-qwen-l23-v11",
+      "split_sha256": "e5343e52cb8c9ca34a8d74b82a4ddfdc92af856503e4a299d34a15564799fa76",
+      "status": "pilot",
+      "study_id": "U7-MECHANISTIC-PROBE"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_adaptive_sweep_v2.json",
       "limits": "Development-only synthetic adaptive-attacker sweep on a frozen hand-built 5-D feature channel: finite attacker family (nearest centroid, diagonal Gaussian NB, ridge linear), synthetic detector, descriptive bootstrap intervals, no real latent model/channel, no arbitrary-adversary or production privacy/security proof, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
       "row_count": 6,
@@ -1174,5 +1188,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 73
+  "total_json_files": 74
 }

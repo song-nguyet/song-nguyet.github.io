@@ -1,6 +1,9 @@
 # U7 Mechanistic Probe v10 — Qwen2.5-0.5B layer-18 overcomplete SAE baseline pilot
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`MECHANISTIC_PROBE_PILOT_V11.md`](MECHANISTIC_PROBE_PILOT_V11.md) runs the same
+SAE baseline at Qwen layer 23: MSE 6.72→0.119, best of 16 selected features Δ +0.0139 vs full
++0.5036 / probe +0.4130 — no single-feature localization there either.
 **Runner commit:** `9c3764e` (`bench/mechanistic_sae_overcomplete_pilot.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_sae_qwen_l18_overcomplete_v10.json`
 **Result SHA-256:** `801643df4f90ea77809309086d1b33c09dfa715dc4bc27a5e068df3647353dad`
