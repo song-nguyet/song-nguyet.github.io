@@ -1,6 +1,9 @@
 # U4 Multi-Agent Latent Economy — trained/cost-matched latent-bus pilot v5
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`LATENT_ECONOMY_PILOT_V6.md`](LATENT_ECONOMY_PILOT_V6.md) adds the held-out LLM
+text-receiver baseline on the same 60 items: SmolLM2 text_concat 0.45 [0.33,0.58], single
+0.40/0.55, no_sender 0.50 (prompt 220.9 bytes/item) — near chance vs latent role 1.00/set 0.60.
 **Runner commit:** `a653867` (`bench/latent_economy_trained_bus_pilot.py`)
 **Result artifact:** `bench/results/wave5_u4_latent_economy_trained_bus_v5.json`
 **Result SHA-256:** `17cb2a0d36d8ab61af10d231d1f19668399f89fb4357f39c5ad0d3da168c3b1d`
