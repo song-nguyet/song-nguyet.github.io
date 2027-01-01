@@ -145,7 +145,7 @@ held-out seed `20270101` 40 items; train on train seed only). Slot outputs are e
 through `agent_transport` as 4×float32 = 16 B/slot; K=3 uses 48 B, K=1 16 B.
 
 Held-out exact accuracy (n=40): `latent_bus_k3` **16/40 = 0.40** [0.263, 0.554], MAE 0.70,
-corr 0.943; `slot_shuffle` 11/40 = 0.275; `no_sender` 5/40 = 0.125; `latent_k1` 3/40 = 0.075;
+corr 0.943; `slot_shuffle` 13/40 = 0.325; `no_sender` 5/40 = 0.125; `latent_k1` 3/40 = 0.075;
 `repeated_k1` 2/40 = 0.05; `random_slots` 0/40 = 0.0. Report
 `bench/results/bench_agent_slot_encoder_pilot_v1.json` validates. Deviations:
 `synthetic_fragment_sum_contract_only`, `one_cached_sender_model_smollm2`,

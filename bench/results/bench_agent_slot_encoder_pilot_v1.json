@@ -3,10 +3,10 @@
   "study_id": "DRAFT-BENCH-AGENT",
   "status": "pilot",
   "evidence_class": "internal_self_reported",
-  "source_commit": "229d23260839bb4c6b28714eb5829b84a95359c8",
+  "source_commit": "6ed6808fcf300f10f98fbe990e80483e703f3092",
   "split": {
     "split_id": "bench-agent-fragment-sum-slot-v1-seed20270101",
-    "split_sha256": "3e2c9b5703a931e9d769787eaf7b7587cd81d66ad25502286990206a9bb7108f"
+    "split_sha256": "7c77d892243be29f26b110604d880451f9f32b8956bbde8c7cc580a6b194f287"
   },
   "model_manifest": [
     {
@@ -72,10 +72,10 @@
         "mode": "slot_shuffle",
         "seed": 7,
         "n_items": 40,
-        "successes": 11,
-        "success_rate": 0.275,
-        "mae": 1.25,
-        "correlation": 0.8526332158265459,
+        "successes": 13,
+        "success_rate": 0.325,
+        "mae": 1.1,
+        "correlation": 0.8367647269858107,
         "mean_usage": {
           "payload_bytes": 48.0,
           "receiver_calls": 1.0,
@@ -146,13 +146,13 @@
         ]
       },
       "slot_shuffle": {
-        "successes": 11,
+        "successes": 13,
         "n": 40,
         "budget_failures": 0,
-        "success_rate": 0.275,
+        "success_rate": 0.325,
         "ci95": [
-          0.1610801624766734,
-          0.4283495580621057
+          0.200845022317827,
+          0.47982253810122333
         ]
       },
       "random_slots": {
@@ -233,14 +233,14 @@
       },
       "slot_shuffle": {
         "n_items": 40,
-        "successes": 11,
-        "exact_accuracy": 0.275,
+        "successes": 13,
+        "exact_accuracy": 0.325,
         "ci95": [
-          0.1610801624766734,
-          0.4283495580621057
+          0.200845022317827,
+          0.47982253810122333
         ],
-        "mae": 1.25,
-        "correlation": 0.8526332158265459,
+        "mae": 1.1,
+        "correlation": 0.8367647269858107,
         "accounting": {
           "latent_bytes_per_slot": 16,
           "slots_per_item": 3,
@@ -302,9 +302,9 @@
     },
     "training": {
       "train_split_id": "bench-agent-fragment-sum-slot-v1-seed20261230",
-      "train_split_sha256": "530c0bb49f91bc17acf30c16c8104d35dfcb69310323494f111185a61855ecba",
+      "train_split_sha256": "0113b377a8f050a6a7467f220110bfcdb06a3954d4ea10ed7178ebe1c8801038",
       "test_split_id": "bench-agent-fragment-sum-slot-v1-seed20270101",
-      "test_split_sha256": "3e2c9b5703a931e9d769787eaf7b7587cd81d66ad25502286990206a9bb7108f",
+      "test_split_sha256": "7c77d892243be29f26b110604d880451f9f32b8956bbde8c7cc580a6b194f287",
       "train_seed": 20261230,
       "test_seed": 20270101,
       "train_items": 60,
@@ -318,8 +318,7 @@
           "epochs": 600,
           "parameter_count": 3165
         }
-      },
-      "runtime_seconds": 3.675
+      }
     }
   },
   "uncertainties": {
