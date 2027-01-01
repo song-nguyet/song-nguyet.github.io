@@ -1,0 +1,156 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "U8-PRIVACY-FRONTIER",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "23fa0de",
+  "split": {
+    "split_id": "u8-privacy-calibration-v6",
+    "split_sha256": "6b28d431cbd1942f38098656a9e651f35836d6e6b86eeaee3115b0f7ba0f3745",
+    "threat_model_path": "bench/splits/u8_privacy_calibration_threat_model_v6.json"
+  },
+  "model_manifest": [
+    {
+      "id": "synthetic-gaussian-calibration",
+      "revision": "v6-dev",
+      "note": "v2 synthetic 5-D Gaussian generator; no neural model"
+    }
+  ],
+  "seeds": [
+    20261230,
+    20261231
+  ],
+  "metrics": {
+    "row_count": 3,
+    "rows": [
+      {
+        "method": "percentile",
+        "sigma": null,
+        "calibration_coverage": 0.765,
+        "calibration_mean_width": 0.03394718544421293,
+        "validation_coverage": 0.775,
+        "validation_mean_width": 0.036628968729971165,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "method": "bca",
+        "sigma": null,
+        "calibration_coverage": 0.8,
+        "calibration_mean_width": 0.042025583657675086,
+        "validation_coverage": 0.855,
+        "validation_mean_width": 0.04576411042633828,
+        "calibration_met_target": false,
+        "validation_met_target": false
+      },
+      {
+        "method": "smoothed_percentile",
+        "sigma": 0.25,
+        "calibration_coverage": 0.98,
+        "calibration_mean_width": 0.05194502059037483,
+        "validation_coverage": 0.975,
+        "validation_mean_width": 0.05364044360287836,
+        "calibration_met_target": true,
+        "validation_met_target": true
+      }
+    ],
+    "reference_auc": 0.9849474581084919,
+    "target_coverage": 0.95,
+    "selected_sigma": 0.25,
+    "selection_met_target": true,
+    "sigma_search": [
+      {
+        "sigma": 0.05,
+        "calibration_coverage": 0.775,
+        "calibration_mean_width": 0.03477174317618739
+      },
+      {
+        "sigma": 0.1,
+        "calibration_coverage": 0.8,
+        "calibration_mean_width": 0.03676842437950569
+      },
+      {
+        "sigma": 0.15,
+        "calibration_coverage": 0.88,
+        "calibration_mean_width": 0.04041317876116774
+      },
+      {
+        "sigma": 0.2,
+        "calibration_coverage": 0.93,
+        "calibration_mean_width": 0.04565866822742761
+      },
+      {
+        "sigma": 0.25,
+        "calibration_coverage": 0.98,
+        "calibration_mean_width": 0.05194502059037483
+      },
+      {
+        "sigma": 0.3,
+        "calibration_coverage": 0.99,
+        "calibration_mean_width": 0.05916471711662065
+      },
+      {
+        "sigma": 0.35,
+        "calibration_coverage": 0.985,
+        "calibration_mean_width": 0.06788850502004289
+      },
+      {
+        "sigma": 0.4,
+        "calibration_coverage": 0.965,
+        "calibration_mean_width": 0.0765980522986554
+      },
+      {
+        "sigma": 0.45,
+        "calibration_coverage": 0.88,
+        "calibration_mean_width": 0.08606364261445165
+      },
+      {
+        "sigma": 0.5,
+        "calibration_coverage": 0.78,
+        "calibration_mean_width": 0.09606588582444864
+      }
+    ],
+    "calibration": {
+      "replicates": 200,
+      "n_train": 120,
+      "n_test": 60,
+      "bootstrap_resamples": 100,
+      "reference_rows": 2000,
+      "seed": 20261230
+    },
+    "validation": {
+      "replicates": 200,
+      "n_train": 120,
+      "n_test": 60,
+      "bootstrap_resamples": 100,
+      "reference_rows": 2000,
+      "seed": 20261231
+    },
+    "harness": {
+      "benchmark": "v2 synthetic 5-D Gaussian attribute-inference generator",
+      "interval_methods": [
+        "percentile",
+        "bca",
+        "smoothed_percentile"
+      ],
+      "selection_rule": "smallest sigma in sigma_grid whose calibration smoothed-percentile coverage is >= target_coverage",
+      "smoothed_bootstrap": "standardized bootstrap resample with independent Gaussian score jitter of scale sigma * std(scores) added to resampled positive and negative scores before AUC computation",
+      "metric": "leakage_adaptive_nb_auc",
+      "confidence": 0.95
+    }
+  },
+  "uncertainties": {
+    "method": "coverage of percentile, BCa, and sigma-calibrated smoothed bootstrap intervals across independent synthetic Gaussian replicate draws",
+    "note": "smoothed bootstrap is a heuristic boundary-aware interval; validation is on the synthetic Gaussian benchmark only, not on contextual/embedding channels"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/privacy_calibration_pilot.py",
+    "bench/splits/u8_privacy_calibration_threat_model_v6.json",
+    "bench/results/wave5_u8_privacy_calibration_audit_v6.json",
+    "bench/PRIVACY_FRONTIER_PILOT_V6.md"
+  ],
+  "limits": "Development-only U8 interval-calibration audit on the synthetic 5-D Gaussian attribute-inference benchmark: percentile, BCa, and sigma-calibrated smoothed bootstrap with independent calibration/validation replicate seeds; heuristic smoothing not a formal coverage guarantee; no real embedding/contextual channel validation, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

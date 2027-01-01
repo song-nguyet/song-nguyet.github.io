@@ -11,7 +11,7 @@ This page is the single entry point for **what is frozen, what is measured inter
 | **Baseline 2026 (`v5.0.0`)** | C01–C15 | Frozen; measured internally on small models and project-built tasks | [MEASURED.md](MEASURED.md) |
 | **Post-freeze claims** | C16–C53 | `measured (internal)`, `demo`, or `formal model`; not independently reproduced | [CLAIMS.md](CLAIMS.md) |
 | **CAUSAL-RELAY-31..33** | C54–C56 | Pre-registered and runner/extractor code committed; **results not yet claimed** | Commit `3eb26b5` |
-| **Wave 5 pilots** | U1–U9 | 32 valid big-bet pilot envelopes, all `development_only` with `confirmatory_claim: false` | [bench/STATE_OF_NEURALESE.md](bench/STATE_OF_NEURALESE.md) |
+| **Wave 5 pilots** | U1–U9 | 33 valid big-bet pilot envelopes, all `development_only` with `confirmatory_claim: false` | [bench/STATE_OF_NEURALESE.md](bench/STATE_OF_NEURALESE.md) |
 | **Relay Atlas pilot** | DRAFT-RELAY-ATLAS | Development-only negative prediction result; fit-only constant baselines beat the Atlas predictor; freeze remains blocked | [docs/research/RELAY_ATLAS_PILOT.md](docs/research/RELAY_ATLAS_PILOT.md) |
 | **External reproductions** | All claims | **0** | [CLAIMS.md](CLAIMS.md#external-reproduction-ledger) |
 

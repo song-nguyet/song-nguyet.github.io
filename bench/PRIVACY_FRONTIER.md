@@ -54,5 +54,9 @@ nominal 95%. An expanded contextual follow-up is documented in
 [`PRIVACY_FRONTIER_PILOT_V5.md`](PRIVACY_FRONTIER_PILOT_V5.md): with 120 train / 60 held-out per
 seed (3 seeds), `cluster_8_scrub` yields the lowest leakage (NB 0.3607, ridge 0.3315, kNN 0.5978)
 at utility 0.8389; `pca_16_truncate` keeps utility 0.8611 with kNN 0.6237; 200-replicate coverage
-confirms under-coverage (percentile 0.7650, BCa 0.8000 at nominal 95%). Still development-only
-with no privacy/security proof.
+confirms under-coverage (percentile 0.7650, BCa 0.8000 at nominal 95%). An interval-calibration
+audit is documented in [`PRIVACY_FRONTIER_PILOT_V6.md`](PRIVACY_FRONTIER_PILOT_V6.md): on the
+synthetic Gaussian benchmark, a smoothed bootstrap with sigma=0.25 calibrated on one seed raises
+independent validation coverage to 0.975 (width 0.0536) versus percentile 0.775 (0.0366) and BCa
+0.855 (0.0458) at nominal 95%, at the cost of wider intervals; not yet validated on the real
+embedding/contextual channels. Still development-only with no privacy/security proof.
