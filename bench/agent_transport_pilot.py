@@ -126,9 +126,11 @@ def _text_sum(item: Mapping[str, Any]) -> int:
     return total
 
 
-def _usage(condition: str) -> Dict[str, int]:
+def _usage(condition: str, items: Sequence[Mapping[str, Any]]) -> Dict[str, int]:
     if condition == "text_relay_equivalent_synthetic":
-        return {"payload_bytes": 21, "receiver_calls": 1, "sender_calls": 1, "slots": 0}
+        per_item = [sum(len(str(fragment["text"]).encode("utf-8")) for fragment in item["fragments"]) for item in items]
+        mean_bytes = int(round(sum(per_item) / len(per_item))) if per_item else 0
+        return at.latent_usage("text_relay", payload_budget_bytes=mean_bytes)
     if condition == "latent_k1":
         return at.latent_usage("latent_k1")
     if condition == "no_sender":
@@ -176,7 +178,7 @@ def build_report(*, source_commit: str, seeds: Sequence[int] = (0,)) -> Dict[str
     rows = []
     aggregate: Dict[str, Dict[str, Any]] = {}
     for condition in CONDITIONS:
-        usage = _usage(condition)
+        usage = _usage(condition, split["items"])
         for seed in seed_list:
             successes = 0
             for item in split["items"]:

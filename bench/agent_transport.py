@@ -72,7 +72,6 @@ def fragment_slots(
     fragment_index: int,
     fragment_id: str,
     count: int,
-    *,
     dim: int = FOCUS_VALUES,
     seed: int = 0,
 ) -> List[List[float]]:
@@ -95,7 +94,7 @@ def repeated_k1_slots(slots: Sequence[Sequence[float]], count: int) -> List[List
     return [list(canonical[0]) for _ in range(count)]
 
 
-def random_slots(count: int, *, dim: int = FOCUS_VALUES, seed: int = 0) -> List[List[float]]:
+def random_slots(count: int, dim: int = FOCUS_VALUES, seed: int = 0) -> List[List[float]]:
     if isinstance(count, bool) or not isinstance(count, int) or not 1 <= count <= max(SLOT_COUNT.values()):
         raise ValueError(f"count must be in [1, {max(SLOT_COUNT.values())}]")
     if isinstance(dim, bool) or not isinstance(dim, int) or dim < 1:
@@ -104,7 +103,7 @@ def random_slots(count: int, *, dim: int = FOCUS_VALUES, seed: int = 0) -> List[
     return [[round(rng.uniform(-1.0, 1.0), 6) for _ in range(dim)] for _ in range(count)]
 
 
-def shuffle_slots(slots: Sequence[Sequence[float]], *, seed: int = 0) -> List[List[float]]:
+def shuffle_slots(slots: Sequence[Sequence[float]], seed: int = 0) -> List[List[float]]:
     canonical = _canonical_slots(slots)
     rng = random.Random(_seeded_ints(PROTOCOL_VERSION, "shuffle", seed, len(canonical)))
     shuffled = [list(row) for row in canonical]
@@ -112,17 +111,34 @@ def shuffle_slots(slots: Sequence[Sequence[float]], *, seed: int = 0) -> List[Li
     return shuffled
 
 
+def slot_bytes(mode: str) -> int:
+    if not isinstance(mode, str) or not mode:
+        raise ValueError("mode must be a non-empty string")
+    if mode in SLOT_COUNT:
+        return SLOT_COUNT[mode] * SLOT_BYTES
+    if mode in ("oracle", "text_relay", "no_sender"):
+        return 0
+    raise ValueError(f"unknown mode {mode!r}")
+
+
 def latent_usage(mode: str, payload_budget_bytes: int = DEFAULT_PAYLOAD_BUDGET) -> Dict[str, int]:
     if isinstance(payload_budget_bytes, bool) or not isinstance(payload_budget_bytes, int) or payload_budget_bytes < 0:
         raise ValueError("payload_budget_bytes must be a non-negative int")
+    slot_bytes_used = slot_bytes(mode)
+    if mode == "oracle":
+        return {"payload_bytes": 0, "receiver_calls": 0, "sender_calls": 0, "slots": 0}
     if mode == "no_sender":
         return {"payload_bytes": 0, "receiver_calls": 1, "sender_calls": 0, "slots": 0}
-    if mode not in SLOT_COUNT:
-        raise ValueError(f"unknown latent mode {mode!r}")
+    if mode == "text_relay":
+        return {
+            "payload_bytes": payload_budget_bytes,
+            "receiver_calls": 1,
+            "sender_calls": 1,
+            "slots": 0,
+        }
     slots = SLOT_COUNT[mode]
-    payload = slots * SLOT_BYTES
-    if payload > payload_budget_bytes:
+    if slot_bytes_used > payload_budget_bytes:
         raise ValueError(
-            f"mode {mode} needs {payload} payload bytes, budget is {payload_budget_bytes}"
+            f"mode {mode} needs {slot_bytes_used} payload bytes, budget is {payload_budget_bytes}"
         )
-    return {"payload_bytes": payload, "receiver_calls": 1, "sender_calls": 1, "slots": slots}
+    return {"payload_bytes": slot_bytes_used, "receiver_calls": 1, "sender_calls": 1, "slots": slots}

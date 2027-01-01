@@ -71,6 +71,29 @@ class TestAgentTransport(unittest.TestCase):
         self.assertEqual(at.shuffle_slots(base, seed=4), at.shuffle_slots(base, seed=4))
         self.assertEqual(sorted(map(tuple, at.shuffle_slots(base, seed=4))), sorted(map(tuple, base)))
 
+    def test_slot_bytes_and_text_oracle_usage_contract(self):
+        self.assertEqual(at.slot_bytes("latent_k1"), 16)
+        self.assertEqual(at.slot_bytes("latent_bus_k3"), 48)
+        for mode in ("text_relay", "oracle", "no_sender"):
+            self.assertEqual(at.slot_bytes(mode), 0)
+        with self.assertRaises(ValueError):
+            at.slot_bytes("unknown_mode")
+        text = at.latent_usage("text_relay", payload_budget_bytes=21)
+        self.assertEqual(text, {"payload_bytes": 21, "receiver_calls": 1, "sender_calls": 1, "slots": 0})
+        oracle = at.latent_usage("oracle")
+        self.assertEqual(oracle, {"payload_bytes": 0, "receiver_calls": 0, "sender_calls": 0, "slots": 0})
+        with self.assertRaises(ValueError):
+            at.latent_usage("text_relay", payload_budget_bytes=-1)
+
+    def test_documented_public_signatures_accept_positional_dim_and_seed(self):
+        self.assertEqual(
+            at.fragment_slots(0, "frag", 1, at.FOCUS_VALUES, 0),
+            at.fragment_slots(0, "frag", 1, dim=at.FOCUS_VALUES, seed=0),
+        )
+        self.assertEqual(at.random_slots(3, at.FOCUS_VALUES, 7), at.random_slots(3, dim=at.FOCUS_VALUES, seed=7))
+        base = at.random_slots(3, seed=7)
+        self.assertEqual(at.shuffle_slots(base, 3), at.shuffle_slots(base, seed=3))
+
     def test_latent_usage_matches_budget_contract(self):
         k1 = at.latent_usage("latent_k1")
         self.assertEqual(k1, {"payload_bytes": 16, "receiver_calls": 1, "sender_calls": 1, "slots": 1})
