@@ -812,7 +812,22 @@ export function createAcademyApp({
   };
 }
 
+function registerAcademyServiceWorker() {
+  if (
+    typeof navigator === 'undefined' ||
+    typeof window === 'undefined' ||
+    !('serviceWorker' in navigator) ||
+    !window.isSecureContext
+  ) return;
+  navigator.serviceWorker.register('../sw.js').catch(() => {});
+}
+
+function bootAcademy() {
+  createAcademyApp();
+  registerAcademyServiceWorker();
+}
+
 if (typeof document !== 'undefined' && document.documentElement?.hasAttribute?.('data-academy-shell')) {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => createAcademyApp());
-  else createAcademyApp();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootAcademy);
+  else bootAcademy();
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neuralese-observatory-pwa-v6.3.0';
+const CACHE_NAME = 'neuralese-observatory-pwa-v6.4.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,8 @@ const CORE_ASSETS = [
   './academy/runtime.mjs',
   './academy/experiments.mjs',
   './academy/styles.css',
-  './academy/lab.html'
+  './academy/lab.html',
+  './academy/manifest.webmanifest'
 ];
 
 self.addEventListener('install', (event) => {

@@ -55,6 +55,7 @@ test('academy shell loads local ES modules and styles with the stable IDs and co
   const lab = tags(html, 'a').find(tag => attributes(tag).id === 'academy-lab-link');
   assert.equal(attributes(lab).href, './lab.html');
   assert.ok(tags(html, 'link').some(tag => attributes(tag).rel === 'stylesheet' && attributes(tag).href === './styles.css'));
+  assert.ok(tags(html, 'link').some(tag => attributes(tag).rel === 'manifest' && attributes(tag).href === './manifest.webmanifest'));
 });
 
 test('academy shell has no remote script or stylesheet URL', async () => {
