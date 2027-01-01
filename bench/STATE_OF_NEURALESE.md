@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 74
-- Valid big-bet envelopes: 65
+- JSON files scanned: 75
+- Valid big-bet envelopes: 66
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -20,6 +20,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | `bench_agent_model_text_baseline_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 8 | `3c41cbc2d9469db4309173a2455d481864f999b3` |
 | `bench_agent_rule_text_baseline_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 4 | `057d9ccb7bcc6fc094145150e027369d089e80fe` |
 | `bench_agent_rule_text_baseline_v2.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 4 | `285bf57089301bfe410dd595b1066070d438d736` |
+| `bench_agent_slot_encoder_pilot_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 6 | `6ed6808fcf300f10f98fbe990e80483e703f3092` |
 | `bench_agent_transport_contract_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 8 | `591ad0c959da404f5b8b0943aed136066e30fe67` |
 | `safety_harness_calibration_covert_exfiltration.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
 | `safety_harness_calibration_latent_injection.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |

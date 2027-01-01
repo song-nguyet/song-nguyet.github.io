@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 65,
+  "big_bet_valid": 66,
   "by_study": {
     "DRAFT-ALIEN-TELEPATHY": {
       "all_development_only": true,
@@ -19,7 +19,7 @@
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 5,
+      "count": 6,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -28,6 +28,7 @@
         "bench_agent_model_text_baseline_v1.json",
         "bench_agent_rule_text_baseline_v1.json",
         "bench_agent_rule_text_baseline_v2.json",
+        "bench_agent_slot_encoder_pilot_v1.json",
         "bench_agent_transport_contract_v1.json"
       ],
       "statuses": [
@@ -390,6 +391,19 @@
       "source_commit": "285bf57089301bfe410dd595b1066070d438d736",
       "split_id": "bench-agent-dev-v2-seed20270101",
       "split_sha256": "5cddf8cbc5d2d1e44c21fb2928dfc4fe76f5d09d55551069122f74ae03c5f7a5",
+      "status": "pilot",
+      "study_id": "DRAFT-BENCH-AGENT"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "bench_agent_slot_encoder_pilot_v1.json",
+      "limits": "Development-only synthetic fragment-sum contract pilot: not Bench-Agent v2 JSON tasks, not a latent-bus superiority claim, no LLM text receiver baseline, no hidden split, and no confirmatory claim.",
+      "row_count": 6,
+      "source_commit": "6ed6808fcf300f10f98fbe990e80483e703f3092",
+      "split_id": "bench-agent-fragment-sum-slot-v1-seed20270101",
+      "split_sha256": "7c77d892243be29f26b110604d880451f9f32b8956bbde8c7cc580a6b194f287",
       "status": "pilot",
       "study_id": "DRAFT-BENCH-AGENT"
     },
@@ -1188,5 +1202,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 74
+  "total_json_files": 75
 }
