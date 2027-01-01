@@ -16,6 +16,7 @@ These files are **not frozen preregistrations and assert no claims**. Each draft
 | `DRAFT-NTP-INTEROP` | Independent NTP v0.1–v0.4 implementation + conformance/fuzz | [DRAFT-NTP-INTEROP.md](DRAFT-NTP-INTEROP.md) |
 | `DRAFT-CROSS-MODAL` | Vision/video encoder → LLM planner latent relay | [DRAFT-CROSS-MODAL.md](DRAFT-CROSS-MODAL.md) |
 | `DRAFT-INFO-THEORY` | Rate–distortion–privacy/geometry prediction test | [DRAFT-INFO-THEORY.md](DRAFT-INFO-THEORY.md) |
+| `DRAFT-ALIEN-TELEPATHY` | Zero-shared-tokenizer first-contact latent mapping prototype (synthetic only) | [DRAFT-ALIEN-TELEPATHY.md](DRAFT-ALIEN-TELEPATHY.md) |
 
 ## Common rules (apply to every draft)
 

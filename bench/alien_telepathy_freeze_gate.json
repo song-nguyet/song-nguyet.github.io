@@ -1,0 +1,17 @@
+{
+  "schema": "neuralese.alien-telepathy-freeze-gate.v1",
+  "freeze_ready": false,
+  "blockers": [
+    "synthetic_prototype_only",
+    "no_real_model_pair",
+    "no_shared_protocol_freeze",
+    "owner_approval_missing",
+    "prereg_sha256_missing",
+    "hidden_split_not_frozen",
+    "custodian_missing",
+    "reveal_rule_missing",
+    "external_reviewer_contact_missing"
+  ],
+  "metadata_only": true,
+  "note": "Prototype gate: synthetic evidence cannot authorize a confirmatory claim. Needs real model pairs, frozen protocol/split, owner approval, custodian, reveal rule, and external reviewer before any freeze."
+}

@@ -102,3 +102,6 @@ jobs:
 
       - name: Run NTP vector and fuzz tests
         run: python3 -m unittest bench.test_ntp_vectors bench.test_ntp_fuzz -v
+
+      - name: Run Alien-Telepathy prototype tests
+        run: python3 -m unittest bench.test_alien_telepathy_prototype -v
