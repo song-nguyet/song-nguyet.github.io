@@ -190,7 +190,10 @@ def run_pilot(
     sae_lr: float = DEFAULT_SAE_LR,
     sae_top_features: int = DEFAULT_SAE_TOP_FEATURES,
     artifacts: Optional[Sequence[str]] = None,
+    split_id: str = SPLIT_ID,
 ) -> Dict[str, Any]:
+    if not isinstance(split_id, str) or not split_id:
+        raise ValueError("split_id must be a non-empty string")
     if not isinstance(source_commit, str) or not HEX40_RE.match(source_commit):
         raise ValueError("source_commit must be 7-40 char lowercase hex")
     if not seeds or any(
@@ -579,7 +582,7 @@ def run_pilot(
         DEFAULT_MODEL_MANIFEST if model_manifest is None else model_manifest
     )
     split_payload = {
-        "split_id": SPLIT_ID,
+        "split_id": split_id,
         "prompt_template": mpp.PROMPT_TEMPLATE,
         "train_facts": [{"country": c, "capital": k} for c, k in train],
         "test_facts": [{"country": c, "capital": k} for c, k in test],
