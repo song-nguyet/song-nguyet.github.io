@@ -18,6 +18,8 @@ const requiredAcademyAssets = [
   './academy/styles.css',
   './academy/lab.html',
   './academy/manifest.webmanifest',
+  './academy/icon-192.png',
+  './academy/icon-512.png',
   './academy/appendix.html',
   './academy/appendix.mjs',
   './academy/reference.html',

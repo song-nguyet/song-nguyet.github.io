@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { CLAIMS_DATA } from '../../academy/claims-data.mjs';
 import { GLOSSARY } from '../../academy/reference.mjs';
@@ -42,6 +42,22 @@ test('claim explorer dataset covers every CLAIMS.md row and stays in sync with t
   assert.ok(parsed.claims.some(claim => claim.limits.length > 0));
   assert.equal(CLAIMS_DATA.ledgerVersion, parsed.ledgerVersion);
   assert.equal(CLAIMS_DATA.ledgerUpdated, parsed.ledgerUpdated);
+});
+
+test('PWA manifests declare installable 192/512 PNG icons that exist', async () => {
+  for (const [manifestPath, iconPrefix] of [
+    ['../../academy/manifest.webmanifest', './'],
+    ['../../manifest.webmanifest', 'academy/'],
+  ]) {
+    const manifest = JSON.parse(await readFile(new URL(manifestPath, import.meta.url), 'utf8'));
+    for (const size of ['192x192', '512x512']) {
+      const icon = manifest.icons.find(item => item.sizes === size && item.type === 'image/png');
+      assert.ok(icon, `${manifestPath}: missing ${size} PNG icon`);
+      assert.equal(icon.src.startsWith(iconPrefix) || icon.src.startsWith(`./${iconPrefix}`), true, `${manifestPath}: unexpected icon path ${icon.src}`);
+      await access(new URL(`../../academy/icon-${size.split('x')[0]}.png`, import.meta.url));
+    }
+    assert.ok(manifest.icons.some(item => item.purpose?.includes('maskable')), `${manifestPath}: missing maskable icon`);
+  }
 });
 
 test('appendix and reference pages load local modules, manifest, and bilingual controls', async () => {
