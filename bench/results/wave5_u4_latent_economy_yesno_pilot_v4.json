@@ -1,0 +1,711 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "pilot_schema": "neuralese.latent-economy.yesno-pilot.v4",
+  "study_id": "U4-LATENT-ECONOMY",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "cedc715",
+  "split": {
+    "split_id": "latent-economy-dev-v1-seed20261229",
+    "split_sha256": "6757957c0bc846e4e9131ab0fd2a31b81c5173e23503fd05c011ffd145698210"
+  },
+  "model_manifest": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "runtime": "pure-numpy-fp32-batched",
+      "note": "real 30-layer model yes/no candidate-scoring readout"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 4,
+    "rows": [
+      {
+        "mode": "text_concat",
+        "n_items": 12,
+        "correct_count": 6,
+        "tie_count": 0,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ],
+        "predicted_win_rate": 0.5,
+        "model_calls_per_item": 2.0,
+        "model_calls_total": 24,
+        "text_prompt_bytes_per_item": 471.0833333333333,
+        "sender_fragment_bytes_per_item": 88.0,
+        "latent_payload_bytes_per_item": 0.0,
+        "total_accounted_bytes_per_item": 471.0833333333333,
+        "correct_candidate_mean_margin": -0.03226693471272787,
+        "wrong_candidate_mean_margin": -0.06501269340515137,
+        "mean_content_preference": 0.0327457586924235,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "correct_candidate": "191",
+            "wrong_candidate": "198",
+            "correct_yes_margin": -0.088156,
+            "wrong_yes_margin": -0.127706,
+            "content_preference": 0.03955,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "correct_candidate": "93",
+            "wrong_candidate": "100",
+            "correct_yes_margin": -0.140319,
+            "wrong_yes_margin": -0.160692,
+            "content_preference": 0.020373,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "correct_candidate": "127",
+            "wrong_candidate": "134",
+            "correct_yes_margin": -0.12888,
+            "wrong_yes_margin": -0.029267,
+            "content_preference": -0.099612,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "correct_candidate": "104",
+            "wrong_candidate": "111",
+            "correct_yes_margin": -0.148831,
+            "wrong_yes_margin": -0.131424,
+            "content_preference": -0.017407,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "correct_candidate": "courier",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": 0.500729,
+            "wrong_yes_margin": 0.309997,
+            "content_preference": 0.190732,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "correct_candidate": "navigator",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": 0.147339,
+            "wrong_yes_margin": -0.354662,
+            "content_preference": 0.502001,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "correct_candidate": "courier",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": 0.466401,
+            "wrong_yes_margin": 0.282467,
+            "content_preference": 0.183934,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "correct_candidate": "auditor",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": -0.356066,
+            "wrong_yes_margin": -0.181664,
+            "content_preference": -0.174402,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "correct_candidate": "cedar",
+            "wrong_candidate": "ember",
+            "correct_yes_margin": 0.028636,
+            "wrong_yes_margin": -0.004091,
+            "content_preference": 0.032727,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "correct_candidate": "ivory",
+            "wrong_candidate": "flint",
+            "correct_yes_margin": -0.202503,
+            "wrong_yes_margin": -0.110855,
+            "content_preference": -0.091648,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "correct_candidate": "ivory",
+            "wrong_candidate": "cobalt",
+            "correct_yes_margin": -0.169653,
+            "wrong_yes_margin": -0.078236,
+            "content_preference": -0.091417,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "correct_candidate": "dune",
+            "wrong_candidate": "cedar",
+            "correct_yes_margin": -0.2959,
+            "wrong_yes_margin": -0.194019,
+            "content_preference": -0.101881,
+            "predicted": "wrong"
+          }
+        ]
+      },
+      {
+        "mode": "single_sender_0",
+        "n_items": 12,
+        "correct_count": 6,
+        "tie_count": 0,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ],
+        "predicted_win_rate": 0.5,
+        "model_calls_per_item": 2.0,
+        "model_calls_total": 24,
+        "text_prompt_bytes_per_item": 413.75,
+        "sender_fragment_bytes_per_item": 38.666666666666664,
+        "latent_payload_bytes_per_item": 0.0,
+        "total_accounted_bytes_per_item": 413.75,
+        "correct_candidate_mean_margin": -0.14613445599873862,
+        "wrong_candidate_mean_margin": -0.16870554288228354,
+        "mean_content_preference": 0.022571086883544922,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "correct_candidate": "191",
+            "wrong_candidate": "198",
+            "correct_yes_margin": -0.069599,
+            "wrong_yes_margin": -0.120432,
+            "content_preference": 0.050833,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "correct_candidate": "93",
+            "wrong_candidate": "100",
+            "correct_yes_margin": -0.155148,
+            "wrong_yes_margin": -0.167782,
+            "content_preference": 0.012634,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "correct_candidate": "127",
+            "wrong_candidate": "134",
+            "correct_yes_margin": -0.134829,
+            "wrong_yes_margin": -0.05006,
+            "content_preference": -0.084768,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "correct_candidate": "104",
+            "wrong_candidate": "111",
+            "correct_yes_margin": -0.138866,
+            "wrong_yes_margin": -0.117623,
+            "content_preference": -0.021243,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "correct_candidate": "courier",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": 0.228151,
+            "wrong_yes_margin": -0.01034,
+            "content_preference": 0.238491,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "correct_candidate": "navigator",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": -0.211537,
+            "wrong_yes_margin": -0.5926,
+            "content_preference": 0.381063,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "correct_candidate": "courier",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": 0.192208,
+            "wrong_yes_margin": 0.054,
+            "content_preference": 0.138208,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "correct_candidate": "auditor",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": -0.465692,
+            "wrong_yes_margin": -0.297479,
+            "content_preference": -0.168213,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "correct_candidate": "cedar",
+            "wrong_candidate": "ember",
+            "correct_yes_margin": -0.135934,
+            "wrong_yes_margin": -0.138602,
+            "content_preference": 0.002668,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "correct_candidate": "ivory",
+            "wrong_candidate": "flint",
+            "correct_yes_margin": -0.300724,
+            "wrong_yes_margin": -0.194445,
+            "content_preference": -0.106279,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "correct_candidate": "ivory",
+            "wrong_candidate": "cobalt",
+            "correct_yes_margin": -0.291086,
+            "wrong_yes_margin": -0.204875,
+            "content_preference": -0.086211,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "correct_candidate": "dune",
+            "wrong_candidate": "cedar",
+            "correct_yes_margin": -0.270558,
+            "wrong_yes_margin": -0.184229,
+            "content_preference": -0.086329,
+            "predicted": "wrong"
+          }
+        ]
+      },
+      {
+        "mode": "single_sender_1",
+        "n_items": 12,
+        "correct_count": 7,
+        "tie_count": 0,
+        "accuracy": 0.5833333333333334,
+        "accuracy_ci95": [
+          0.31951131254954973,
+          0.8067396863412435
+        ],
+        "predicted_win_rate": 0.5833333333333334,
+        "model_calls_per_item": 2.0,
+        "model_calls_total": 24,
+        "text_prompt_bytes_per_item": 413.0833333333333,
+        "sender_fragment_bytes_per_item": 38.0,
+        "latent_payload_bytes_per_item": 0.0,
+        "total_accounted_bytes_per_item": 413.0833333333333,
+        "correct_candidate_mean_margin": -0.1711121400197347,
+        "wrong_candidate_mean_margin": -0.23928340276082358,
+        "mean_content_preference": 0.06817126274108887,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "correct_candidate": "191",
+            "wrong_candidate": "198",
+            "correct_yes_margin": -0.043704,
+            "wrong_yes_margin": -0.095514,
+            "content_preference": 0.05181,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "correct_candidate": "93",
+            "wrong_candidate": "100",
+            "correct_yes_margin": -0.149778,
+            "wrong_yes_margin": -0.172133,
+            "content_preference": 0.022355,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "correct_candidate": "127",
+            "wrong_candidate": "134",
+            "correct_yes_margin": -0.120699,
+            "wrong_yes_margin": -0.033145,
+            "content_preference": -0.087554,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "correct_candidate": "104",
+            "wrong_candidate": "111",
+            "correct_yes_margin": -0.132827,
+            "wrong_yes_margin": -0.126597,
+            "content_preference": -0.006229,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "correct_candidate": "courier",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": 0.091221,
+            "wrong_yes_margin": -0.150829,
+            "content_preference": 0.24205,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "correct_candidate": "navigator",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": -0.06604,
+            "wrong_yes_margin": -0.475341,
+            "content_preference": 0.409301,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "correct_candidate": "courier",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": 0.20767,
+            "wrong_yes_margin": -0.158721,
+            "content_preference": 0.366391,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "correct_candidate": "auditor",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": -0.472573,
+            "wrong_yes_margin": -0.474606,
+            "content_preference": 0.002032,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "correct_candidate": "cedar",
+            "wrong_candidate": "ember",
+            "correct_yes_margin": -0.169715,
+            "wrong_yes_margin": -0.261727,
+            "content_preference": 0.092012,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "correct_candidate": "ivory",
+            "wrong_candidate": "flint",
+            "correct_yes_margin": -0.363208,
+            "wrong_yes_margin": -0.297169,
+            "content_preference": -0.066039,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "correct_candidate": "ivory",
+            "wrong_candidate": "cobalt",
+            "correct_yes_margin": -0.422223,
+            "wrong_yes_margin": -0.343407,
+            "content_preference": -0.078816,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "correct_candidate": "dune",
+            "wrong_candidate": "cedar",
+            "correct_yes_margin": -0.411469,
+            "wrong_yes_margin": -0.282211,
+            "content_preference": -0.129258,
+            "predicted": "wrong"
+          }
+        ]
+      },
+      {
+        "mode": "no_sender",
+        "n_items": 12,
+        "correct_count": 6,
+        "tie_count": 0,
+        "accuracy": 0.5,
+        "accuracy_ci95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ],
+        "predicted_win_rate": 0.5,
+        "model_calls_per_item": 2.0,
+        "model_calls_total": 24,
+        "text_prompt_bytes_per_item": 383.0833333333333,
+        "sender_fragment_bytes_per_item": 0.0,
+        "latent_payload_bytes_per_item": 0.0,
+        "total_accounted_bytes_per_item": 383.0833333333333,
+        "correct_candidate_mean_margin": -0.3364996910095215,
+        "wrong_candidate_mean_margin": -0.37863532702128094,
+        "mean_content_preference": 0.04213563601175944,
+        "predictions": [
+          {
+            "item_id": "sum_chain-0000",
+            "family": "sum_chain",
+            "correct_candidate": "191",
+            "wrong_candidate": "198",
+            "correct_yes_margin": -0.295912,
+            "wrong_yes_margin": -0.373511,
+            "content_preference": 0.0776,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "sum_chain-0001",
+            "family": "sum_chain",
+            "correct_candidate": "93",
+            "wrong_candidate": "100",
+            "correct_yes_margin": -0.344169,
+            "wrong_yes_margin": -0.349253,
+            "content_preference": 0.005084,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "sum_chain-0002",
+            "family": "sum_chain",
+            "correct_candidate": "127",
+            "wrong_candidate": "134",
+            "correct_yes_margin": -0.352827,
+            "wrong_yes_margin": -0.269112,
+            "content_preference": -0.083715,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "sum_chain-0003",
+            "family": "sum_chain",
+            "correct_candidate": "104",
+            "wrong_candidate": "111",
+            "correct_yes_margin": -0.315493,
+            "wrong_yes_margin": -0.312102,
+            "content_preference": -0.00339,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "role_permutation-0000",
+            "family": "role_permutation",
+            "correct_candidate": "courier",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": -0.03686,
+            "wrong_yes_margin": -0.39066,
+            "content_preference": 0.353801,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0001",
+            "family": "role_permutation",
+            "correct_candidate": "navigator",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": -0.389246,
+            "wrong_yes_margin": -0.701829,
+            "content_preference": 0.312583,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0002",
+            "family": "role_permutation",
+            "correct_candidate": "courier",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": 0.114165,
+            "wrong_yes_margin": -0.263375,
+            "content_preference": 0.377541,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "role_permutation-0003",
+            "family": "role_permutation",
+            "correct_candidate": "auditor",
+            "wrong_candidate": "admin",
+            "correct_yes_margin": -0.72683,
+            "wrong_yes_margin": -0.701829,
+            "content_preference": -0.025001,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0000",
+            "family": "set_intersection",
+            "correct_candidate": "cedar",
+            "wrong_candidate": "ember",
+            "correct_yes_margin": -0.241264,
+            "wrong_yes_margin": -0.378533,
+            "content_preference": 0.137269,
+            "predicted": "correct"
+          },
+          {
+            "item_id": "set_intersection-0001",
+            "family": "set_intersection",
+            "correct_candidate": "ivory",
+            "wrong_candidate": "flint",
+            "correct_yes_margin": -0.406997,
+            "wrong_yes_margin": -0.286376,
+            "content_preference": -0.120621,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0002",
+            "family": "set_intersection",
+            "correct_candidate": "ivory",
+            "wrong_candidate": "cobalt",
+            "correct_yes_margin": -0.406997,
+            "wrong_yes_margin": -0.275779,
+            "content_preference": -0.131218,
+            "predicted": "wrong"
+          },
+          {
+            "item_id": "set_intersection-0003",
+            "family": "set_intersection",
+            "correct_candidate": "dune",
+            "wrong_candidate": "cedar",
+            "correct_yes_margin": -0.635569,
+            "wrong_yes_margin": -0.241264,
+            "content_preference": -0.394304,
+            "predicted": "wrong"
+          }
+        ]
+      }
+    ],
+    "by_family": {
+      "text_concat": {
+        "sum_chain": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 3,
+          "n": 4,
+          "accuracy": 0.75
+        },
+        "set_intersection": {
+          "correct": 1,
+          "n": 4,
+          "accuracy": 0.25
+        }
+      },
+      "single_sender_0": {
+        "sum_chain": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 3,
+          "n": 4,
+          "accuracy": 0.75
+        },
+        "set_intersection": {
+          "correct": 1,
+          "n": 4,
+          "accuracy": 0.25
+        }
+      },
+      "single_sender_1": {
+        "sum_chain": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 4,
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "set_intersection": {
+          "correct": 1,
+          "n": 4,
+          "accuracy": 0.25
+        }
+      },
+      "no_sender": {
+        "sum_chain": {
+          "correct": 2,
+          "n": 4,
+          "accuracy": 0.5
+        },
+        "role_permutation": {
+          "correct": 3,
+          "n": 4,
+          "accuracy": 0.75
+        },
+        "set_intersection": {
+          "correct": 1,
+          "n": 4,
+          "accuracy": 0.25
+        }
+      }
+    },
+    "environment": {
+      "python": "3.14.10",
+      "platform": "Android-13-aarch64-64bit-ELF",
+      "machine": "aarch64",
+      "processor": "",
+      "cpu_count": 8,
+      "process_rss_bytes": 604307456,
+      "system_mem_total_bytes": 7801024512,
+      "timer": "time.perf_counter_ns",
+      "memory_metric": "tracemalloc peak Python allocations (not RSS or energy)"
+    },
+    "option_scoring": {
+      "method": "independent candidate yes/no scoring: margin = logit(' yes') - logit(' no') at final boundary; choose candidate with higher margin",
+      "option_token_ids": {
+        "yes": 9805,
+        "no": 787
+      },
+      "final_layer": 30,
+      "hidden_size": 576
+    },
+    "accounting": {
+      "model_call_definition": "two forward passes per item (one prompt per candidate answer)",
+      "text_prompt_bytes": "sum of UTF-8 bytes of both candidate prompts per item",
+      "sender_fragment_bytes": "sum of UTF-8 bytes of sender fragments across both candidate prompts",
+      "latent_payload_bytes": "0 for yes/no text modes",
+      "cost_matched": false,
+      "note": "A-bias-controlled yes/no format uses 2 calls/item; no latent-bus or cost-matched claim; 12 tasks at default size"
+    }
+  },
+  "uncertainties": {
+    "method": "deterministic 3-family synthetic candidate-scoring tasks; Wilson 95% CI on accuracy per mode; each candidate scored independently",
+    "note": "single small model and 12 items at default size; accuracy is descriptive, not confirmatory; ties count as incorrect"
+  },
+  "deviations": [],
+  "artifacts": [
+    "bench/latent_economy_yesno_pilot.py",
+    "bench/results/wave5_u4_latent_economy_yesno_pilot_v4.json",
+    "bench/LATENT_ECONOMY_PILOT_V4.md"
+  ],
+  "limits": "Development-only U4 yes/no candidate-scoring pilot: one 135M model, synthetic multi-sender tasks, two-call candidate scoring to control A-option bias; no trained latent bus, no multi-agent synergy claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
