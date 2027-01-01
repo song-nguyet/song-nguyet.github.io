@@ -1,17 +1,18 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 52,
+  "big_bet_valid": 53,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 2,
+      "count": 3,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "bench_agent_harness_calibration_v1.json",
-        "bench_agent_rule_text_baseline_v1.json"
+        "bench_agent_rule_text_baseline_v1.json",
+        "bench_agent_rule_text_baseline_v2.json"
       ],
       "statuses": [
         "pilot"
@@ -316,6 +317,19 @@
       "source_commit": "057d9ccb7bcc6fc094145150e027369d089e80fe",
       "split_id": "bench-agent-dev-v1-seed20261230",
       "split_sha256": "69e3b831744f451d09a5c1d16f9ac98db48c4ac4c58a83a42ee5ee7cd1b49f46",
+      "status": "pilot",
+      "study_id": "DRAFT-BENCH-AGENT"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "bench_agent_rule_text_baseline_v2.json",
+      "limits": "Development-only non-model ceiling probe: the v1 surface rule-text parser run on the harder v2 split. not a model or latent-bus result, not empirical agent performance, no confirmatory claim.",
+      "row_count": 4,
+      "source_commit": "285bf57089301bfe410dd595b1066070d438d736",
+      "split_id": "bench-agent-dev-v2-seed20270101",
+      "split_sha256": "5cddf8cbc5d2d1e44c21fb2928dfc4fe76f5d09d55551069122f74ae03c5f7a5",
       "status": "pilot",
       "study_id": "DRAFT-BENCH-AGENT"
     },
@@ -984,5 +998,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 61
+  "total_json_files": 62
 }

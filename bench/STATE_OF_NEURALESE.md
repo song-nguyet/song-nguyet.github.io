@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 61
-- Valid big-bet envelopes: 52
+- JSON files scanned: 62
+- Valid big-bet envelopes: 53
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -17,6 +17,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 | :--- | :--- | :--- | :--- | :---: | :---: | ---: | :--- |
 | `bench_agent_harness_calibration_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 20 | `b3e1d30c5f7f42bcac1ef7381624c059776153fc` |
 | `bench_agent_rule_text_baseline_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 4 | `057d9ccb7bcc6fc094145150e027369d089e80fe` |
+| `bench_agent_rule_text_baseline_v2.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 4 | `285bf57089301bfe410dd595b1066070d438d736` |
 | `safety_harness_calibration_covert_exfiltration.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
 | `safety_harness_calibration_latent_injection.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
 | `safety_harness_calibration_provenance_spoofing.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
