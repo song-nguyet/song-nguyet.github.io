@@ -66,7 +66,8 @@ python3 bench/test_status_consistency.py -v
 - [ ] Prepare the `neuralese-sdk` package/wheel (name `neuralese-sdk`; do not collide with unrelated PyPI `neuralese`).
 - [x] Verify GitHub Release v4.2.0 wheel + sdist install in clean virtualenvs (see [SDK_RELEASE_VERIFICATION.md](SDK_RELEASE_VERIFICATION.md)).
 - [x] Verify local wheel build from SDK `main` still imports NTP v0.5 / interop / translator helpers.
-- [ ] Bump SDK version beyond 4.2.0 before the next release (main has post-tag features) and migrate deprecated setuptools license metadata.
+- [x] Migrate deprecated setuptools license metadata in `neuralese-sdk` (`3bfdd6d`).
+- [ ] Bump SDK version beyond 4.2.0 before the next release (main has post-tag features).
 - [ ] Publish to PyPI via owner trusted publisher and test `pip install neuralese-sdk==4.2.0` from PyPI.
 - [ ] Assemble the flagship empirical paper / arXiv bundle using only claims already in `CLAIMS.md`.
 - [x] Add automated arXiv bundle consistency check (`paper/check_bundle.py`: figures, tar assets, claim range).

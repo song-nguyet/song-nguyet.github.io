@@ -44,7 +44,7 @@ Observed: `4.2.0`.
 Two release-hygiene issues were observed before the next release:
 
 - `main` contains substantial post-`v4.2.0` changes (including NTP v0.5, interop/translator helpers) while `pyproject.toml` and `__version__` still say `4.2.0`; bump the version before building the next publish artifact.
-- setuptools emits deprecation warnings for the TOML-table `project.license`, `tool.setuptools.license-files`, and the MIT classifier; migrate to the SPDX license form before the upstream 2027-02-18 deadline.
+- ~~setuptools deprecation warnings for license metadata~~ — **fixed** in `neuralese-sdk` commit `3bfdd6d` (SPDX `license = "MIT"` + `project.license-files = ["LICENSE"]`, deprecated classifier removed); wheel rebuilt with zero warnings and clean-installed successfully.
 
 ## Remaining work before issue #54 closes
 
