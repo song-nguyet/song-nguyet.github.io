@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 63,
+  "big_bet_valid": 64,
   "by_study": {
     "DRAFT-ALIEN-TELEPATHY": {
       "all_development_only": true,
@@ -204,13 +204,14 @@
     "U8-PRIVACY-FRONTIER": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 19,
+      "count": 20,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
         "wave5_u8_privacy_adaptive_sweep_v2.json",
         "wave5_u8_privacy_calibration_audit_v6.json",
+        "wave5_u8_privacy_calibration_expanded_pooling_v19.json",
         "wave5_u8_privacy_calibration_multi_validation_v18.json",
         "wave5_u8_privacy_calibration_nongaussian_v13.json",
         "wave5_u8_privacy_calibration_pooled_regime_v17.json",
@@ -915,6 +916,19 @@
       "confirmatory_claim": false,
       "development_only": true,
       "evidence_class": "internal_self_reported",
+      "file": "wave5_u8_privacy_calibration_expanded_pooling_v19.json",
+      "limits": "Development-only U8 expanded calibration-pooling audit across seven non-Gaussian synthetic channels and the real SmolLM2-135M mean-token-embedding channel: single-seed tolerant/strict, pooled-two-seed strict, and pooled-six-seed strict minimum-halfwidth floor rules scored on four fresh validation seeds; heuristic correction not a formal coverage guarantee; no contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
+      "row_count": 32,
+      "source_commit": "ad4c730",
+      "split_id": "u8-privacy-calibration-expanded-pooling-v19",
+      "split_sha256": "0e2581cefbbdfd46989d8d734672e338003476566d7b89f9cbe7ea98d5945446",
+      "status": "pilot",
+      "study_id": "U8-PRIVACY-FRONTIER"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
       "file": "wave5_u8_privacy_calibration_multi_validation_v18.json",
       "limits": "Development-only U8 multi-validation-seed calibration audit across seven non-Gaussian synthetic channels and the real SmolLM2-135M mean-token-embedding channel: tolerant single-seed, strict single-seed, and pooled two-seed minimum-halfwidth floor rules scored on four independent validation seeds; heuristic correction not a formal coverage guarantee; no contextual channel at this step, no privacy/security proof, hidden split, confirmatory claim, CLAIMS.md change, or Baseline 2026 change.",
       "row_count": 24,
@@ -1160,5 +1174,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 72
+  "total_json_files": 73
 }

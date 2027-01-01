@@ -99,7 +99,12 @@ follow-up is documented in
 [`PRIVACY_FRONTIER_PILOT_V18.md`](PRIVACY_FRONTIER_PILOT_V18.md): across four validation seeds,
 tolerant df3 confirms systematic under-coverage (mean 0.910, 0/4 seeds met), df5 (5-D)
 confirms 0.9275 (1/4), pooled fixes df3 (0.9875) and df5 (8-D) (0.9925), and embedding pooled
-keeps floor 0.015 / width 0.0567 / mean 0.965 (3/4). A combined cluster+PCA
+keeps floor 0.015 / width 0.0567 / mean 0.965 (3/4). An expanded six-seed calibration-pooling
+follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V19.md`](PRIVACY_FRONTIER_PILOT_V19.md): on four fresh validation
+seeds, pooling six calibration seeds moves df5 (5-D) floor 0.03→0.05 and validation
+0.9275→**0.985** (4/4 seeds), leaves the real embedding channel at floor 0.015 (mean 0.955,
+3/4; width 0.0596), and keeps all other channels ≥4/4 seeds met. A combined cluster+PCA
 defense follow-up is
 documented in [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md): `cluster_8_pca_8`
 gives kNN AUC 0.4914 at utility 0.9519 and `cluster_8_pca_12` gives NB 0.5091 / ridge 0.3998 /
