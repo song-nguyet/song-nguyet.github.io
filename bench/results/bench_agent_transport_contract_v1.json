@@ -1,0 +1,274 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "DRAFT-BENCH-AGENT",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "3bd2b3e9eea88c42cd70613de3631212266a7806",
+  "split": {
+    "split_id": "bench-agent-synthetic-fragment-sum-v1",
+    "split_sha256": "f991a8a1f6ffa182190e97bfdd3c636bd96a9993e9d2e55168502cf475908b3a"
+  },
+  "model_manifest": {
+    "id": "synthetic-transport-contract",
+    "revision": "scaffold-only",
+    "runtime": "stdlib-synthetic"
+  },
+  "seeds": [
+    0
+  ],
+  "metrics": {
+    "row_count": 8,
+    "rows": [
+      {
+        "family": "synthetic_fragment_sum",
+        "mode": "text_relay_equivalent_synthetic",
+        "seed": 0,
+        "n_items": 6,
+        "successes": 6,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6096657120978346,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 21.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "synthetic_fragment_sum",
+        "mode": "latent_k1",
+        "seed": 0,
+        "n_items": 6,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ],
+        "mean_usage": {
+          "payload_bytes": 16.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "synthetic_fragment_sum",
+        "mode": "latent_bus_k3_exact",
+        "seed": 0,
+        "n_items": 6,
+        "successes": 6,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6096657120978346,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 48.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 3.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "synthetic_fragment_sum",
+        "mode": "latent_bus_k3_lossy_mean",
+        "seed": 0,
+        "n_items": 6,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ],
+        "mean_usage": {
+          "payload_bytes": 48.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 3.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "synthetic_fragment_sum",
+        "mode": "repeated_k1",
+        "seed": 0,
+        "n_items": 6,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ],
+        "mean_usage": {
+          "payload_bytes": 48.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 3.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "synthetic_fragment_sum",
+        "mode": "random_slots",
+        "seed": 0,
+        "n_items": 6,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ],
+        "mean_usage": {
+          "payload_bytes": 48.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 3.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "synthetic_fragment_sum",
+        "mode": "slot_shuffle",
+        "seed": 0,
+        "n_items": 6,
+        "successes": 6,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6096657120978346,
+          1.0
+        ],
+        "mean_usage": {
+          "payload_bytes": 48.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 3.0
+        },
+        "budget_failures": 0
+      },
+      {
+        "family": "synthetic_fragment_sum",
+        "mode": "no_sender",
+        "seed": 0,
+        "n_items": 6,
+        "successes": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ],
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        },
+        "budget_failures": 0
+      }
+    ],
+    "aggregate": {
+      "text_relay_equivalent_synthetic": {
+        "successes": 6,
+        "n": 6,
+        "budget_failures": 0,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6096657120978346,
+          1.0
+        ]
+      },
+      "latent_k1": {
+        "successes": 0,
+        "n": 6,
+        "budget_failures": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ]
+      },
+      "latent_bus_k3_exact": {
+        "successes": 6,
+        "n": 6,
+        "budget_failures": 0,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6096657120978346,
+          1.0
+        ]
+      },
+      "latent_bus_k3_lossy_mean": {
+        "successes": 0,
+        "n": 6,
+        "budget_failures": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ]
+      },
+      "repeated_k1": {
+        "successes": 0,
+        "n": 6,
+        "budget_failures": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ]
+      },
+      "random_slots": {
+        "successes": 0,
+        "n": 6,
+        "budget_failures": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ]
+      },
+      "slot_shuffle": {
+        "successes": 6,
+        "n": 6,
+        "budget_failures": 0,
+        "success_rate": 1.0,
+        "ci95": [
+          0.6096657120978346,
+          1.0
+        ]
+      },
+      "no_sender": {
+        "successes": 0,
+        "n": 6,
+        "budget_failures": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.3903342879021653
+        ]
+      }
+    }
+  },
+  "uncertainties": {
+    "method": "deterministic synthetic sender/receiver over 6 fragment-sum items per condition; Wilson 95% CI",
+    "note": "contract scaffold only; synthetic slots, not a model or protocol measurement"
+  },
+  "deviations": [
+    "synthetic_transport_only",
+    "no_real_model_splice",
+    "contract_scaffold_not_protocol_measurement"
+  ],
+  "artifacts": [
+    "bench/agent_transport.py",
+    "bench/agent_transport_pilot.py"
+  ],
+  "limits": "Development-only synthetic transport scaffold: not a model run, not a protocol measurement, not a latent-bus result, no real splice, no hidden split, and no confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false
+}
