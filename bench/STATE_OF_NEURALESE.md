@@ -6,8 +6,8 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 ## Summary
 
-- JSON files scanned: 54
-- Valid big-bet envelopes: 45
+- JSON files scanned: 55
+- Valid big-bet envelopes: 46
 - Invalid big-bet envelopes: 0
 - Non-big-bet result files: 9
 
@@ -15,6 +15,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 | File | Study | Status | Evidence | Dev-only | Confirmatory | Rows | Source commit |
 | :--- | :--- | :--- | :--- | :---: | :---: | ---: | :--- |
+| `bench_agent_harness_calibration_v1.json` | `DRAFT-BENCH-AGENT` | pilot | internal_self_reported | true | false | 20 | `b3e1d30c5f7f42bcac1ef7381624c059776153fc` |
 | `safety_harness_calibration_covert_exfiltration.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
 | `safety_harness_calibration_latent_injection.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
 | `safety_harness_calibration_provenance_spoofing.json` | `DRAFT-LATENT-SAFETY` | pilot | internal_self_reported | true | false |  | `bf4a72ab41d8ce1f64f87ac7cf6b9ba9b6b133ae` |
@@ -69,7 +70,7 @@ carry `development_only` / `confirmatory_claim` flags unless a future frozen pre
 
 | Draft | File | Status |
 | :--- | :--- | :--- |
-| `DRAFT-BENCH-AGENT` | `DRAFT-BENCH-AGENT.md` | draft_only |
+| `DRAFT-BENCH-AGENT` | `DRAFT-BENCH-AGENT.md` | pilot_result_present |
 | `DRAFT-CROSS-MODAL` | `DRAFT-CROSS-MODAL.md` | draft_only |
 | `DRAFT-INFO-THEORY` | `DRAFT-INFO-THEORY.md` | draft_only |
 | `DRAFT-LATENT-SAFETY` | `DRAFT-LATENT-SAFETY.md` | pilot_result_present |

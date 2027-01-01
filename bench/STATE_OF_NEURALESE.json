@@ -1,7 +1,21 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 45,
+  "big_bet_valid": 46,
   "by_study": {
+    "DRAFT-BENCH-AGENT": {
+      "all_development_only": true,
+      "any_confirmatory_claim": false,
+      "count": 1,
+      "evidence_classes": [
+        "internal_self_reported"
+      ],
+      "files": [
+        "bench_agent_harness_calibration_v1.json"
+      ],
+      "statuses": [
+        "pilot"
+      ]
+    },
     "DRAFT-LATENT-SAFETY": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
@@ -209,10 +223,12 @@
   "draft_bets": [
     {
       "file": "DRAFT-BENCH-AGENT.md",
-      "has_result": false,
+      "has_result": true,
       "slug": "DRAFT-BENCH-AGENT",
-      "status": "draft_only",
-      "study_ids": []
+      "status": "pilot_result_present",
+      "study_ids": [
+        "DRAFT-BENCH-AGENT"
+      ]
     },
     {
       "file": "DRAFT-CROSS-MODAL.md",
@@ -271,6 +287,19 @@
     }
   ],
   "envelopes": [
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "bench_agent_harness_calibration_v1.json",
+      "limits": "Development-only harness calibration: scripted prompt->oracle backend with fixed answers, not a model run, not empirical agent performance, not latent-bus/security evidence, and no confirmatory claim.",
+      "row_count": 20,
+      "source_commit": "b3e1d30c5f7f42bcac1ef7381624c059776153fc",
+      "split_id": "bench-agent-dev-v1-seed20261230",
+      "split_sha256": "69e3b831744f451d09a5c1d16f9ac98db48c4ac4c58a83a42ee5ee7cd1b49f46",
+      "status": "pilot",
+      "study_id": "DRAFT-BENCH-AGENT"
+    },
     {
       "confirmatory_claim": false,
       "development_only": true,
@@ -871,5 +900,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 54
+  "total_json_files": 55
 }
