@@ -261,13 +261,19 @@ def main():
                 )
 
                 # Import rejects malformed JSON, then restores exported progress via file picker.
+                before_import = page.evaluate(
+                    "localStorage.getItem('neuralese.academy.progress.v1')"
+                )
                 page.locator("#academy-import").click()
                 expect(page.locator("#academy-transfer-panel")).to_be_visible()
                 expect(page.locator("#academy-import-file-row")).to_be_visible()
                 page.fill("#academy-transfer-json", "{")
                 page.locator("#academy-apply-import").click()
                 expect(page.locator("#academy-transfer-status")).to_contain_text("JSON")
-                assert page.evaluate("localStorage.getItem('neuralese.academy.progress.v1')") is None
+                assert (
+                    page.evaluate("localStorage.getItem('neuralese.academy.progress.v1')")
+                    == before_import
+                )
                 page.set_input_files(
                     "#academy-import-file",
                     files=[{
