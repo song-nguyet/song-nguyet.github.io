@@ -154,3 +154,20 @@ corr 0.943; `slot_shuffle` 13/40 = 0.325; `no_sender` 5/40 = 0.125; `latent_k1` 
 This is development-only synthetic fragment-sum contract evidence: **not** Bench-Agent v2
 JSON-task performance, **not** a latent-bus superiority claim, no LLM text receiver baseline,
 no hidden split, no confirmatory claim; splits/reports/audit/freeze gate/CLAIMS unchanged.
+
+## Qwen2.5-0.5B slot encoder–decoder pilot (2027-01-01)
+
+The same `bench/agent_slot_encoder_pilot.py` pipeline was run with `--sender-model qwen`
+using frozen cached **Qwen2.5-0.5B** final-layer mean-pooled fragment hidden states (896-D,
+pure NumPy, revision `060db649…`), same train seed `20261230` (60 items), held-out seed
+`20270101` (40 items), epochs 600/lr 0.01/seed 7, 16 B float32 slots/K=3=48 B.
+
+Held-out exact accuracy (n=40): `latent_bus_k3` **13/40 = 0.325** [0.201, 0.480], MAE 0.80,
+corr 0.919; `slot_shuffle` 12/40 = 0.300; `no_sender` 5/40 = 0.125; `latent_k1` 4/40 = 0.100;
+`repeated_k1` 4/40 = 0.100; `random_slots` 0/40 = 0.0. Report
+`bench/results/bench_agent_slot_encoder_qwen_pilot_v1.json` validates (deviation
+`one_cached_sender_model_qwen25_05b`). The K=3 vs slot-shuffle gap is small on this single
+synthetic run; keep the weak/negative result without superiority claim. Development-only
+synthetic fragment-sum contract evidence; not Bench-Agent v2 JSON tasks, not latent-bus
+superiority, no LLM text receiver baseline, no hidden split/confirmatory claim; Smol report
+and all protected artifacts unchanged.
