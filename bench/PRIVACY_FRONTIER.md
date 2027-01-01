@@ -71,6 +71,9 @@ reaches independent validation coverage 0.97 (width 0.0575) vs percentile 0.71 (
 (0.0626), and smoothed σ=0.25 0.78 (0.0706). A combined cluster+PCA defense follow-up is
 documented in [`PRIVACY_FRONTIER_PILOT_V9.md`](PRIVACY_FRONTIER_PILOT_V9.md): `cluster_8_pca_8`
 gives kNN AUC 0.4914 at utility 0.9519 and `cluster_8_pca_12` gives NB 0.5091 / ridge 0.3998 /
-kNN 0.5175 at utility 0.9630, versus single-stage kNN 0.60–0.68. Still heuristic/synthetic-
-template only, not a formal guarantee, and still development-only with no privacy/security
-proof.
+kNN 0.5175 at utility 0.9630, versus single-stage kNN 0.60–0.68. A contextual-channel
+combined-defense follow-up is documented in
+[`PRIVACY_FRONTIER_PILOT_V10.md`](PRIVACY_FRONTIER_PILOT_V10.md): on contextual SmolLM2 hidden
+states, `cluster_8_pca_8` lowers kNN to 0.5259 at utility 0.8111 while `cluster_8_scrub` keeps
+utility 0.8389 with kNN 0.5978 and NB 0.3607. Still heuristic/synthetic-template only, not a
+formal guarantee, and still development-only with no privacy/security proof.
