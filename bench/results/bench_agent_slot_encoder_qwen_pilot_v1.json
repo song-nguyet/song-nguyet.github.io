@@ -1,0 +1,342 @@
+{
+  "schema_version": "neuralese-big-bet-result-v1",
+  "study_id": "DRAFT-BENCH-AGENT",
+  "status": "pilot",
+  "evidence_class": "internal_self_reported",
+  "source_commit": "f0263694f724b373a637135a11db188f7d79520a",
+  "split": {
+    "split_id": "bench-agent-fragment-sum-slot-v1-seed20270101",
+    "split_sha256": "7c77d892243be29f26b110604d880451f9f32b8956bbde8c7cc580a6b194f287"
+  },
+  "model_manifest": [
+    {
+      "id": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "hidden_size": 896,
+      "runtime": "pure-numpy-bf16-streaming-contextual-hidden-states",
+      "note": "frozen mean-pooled fragment hidden features; trained numpy linear encoder + receiver MLP"
+    }
+  ],
+  "seeds": [
+    7
+  ],
+  "metrics": {
+    "row_count": 6,
+    "rows": [
+      {
+        "mode": "latent_bus_k3",
+        "seed": 7,
+        "n_items": 40,
+        "successes": 13,
+        "success_rate": 0.325,
+        "mae": 0.8,
+        "correlation": 0.9189588529870738,
+        "mean_usage": {
+          "payload_bytes": 48.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 3.0
+        }
+      },
+      {
+        "mode": "latent_k1",
+        "seed": 7,
+        "n_items": 40,
+        "successes": 4,
+        "success_rate": 0.1,
+        "mae": 2.375,
+        "correlation": 0.5177070575300953,
+        "mean_usage": {
+          "payload_bytes": 16.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 1.0
+        }
+      },
+      {
+        "mode": "repeated_k1",
+        "seed": 7,
+        "n_items": 40,
+        "successes": 4,
+        "success_rate": 0.1,
+        "mae": 2.775,
+        "correlation": 0.4596159308873282,
+        "mean_usage": {
+          "payload_bytes": 48.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 3.0
+        }
+      },
+      {
+        "mode": "slot_shuffle",
+        "seed": 7,
+        "n_items": 40,
+        "successes": 12,
+        "success_rate": 0.3,
+        "mae": 0.975,
+        "correlation": 0.8940693149582937,
+        "mean_usage": {
+          "payload_bytes": 48.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 3.0
+        }
+      },
+      {
+        "mode": "random_slots",
+        "seed": 7,
+        "n_items": 40,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mae": 5.5,
+        "correlation": 0.0,
+        "mean_usage": {
+          "payload_bytes": 48.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 1.0,
+          "slots": 3.0
+        }
+      },
+      {
+        "mode": "no_sender",
+        "seed": 7,
+        "n_items": 40,
+        "successes": 5,
+        "success_rate": 0.125,
+        "mae": 2.35,
+        "correlation": 0.0,
+        "mean_usage": {
+          "payload_bytes": 0.0,
+          "receiver_calls": 1.0,
+          "sender_calls": 0.0,
+          "slots": 0.0
+        }
+      }
+    ],
+    "aggregate": {
+      "latent_bus_k3": {
+        "successes": 13,
+        "n": 40,
+        "budget_failures": 0,
+        "success_rate": 0.325,
+        "ci95": [
+          0.200845022317827,
+          0.47982253810122333
+        ]
+      },
+      "latent_k1": {
+        "successes": 4,
+        "n": 40,
+        "budget_failures": 0,
+        "success_rate": 0.1,
+        "ci95": [
+          0.03957952868260638,
+          0.23051775227522298
+        ]
+      },
+      "repeated_k1": {
+        "successes": 4,
+        "n": 40,
+        "budget_failures": 0,
+        "success_rate": 0.1,
+        "ci95": [
+          0.03957952868260638,
+          0.23051775227522298
+        ]
+      },
+      "slot_shuffle": {
+        "successes": 12,
+        "n": 40,
+        "budget_failures": 0,
+        "success_rate": 0.3,
+        "ci95": [
+          0.18074845229746528,
+          0.45430018818144935
+        ]
+      },
+      "random_slots": {
+        "successes": 0,
+        "n": 40,
+        "budget_failures": 0,
+        "success_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.08762160119728664
+        ]
+      },
+      "no_sender": {
+        "successes": 5,
+        "n": 40,
+        "budget_failures": 0,
+        "success_rate": 0.125,
+        "ci95": [
+          0.054595002509454024,
+          0.26112119838851094
+        ]
+      }
+    },
+    "modes": {
+      "latent_bus_k3": {
+        "n_items": 40,
+        "successes": 13,
+        "exact_accuracy": 0.325,
+        "ci95": [
+          0.200845022317827,
+          0.47982253810122333
+        ],
+        "mae": 0.8,
+        "correlation": 0.9189588529870738,
+        "accounting": {
+          "latent_bytes_per_slot": 16,
+          "slots_per_item": 3,
+          "latent_payload_bytes_per_item": 48,
+          "sender_calls_per_item": 1,
+          "receiver_calls_per_item": 1
+        }
+      },
+      "latent_k1": {
+        "n_items": 40,
+        "successes": 4,
+        "exact_accuracy": 0.1,
+        "ci95": [
+          0.03957952868260638,
+          0.23051775227522298
+        ],
+        "mae": 2.375,
+        "correlation": 0.5177070575300953,
+        "accounting": {
+          "latent_bytes_per_slot": 16,
+          "slots_per_item": 1,
+          "latent_payload_bytes_per_item": 16,
+          "sender_calls_per_item": 1,
+          "receiver_calls_per_item": 1
+        }
+      },
+      "repeated_k1": {
+        "n_items": 40,
+        "successes": 4,
+        "exact_accuracy": 0.1,
+        "ci95": [
+          0.03957952868260638,
+          0.23051775227522298
+        ],
+        "mae": 2.775,
+        "correlation": 0.4596159308873282,
+        "accounting": {
+          "latent_bytes_per_slot": 16,
+          "slots_per_item": 3,
+          "latent_payload_bytes_per_item": 48,
+          "sender_calls_per_item": 1,
+          "receiver_calls_per_item": 1
+        }
+      },
+      "slot_shuffle": {
+        "n_items": 40,
+        "successes": 12,
+        "exact_accuracy": 0.3,
+        "ci95": [
+          0.18074845229746528,
+          0.45430018818144935
+        ],
+        "mae": 0.975,
+        "correlation": 0.8940693149582937,
+        "accounting": {
+          "latent_bytes_per_slot": 16,
+          "slots_per_item": 3,
+          "latent_payload_bytes_per_item": 48,
+          "sender_calls_per_item": 1,
+          "receiver_calls_per_item": 1
+        }
+      },
+      "random_slots": {
+        "n_items": 40,
+        "successes": 0,
+        "exact_accuracy": 0.0,
+        "ci95": [
+          0.0,
+          0.08762160119728664
+        ],
+        "mae": 5.5,
+        "correlation": 0.0,
+        "accounting": {
+          "latent_bytes_per_slot": 16,
+          "slots_per_item": 3,
+          "latent_payload_bytes_per_item": 48,
+          "sender_calls_per_item": 1,
+          "receiver_calls_per_item": 1
+        }
+      },
+      "no_sender": {
+        "n_items": 40,
+        "successes": 5,
+        "exact_accuracy": 0.125,
+        "ci95": [
+          0.054595002509454024,
+          0.26112119838851094
+        ],
+        "mae": 2.35,
+        "correlation": 0.0,
+        "accounting": {
+          "latent_bytes_per_slot": 16,
+          "slots_per_item": 0,
+          "latent_payload_bytes_per_item": 0,
+          "sender_calls_per_item": 0,
+          "receiver_calls_per_item": 1
+        }
+      }
+    },
+    "slot_contract": {
+      "slot_values": 4,
+      "slot_bytes": 16,
+      "latent_dim": 4,
+      "dtype": "float32",
+      "modes": [
+        "latent_bus_k3",
+        "latent_k1",
+        "repeated_k1",
+        "slot_shuffle",
+        "random_slots",
+        "no_sender"
+      ]
+    },
+    "training": {
+      "train_split_id": "bench-agent-fragment-sum-slot-v1-seed20261230",
+      "train_split_sha256": "0113b377a8f050a6a7467f220110bfcdb06a3954d4ea10ed7178ebe1c8801038",
+      "test_split_id": "bench-agent-fragment-sum-slot-v1-seed20270101",
+      "test_split_sha256": "7c77d892243be29f26b110604d880451f9f32b8956bbde8c7cc580a6b194f287",
+      "train_seed": 20261230,
+      "test_seed": 20270101,
+      "train_items": 60,
+      "test_items": 40,
+      "epochs": 600,
+      "learning_rate": 0.01,
+      "seeds": {
+        "7": {
+          "final_loss": 0.24620436271423357,
+          "initial_loss": 2.5665943901243042,
+          "epochs": 600,
+          "parameter_count": 4445
+        }
+      }
+    }
+  },
+  "uncertainties": {
+    "method": "Wilson 95% CI on held-out exact accuracy per mode; MAE and Pearson correlation for regression diagnostics",
+    "note": "single small training seed(s) on a synthetic fragment-sum contract; no confirmatory inference"
+  },
+  "deviations": [
+    "synthetic_fragment_sum_contract_only",
+    "one_cached_sender_model_qwen25_05b",
+    "no_llm_text_receiver_baseline",
+    "small_trained_receiver_mlp"
+  ],
+  "artifacts": [
+    "bench/agent_slot_encoder_pilot.py",
+    "bench/agent_transport.py",
+    "bench/results/bench_agent_slot_encoder_qwen_pilot_v1.json"
+  ],
+  "limits": "Development-only synthetic fragment-sum contract pilot: not Bench-Agent v2 JSON tasks, not a latent-bus superiority claim, no LLM text receiver baseline, no hidden split, and no confirmatory claim.",
+  "development_only": true,
+  "confirmatory_claim": false
+}

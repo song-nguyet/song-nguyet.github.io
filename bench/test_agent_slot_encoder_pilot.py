@@ -36,6 +36,30 @@ class FakeEmbedder:
         return np.asarray(rows, dtype=np.float64)
 
 
+class FakeQwenBackend:
+    num_layers = 24
+    hidden_size = 4
+
+    def __init__(self):
+        self.calls = []
+
+    def encode(self, text):
+        return [ord(ch) % 13 + 1 for ch in str(text)]
+
+    def capture_states(self, sequences, layers):
+        self.calls.append(([list(seq) for seq in sequences], list(layers)))
+        frames = []
+        for seq in sequences:
+            frames.append([[tok, tok * 2, tok + 1, tok - 1] for tok in seq])
+        return {24: np.asarray(frames, dtype=np.float64)}
+
+
+class FakeQwenFeatureEmbedder(FakeEmbedder):
+    model_id = "Qwen/Qwen2.5-0.5B"
+    revision = "060db6499f32faf8b98477b0a26969ef7d8b9987"
+    runtime = "test-qwen"
+
+
 class TestSlotEncoderPilot(unittest.TestCase):
     def test_fragment_sum_split_is_deterministic_and_answers_sum(self):
         s1 = pilot.generate_fragment_sum_split(seed=7, items_per_family=12)
@@ -51,6 +75,66 @@ class TestSlotEncoderPilot(unittest.TestCase):
             self.assertEqual(sum(vals), item["answer"])
             self.assertTrue(3 <= item["answer"] <= 15)
         self.assertEqual(len(pilot.split_hash(s1)), 64)
+
+    def test_qwen_embedder_groups_lengths_and_mean_pools_in_order(self):
+        backend = FakeQwenBackend()
+        embedder = pilot.QwenHiddenEmbedder(backend=backend)
+        texts = ["ab", "a", "abc", "xy"]
+        got = embedder.encode_texts(texts)
+        self.assertEqual(got.shape, (4, 4))
+        for i, text in enumerate(texts):
+            toks = backend.encode(text)
+            want = [
+                float(np.mean([t for t in toks])),
+                float(np.mean([t * 2 for t in toks])),
+                float(np.mean([t + 1 for t in toks])),
+                float(np.mean([t - 1 for t in toks])),
+            ]
+            np.testing.assert_allclose(got[i], want)
+        self.assertEqual(embedder.hidden_size, 4)
+        self.assertEqual(embedder.model_id, "Qwen/Qwen2.5-0.5B")
+        self.assertEqual(embedder.revision, "060db6499f32faf8b98477b0a26969ef7d8b9987")
+        # Texts of different lengths must be captured in separate batches.
+        self.assertEqual(len(backend.calls), 3)
+        self.assertTrue(all(layers == [24] for _, layers in backend.calls))
+
+    def test_qwen_model_deviations_and_manifest_are_selected(self):
+        report = pilot.run_pilot(
+            source_commit="abcdef1",
+            embedder=FakeQwenFeatureEmbedder(),
+            train_items=4,
+            test_items=4,
+            epochs=2,
+            seeds=(7,),
+        )
+        self.assertEqual(validate_result.validate_result(report), [])
+        self.assertIn("one_cached_sender_model_qwen25_05b", report["deviations"])
+        self.assertNotIn("one_cached_sender_model_smollm2", report["deviations"])
+        self.assertEqual(report["model_manifest"][0]["id"], "Qwen/Qwen2.5-0.5B")
+        self.assertEqual(report["model_manifest"][0]["hidden_size"], 16)
+        self.assertIn("bench/results/bench_agent_slot_encoder_qwen_pilot_v1.json", report["artifacts"])
+        self.assertNotIn("bench/results/bench_agent_slot_encoder_pilot_v1.json", report["artifacts"])
+        smol = pilot.run_pilot(
+            source_commit="abcdef1",
+            embedder=FakeEmbedder(),
+            train_items=4,
+            test_items=4,
+            epochs=1,
+            seeds=(7,),
+        )
+        self.assertIn("bench/results/bench_agent_slot_encoder_pilot_v1.json", smol["artifacts"])
+
+    def test_qwen_default_output_and_overwrite_guard(self):
+        self.assertEqual(pilot.DEFAULT_QWEN_OUT, pilot.BENCH_DIR / "results" / "bench_agent_slot_encoder_qwen_pilot_v1.json")
+        self.assertNotEqual(pilot.DEFAULT_QWEN_OUT, pilot.DEFAULT_OUT)
+        before = pilot.DEFAULT_OUT.read_bytes()
+        rc = pilot.main([
+            "--sender-model", "qwen",
+            "--source-commit", "abcdef1",
+            "--out", str(pilot.DEFAULT_OUT),
+        ])
+        self.assertEqual(rc, 2)
+        self.assertEqual(pilot.DEFAULT_OUT.read_bytes(), before)
 
     def test_train_and_test_id_sets_are_disjoint(self):
         train = pilot.generate_fragment_sum_split(seed=20261230, items_per_family=12)
