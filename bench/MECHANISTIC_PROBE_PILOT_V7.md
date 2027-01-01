@@ -1,6 +1,9 @@
 # U7 Mechanistic Probe v7 — Pythia-70M clean/corrupt readout feasibility pilot
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`MECHANISTIC_PROBE_PILOT_V8.md`](MECHANISTIC_PROBE_PILOT_V8.md) runs boundary
+patching at Pythia boundaries 1–6: tiny deltas (max +0.0219), random control comparable to
+probe at layers 3–5, probe test accuracy 0.417–0.542 — no robust patching signal.
 **Runner commit:** `de8710c` (`bench/mechanistic_pythia_readout_pilot.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_pythia70m_readout_pilot_v7.json`
 **Result SHA-256:** `d4aee6dbbd2d14189fb7b91f00e340b6f1945abfdd2d6439b8a0755f291a64e1`

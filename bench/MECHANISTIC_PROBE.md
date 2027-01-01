@@ -38,6 +38,8 @@ top-16 individual-neuron follow-up is documented in
 is −0.0515; no individual neuron explains the layer-level effect. A third-family
 clean/corrupt readout check on Pythia-70M is documented in
 [`MECHANISTIC_PROBE_PILOT_V7.md`](MECHANISTIC_PROBE_PILOT_V7.md): weak positive gaps on train
-(+0.0514, 12/16) and held-out (+0.0195, 7/12), no patching/SAE run — a weak positive readout
-direction, not a robust second patching-positive family. All remain development-only with no
-SAE baseline or mechanistic claim.
+(+0.0514, 12/16) and held-out (+0.0195, 7/12). A boundary-patching follow-up is documented in
+[`MECHANISTIC_PROBE_PILOT_V8.md`](MECHANISTIC_PROBE_PILOT_V8.md): boundaries 1–6 show tiny
+deltas (max +0.0219 at boundary 6; random direction comparable to probe at layers 3–5; probe
+test accuracy 0.417–0.542) — no robust patching signal, no SAE run. All remain development-only
+with no SAE baseline or mechanistic claim.
