@@ -18,12 +18,16 @@ def _fixture(root: Path) -> None:
     (root / "paper" / "fig.png").write_bytes(b"png")
     (root / "assets").mkdir()
     (root / "assets" / "fig.png").write_bytes(b"png")
-    (root / "paper" / "abstract.txt").write_text("C01-C53\n", encoding="utf-8")
+    (root / "paper" / "abstract.txt").write_text(
+        "C01-C53\nAll results have zero external empirical reproductions.\n", encoding="utf-8"
+    )
     (root / "paper" / "flagship_empirical_v1.tex").write_text(
-        "Preprint Draft v3.8\n\\includegraphics{../assets/fig.png}\nC01--C53\n", encoding="utf-8"
+        "\\author{Song Nguyet}\nPreprint Draft v3.8 (0 External Reproductions)\n"
+        "\\includegraphics{../assets/fig.png}\nC01--C53\n",
+        encoding="utf-8",
     )
     (root / "paper" / "ARXIV_SUBMISSION.md").write_text(
-        "Preprint draft v3.8; 1 figures\n", encoding="utf-8"
+        "Song Nguyet | CC BY 4.0 | Preprint draft v3.8; 1 figures\n", encoding="utf-8"
     )
     (root / "paper" / "build_arxiv_bundle.py").write_text("# builder\n", encoding="utf-8")
     (root / ".github" / "workflows" / "paper.yml").write_text(
@@ -68,7 +72,9 @@ class TestPaperBundle(unittest.TestCase):
             root = Path(td)
             _fixture(root)
             (root / "paper" / "flagship_empirical_v1.tex").write_text(
-                "\\includegraphics{../assets/fig.png}\nC01--C53 C99\n", encoding="utf-8"
+                "\\author{Song Nguyet}\nPreprint Draft v3.8 (0 External Reproductions)\n"
+                "\\includegraphics{../assets/fig.png}\nC01--C53 C99\n",
+                encoding="utf-8",
             )
             errors = cb.check_bundle(root)
             self.assertTrue(any("C99" in e for e in errors))

@@ -87,6 +87,15 @@ def check_bundle(root: Path) -> list[str]:
         errors.append(
             f"ARXIV_SUBMISSION.md figure count {meta_figures.group(1)} != tex {len(figures)}"
         )
+    normalized_abstract = " ".join(abstract.split()).lower()
+    if "zero external empirical reproductions" not in normalized_abstract:
+        errors.append("abstract.txt must state zero external empirical reproductions")
+    if "0 External Reproductions" not in tex:
+        errors.append("flagship tex must state 0 External Reproductions")
+    if "Song Nguyet" not in metadata or "Song Nguyet" not in tex:
+        errors.append("author metadata must contain Song Nguyet in both metadata and tex")
+    if "CC BY 4.0" not in metadata:
+        errors.append("ARXIV_SUBMISSION.md must record the CC BY 4.0 license")
     return errors
 
 

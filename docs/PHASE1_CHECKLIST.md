@@ -75,7 +75,7 @@ python3 bench/test_status_consistency.py -v
 - [x] Add automated arXiv bundle consistency check (`paper/check_bundle.py`: figures, builder, claim range).
 - [x] Fix arXiv bundle to self-contained root layout (`paper/build_arxiv_bundle.py`: rewritten `assets/` paths, standalone compile verified in workflow).
 - [x] Prepare arXiv metadata and pre-upload checklist in `paper/ARXIV_SUBMISSION.md`.
-- [ ] Check every headline number has a ledger row, seed, artifact/hash, and limitation.
+- [x] Check every headline number has a ledger row, seed, artifact/hash, and limitation (automated claim-citation, claim-structure, evidence-hash and paper-bundle checks).
 - [ ] Complete the arXiv #1 submission checklist.
 
 **Done when:** package installs cleanly from a clean environment and the paper bundle passes an evidence/claims audit.
