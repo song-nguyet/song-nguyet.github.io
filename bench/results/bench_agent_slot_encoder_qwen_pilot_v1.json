@@ -3,7 +3,7 @@
   "study_id": "DRAFT-BENCH-AGENT",
   "status": "pilot",
   "evidence_class": "internal_self_reported",
-  "source_commit": "1ba6eacab7d07f963920d639f85f79b7c534dd84",
+  "source_commit": "f0263694f724b373a637135a11db188f7d79520a",
   "split": {
     "split_id": "bench-agent-fragment-sum-slot-v1-seed20270101",
     "split_sha256": "7c77d892243be29f26b110604d880451f9f32b8956bbde8c7cc580a6b194f287"
@@ -334,7 +334,7 @@
   "artifacts": [
     "bench/agent_slot_encoder_pilot.py",
     "bench/agent_transport.py",
-    "bench/results/bench_agent_slot_encoder_pilot_v1.json"
+    "bench/results/bench_agent_slot_encoder_qwen_pilot_v1.json"
   ],
   "limits": "Development-only synthetic fragment-sum contract pilot: not Bench-Agent v2 JSON tasks, not a latent-bus superiority claim, no LLM text receiver baseline, no hidden split, and no confirmatory claim.",
   "development_only": true,
