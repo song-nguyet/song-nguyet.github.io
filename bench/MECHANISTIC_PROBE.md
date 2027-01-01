@@ -41,5 +41,8 @@ clean/corrupt readout check on Pythia-70M is documented in
 (+0.0514, 12/16) and held-out (+0.0195, 7/12). A boundary-patching follow-up is documented in
 [`MECHANISTIC_PROBE_PILOT_V8.md`](MECHANISTIC_PROBE_PILOT_V8.md): boundaries 1–6 show tiny
 deltas (max +0.0219 at boundary 6; random direction comparable to probe at layers 3–5; probe
-test accuracy 0.417–0.542) — no robust patching signal, no SAE run. All remain development-only
-with no SAE baseline or mechanistic claim.
+test accuracy 0.417–0.542) — no robust patching signal. An SAE baseline at Qwen layer 18 is
+documented in [`MECHANISTIC_PROBE_PILOT_V9.md`](MECHANISTIC_PROBE_PILOT_V9.md): top-k SAE
+(896 dict, top-k 16, 200 epochs; train MSE 324.31→0.0282) selected 16 features; best feature
+Δ +0.0139 (2.9% of +0.4765 gap) vs full +0.3162 / probe +0.2898 — no single SAE feature
+localizes the effect. All remain development-only with no mechanistic claim.

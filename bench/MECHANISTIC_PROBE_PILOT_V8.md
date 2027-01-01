@@ -1,6 +1,9 @@
 # U7 Mechanistic Probe v8 — Pythia-70M boundary-patching feasibility pilot
 
 **Status:** development-only pilot · 2027-01-01
+**Follow-up:** [`MECHANISTIC_PROBE_PILOT_V9.md`](MECHANISTIC_PROBE_PILOT_V9.md) adds the Qwen
+layer-18 SAE baseline: top-k SAE trained on 384 train tokens (MSE 324.31→0.0282), best of 16
+selected features Δ +0.0139 vs full +0.3162 / probe +0.2898 — no single-feature localization.
 **Runner commit:** `663ee0d` (`bench/mechanistic_pythia_patching_pilot.py`)
 **Result artifact:** `bench/results/wave5_u7_mechanistic_pythia70m_patching_pilot_v8.json`
 **Result SHA-256:** `62467655f62dab9ea7b509d63840605e63f8ce6959237b3ba10c88d820a2ae5a`
