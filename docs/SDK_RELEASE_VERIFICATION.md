@@ -4,7 +4,22 @@
 
 This note records a clean-environment installation check of the published GitHub Release artifacts. It is an internal verification, not an external independent reproduction.
 
-## Release artifacts checked
+## v4.3.0 GitHub Release (published 2027-01-01)
+
+Release: [`v4.3.0`](https://github.com/song-nguyet/neuralese-sdk/releases/tag/v4.3.0) · target `bfcc7f31dfe2870ca2a3086d3e5979a7319cae0e`
+
+| Artifact | Size | SHA-256 |
+| :--- | ---: | :--- |
+| `neuralese_sdk-4.3.0-py3-none-any.whl` | 61,220 B | `e078498bb6fcd8210fb3b6afa437759c2715b5845c53b7125de0d8e91f2c8345` |
+| `neuralese_sdk-4.3.0.tar.gz` | 72,237 B | `e251789064e73ad857b52deff3d71708436e222ee14ec79638f74ec8475a284c` |
+| `neuralese-cli-linux-x86_64` | 2,433,088 B | `65beaf4d2f7910f786312e9a5f9ecfc86a5d8b70a8acdbd19708c5aaea269f24` |
+| `neuralese-cli-macos-arm64` | 2,044,464 B | `b697daf5e21932334bcd09ead4a57d4d6b18cb735bda87055741e15a0b5729d4` |
+| `neuralese-cli-windows-x86_64.exe` | 2,195,968 B | `4af20e7eedce6d2d1cdc16a0411253c928770b126de09455c4b0387070ef3ce8` |
+| `Neuralese_SDK_Architecture_v4.0.pdf` | 119,540 B | `ba9b6441d591764be73f1a0d7e3571b5340c547b033eeacea2f7f75f442602a6` |
+
+Clean-venv check from this release wheel: installs `neuralese_sdk` `4.3.0`; imports `neuralese_sdk`, `neuralese_sdk.ntp05`, and `neuralese_sdk.translator`. Release asset workflow `release_matrix_and_pdf.yml` run `53086990413` succeeded.
+
+## Release artifacts checked (v4.2.0)
 
 | Artifact | Size | SHA-256 (release digest) |
 | :--- | ---: | :--- |

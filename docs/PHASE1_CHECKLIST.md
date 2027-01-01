@@ -69,6 +69,7 @@ python3 bench/test_status_consistency.py -v
 - [x] Verify local wheel build from SDK `main` still imports NTP v0.5 / interop / translator helpers.
 - [x] Migrate deprecated setuptools license metadata in `neuralese-sdk` (`3bfdd6d`).
 - [x] Bump SDK package/Cargo version to `4.3.0` for post-v4.2.0 features (`a8b428a`).
+- [x] Publish GitHub Release `v4.3.0` with wheel/sdist/CLI/PDF assets and verify clean-venv wheel install (`e078498b…`).
 - [ ] Publish to PyPI via owner trusted publisher and test `pip install neuralese-sdk==4.3.0` from PyPI.
 - [ ] Assemble the flagship empirical paper / arXiv bundle using only claims already in `CLAIMS.md`.
 - [x] Add automated arXiv bundle consistency check (`paper/check_bundle.py`: figures, builder, claim range).
