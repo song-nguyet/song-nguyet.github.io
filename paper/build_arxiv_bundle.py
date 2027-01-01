@@ -10,6 +10,7 @@ stores the tex and figures at the archive root.
 from __future__ import annotations
 
 import argparse
+import gzip
 import io
 import re
 import tarfile
@@ -41,17 +42,19 @@ def build_bundle(root: Path, out_path: Path) -> list[str]:
 
     out_path = out_path.resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(out_path, "w:gz") as tf:
-        def add_bytes(name: str, data: bytes) -> None:
-            info = tarfile.TarInfo(name=name)
-            info.size = len(data)
-            info.mtime = 0
-            info.mode = 0o644
-            tf.addfile(info, io.BytesIO(data))
+    with out_path.open("wb") as raw:
+        with gzip.GzipFile(fileobj=raw, mode="wb", filename="", mtime=0) as gz:
+            with tarfile.open(fileobj=gz, mode="w") as tf:
+                def add_bytes(name: str, data: bytes) -> None:
+                    info = tarfile.TarInfo(name=name)
+                    info.size = len(data)
+                    info.mtime = 0
+                    info.mode = 0o644
+                    tf.addfile(info, io.BytesIO(data))
 
-        add_bytes("flagship_empirical_v1.tex", rewritten.encode("utf-8"))
-        for asset_rel in sorted(assets):
-            add_bytes(f"assets/{asset_rel}", assets[asset_rel].read_bytes())
+                add_bytes("flagship_empirical_v1.tex", rewritten.encode("utf-8"))
+                for asset_rel in sorted(assets):
+                    add_bytes(f"assets/{asset_rel}", assets[asset_rel].read_bytes())
     return sorted(assets)
 
 

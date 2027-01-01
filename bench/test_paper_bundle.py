@@ -2,6 +2,7 @@
 """Tests for paper/check_bundle.py."""
 from __future__ import annotations
 
+import hashlib
 import tarfile
 import tempfile
 import unittest
@@ -68,6 +69,19 @@ class TestPaperBundle(unittest.TestCase):
             )
             errors = cb.check_bundle(root)
             self.assertTrue(any("C99" in e for e in errors))
+
+    def test_builder_is_byte_deterministic(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _fixture(root)
+            first = root / "a.tar.gz"
+            second = root / "b.tar.gz"
+            bab.build_bundle(root, first)
+            bab.build_bundle(root, second)
+            self.assertEqual(
+                hashlib.sha256(first.read_bytes()).hexdigest(),
+                hashlib.sha256(second.read_bytes()).hexdigest(),
+            )
 
     def test_builder_rewrites_paths_and_embeds_assets_at_root(self) -> None:
         with tempfile.TemporaryDirectory() as td:
