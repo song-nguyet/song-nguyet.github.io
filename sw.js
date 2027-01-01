@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neuralese-observatory-pwa-v6.6.0';
+const CACHE_NAME = 'neuralese-observatory-pwa-v6.6.1';
 const CORE_ASSETS = [
   './',
   './index.html',

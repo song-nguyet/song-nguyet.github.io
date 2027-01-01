@@ -36,6 +36,7 @@ const copy = {
     applyImport: 'Áp dụng nhập',
     closeTransfer: 'Đóng',
     exportReady: 'Đã tạo JSON tiến độ. Sao chép nội dung hoặc tải tệp.',
+    exportSavedAndroid: (location) => `Đã lưu tệp JSON vào ${location}.`,
     importDone: 'Đã nhập tiến độ từ JSON.',
     importEmpty: 'Hãy dán JSON hoặc chọn tệp trước.',
     importInvalidJson: 'Không đọc được JSON.',
@@ -155,6 +156,7 @@ const copy = {
     applyImport: 'Apply import',
     closeTransfer: 'Close',
     exportReady: 'Progress JSON generated. Copy the text or download the file.',
+    exportSavedAndroid: (location) => `Saved the JSON file to ${location}.`,
     importDone: 'Progress imported from JSON.',
     importEmpty: 'Paste JSON or choose a file first.',
     importInvalidJson: 'Could not read that JSON.',
@@ -737,6 +739,23 @@ export function createAcademyApp({
 
   function downloadExport() {
     const json = elements.transferJson?.value || progressStore.exportData();
+    const language = progressStore.load().language;
+    const androidBridge = window?.AndroidPocketBridge;
+    if (androidBridge && typeof androidBridge.saveProgressJson === 'function') {
+      try {
+        const result = JSON.parse(androidBridge.saveProgressJson('neuralese-academy-progress.json', json));
+        if (result?.ok) {
+          if (elements.transferStatus) {
+            elements.transferStatus.textContent = copy[language].exportSavedAndroid(
+              result.location || 'Download/NeuraleseAcademy',
+            );
+          }
+          return;
+        }
+      } catch {
+        // Fall through to the browser download path when the native bridge is unavailable.
+      }
+    }
     try {
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -752,7 +771,7 @@ export function createAcademyApp({
       // The JSON remains visible in the textarea for manual copy even if download is unavailable.
     }
     if (elements.transferStatus) {
-      elements.transferStatus.textContent = copy[progressStore.load().language].exportReady;
+      elements.transferStatus.textContent = copy[language].exportReady;
     }
   }
 
