@@ -481,7 +481,8 @@ function renderMultislot(body, lesson, language, input, onChange) {
   const choose = nextMode => onChange({
     ...input,
     mode: nextMode,
-    compared: [...new Set([...compared, nextMode])],
+    // The mode currently displayed counts as viewed when the learner switches.
+    compared: [...new Set([...compared, mode, nextMode])],
   });
   body.replaceChildren(
     h('fieldset', { className: 'academy-fieldset' },
