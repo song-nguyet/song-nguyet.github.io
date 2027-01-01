@@ -1,16 +1,17 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 48,
+  "big_bet_valid": 49,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 1,
+      "count": 2,
       "evidence_classes": [
         "internal_self_reported"
       ],
       "files": [
-        "bench_agent_harness_calibration_v1.json"
+        "bench_agent_harness_calibration_v1.json",
+        "bench_agent_rule_text_baseline_v1.json"
       ],
       "statuses": [
         "pilot"
@@ -297,6 +298,19 @@
       "limits": "Development-only harness calibration: scripted prompt->oracle backend with fixed answers, not a model run, not empirical agent performance, not latent-bus/security evidence, and no confirmatory claim.",
       "row_count": 20,
       "source_commit": "b3e1d30c5f7f42bcac1ef7381624c059776153fc",
+      "split_id": "bench-agent-dev-v1-seed20261230",
+      "split_sha256": "69e3b831744f451d09a5c1d16f9ac98db48c4ac4c58a83a42ee5ee7cd1b49f46",
+      "status": "pilot",
+      "study_id": "DRAFT-BENCH-AGENT"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "bench_agent_rule_text_baseline_v1.json",
+      "limits": "Development-only non-model rule-text parser baseline (text_relay mode only): not a model or latent-bus result, not empirical agent performance, no confirmatory claim.",
+      "row_count": 4,
+      "source_commit": "057d9ccb7bcc6fc094145150e027369d089e80fe",
       "split_id": "bench-agent-dev-v1-seed20261230",
       "split_sha256": "69e3b831744f451d09a5c1d16f9ac98db48c4ac4c58a83a42ee5ee7cd1b49f46",
       "status": "pilot",
@@ -928,5 +942,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 57
+  "total_json_files": 58
 }
