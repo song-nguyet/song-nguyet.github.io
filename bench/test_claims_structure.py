@@ -9,7 +9,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CLAIMS_PATH = REPO_ROOT / "CLAIMS.md"
 SECTION_RE = re.compile(r"(?ms)^## (C\d+)\b.*?$\n(.*?)(?=^## |\Z)")
-STATUS_RE = re.compile(r"\*\*(Measured|Demo|Formal model)\.\*\*")
+STATUS_RE = re.compile(r"\*\*(Measured|Demo|Formal model)(?: \([^)]*\))?\.\*\*")
 
 
 class TestClaimsStructure(unittest.TestCase):
