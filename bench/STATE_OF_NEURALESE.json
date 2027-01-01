@@ -1,6 +1,6 @@
 {
   "big_bet_invalid": [],
-  "big_bet_valid": 58,
+  "big_bet_valid": 59,
   "by_study": {
     "DRAFT-BENCH-AGENT": {
       "all_development_only": true,
@@ -113,7 +113,7 @@
     "U4-LATENT-ECONOMY": {
       "all_development_only": true,
       "any_confirmatory_claim": false,
-      "count": 5,
+      "count": 6,
       "evidence_classes": [
         "internal_self_reported"
       ],
@@ -121,6 +121,7 @@
         "wave5_u4_latent_economy_pilot_v1.json",
         "wave5_u4_latent_economy_qwen_pilot_v3.json",
         "wave5_u4_latent_economy_small_model_pilot_v2.json",
+        "wave5_u4_latent_economy_text_baseline_v6.json",
         "wave5_u4_latent_economy_trained_bus_v5.json",
         "wave5_u4_latent_economy_yesno_pilot_v4.json"
       ],
@@ -556,6 +557,19 @@
       "source_commit": "c58c365",
       "split_id": "latent-economy-dev-v1-seed20261229",
       "split_sha256": "6757957c0bc846e4e9131ab0fd2a31b81c5173e23503fd05c011ffd145698210",
+      "status": "pilot",
+      "study_id": "U4-LATENT-ECONOMY"
+    },
+    {
+      "confirmatory_claim": false,
+      "development_only": true,
+      "evidence_class": "internal_self_reported",
+      "file": "wave5_u4_latent_economy_text_baseline_v6.json",
+      "limits": "Development-only U4 LLM text-receiver baseline: one 135M model, held-out synthetic multi-sender tasks (20 items/family), two-option final-layer readout with alternating option order, one seed; no trained latent bus in this run, no synergy claim, no hidden split, no confirmatory claim, and no CLAIMS.md or Baseline 2026 change.",
+      "row_count": 4,
+      "source_commit": "ce0e720",
+      "split_id": "u4-latent-economy-text-baseline-v6",
+      "split_sha256": "9119431dfb812e28fbd753f057e39e33d5a69c1fb82df696d0b868bc0bd331d6",
       "status": "pilot",
       "study_id": "U4-LATENT-ECONOMY"
     },
@@ -1068,5 +1082,5 @@
   ],
   "results_dir": "results",
   "schema": "neuralese.state-of-neuralese.v1",
-  "total_json_files": 67
+  "total_json_files": 68
 }
