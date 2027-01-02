@@ -60,13 +60,13 @@ import extract_causal_relay24_sq_fine_grid as cr24_ext  # noqa: E402
 import extract_causal_relay27_pythia as cr27_ext  # noqa: E402
 from causal_relay_stats import canonical_json_sha256  # noqa: E402
 from extract_causal_relay15_neutral_maps import fit_maps_for_layer  # noqa: E402
+from extract_causal_relay17_oot_prefix import strip_oot_cue  # noqa: E402
 from extract_causal_relay27_pythia import (  # noqa: E402
     PYTHIA_DIR,
     PYTHIA_REV,
     _byte_spans,
-    ensure_pythia_cached,
 )
-from extract_causal_relay29_pythia_smol import _aligned_indices  # noqa: E402
+from extract_causal_relay33_into_pythia import _ensure_pinned_pythia  # noqa: E402
 from full_30layer_latent_cot_benchmark import (  # noqa: E402
     ExactBPETokenizer,
     SmolLM2Full30LayerEngine,
@@ -88,12 +88,18 @@ from qwen25_streaming import (  # noqa: E402
 from run_causal_relay02 import EXPECTED_SPLIT_SHA, QWEN_DIR, TMP_ROOT  # noqa: E402
 from run_causal_relay04_stitching import EXPECTED_OOT_SHA  # noqa: E402
 from run_causal_relay06_residual_stitch import EXPECTED_NEUTRAL_SHA  # noqa: E402
+from run_causal_relay12_k4_dualbasis import select_k4_slots  # noqa: E402
 from run_causal_relay_audit import forward_hooked  # noqa: E402
 
 CACHE_DIR = TMP_ROOT / "causal_relay_35_cache"
 CR24_NPZ = TMP_ROOT / "causal_relay_24_cache" / "sq_fine_grid_and_maps.npz"
 CR27_NPZ = TMP_ROOT / "causal_relay_27_cache" / "pythia70m_to_qwen_maps.npz"
 CR27_META = TMP_ROOT / "causal_relay_27_cache" / "meta.json"
+
+
+def _aligned_indices(sa: List[Tuple[int, int]], sb: List[Tuple[int, int]]) -> List[Tuple[int, int]]:
+    b_map = {sp: j for j, sp in enumerate(sb) if j > 0}
+    return [(i, b_map[sp]) for i, sp in enumerate(sa) if i > 0 and sp in b_map]
 
 
 def _shannon_erank(Z_centered: np.ndarray) -> float:
@@ -147,7 +153,7 @@ def _tail4(seq: np.ndarray) -> np.ndarray:
 def main() -> int:
     t0 = time.perf_counter()
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    ensure_pythia_cached()
+    _ensure_pinned_pythia()
     if not CR24_NPZ.is_file():
         cr24_ext.main()
     if not (CR27_NPZ.is_file() and CR27_META.is_file()):
@@ -170,19 +176,20 @@ def main() -> int:
     s_neu: Dict[int, List[np.ndarray]] = {12: [], 18: [], 24: []}
     s_spans: List[List[Tuple[int, int]]] = []
     for r in neu["sentences"]:
-        ids = s_tok.encode(r["text"])
-        s_spans.append(_byte_spans(s_tok, ids))
+        ids, sp_s = _byte_spans(s_tok, r["text"])
+        s_spans.append(sp_s)
         _, _, bnds = forward_hooked(s_eng, s_eng.embed_tokens[ids].astype(np.float32), capture_boundaries=True)
         for L in (12, 18, 24):
             s_neu[L].append(bnds[L].astype(np.float32))
 
     s18_task_k4: Dict[str, np.ndarray] = {}
-    for sk, tasks in (("tr", v2["train_tasks"]), ("ho", v2["heldout_tasks"]), ("oot", oot["tasks"])):
+    for sk, tasks, is_oot in (("tr", v2["train_tasks"], False), ("ho", v2["heldout_tasks"], False), ("oot", oot["tasks"], True)):
         rows = []
         for it in tasks:
-            ids = s_tok.encode(it["sender_Blind"] if "sender_Blind" in it else it["sender_text"].rstrip())
+            sp_txt = strip_oot_cue(it) if is_oot else it["sender_prompt"]
+            ids = s_tok.encode(sp_txt)
             _, _, bnds = forward_hooked(s_eng, s_eng.embed_tokens[ids].astype(np.float32), capture_boundaries=True)
-            rows.append(_tail4(bnds[18]))
+            rows.append(select_k4_slots(bnds[18].astype(np.float32), "tail4"))
         s18_task_k4[sk] = np.stack(rows, axis=0).astype(np.float32)
     del s_eng
     gc.collect()
@@ -193,9 +200,9 @@ def main() -> int:
     p_spans: List[List[Tuple[int, int]]] = []
     p2_sinks_fit = []
     for r in neu["sentences"]:
-        ids = p_tok.encode(r["text"])
-        p_spans.append(_byte_spans(p_tok, ids))
-        _, bnds = p_eng.forward_with_boundaries(ids, capture_layers=(2, 4, 5))
+        ids, sp_p = _byte_spans(p_tok, r["text"])
+        p_spans.append(sp_p)
+        bnds, _ = p_eng.forward(ids, capture_layers=(2, 4, 5), capture_all_positions=True)
         for L in (2, 4, 5):
             p_neu[L].append(bnds[L].astype(np.float32))
         if r["split"] == "fit":
@@ -224,7 +231,9 @@ def main() -> int:
     Sv18_n = (Sv18 - mu_s18) / c_s18
     rms_s18 = float(np.sqrt(np.mean(np.sum(Sf18_n * Sf18_n, axis=1))))
 
-    w_orth_s18_p2, w_ridge_s18_p2, meta_s18_p2 = fit_maps_for_layer(Sf18_n, Pf2, Sv18_n, Pv2, rms_s18)
+    arr_sp, meta_s18_p2 = fit_maps_for_layer(Sf18_n, Sv18_n, Pf2, Pv2, 18)
+    w_orth_s18_p2 = arr_sp["W_orth_S18"]
+    w_ridge_s18_p2 = arr_sp["W_ridge_S18"]
     mu_p2_sp = Pf2.mean(axis=0).astype(np.float32)
     rms_pf2_c = float(np.sqrt(np.mean(np.sum((Pf2 - Pf2.mean(0)) ** 2, axis=1))))
     s_orth_p2 = np.float32(rms_pf2_c / (rms_s18 + 1e-12))
@@ -258,9 +267,11 @@ def main() -> int:
     print("[CR35 extract 3/3] Streaming Qwen2.5-0.5B L{12,14,16,18,20} neutral for P2->Q14 & 30-cell spectral erank...", flush=True)
     q_neu: Dict[int, List[np.ndarray]] = {12: [], 14: [], 16: [], 18: [], 20: []}
     q_spans: List[List[Tuple[int, int]]] = []
-    neu_q_ids = [q_tok.encode(r["text"]) for r in neu["sentences"]]
-    for ids in neu_q_ids:
-        q_spans.append(_byte_spans(q_tok, ids))
+    neu_q_ids: List[List[int]] = []
+    for r in neu["sentences"]:
+        qi, sp_q = _byte_spans(q_tok, r["text"])
+        neu_q_ids.append(qi)
+        q_spans.append(sp_q)
 
     cfg = json.loads((QWEN_DIR / "config.json").read_text(encoding="utf-8"))
     num_heads = int(cfg["num_attention_heads"])
@@ -301,8 +312,8 @@ def main() -> int:
     c_p2_pq = float(np.median(np.linalg.norm(Pf2_q - mu_p2_pq, axis=1)))
     Pf2_qn = (Pf2_q - mu_p2_pq) / c_p2_pq
     Pv2_qn = (Pv2_q - mu_p2_pq) / c_p2_pq
-    rms_p2_qn = float(np.sqrt(np.mean(np.sum(Pf2_qn * Pf2_qn, axis=1))))
-    _, w_ridge_p2_q14, meta_p2_q14 = fit_maps_for_layer(Pf2_qn, Qf14_p, Pv2_qn, Qv14_p, rms_p2_qn)
+    arr_pq, meta_p2_q14 = fit_maps_for_layer(Pf2_qn, Pv2_qn, Qf14_p, Qv14_p, 2)
+    w_ridge_p2_q14 = arr_pq["W_ridge_S2"]
 
     # Compute strictly neutral-corpus Shannon spectral effective rank across all 30 1-hop 3-family cells
     banks = {"smollm2_135m": (s_neu, s_spans), "pythia70m": (p_neu, p_spans), "qwen25_05b": (q_neu, q_spans)}
@@ -329,8 +340,9 @@ def main() -> int:
         c_i = float(np.median(np.linalg.norm(Xf_i - mu_i, axis=1)))
         Xf_in = (Xf_i - mu_i) / c_i
         Xv_in = (Xv_i - mu_i) / c_i
-        rms_i = float(np.sqrt(np.mean(np.sum(Xf_in * Xf_in, axis=1))))
-        wo_i, wr_i, mm_i = fit_maps_for_layer(Xf_in, Yf_i, Xv_in, Yv_i, rms_i)
+        arr_i, mm_i = fit_maps_for_layer(Xf_in, Xv_in, Yf_i, Yv_i, sL)
+        wo_i = arr_i[f"W_orth_S{sL}"]
+        wr_i = arr_i[f"W_ridge_S{sL}"]
         er_src = _shannon_erank(Xv_in - Xv_in.mean(0))
         er_dst = _shannon_erank(Yv_i - Yv_i.mean(0))
         er_orth = _shannon_erank((Xv_in - Xv_in.mean(0)) @ wo_i.astype(np.float64))

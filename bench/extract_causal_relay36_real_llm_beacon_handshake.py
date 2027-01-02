@@ -59,7 +59,8 @@ for p in (BENCH_DIR, JKO_PY):
 
 import transport_maps as tm  # noqa: E402
 from causal_relay_stats import canonical_json_sha256  # noqa: E402
-from extract_causal_relay27_pythia import PYTHIA_DIR, PYTHIA_REV, ensure_pythia_cached  # noqa: E402
+from extract_causal_relay27_pythia import PYTHIA_DIR, PYTHIA_REV  # noqa: E402
+from extract_causal_relay33_into_pythia import _ensure_pinned_pythia  # noqa: E402
 from full_30layer_latent_cot_benchmark import (  # noqa: E402
     ExactBPETokenizer,
     SmolLM2Full30LayerEngine,
@@ -169,7 +170,7 @@ def _fit_beacon_ridge(X_m_n: np.ndarray, Y_m: np.ndarray) -> Tuple[np.ndarray, n
 def main() -> int:
     t0 = time.perf_counter()
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    ensure_pythia_cached()
+    _ensure_pinned_pythia()
 
     neu = json.loads((SPLITS_DIR / "relay_neutral_align_v1.json").read_text(encoding="utf-8"))
     assert canonical_json_sha256(neu) == EXPECTED_NEUTRAL_SHA
@@ -198,7 +199,7 @@ def main() -> int:
     p_ev = []
     for r in ordered_sents:
         ids = p_tok.encode(r["text"])
-        _, bnds = p_eng.forward_with_boundaries(ids, capture_layers=(4,))
+        bnds, _ = p_eng.forward(ids, capture_layers=(4,), capture_all_positions=True)
         p_ev.append(bnds[4][-1].astype(np.float64))
     P_all = np.stack(p_ev, axis=0)
     del p_eng

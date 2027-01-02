@@ -222,7 +222,9 @@ def main() -> int:
     Xv_n = Xv_c / c_q18
     rms_q18 = float(np.sqrt(np.mean(np.sum(Xf_n * Xf_n, axis=1))))
 
-    w_orth, w_ridge, map_meta = fit_maps_for_layer(Xf_n, Yf, Xv_n, Yv, rms_q18)
+    arrs_map, map_meta = fit_maps_for_layer(Xf_n, Xv_n, Yf, Yv, SRC_LAYER)
+    w_orth = arrs_map[f"W_orth_S{SRC_LAYER}"]
+    w_ridge = arrs_map[f"W_ridge_S{SRC_LAYER}"]
     print(
         f"[CR34 extract 3/3] Neutral Q18->QI14 ({Xf.shape[0]} fit / {Xv.shape[0]} val): "
         f"orth R^2={map_meta['orth_val_r2_centered']:.4f} | ridge R^2={map_meta['ridge_val_r2_centered']:.4f}",
@@ -235,7 +237,12 @@ def main() -> int:
         assert len(ti) == 1 and len(ai) == 1
         it["qi_target_id"] = int(ti[0])
         it["qi_alt_id"] = int(ai[0])
-    qi_b0 = _b0_summary(va_qi_lps, va_items, "qi_target_id", "qi_alt_id")
+    qi_b0 = _b0_summary(
+        va_qi_lps,
+        va_items,
+        [it["qi_target_id"] for it in va_items],
+        [it["qi_alt_id"] for it in va_items],
+    )
     print(
         f"  [B0 Qwen2.5-0.5B-Instruct] T1/T5={qi_b0['top1_pct']:.2f}/{qi_b0['top5_pct']:.2f}% "
         f"bin={qi_b0['binary_pair_acc_pct']:.2f}% logP={qi_b0['mean_target_logp']:.3f}",
