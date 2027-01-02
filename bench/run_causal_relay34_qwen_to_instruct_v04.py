@@ -409,11 +409,15 @@ def main() -> int:
             t["target_id"] = int(ti[0])
             t["alt_id"] = int(ai[0])
 
-    va_pairs = [p for p in pool["pairs"] if p["split"] == "development_validation"]
-    assert len(va_pairs) == 32
-    pm_va = {p["id_a"]: p["id_b"] for p in va_pairs} | {p["id_b"]: p["id_a"] for p in va_pairs}
+    pm_va: Dict[str, str] = {}
+    va_pids: List[str] = []
+    pair_lookup = {pr["id"]: pr for pr in pool["pairs"]}
+    for it in va_tasks:
+        pr = pair_lookup[it["pair_id"]]
+        pm_va[it["id"]] = pr["item_ids"][1] if pr["item_ids"][0] == it["id"] else pr["item_ids"][0]
+        va_pids.append(it["pair_id"])
     va_fams = [t["family"] for t in va_tasks]
-    va_pids = [tuple(sorted((t["id"], pm_va[t["id"]]))) for t in va_tasks]
+    assert len(set(va_pids)) == 32
 
     mu_q, c_q = c34["mu_Q_L18"].astype(np.float32), float(c34["c_Q_L18"][0])
     tr_views = _make_2x2_views(c34["tr_anchors4"], c34["tr_anchor_mean1"], c34["tr_chunks4"], c34["tr_chunk_mean1"], mu_q, c_q)
@@ -557,7 +561,6 @@ def main() -> int:
             fams=[f for f in pfams for _ in (0, 1)],
             alternative="greater",
             effect_index=idx,
-            families_order=C53_FAMILIES,
         )
         return {
             "seed_means": [round(v, 6) for v in seed_means],
