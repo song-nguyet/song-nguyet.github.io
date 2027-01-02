@@ -122,7 +122,7 @@ def _stream_qwen_dir_states(
     for l_idx in range(max_l):
         if l_idx == stop_layer:
             captured = [h.copy() for h in hs]
-        lw = _load_qwen_layer(mm, bo, hdr, l_idx)
+        lw = _load_qwen_layer(hdr, bo, mm, l_idx)
         hs = [_layer_forward_single(h, lw, cos, sin, num_heads, num_kv_heads, head_dim, eps) for h in hs]
         del lw
     if stop_layer == max_l:
@@ -130,9 +130,7 @@ def _stream_qwen_dir_states(
 
     lps: List[np.ndarray] = []
     if want_last_lps:
-        nm = hdr["model.norm.weight"]
-        ns, ne = nm["data_offsets"]
-        norm_w = bf16_bytes_to_f32(mm[bo + int(ns) : bo + int(ne)], tuple(nm["shape"]))
+        norm_w = bf16_bytes_to_f32(mm, bo, hdr["model.norm.weight"])
         es, ee = emb_meta["data_offsets"]
         u16_emb = mm[bo + int(es) : bo + int(ee)].view(np.uint16).reshape(tuple(emb_meta["shape"]))
         hn_mat = np.stack([rmsnorm(h[-1:], norm_w, eps)[0] for h in hs], axis=0)

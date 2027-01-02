@@ -275,7 +275,7 @@ def main() -> int:
     for l_idx in range(20):
         if l_idx in q_neu:
             q_neu[l_idx] = [h.copy() for h in hs_q]
-        lw = _load_qwen_layer(mm, bo, hdr, l_idx)
+        lw = _load_qwen_layer(hdr, bo, mm, l_idx)
         hs_q = [_layer_forward_single(h, lw, cos, sin, num_heads, num_kv_heads, head_dim, eps) for h in hs_q]
         del lw
     q_neu[20] = [h.copy() for h in hs_q]

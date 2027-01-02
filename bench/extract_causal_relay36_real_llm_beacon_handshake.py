@@ -219,7 +219,7 @@ def main() -> int:
     cos, sin = _rope_tables(max(len(s) for s in q_seqs), head_dim, rope_theta)
     hs_q = [bf16_rows_to_f32(mm, bo, emb_meta, s) for s in q_seqs]
     for l_idx in range(14):
-        lw = _load_qwen_layer(mm, bo, hdr, l_idx)
+        lw = _load_qwen_layer(hdr, bo, mm, l_idx)
         hs_q = [_layer_forward_single(h, lw, cos, sin, num_heads, num_kv_heads, head_dim, eps) for h in hs_q]
         del lw
     Q_all = np.stack([h[-1].astype(np.float64) for h in hs_q], axis=0)
